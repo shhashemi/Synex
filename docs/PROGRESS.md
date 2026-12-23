@@ -42,11 +42,9 @@
 
 ## VERIFY
 
-- VERIFY: confirm CI is green for this push, in particular
-  `GameDefinitionLoaderTests` (valid definition accepted, malformed JSON,
-  bad `GameId`s, prefix mismatch, duplicate `DocumentKind`, empty `Files`,
-  and the `IsSafeRelativePath` theory covering traversal/absolute/drive-
-  letter/backslash/empty-segment cases).
+- Confirmed: CI run for commit `8b0dd43` is green — both jobs passed,
+  including `GameDefinitionLoaderTests` (run 51441040624). No VERIFY item
+  remains for B4.
 
 ## Files created/changed by B4
 
