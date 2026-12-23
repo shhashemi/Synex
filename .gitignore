@@ -1,0 +1,56 @@
+## .NET
+bin/
+obj/
+out/
+publish/
+*.user
+*.userosscache
+*.suo
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+## Visual Studio / Rider
+.vs/
+.vscode/
+.idea/
+*.sln.docstates
+
+## Test results
+TestResults/
+coverage/
+*.trx
+
+## User secrets and local config
+appsettings.*.local.json
+appsettings.Development.json
+secrets.json
+.env
+.env.*
+
+## Local data (dev DB, local profile cache)
+*.db
+*.db-shm
+*.db-wal
+/data/local/
+
+## Velopack / release artifacts
+releases/
+*.nupkg
+
+## OS junk
+.DS_Store
+Thumbs.db
+
+## Binary assets tracked manually outside the repo tooling (see docs/ASSETS.md)
+# Fonts and icons are added manually by the maintainer; nothing special to
+# ignore here, this section is a pointer for contributors.

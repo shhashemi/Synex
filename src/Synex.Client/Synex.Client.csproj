@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Synex.Client</RootNamespace>
+    <AssemblyName>Synex</AssemblyName>
+    <!-- The app icon (Assets\synex.ico) is a binary asset added manually,
+         see docs/ASSETS.md. ApplicationIcon is wired up once that file
+         exists, in a later step, so this skeleton always builds. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Synex.Core\Synex.Core.csproj" />
+    <ProjectReference Include="..\Synex.Shared\Synex.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

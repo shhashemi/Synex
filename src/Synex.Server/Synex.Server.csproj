@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Runs on Linux. No Windows-specific code is allowed here. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Synex.Core\Synex.Core.csproj" />
+    <ProjectReference Include="..\Synex.Shared\Synex.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

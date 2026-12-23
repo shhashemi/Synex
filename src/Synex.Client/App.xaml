@@ -1,0 +1,9 @@
+<Application x:Class="Synex.Client.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- Theme resource dictionaries (red theme, typography, control
+             styles) are merged in here starting from step D2. -->
+    </Application.Resources>
+</Application>

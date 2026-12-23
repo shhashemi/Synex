@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Pure .NET only: no Windows-specific APIs, no WPF, no registry access.
+         Windows-specific implementations live in Synex.Client instead. -->
+  </PropertyGroup>
+
+</Project>
