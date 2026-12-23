@@ -44,11 +44,9 @@
 
 ## VERIFY
 
-- VERIFY: confirm CI is green for this push, in particular
-  `SettingsSelectionTests` (select/deselect, bulk ops, id round trip,
-  tri-state None/Partial/All, fixed category order) and
-  `SettingsDiffEngineTests` (changed/added/removed/unchanged, selection
-  filtering).
+- Confirmed: CI run for commit `cdadba5` is green — both jobs passed,
+  including `SettingsSelectionTests` and `SettingsDiffEngineTests` (run
+  51449079562). No VERIFY item remains for B6.
 
 ## Files created/changed by B6
 
