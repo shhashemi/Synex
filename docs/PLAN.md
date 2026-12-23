@@ -2,9 +2,30 @@
 
 Format: `ID | goal | needs`
 
-One step per chat run. Context diet: read only this file (the current
-step's line), `docs/PROGRESS.md`, and the files created by the steps listed
-in "needs" (prefer models/interfaces; skip tests and unrelated code).
+## WORKING RULES (read before every step)
+
+LIMIT DISCIPLINE
+- Do exactly ONE step per run, then STOP, even if there is room left. Continue to more steps only if the user explicitly asks (e.g. "continue 3 steps").
+- Context diet: read only the current step's line in this file, docs/PROGRESS.md, and the files created by the steps listed in "needs" (prefer models/interfaces; skip tests and unrelated code). Never read the whole repo, never print the file tree repeatedly, avoid web searches unless a fact is truly needed.
+- Output diet: never paste code into the chat. Commit it. Keep chat replies short.
+- Step size cap: at most ~8 files and ~600 lines of new code. If a step would exceed that, split it into a/b before starting, record the split in this file, and do only part a now.
+- Commit as you go in logical groups (use the multi-file push tool when available). Never leave a half-written file committed. If running low on room, finish the current commit cleanly, note in docs/PROGRESS.md what remains, and tell the user to write "ادامه".
+- If CI fails, fix it in the same run, at most 2 attempts; then ask the user to paste the error.
+
+REPO AND SAFETY
+- Work on branch "dev" and commit steps directly to it. At the end of each phase (A..H) open ONE Pull Request dev -> main with a clear description; the user reviews and merges. At E10 open the PR for everything not yet merged. If the user says "commit to main", do that instead.
+- Do not delete or force-overwrite existing files without telling the user. No force-push.
+- Never commit secrets (Google client secret, SMTP credentials, JWT keys, update-signing keys, definition-signing private key). Use environment variables or dotnet user-secrets, commit appsettings.example.json, keep .gitignore correct, and document how the user generates keys locally.
+- The GitHub tools commit text files only. Binary assets (Persian font, app icon) are added by the user manually: exact paths are in docs/ASSETS.md; the code must work with fallbacks until they exist.
+- Verification: if a code-execution sandbox is available, build and run tests before committing. Otherwise review carefully and rely on CI; read CI results through the GitHub tools if possible.
+- Fixed layout: src/Synex.Core (pure .NET, no Windows APIs), src/Synex.Shared, src/Synex.Client (WPF, all Windows-specific code), src/Synex.Server, src/Synex.Probe, tests/Synex.Tests, data/definitions, data/catalog, docs.
+- Mark every unverified assumption about game files or paths with "VERIFY:" in code and list it in docs/PROGRESS.md.
+- docs/PROGRESS.md stays under ~400 words: step-status list, short decisions/assumptions, VERIFY items, and per finished step the list of file paths it created. Update it every step.
+
+LANGUAGE
+- Talk to the user in Persian. Code identifiers, comments, commit messages, file names in English. All user-facing UI text in Persian.
+
+EVERY RUN ENDS with a Persian message of at most ~120 words: (1) what was done (+ PR link if a phase closed), (2) how to test (or "CI green"), (3) VERIFY items, (4) next step ID and "برای ادامه بنویسید: ادامه".
 
 ## Phase A — Foundation
 
