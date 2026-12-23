@@ -33,10 +33,9 @@
 
 ## VERIFY
 
-- VERIFY: confirm CI is green for this push, in particular
-  `SettingsClassifierTests` (known entry with full metadata, unknown entry
-  falls back to Other, multi-document ordering, duplicate-id rejection,
-  empty-label rejection).
+- Confirmed: CI run for commit `e0435de` is green — both jobs passed,
+  including `SettingsClassifierTests` (run 51441715270). No VERIFY item
+  remains for B5.
 
 ## Files created by B5
 
