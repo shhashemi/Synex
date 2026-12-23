@@ -3,33 +3,45 @@
 ## Step status
 
 - `A1` — done
-- `A2` — done (this commit)
-- `B1` — next
+- `A2` — done
+- `B1` — done (this commit)
+- `B2` — next
 
 ## Decisions / assumptions
 
-- .NET 8 (LTS) chosen as "latest LTS .NET" per spec.
-- CI (`.github/workflows/ci.yml`): `build-and-test-linux` (ubuntu-latest)
-  builds Core/Shared/Server/Probe and runs `dotnet test` on Tests;
-  `build-windows-client` (windows-latest) builds Client (the only
-  net8.0-windows/WPF project). Probe was added to the Linux job even
-  though the plan only names Core/Shared/Server/Tests, because it is a
-  plain console app with no Windows-specific code — cheap extra coverage.
-- Local verification in this sandbox was limited: the `dotnet` SDK
-  installs fine, but outbound access to `nuget.org` is blocked by this
-  session's network policy (403 from the egress proxy), so `dotnet
-  restore`/`build`/`test` could not actually be run here. Did instead:
-  XML-well-formedness check on every `.csproj`/`.xaml` file and
-  `Directory.Build.props`, and a YAML-syntax check on `ci.yml`. The
-  **first real build/test verification is the CI run itself.**
+- Settings model lives in `Synex.Core.Settings`: `SettingCategory` (the 6
+  display groups from the spec, `Other` doubling as "Other/Advanced"),
+  `DocumentKind` (a file's role within a game, e.g. `"cs2.user_keys"`),
+  `SettingPath` (ordered segments locating a setting inside a document),
+  `SettingId` (stable id = `"{documentKind}::{path}"`, human-readable by
+  design), `SettingEntry` (one leaf key/value, raw string value, no type
+  coercion), `SettingsDocument` (ordered, deduplicated entries for one
+  document kind, with id/path lookup).
+- Category is deliberately **not** a field on `SettingEntry`: B1 only
+  defines the taxonomy. Attaching a category to a specific entry is the
+  classifier's job (step B5), via catalog lookup by `SettingId`, falling
+  back to `Other` for unknown keys.
+- `RawValue` is always the exact string from the source file — no int/bool
+  parsing here, so nothing can be lossy before the catalog (B5) adds
+  typed, label led interpretation on top.
+- Local verification: installed the .NET 8 SDK in this sandbox and
+  confirmed `Synex.Core` and `Synex.Shared` **build cleanly** (0 errors,
+  0 warnings) using an offline NuGet config, since `nuget.org` is blocked
+  by this session's network policy. The new test project
+  (`Synex.Tests/Settings/SettingsModelTests.cs`) needs xunit packages from
+  nuget.org and could not be restored/run locally — CI covers that.
 
 ## VERIFY
 
-- Confirmed: CI run for commit `a3084b3` is green — both
-  `build-and-test-linux` and `build-windows-client` passed (run
-  51302480192). No VERIFY item remains for A2.
+- VERIFY: confirm the CI run for this push is green (in particular that
+  `SettingsModelTests` all pass) — local sandbox could not run them.
 
-## Files created by A2
+## Files created by B1
 
-- `.github/workflows/ci.yml`
-- `tests/Synex.Tests/SmokeTests.cs`
+- `src/Synex.Core/Settings/SettingCategory.cs`
+- `src/Synex.Core/Settings/DocumentKind.cs`
+- `src/Synex.Core/Settings/SettingPath.cs`
+- `src/Synex.Core/Settings/SettingId.cs`
+- `src/Synex.Core/Settings/SettingEntry.cs`
+- `src/Synex.Core/Settings/SettingsDocument.cs`
+- `tests/Synex.Tests/Settings/SettingsModelTests.cs`
