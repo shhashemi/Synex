@@ -6,46 +6,52 @@
 - `A2` — done
 - `B1` — done
 - `B2` — done
-- `B3` — done (this commit)
-- `B4` — next
+- `B3` — done
+- `B4` — done (this commit)
+- `B5` — next
 
 ## Decisions / assumptions
 
-- `Synex.Core.Settings.KeyValues`: mirrors the B2 INI design. `KvLine`
-  (abstract) with `KvRawLine` (blank/comment/brace/block-header/
-  unrecognized, kept verbatim) and `KvEntryLine` (`"key" "value"`, with
-  `RawPrefix`/`Value`/`RawSuffix` split at the value's quotes so an
-  unmodified entry re-renders byte-identical and an update only touches
-  the value text). `KeyValuesDocument.Parse`/`Render` track newline style
-  and trailing-newline presence like `IniDocument`.
-- Deliberately **not** a general KeyValues grammar: assumes the common
-  machine-written shape (one brace/token-pair per line). Anything that
-  doesn't match that shape (multi-token lines, braces with no preceding
-  key, unmatched closing braces, tokens spanning lines) is preserved as an
-  opaque raw line rather than rejected or crashing — tolerant by design,
-  same philosophy as B2.
-- Nesting is tracked with a path stack during parsing: a lone quoted token
-  on its own line is a pending block-header key, consumed by the next
-  `{`; `}` pops one level. A root-level entry with no enclosing block gets
-  a single-segment path.
-- `Value` is the literal text between quotes, not unescaped (same
-  VERIFY-style caveat as B2's inline comments) — flagged in code for
-  re-check against real CS2 files at C1/C3.
-- Local verification: `Synex.Core` (now including the KeyValues
-  parser/writer) builds cleanly offline (0 errors/warnings); hand-traced
-  every new test case against the parser logic the same way as B2, since
-  nuget.org is still blocked for running the actual xunit tests locally.
+- Game-definition schema lives in `Synex.Shared.GameDefinitions` as plain
+  DTOs with **no** dependency on `Synex.Core` (deserialized with
+  `System.Text.Json`, in-box, no new NuGet packages): `GameDefinition`,
+  `LauncherProcess`, `KnownRootKind` (the fixed, hardcoded families of
+  account-root folders — `SteamUserData`, `UbisoftR6Documents`),
+  `AccountSourceDefinition`, `SettingsStorageType` (`Ini`/`KeyValues`),
+  `GameFileDefinition`.
+- `Synex.Core` now has a `ProjectReference` to `Synex.Shared` (one-way;
+  Shared must never reference Core back) and adds
+  `Synex.Core.GameDefinitions.GameDefinitionLoader`: parses JSON, then
+  validates (`GameId` format, non-empty `DisplayName`,
+  `DefinitionVersion >= 1`, at least one file, each file's `DocumentKind`
+  unique and prefixed with `"{GameId}."`), throwing
+  `GameDefinitionValidationException` (all errors at once) on failure.
+- **Allowed-root path safety check** (the core security property from the
+  spec): a definition can only pick a file's root from the hardcoded
+  `KnownRootKind` enum — never an arbitrary string — and
+  `GameDefinitionLoader.IsSafeRelativePath` rejects a `RelativePath` that
+  is empty, uses `\`, is rooted (starts with `/`), contains a drive
+  letter, or has any `.`/`..`/empty segment. Implemented with manual
+  string checks rather than `System.IO.Path`, since `Path.IsPathRooted`
+  behaves differently per OS and this check must hold the same way
+  whether it runs on the Linux server or the Windows client.
+- Local verification: `Synex.Core` (including the new Shared reference,
+  loader and validator) builds cleanly offline (0 errors/warnings); the
+  new xunit tests were hand-traced against the loader logic, same as B2/B3
+  (nuget.org still blocked locally for the test project).
 
 ## VERIFY
 
-- Confirmed: CI run for commit `f340db0` is green — both jobs passed,
-  including `KeyValuesDocumentTests` (run 51436763925).
-- VERIFY (carried from B2, still open): confirm against real CS2
-  vcfg/txt samples once available (C1/C3) that the one-token-per-line
-  shape and no-inline-escaped-quotes assumptions hold.
+- VERIFY: confirm CI is green for this push, in particular
+  `GameDefinitionLoaderTests` (valid definition accepted, malformed JSON,
+  bad `GameId`s, prefix mismatch, duplicate `DocumentKind`, empty `Files`,
+  and the `IsSafeRelativePath` theory covering traversal/absolute/drive-
+  letter/backslash/empty-segment cases).
 
-## Files created by B3
+## Files created/changed by B4
 
-- `src/Synex.Core/Settings/KeyValues/KvLine.cs`
-- `src/Synex.Core/Settings/KeyValues/KeyValuesDocument.cs`
-- `tests/Synex.Tests/Settings/KeyValues/KeyValuesDocumentTests.cs`
+- `src/Synex.Shared/GameDefinitions/GameDefinition.cs` (new)
+- `src/Synex.Core/GameDefinitions/GameDefinitionValidationException.cs` (new)
+- `src/Synex.Core/GameDefinitions/GameDefinitionLoader.cs` (new)
+- `src/Synex.Core/Synex.Core.csproj` (added ProjectReference to Synex.Shared)
+- `tests/Synex.Tests/GameDefinitions/GameDefinitionLoaderTests.cs` (new)
