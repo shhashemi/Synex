@@ -16,6 +16,23 @@ public readonly struct SettingId : IEquatable<SettingId>
 
     public static SettingId Create(DocumentKind documentKind, SettingPath path) => new($"{documentKind}::{path}");
 
+    /// <summary>
+    /// Reconstructs a <see cref="SettingId"/> from a value previously
+    /// obtained from <see cref="Value"/> (e.g. loaded back from a
+    /// persisted selection, step B6). The id is opaque at this level — no
+    /// attempt is made to re-parse or validate it as a document kind and
+    /// path — so equality with the original is preserved either way.
+    /// </summary>
+    public static SettingId FromValue(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            throw new ArgumentException("Setting id value cannot be null or whitespace.", nameof(value));
+        }
+
+        return new SettingId(value);
+    }
+
     public bool Equals(SettingId other) => string.Equals(Value, other.Value, StringComparison.Ordinal);
 
     public override bool Equals(object? obj) => obj is SettingId other && Equals(other);
