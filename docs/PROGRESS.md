@@ -41,9 +41,10 @@
 
 ## VERIFY
 
-- VERIFY: confirm CI is green for this push, in particular
-  `IniDocumentTests` (round trip, duplicate-key handling, global section,
-  selective update, no-trailing-newline file).
+- Confirmed: CI run for commit `54ba9bc` is green — both jobs passed,
+  including `IniDocumentTests` (run 51308463850). No VERIFY item remains
+  for B2 beyond the inline-comment assumption noted above (re-check at
+  C1/C4 against real files).
 
 ## Files created by B2
 
