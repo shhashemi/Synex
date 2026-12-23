@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+env:
+  DOTNET_VERSION: "8.0.x"
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+
+jobs:
+  # Platform-neutral projects: Core, Shared, Server, Tests (and Probe, which
+  # is a plain console app with no Windows-specific code either).
+  build-and-test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Build Synex.Core
+        run: dotnet build src/Synex.Core/Synex.Core.csproj -c Release
+
+      - name: Build Synex.Shared
+        run: dotnet build src/Synex.Shared/Synex.Shared.csproj -c Release
+
+      - name: Build Synex.Server
+        run: dotnet build src/Synex.Server/Synex.Server.csproj -c Release
+
+      - name: Build Synex.Probe
+        run: dotnet build src/Synex.Probe/Synex.Probe.csproj -c Release
+
+      - name: Build and run Synex.Tests
+        run: dotnet test tests/Synex.Tests/Synex.Tests.csproj -c Release
+
+  # Synex.Client is WPF (net8.0-windows) and can only build on Windows.
+  build-windows-client:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Build Synex.Client
+        run: dotnet build src/Synex.Client/Synex.Client.csproj -c Release
