@@ -33,8 +33,9 @@
 
 ## VERIFY
 
-- VERIFY: confirm the CI run for this push is green (in particular that
-  `SettingsModelTests` all pass) — local sandbox could not run them.
+- Confirmed: CI run for commit `65a02fb` is green — both jobs passed,
+  including `SettingsModelTests` (run 51307454861). No VERIFY item
+  remains for B1.
 
 ## Files created by B1
 
