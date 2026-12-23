@@ -38,11 +38,10 @@
 
 ## VERIFY
 
-- VERIFY: confirm CI is green for this push, in particular
-  `KeyValuesDocumentTests` (nested round trip, selective nested update,
-  duplicate-key tolerance, unmatched brace, root-level entry, empty file).
-- VERIFY (carried from B2, now also applies here): confirm against real
-  CS2 vcfg/txt samples once available (C1/C3) that the one-token-per-line
+- Confirmed: CI run for commit `f340db0` is green — both jobs passed,
+  including `KeyValuesDocumentTests` (run 51436763925).
+- VERIFY (carried from B2, still open): confirm against real CS2
+  vcfg/txt samples once available (C1/C3) that the one-token-per-line
   shape and no-inline-escaped-quotes assumptions hold.
 
 ## Files created by B3
