@@ -4,45 +4,49 @@
 
 - `A1` — done
 - `A2` — done
-- `B1` — done (this commit)
-- `B2` — next
+- `B1` — done
+- `B2` — done (this commit)
+- `B3` — next
 
 ## Decisions / assumptions
 
-- Settings model lives in `Synex.Core.Settings`: `SettingCategory` (the 6
-  display groups from the spec, `Other` doubling as "Other/Advanced"),
-  `DocumentKind` (a file's role within a game, e.g. `"cs2.user_keys"`),
-  `SettingPath` (ordered segments locating a setting inside a document),
-  `SettingId` (stable id = `"{documentKind}::{path}"`, human-readable by
-  design), `SettingEntry` (one leaf key/value, raw string value, no type
-  coercion), `SettingsDocument` (ordered, deduplicated entries for one
-  document kind, with id/path lookup).
-- Category is deliberately **not** a field on `SettingEntry`: B1 only
-  defines the taxonomy. Attaching a category to a specific entry is the
-  classifier's job (step B5), via catalog lookup by `SettingId`, falling
-  back to `Other` for unknown keys.
-- `RawValue` is always the exact string from the source file — no int/bool
-  parsing here, so nothing can be lossy before the catalog (B5) adds
-  typed, label led interpretation on top.
-- Local verification: installed the .NET 8 SDK in this sandbox and
-  confirmed `Synex.Core` and `Synex.Shared` **build cleanly** (0 errors,
-  0 warnings) using an offline NuGet config, since `nuget.org` is blocked
-  by this session's network policy. The new test project
-  (`Synex.Tests/Settings/SettingsModelTests.cs`) needs xunit packages from
-  nuget.org and could not be restored/run locally — CI covers that.
+- `Synex.Core.Settings.Ini`: `IniLine` (abstract) with three kinds —
+  `IniRawLine` (blank/comment/section-header/unrecognized, kept verbatim),
+  `IniSectionHeaderLine`, `IniEntryLine` (`key=value`, splits on the first
+  `=`, keeps the raw key text so re-rendering an unmodified entry is
+  byte-identical). `IniDocument` holds the ordered line list plus the
+  detected newline style (`\r\n` vs `\n`) and whether the source ended
+  with a trailing newline, so `Parse` → `Render` round-trips exactly when
+  nothing changed.
+- Keys before any `[Section]` header live under the path segment
+  `IniDocument.GlobalSection` (`"_global"`).
+- `ToSettingsDocument()` tolerates duplicate keys in the same section
+  (last occurrence wins) instead of throwing, since malformed real-world
+  files are possible and B1's `SettingsDocument.Create` otherwise rejects
+  duplicate paths.
+- `WithUpdatedValues(idsToNewValues)` replaces only matching entries by
+  stable id and silently ignores ids that are not in this document — the
+  apply planner (B7) is expected to hand every document the full update
+  map and let each one pick out what's its own.
+- VERIFY (documented in code, `IniEntryLine`): inline trailing comments
+  after a value are **not** split out — the whole remainder of the line
+  after `=` is treated as the raw value. Confirmed assumption: real
+  `GameSettings.ini`-style files use full-line comments only. Flagged for
+  re-check once real R6 samples are available (C1/C4).
+- Local verification: `Synex.Core` (now including the INI parser/writer)
+  still builds cleanly offline (0 errors/warnings). The new test file
+  needs CI (nuget.org blocked locally, same as prior steps) — traced
+  every new test case by hand against the parser logic before pushing,
+  in addition to that build check.
 
 ## VERIFY
 
-- Confirmed: CI run for commit `65a02fb` is green — both jobs passed,
-  including `SettingsModelTests` (run 51307454861). No VERIFY item
-  remains for B1.
+- VERIFY: confirm CI is green for this push, in particular
+  `IniDocumentTests` (round trip, duplicate-key handling, global section,
+  selective update, no-trailing-newline file).
 
-## Files created by B1
+## Files created by B2
 
-- `src/Synex.Core/Settings/SettingCategory.cs`
-- `src/Synex.Core/Settings/DocumentKind.cs`
-- `src/Synex.Core/Settings/SettingPath.cs`
-- `src/Synex.Core/Settings/SettingId.cs`
-- `src/Synex.Core/Settings/SettingEntry.cs`
-- `src/Synex.Core/Settings/SettingsDocument.cs`
-- `tests/Synex.Tests/Settings/SettingsModelTests.cs`
+- `src/Synex.Core/Settings/Ini/IniLine.cs`
+- `src/Synex.Core/Settings/Ini/IniDocument.cs`
+- `tests/Synex.Tests/Settings/Ini/IniDocumentTests.cs`
