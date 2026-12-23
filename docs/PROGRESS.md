@@ -5,49 +5,48 @@
 - `A1` — done
 - `A2` — done
 - `B1` — done
-- `B2` — done (this commit)
-- `B3` — next
+- `B2` — done
+- `B3` — done (this commit)
+- `B4` — next
 
 ## Decisions / assumptions
 
-- `Synex.Core.Settings.Ini`: `IniLine` (abstract) with three kinds —
-  `IniRawLine` (blank/comment/section-header/unrecognized, kept verbatim),
-  `IniSectionHeaderLine`, `IniEntryLine` (`key=value`, splits on the first
-  `=`, keeps the raw key text so re-rendering an unmodified entry is
-  byte-identical). `IniDocument` holds the ordered line list plus the
-  detected newline style (`\r\n` vs `\n`) and whether the source ended
-  with a trailing newline, so `Parse` → `Render` round-trips exactly when
-  nothing changed.
-- Keys before any `[Section]` header live under the path segment
-  `IniDocument.GlobalSection` (`"_global"`).
-- `ToSettingsDocument()` tolerates duplicate keys in the same section
-  (last occurrence wins) instead of throwing, since malformed real-world
-  files are possible and B1's `SettingsDocument.Create` otherwise rejects
-  duplicate paths.
-- `WithUpdatedValues(idsToNewValues)` replaces only matching entries by
-  stable id and silently ignores ids that are not in this document — the
-  apply planner (B7) is expected to hand every document the full update
-  map and let each one pick out what's its own.
-- VERIFY (documented in code, `IniEntryLine`): inline trailing comments
-  after a value are **not** split out — the whole remainder of the line
-  after `=` is treated as the raw value. Confirmed assumption: real
-  `GameSettings.ini`-style files use full-line comments only. Flagged for
-  re-check once real R6 samples are available (C1/C4).
-- Local verification: `Synex.Core` (now including the INI parser/writer)
-  still builds cleanly offline (0 errors/warnings). The new test file
-  needs CI (nuget.org blocked locally, same as prior steps) — traced
-  every new test case by hand against the parser logic before pushing,
-  in addition to that build check.
+- `Synex.Core.Settings.KeyValues`: mirrors the B2 INI design. `KvLine`
+  (abstract) with `KvRawLine` (blank/comment/brace/block-header/
+  unrecognized, kept verbatim) and `KvEntryLine` (`"key" "value"`, with
+  `RawPrefix`/`Value`/`RawSuffix` split at the value's quotes so an
+  unmodified entry re-renders byte-identical and an update only touches
+  the value text). `KeyValuesDocument.Parse`/`Render` track newline style
+  and trailing-newline presence like `IniDocument`.
+- Deliberately **not** a general KeyValues grammar: assumes the common
+  machine-written shape (one brace/token-pair per line). Anything that
+  doesn't match that shape (multi-token lines, braces with no preceding
+  key, unmatched closing braces, tokens spanning lines) is preserved as an
+  opaque raw line rather than rejected or crashing — tolerant by design,
+  same philosophy as B2.
+- Nesting is tracked with a path stack during parsing: a lone quoted token
+  on its own line is a pending block-header key, consumed by the next
+  `{`; `}` pops one level. A root-level entry with no enclosing block gets
+  a single-segment path.
+- `Value` is the literal text between quotes, not unescaped (same
+  VERIFY-style caveat as B2's inline comments) — flagged in code for
+  re-check against real CS2 files at C1/C3.
+- Local verification: `Synex.Core` (now including the KeyValues
+  parser/writer) builds cleanly offline (0 errors/warnings); hand-traced
+  every new test case against the parser logic the same way as B2, since
+  nuget.org is still blocked for running the actual xunit tests locally.
 
 ## VERIFY
 
-- Confirmed: CI run for commit `54ba9bc` is green — both jobs passed,
-  including `IniDocumentTests` (run 51308463850). No VERIFY item remains
-  for B2 beyond the inline-comment assumption noted above (re-check at
-  C1/C4 against real files).
+- VERIFY: confirm CI is green for this push, in particular
+  `KeyValuesDocumentTests` (nested round trip, selective nested update,
+  duplicate-key tolerance, unmatched brace, root-level entry, empty file).
+- VERIFY (carried from B2, now also applies here): confirm against real
+  CS2 vcfg/txt samples once available (C1/C3) that the one-token-per-line
+  shape and no-inline-escaped-quotes assumptions hold.
 
-## Files created by B2
+## Files created by B3
 
-- `src/Synex.Core/Settings/Ini/IniLine.cs`
-- `src/Synex.Core/Settings/Ini/IniDocument.cs`
-- `tests/Synex.Tests/Settings/Ini/IniDocumentTests.cs`
+- `src/Synex.Core/Settings/KeyValues/KvLine.cs`
+- `src/Synex.Core/Settings/KeyValues/KeyValuesDocument.cs`
+- `tests/Synex.Tests/Settings/KeyValues/KeyValuesDocumentTests.cs`
