@@ -25,10 +25,9 @@
 
 ## VERIFY
 
-- VERIFY: open the Actions tab for this push/PR and confirm both CI jobs
-  (`build-and-test-linux`, `build-windows-client`) are green. If either
-  fails, paste the log and it'll be fixed in the next run (up to 2 attempts
-  before asking you).
+- Confirmed: CI run for commit `a3084b3` is green — both
+  `build-and-test-linux` and `build-windows-client` passed (run
+  51302480192). No VERIFY item remains for A2.
 
 ## Files created by A2
 
