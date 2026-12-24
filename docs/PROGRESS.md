@@ -60,12 +60,10 @@
 
 ## VERIFY
 
-- VERIFY: confirm CI is green for this push, in particular
-  `ApplyExecutorTests` (backup+write+verify success, no-backup-for-new-
-  file, only-modified-files-touched, missing-path throws, move failure
-  keeps original, verify-failure auto-restore, explicit Restore for both
-  the backed-up and the no-backup/delete case).
-- VERIFY (carried, see above): the restore-deletes-file-with-no-backup
+- Confirmed: CI run for commit `83736ec` is green — both jobs passed,
+  including `ApplyExecutorTests` (run 51560955849). No VERIFY item
+  remains for B8's test coverage.
+- VERIFY (carried, still open): the restore-deletes-file-with-no-backup
   behavior should get a confirmation prompt in the E8 UI.
 
 ## Files created by B8
