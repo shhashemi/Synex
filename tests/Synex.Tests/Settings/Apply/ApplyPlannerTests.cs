@@ -64,13 +64,13 @@ public class ApplyPlannerTests
         Assert.Contains("MasterVolume=100", iniPlan.NewText);
         Assert.Contains("MusicVolume=65", iniPlan.NewText); // unselected, unchanged
         Assert.Contains("; GameSettings.ini", iniPlan.NewText); // comment preserved
-        Assert.Equal([IniId("Audio", "MasterVolume")], iniPlan.ChangedSettingIds);
+        Assert.Equal(new[] { IniId("Audio", "MasterVolume") }, iniPlan.ChangedSettingIds.ToArray());
 
         var kvPlan = plan.Files.Single(f => f.Kind == KvKind);
         Assert.Equal(FilePlanStatus.Modified, kvPlan.Status);
         Assert.Contains("\"primary_attack\"    \"mouse4\"", kvPlan.NewText);
         Assert.Contains("\"secondary_attack\"  \"mouse2\"", kvPlan.NewText); // unselected, unchanged
-        Assert.Equal([KvId("weapon_bindings", "primary_attack")], kvPlan.ChangedSettingIds);
+        Assert.Equal(new[] { KvId("weapon_bindings", "primary_attack") }, kvPlan.ChangedSettingIds.ToArray());
     }
 
     [Fact]

@@ -50,12 +50,22 @@
 
 ## VERIFY
 
-- VERIFY: confirm CI is green for this push, in particular
-  `ApplyPlannerTests` (multi-format selective update, already-matching
-  values stay Unchanged, selected-but-no-target-value left untouched,
-  empty selection changes nothing).
-- VERIFY (new, see above): whether the planner ever needs to append a
-  brand-new entry rather than only updating existing ones — revisit at
+- First CI run for B7 (commit `ab10828`) failed: one assertion in
+  `ApplyPlannerTests` (`Plan_Updates_Only_Selected_Values_Across_Multiple_File_Formats`)
+  compared `FileChangePlan.ChangedSettingIds` (an `ImmutableArray<SettingId>`)
+  directly against a collection-expression literal. That made the
+  compiler unify both sides to `ImmutableArray<SettingId>`, and
+  `ImmutableArray<T>.Equals` is reference-based (compares the underlying
+  array instance), not structural — so xunit reported "Collections
+  differ" even though both printed identically. Fixed by comparing
+  `.ToArray()` (plain `SettingId[]`) on both sides instead, which xunit
+  compares element-by-element. No production code changed; verified the
+  rest of the suite has no other direct `ImmutableArray<T>` vs. literal
+  comparisons (grepped for `Assert.Equal([`).
+- VERIFY: confirm the next CI run (after this fix) is green, in particular
+  the fixed `ApplyPlannerTests` test.
+- VERIFY (unrelated, see above): whether the planner ever needs to append
+  a brand-new entry rather than only updating existing ones — revisit at
   C1/C3/C4 with real game files.
 
 ## Files created by B7
