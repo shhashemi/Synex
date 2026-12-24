@@ -62,8 +62,8 @@
   compares element-by-element. No production code changed; verified the
   rest of the suite has no other direct `ImmutableArray<T>` vs. literal
   comparisons (grepped for `Assert.Equal([`).
-- VERIFY: confirm the next CI run (after this fix) is green, in particular
-  the fixed `ApplyPlannerTests` test.
+- Confirmed: CI run for commit `7dc700b` is green — both jobs passed,
+  including the fixed `ApplyPlannerTests` (run 51559816505).
 - VERIFY (unrelated, see above): whether the planner ever needs to append
   a brand-new entry rather than only updating existing ones — revisit at
   C1/C3/C4 with real game files.
