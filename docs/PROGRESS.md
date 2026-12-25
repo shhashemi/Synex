@@ -59,12 +59,10 @@
 
 ## VERIFY
 
-- VERIFY: confirm CI is green for this push, in particular
-  `GameProfileTests`, `ProfileSanitizerTests` (SteamID64, GUID,
-  Windows/Unix path username redaction, known-identifier longest-match,
-  unchanged-text passthrough, whole-profile sanitize), and
-  `ProfileStorageTests` (round trip, format-version marker, malformed/
-  missing-field JSON, save/load through `InMemoryFileSystem`, overwrite).
+- Confirmed: CI run for commit `9aae49c` is green — both jobs passed,
+  including `GameProfileTests`, `ProfileSanitizerTests` and
+  `ProfileStorageTests` (run 51771569341). No VERIFY item remains for
+  B9's test coverage.
 - VERIFY (carried from B9's own scope note): revisit the sanitizer's
   recognized identifier shapes once real CS2/R6 samples are available
   (C1/C3/C4) in case an identifier appears in some other shape.
