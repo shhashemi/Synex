@@ -11,66 +11,69 @@
 - `B5` — done
 - `B6` — done
 - `B7` — done
-- `B8` — done (this commit)
-- `B9` — next
+- `B8` — done
+- `B9` — done (this commit)
+- `C1` — next
 
 ## Decisions / assumptions
 
-- `Synex.Core.Settings.Apply` gains: `IFileSystem` (the minimal surface
-  the executor needs: exists/read/write/move/delete/createDirectory/
-  combinePath), `PhysicalFileSystem` (real `System.IO` implementation —
-  pure .NET, cross-platform, so it is fine to live in Core even though in
-  practice only the Windows client will use it for real paths),
-  `InMemoryFileSystem` (dictionary-backed test double with hooks —
-  `FailMoveToDestination`, `TamperAfterMove` — to simulate a failed write
-  or a corrupted verify without touching a real disk; also usable later
-  for a dry-run/preview apply with no disk writes), `IClock`/`SystemClock`/
-  `FixedClock` (so backup folder timestamps are deterministic in tests),
-  `BackupManifest`/`BackupManifestEntry` (per-file backup record: original
-  path + backup path, or no backup path if the file did not exist before
-  apply), and `ApplyExecutor`.
-- `ApplyExecutor.Execute(plan, filePaths, backupRootDirectory)`: for every
-  **modified** file in a B7 `ApplyPlan` (unchanged files are skipped
-  entirely, untouched) — back up the current content if the file exists
-  (timestamped folder named `yyyyMMdd_HHmmss_fff`), write the new text to
-  a unique temp path in the same "directory" and atomically `Move` it
-  over the original (same-volume rename is the property that makes this
-  effectively atomic), then read the result back and compare to what was
-  meant to be written. On a mismatch, it **auto-restores that one file**
-  from its backup (or deletes it, if it had no backup because it did not
-  exist before) and reports that file as `Failed` with why. One file
-  failing does not stop the others — files are independent, and the
-  executor does not decide whether it was safe to run at all (that is the
-  apply flow's job, step E7).
-- `ApplyExecutor.Restore(manifest)` is the one-click restore (step E8):
-  same atomic-write approach in reverse for every entry in a
-  `BackupManifest`. VERIFY (flagged in code): restoring an entry that had
-  no backup means **deleting** the file apply created — the E8 UI should
-  warn before doing that, since the user may have edited it by hand since.
-- Local verification: `Synex.Core` (including the new `IFileSystem`/
-  `ApplyExecutor` code) builds cleanly offline (0 errors/warnings); hand-
-  traced every new test, including the trickier "verification fails, then
-  auto-restore succeeds" scenario (the test's tamper hook corrupts the
-  file only on its *first* `Move` call so the restore's own `Move` isn't
-  re-corrupted) — a lesson carried over from the B7 CI failure, where a
-  test's intent didn't match xunit's actual comparison semantics; this
-  time traced the *scenario's* mechanics step by step instead of just the
-  assertion. nuget.org is still blocked locally for the test project, so
-  CI remains the real verification.
+- `Synex.Core.Profiles`: `GameProfile` (immutable, "with"-style updates
+  matching the rest of `Synex.Core.Settings`) + `ProfileDocument` (one
+  file's exact original raw text per `DocumentKind` — "nothing is lost"
+  per docs/SPEC.md; re-parsing with the right B2/B3 parser, chosen by the
+  game definition's declared storage type, recovers everything needed for
+  classification/diffing/apply-planning later). `Create` stamps both
+  timestamps the same; `Restore` (used when loading from storage) tracks
+  them independently; `WithName`/`WithDocuments` return new instances.
+  Duplicate `DocumentKind`s and empty `Id`/`GameId`/`Name` are rejected.
+- `ProfileSanitizer`: strips personal identifiers from raw text before
+  sharing (F5/G4). Recognizes identifier *shapes* on its own — SteamID64
+  (`\b7656119\d{10}\b`), GUID (covers Ubisoft account ids), and the
+  username segment of a `...\Users\<name>\...` or `/home/<name>/...`
+  path — plus any literal string the caller already knows about via
+  `knownIdentifiers` (matched longest-first, so a short identifier that's
+  a substring of a longer one never leaves a fragment). `Synex.Core` has
+  no OS-specific way to know "the current account name" itself — that's
+  the client's job (C2) to supply. `SanitizeProfile` applies this to every
+  document and returns a new `GameProfile` (original untouched).
+- `ProfileStorage`: JSON read/write via a private DTO (`required`
+  properties, so `System.Text.Json` throws on a missing field — same
+  separation pattern as B4's game-definition DTO vs. loader).
+  `Serialize`/`Deserialize` work on plain strings; `SaveToFile`/
+  `LoadFromFile` go through the B8 `IFileSystem` abstraction, writing via
+  the same temp-file-then-atomic-move pattern as `ApplyExecutor` — this is
+  a low-level single-file read/write, not the profile *library* (listing,
+  naming convention, overwrite confirmation), which is step E3.
+- Local verification: `Synex.Core` (including all of
+  `Synex.Core.Profiles`) builds cleanly offline (0 errors/warnings).
+  Traced every test by hand against the actual regex/serialization
+  behavior (e.g. confirmed `System.Text.Json`'s indented-writer output
+  format and exactly which digits a SteamID64/GUID pattern matches)
+  rather than assuming it, after the B7 CI lesson about verifying
+  mechanics, not just the end assertion — nuget.org is still blocked
+  locally for the test project, so CI remains the real verification.
+  One weak test (asserting a temp file was cleaned up, by checking a
+  hardcoded path that could never have matched the actual randomly-named
+  temp file) was caught during review and removed rather than left in as
+  a false positive.
 
 ## VERIFY
 
-- Confirmed: CI run for commit `83736ec` is green — both jobs passed,
-  including `ApplyExecutorTests` (run 51560955849). No VERIFY item
-  remains for B8's test coverage.
-- VERIFY (carried, still open): the restore-deletes-file-with-no-backup
-  behavior should get a confirmation prompt in the E8 UI.
+- VERIFY: confirm CI is green for this push, in particular
+  `GameProfileTests`, `ProfileSanitizerTests` (SteamID64, GUID,
+  Windows/Unix path username redaction, known-identifier longest-match,
+  unchanged-text passthrough, whole-profile sanitize), and
+  `ProfileStorageTests` (round trip, format-version marker, malformed/
+  missing-field JSON, save/load through `InMemoryFileSystem`, overwrite).
+- VERIFY (carried from B9's own scope note): revisit the sanitizer's
+  recognized identifier shapes once real CS2/R6 samples are available
+  (C1/C3/C4) in case an identifier appears in some other shape.
 
-## Files created by B8
+## Files created by B9
 
-- `src/Synex.Core/Settings/Apply/IFileSystem.cs`
-- `src/Synex.Core/Settings/Apply/InMemoryFileSystem.cs`
-- `src/Synex.Core/Settings/Apply/IClock.cs`
-- `src/Synex.Core/Settings/Apply/BackupManifest.cs`
-- `src/Synex.Core/Settings/Apply/ApplyExecutor.cs`
-- `tests/Synex.Tests/Settings/Apply/ApplyExecutorTests.cs`
+- `src/Synex.Core/Profiles/GameProfile.cs`
+- `src/Synex.Core/Profiles/ProfileSanitizer.cs`
+- `src/Synex.Core/Profiles/ProfileStorage.cs`
+- `tests/Synex.Tests/Profiles/GameProfileTests.cs`
+- `tests/Synex.Tests/Profiles/ProfileSanitizerTests.cs`
+- `tests/Synex.Tests/Profiles/ProfileStorageTests.cs`
