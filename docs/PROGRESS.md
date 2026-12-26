@@ -12,66 +12,65 @@
 - `B6` — done
 - `B7` — done
 - `B8` — done
-- `B9` — done (this commit)
-- `C1` — next
+- `B9` — done
+- `C1` — done (this commit)
+- `C2` — next
 
 ## Decisions / assumptions
 
-- `Synex.Core.Profiles`: `GameProfile` (immutable, "with"-style updates
-  matching the rest of `Synex.Core.Settings`) + `ProfileDocument` (one
-  file's exact original raw text per `DocumentKind` — "nothing is lost"
-  per docs/SPEC.md; re-parsing with the right B2/B3 parser, chosen by the
-  game definition's declared storage type, recovers everything needed for
-  classification/diffing/apply-planning later). `Create` stamps both
-  timestamps the same; `Restore` (used when loading from storage) tracks
-  them independently; `WithName`/`WithDocuments` return new instances.
-  Duplicate `DocumentKind`s and empty `Id`/`GameId`/`Name` are rejected.
-- `ProfileSanitizer`: strips personal identifiers from raw text before
-  sharing (F5/G4). Recognizes identifier *shapes* on its own — SteamID64
-  (`\b7656119\d{10}\b`), GUID (covers Ubisoft account ids), and the
-  username segment of a `...\Users\<name>\...` or `/home/<name>/...`
-  path — plus any literal string the caller already knows about via
-  `knownIdentifiers` (matched longest-first, so a short identifier that's
-  a substring of a longer one never leaves a fragment). `Synex.Core` has
-  no OS-specific way to know "the current account name" itself — that's
-  the client's job (C2) to supply. `SanitizeProfile` applies this to every
-  document and returns a new `GameProfile` (original untouched).
-- `ProfileStorage`: JSON read/write via a private DTO (`required`
-  properties, so `System.Text.Json` throws on a missing field — same
-  separation pattern as B4's game-definition DTO vs. loader).
-  `Serialize`/`Deserialize` work on plain strings; `SaveToFile`/
-  `LoadFromFile` go through the B8 `IFileSystem` abstraction, writing via
-  the same temp-file-then-atomic-move pattern as `ApplyExecutor` — this is
-  a low-level single-file read/write, not the profile *library* (listing,
-  naming convention, overwrite confirmation), which is step E3.
-- Local verification: `Synex.Core` (including all of
-  `Synex.Core.Profiles`) builds cleanly offline (0 errors/warnings).
-  Traced every test by hand against the actual regex/serialization
-  behavior (e.g. confirmed `System.Text.Json`'s indented-writer output
-  format and exactly which digits a SteamID64/GUID pattern matches)
-  rather than assuming it, after the B7 CI lesson about verifying
-  mechanics, not just the end assertion — nuget.org is still blocked
-  locally for the test project, so CI remains the real verification.
-  One weak test (asserting a temp file was cleaned up, by checking a
-  hardcoded path that could never have matched the actual randomly-named
-  temp file) was caught during review and removed rather than left in as
-  a false positive.
+- `Synex.Probe` is now a real diagnostic tool (`ProbeScanner.cs` +
+  `Program.cs`): it checks a handful of **conventional default** install
+  folders — not the Windows registry (that discovery is step C2's job) —
+  for CS2's Steam `userdata` folder and R6's
+  `Documents/My Games/Rainbow Six - Siege` folder, recursively finds files
+  matching the filenames named in docs/SPEC.md
+  (`cs2_user_keys_*.vcfg`, `cs2_user_convars_*.vcfg`,
+  `cs2_machine_convars.vcfg`, `cs2_video.txt`, `GameSettings.ini`), and
+  for each one prints: its path with account ids/usernames redacted (via
+  **B9's `ProfileSanitizer`**, reused as-is — it already recognizes
+  SteamID64/GUID/Users-path shapes, which is exactly what a file path
+  under `userdata/<id>/` or a Windows `Users\<name>\` segment looks like),
+  its size in bytes, and the setting **key names only** (via B2/B3's
+  parsers → `ToSettingsDocument()` → `entry.Path`) — never a raw value.
+  A read/parse failure is reported as a short generic reason, deliberately
+  not the raw exception message (which can itself embed the unredacted
+  path), so the report stays safe to paste back into this chat.
+- CS2's candidate root is specifically the Steam **`userdata`** folder,
+  not the whole Steam install — `steamapps/common` holds the actual
+  multi-gigabyte game installs and there is no reason to walk it for this
+  scan. R6's candidate root is `Documents/My Games/Rainbow Six - Siege`
+  directly. Recursion is capped at depth 12 and silently skips
+  inaccessible subfolders rather than aborting the whole scan.
+- No "tests" were listed for this step in docs/PLAN.md (unlike most other
+  steps) — makes sense, since this tool's real purpose only shows up
+  against a real install. Verified it anyway in this sandbox: it runs
+  cleanly with no games present (prints "no candidate install folder
+  found" for both, no crash — confirmed above by actually running the
+  built binary), and separately, against a synthetic fake install created
+  under a scratch `$HOME` (fake SteamID64 `userdata` folder with a sample
+  `.vcfg`, fake Ubisoft-GUID R6 folder with a sample `GameSettings.ini`):
+  confirmed both account-id segments were redacted to `[REDACTED]` in the
+  printed paths, sizes were correct, and exactly the expected nested key
+  names came out (`RootKey.weapon_bindings.primary_attack`,
+  `Audio.MasterVolume`) with no values anywhere in the output.
+- **Action needed from you**: please build and run `Synex.Probe` on your
+  real Windows machine (where CS2 and/or R6 are actually installed) and
+  paste the report back here. It is safe to share — no personal values,
+  only redacted paths, sizes, and key names. This is what C3/C4 (the real
+  CS2/R6 game definitions) will be checked against.
 
 ## VERIFY
 
-- Confirmed: CI run for commit `9aae49c` is green — both jobs passed,
-  including `GameProfileTests`, `ProfileSanitizerTests` and
-  `ProfileStorageTests` (run 51771569341). No VERIFY item remains for
-  B9's test coverage.
-- VERIFY (carried from B9's own scope note): revisit the sanitizer's
-  recognized identifier shapes once real CS2/R6 samples are available
-  (C1/C3/C4) in case an identifier appears in some other shape.
+- VERIFY: run `Synex.Probe` against a real CS2/R6 install and compare its
+  output to the file-name/location assumptions in docs/SPEC.md — several
+  of those are explicitly marked unverified there (e.g. the exact
+  `cs2_video.txt`/`cs2_machine_convars.vcfg` location).
+- VERIFY (carried): if a game is installed somewhere non-default (a
+  different drive, a custom Steam library path), this tool currently
+  finds nothing for it — real discovery via the Windows registry is step
+  C2.
 
-## Files created by B9
+## Files created by C1
 
-- `src/Synex.Core/Profiles/GameProfile.cs`
-- `src/Synex.Core/Profiles/ProfileSanitizer.cs`
-- `src/Synex.Core/Profiles/ProfileStorage.cs`
-- `tests/Synex.Tests/Profiles/GameProfileTests.cs`
-- `tests/Synex.Tests/Profiles/ProfileSanitizerTests.cs`
-- `tests/Synex.Tests/Profiles/ProfileStorageTests.cs`
+- `src/Synex.Probe/ProbeScanner.cs`
+- `src/Synex.Probe/Program.cs` (replaced placeholder)
