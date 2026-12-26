@@ -61,6 +61,8 @@
 
 ## VERIFY
 
+- Confirmed: CI run for commit `de14cb5` is green — both jobs passed
+  (run 51923515422, probe builds on both Linux and Windows).
 - VERIFY: run `Synex.Probe` against a real CS2/R6 install and compare its
   output to the file-name/location assumptions in docs/SPEC.md — several
   of those are explicitly marked unverified there (e.g. the exact
