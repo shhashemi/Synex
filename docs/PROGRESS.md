@@ -31,19 +31,19 @@
 - C2: `GameAccount.AccountId`/`RootPath` are personal data; never upload or
   log them. Steam persona names are not read yet (E1 may need them).
 - C2: process checks only report; nothing is ever closed. DI wiring is D1.
-- Probe report (old build), R6: four `GameSettings.ini` under
-  `Documents/My Games/Rainbow Six - Siege/<id>/`, 158 keys each, sections
-  such as DISPLAY, DISPLAY_SETTINGS, CUSTOM_QUALITY, INPUT, AUDIO,
-  ACCESSIBILITY. No key-binding entries were listed (VERIFY where R6
-  stores bindings). GPU/CPU/memory, monitor and audio-device keys look
-  machine-specific (for C4).
-- **Action needed from you**: rerun the updated `Synex.Probe` and paste
-  the report; the CS2 part is still missing for C3.
+- Real-install key names are in `docs/PROBE-FINDINGS.md` (read it in C3/C4).
+  - CS2: all files are in `<Steam>/userdata/<id>/730/local/cfg`; game found
+    in a secondary library. `cs2_user_keys_0_slot1..3` are empty. Some
+    convar names end in `$N`; `video.cfg` keys contain dots.
+  - C3: `config.convars.name` is the player name; never share or apply it.
+  - R6: `GameSettings.ini` under Documents; install folder is outside Steam.
+    No key bindings in it. GPU/CPU, monitor and audio-device keys are
+    machine-specific (C4).
 
 ## VERIFY
 
-- VERIFY: compare the Probe report with the file names/locations assumed in
-  docs/SPEC.md (e.g. `cs2_video.txt`, `cs2_machine_convars.vcfg`).
+- VERIFY: an earlier R6 report listed four `GameSettings.ini`, the latest
+  only one.
 - VERIFY: Steam registry values (`HKCU\Software\Valve\Steam\SteamPath`,
   32-bit `HKLM\SOFTWARE\Valve\Steam\InstallPath`).
 - VERIFY: `userdata` folder names are non-zero 32-bit account ids; R6 folder
