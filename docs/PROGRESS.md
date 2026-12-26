@@ -31,8 +31,14 @@
 - C2: `GameAccount.AccountId`/`RootPath` are personal data; never upload or
   log them. Steam persona names are not read yet (E1 may need them).
 - C2: process checks only report; nothing is ever closed. DI wiring is D1.
-- **Action needed from you**: run `Synex.Probe` on your Windows machine and
-  paste the report here; C3/C4 are checked against it.
+- Probe report (old build), R6: four `GameSettings.ini` under
+  `Documents/My Games/Rainbow Six - Siege/<id>/`, 158 keys each, sections
+  such as DISPLAY, DISPLAY_SETTINGS, CUSTOM_QUALITY, INPUT, AUDIO,
+  ACCESSIBILITY. No key-binding entries were listed (VERIFY where R6
+  stores bindings). GPU/CPU/memory, monitor and audio-device keys look
+  machine-specific (for C4).
+- **Action needed from you**: rerun the updated `Synex.Probe` and paste
+  the report; the CS2 part is still missing for C3.
 
 ## VERIFY
 
