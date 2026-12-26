@@ -2,8 +2,8 @@
 
 ## Step status
 
-- Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`
-- Next: `C5`
+- Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`
+- Next: `C6`
 
 ## Decisions / assumptions
 
@@ -24,6 +24,8 @@
 
 ## VERIFY
 
+- Key names `CTRL`, `ALT`, `TAB`, `SPACE`, `MOUSE2`, `MOUSE5` in CS2 bindings
+  (not seen in the Probe report).
 - Steam and Ubisoft `Launcher\Installs` registry values.
 - `userdata` folders are non-zero 32-bit ids; R6 folders are GUIDs.
 - Client detection classes have no unit tests.
@@ -66,3 +68,9 @@
 - `data/definitions/r6.json`
 - `tests/Synex.Tests/GameDefinitions/R6DefinitionTests.cs`
 - `tests/Synex.Tests/GameDefinitions/Samples/r6/GameSettings.ini`
+
+## Files created by C5
+
+- `data/catalog/cs2.json` (C6 appends to it)
+- `src/Synex.Core/Settings/Catalog/SettingsCatalogLoader.cs`
+- `tests/Synex.Tests/Settings/Catalog/Cs2CatalogTests.cs`
