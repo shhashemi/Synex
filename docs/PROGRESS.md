@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`
-- Next: `C7`
+  `C6`, `C7`
+- Next: `C8` (R6 audio, quality, accessibility, gamepad)
 
 ## Decisions / assumptions
 
@@ -25,6 +25,8 @@
 
 ## VERIFY
 
+- R6 setting meanings are inferred from key names, including which
+  sensitivity keys are live (`MouseSensitivity` vs `MouseYaw/Pitch...`).
 - Which CS2 crosshair keys are live (`cl_crosshairsize`/`thickness` vs
   `cl_crosshair_length`/`thickness`), and which video values are
   hardware-dependent (marked machine-specific by judgement).
@@ -78,3 +80,8 @@
 - `data/catalog/cs2.json` (extended by C6)
 - `src/Synex.Core/Settings/Catalog/SettingsCatalogLoader.cs`
 - `tests/Synex.Tests/Settings/Catalog/Cs2CatalogTests.cs`
+
+## Files created by C7
+
+- `data/catalog/r6.json` (C8 appends to it)
+- `tests/Synex.Tests/Settings/Catalog/R6CatalogTests.cs`
