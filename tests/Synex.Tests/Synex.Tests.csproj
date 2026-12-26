@@ -16,6 +16,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="..\..\data\definitions\*.json" Link="Definitions\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Remove="GameDefinitions\Samples\**\*" />
+    <Content Include="GameDefinitions\Samples\**\*" CopyToOutputDirectory="PreserveNewest" Link="Samples\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Synex.Core\Synex.Core.csproj" />
     <ProjectReference Include="..\..\src\Synex.Shared\Synex.Shared.csproj" />
   </ItemGroup>

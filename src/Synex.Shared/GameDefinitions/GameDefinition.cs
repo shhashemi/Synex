@@ -105,4 +105,10 @@ public sealed class GameFileDefinition
     /// <c>Synex.Core.GameDefinitions.GameDefinitionLoader</c>.
     /// </summary>
     public required string RelativePath { get; set; }
+
+    /// <summary>
+    /// Full setting paths (segments joined by <c>.</c>) holding personal
+    /// data. They must never be shared, imported or applied.
+    /// </summary>
+    public List<string> PrivateSettings { get; set; } = [];
 }

@@ -1,0 +1,37 @@
+{
+  "definitionVersion": 1,
+  "gameId": "cs2",
+  "displayName": "کانتر استرایک ۲",
+  "launchersToClose": [
+    { "processName": "cs2.exe", "displayName": "کانتر استرایک ۲" },
+    { "processName": "steam.exe", "displayName": "استیم" }
+  ],
+  "accountSource": { "kind": "SteamUserData" },
+  "files": [
+    {
+      "documentKind": "cs2.user_keys",
+      "storageType": "KeyValues",
+      "allowedRoot": "SteamUserData",
+      "relativePath": "730/local/cfg/cs2_user_keys_0_slot0.vcfg"
+    },
+    {
+      "documentKind": "cs2.user_convars",
+      "storageType": "KeyValues",
+      "allowedRoot": "SteamUserData",
+      "relativePath": "730/local/cfg/cs2_user_convars_0_slot0.vcfg",
+      "privateSettings": [ "config.convars.name" ]
+    },
+    {
+      "documentKind": "cs2.machine_convars",
+      "storageType": "KeyValues",
+      "allowedRoot": "SteamUserData",
+      "relativePath": "730/local/cfg/cs2_machine_convars.vcfg"
+    },
+    {
+      "documentKind": "cs2.video",
+      "storageType": "KeyValues",
+      "allowedRoot": "SteamUserData",
+      "relativePath": "730/local/cfg/cs2_video.txt"
+    }
+  ]
+}
