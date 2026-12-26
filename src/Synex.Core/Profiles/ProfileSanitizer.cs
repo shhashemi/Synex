@@ -38,9 +38,12 @@ public static partial class ProfileSanitizer
     [GeneratedRegex(@"(/home/)([^/""]+)")]
     private static partial Regex UnixHomePathPattern();
 
+    [GeneratedRegex(@"([\\/]userdata[\\/])\d+", RegexOptions.IgnoreCase)]
+    private static partial Regex SteamUserDataPathPattern();
+
     /// <summary>
-    /// Redacts known identifier shapes (SteamID64, GUID, Windows/Linux
-    /// home-folder usernames) and, in addition, any literal string in
+    /// Redacts known identifier shapes (SteamID64, GUID, Steam userdata
+    /// account folders, Windows/Linux home-folder usernames) and, in addition, any literal string in
     /// <paramref name="knownIdentifiers"/> found anywhere in the text.
     /// Safe to call on text with nothing to redact — returns it unchanged.
     /// </summary>
@@ -59,6 +62,7 @@ public static partial class ProfileSanitizer
         result = GuidPattern().Replace(result, Redacted);
         result = WindowsUserPathPattern().Replace(result, $"$1{Redacted}");
         result = UnixHomePathPattern().Replace(result, $"$1{Redacted}");
+        result = SteamUserDataPathPattern().Replace(result, $"$1{Redacted}");
 
         return result;
     }
