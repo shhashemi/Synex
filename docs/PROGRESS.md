@@ -2,58 +2,36 @@
 
 ## Step status
 
-- `A1` — done
-- `A2` — done
-- `B1` — done
-- `B2` — done
-- `B3` — done
-- `B4` — done
-- `B5` — done
-- `B6` — done
-- `B7` — done
-- `B8` — done
-- `B9` — done
-- `C1` — done
-- `C2` — done
-- `C2b` — done
-- `C3` — done
-- `C4` — next
+- Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`
+- Next: `C5`
 
 ## Decisions / assumptions
 
-- `Synex.Probe` (C1) prints redacted paths and key names, never values.
+- `Synex.Probe` prints redacted paths and key names, never values.
   `--cs2-path`/`--r6-path` are install folders; `--steam-path` is the main
-  Steam folder.
-- C2: interfaces and OS-independent rules (`DetectionRules`) are in Core so
-  they are testable; registry, folder and process access are in Client.
-- C2: `GameAccount.AccountId`/`RootPath` are personal data; never upload or
-  log them. Steam persona names are not read yet (E1 may need them).
-- C2b: `GameInstallLocator` takes a game id (`cs2`, `r6`). The Probe keeps
-  its own registry reader (it cannot reference Client).
-- C2: process checks only report; nothing is ever closed. DI wiring is D1.
-- Real-install key names are in `docs/PROBE-FINDINGS.md` (read it in C3/C4).
-  - CS2: all files are in `<Steam>/userdata/<id>/730/local/cfg`; game found
-    in a secondary library. `cs2_user_keys_0_slot1..3` are empty. Some
-    convar names end in `$N`; `video.cfg` keys contain dots.
-  - C3: `data/definitions/cs2.json` covers slot 0 only. Sample values are
-    invented; only key names come from the real install.
-- **Must do** in E/F steps: enforce `PrivateSettings` (CS2 player name) on
-  share, import and apply. It is declared but nothing enforces it yet.
-  - R6: `GameSettings.ini` under Documents; install folder is outside Steam.
-    No key bindings in it. GPU/CPU, monitor and audio-device keys are
-    machine-specific (C4).
+  Steam folder. It keeps its own registry reader.
+- Detection rules/interfaces are in Core; registry, folders and processes in
+  Client. Processes are only reported, never closed. DI wiring is D1.
+- `GameAccount.AccountId`/`RootPath` are personal data; never upload or log.
+- Real-install key names are in `docs/PROBE-FINDINGS.md`. CS2 convar names
+  may end in `$N`; `video.cfg` keys contain dots.
+- Game definitions cover CS2 slot 0 and R6 `GameSettings.ini`. Sample values
+  are invented.
+- R6 has no key bindings in `GameSettings.ini`. GPU/CPU and monitor keys are
+  machine-specific: flag them in the catalog (C7/C8).
+- **Must do** in E/F steps: enforce `PrivateSettings` (CS2 player name, R6
+  audio devices) on share, import and apply. Declared, not yet enforced.
 
 ## VERIFY
 
-- VERIFY: Steam registry values (`HKCU\Software\Valve\Steam\SteamPath`,
-  32-bit `HKLM\SOFTWARE\Valve\Steam\InstallPath`).
-- VERIFY: `userdata` folder names are non-zero 32-bit account ids; R6 folder
-  names are GUID-form Ubisoft user ids.
-- VERIFY: Client detection classes have no unit tests; CI only compiles them.
-- VERIFY: R6 Steam app id 359550; Ubisoft `Launcher\Installs` registry
-  layout; fallback game folder names.
-- VERIFY: CS2 slot 0 is the active slot; process name `cs2.exe`; exact
-  file syntax of the vcfg/video files (the Probe shows key names only).
+- Steam and Ubisoft `Launcher\Installs` registry values.
+- `userdata` folders are non-zero 32-bit ids; R6 folders are GUIDs.
+- Client detection classes have no unit tests.
+- R6 Steam app id 359550; fallback game folder names.
+- CS2 slot 0 is active; vcfg/video syntax.
+- Process names `cs2.exe`, `RainbowSix.exe` (may differ per renderer),
+  `upc.exe`.
+- Where R6 stores key bindings.
 
 ## Files created by C1
 
@@ -82,3 +60,9 @@
 - `data/definitions/cs2.json`
 - `tests/Synex.Tests/GameDefinitions/Cs2DefinitionTests.cs`
 - `tests/Synex.Tests/GameDefinitions/Samples/cs2/` (four sample files)
+
+## Files created by C4
+
+- `data/definitions/r6.json`
+- `tests/Synex.Tests/GameDefinitions/R6DefinitionTests.cs`
+- `tests/Synex.Tests/GameDefinitions/Samples/r6/GameSettings.ini`
