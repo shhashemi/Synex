@@ -23,5 +23,12 @@ public class R6CatalogTests
         Assert.True(results["DISPLAY_SETTINGS.ResolutionWidth"].IsMachineSpecific);
         Assert.False(results["DISPLAY_SETTINGS.DefaultFOV"].IsMachineSpecific);
         Assert.False(results["AUDIO.AudioOutputDevice"].IsKnown);
+
+        // C8: audio volume is classified, but the device-name settings stay
+        // unknown (they are PrivateSettings, enforced in a later step).
+        Assert.Equal(SettingCategory.Audio, results["AUDIO.MasterVolume"].Category);
+        Assert.True(results["AUDIO.MasterVolume"].IsKnown);
+        Assert.False(results["AUDIO.AudioInputVoiceChatDevice"].IsKnown);
+        Assert.False(results["AUDIO.AudioOutputVoiceChatDevice"].IsKnown);
     }
 }
