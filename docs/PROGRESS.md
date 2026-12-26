@@ -3,8 +3,9 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`
-- Next: `C8` (R6 audio, quality, accessibility, gamepad)
+  `C6`, `C7`, `C8`
+- Next: `D1` (WPF app setup, DI, logging, user-settings storage,
+  Persian localization, RTL)
 
 ## Decisions / assumptions
 
@@ -85,3 +86,10 @@
 
 - `data/catalog/r6.json` (C8 appends to it)
 - `tests/Synex.Tests/Settings/Catalog/R6CatalogTests.cs`
+
+## Files changed by C8
+
+- `data/catalog/r6.json` (appended audio, quality, accessibility,
+  gamepad entries; device-name AUDIO keys left unclassified on purpose)
+- `tests/Synex.Tests/Settings/Catalog/R6CatalogTests.cs` (added
+  assertions)
