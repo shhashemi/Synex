@@ -2,8 +2,9 @@
 
 ## Step status
 
-- Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`
-- Next: `C6`
+- Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
+  `C6`
+- Next: `C7`
 
 ## Decisions / assumptions
 
@@ -24,6 +25,9 @@
 
 ## VERIFY
 
+- Which CS2 crosshair keys are live (`cl_crosshairsize`/`thickness` vs
+  `cl_crosshair_length`/`thickness`), and which video values are
+  hardware-dependent (marked machine-specific by judgement).
 - Key names `CTRL`, `ALT`, `TAB`, `SPACE`, `MOUSE2`, `MOUSE5` in CS2 bindings
   (not seen in the Probe report).
 - Steam and Ubisoft `Launcher\Installs` registry values.
@@ -71,6 +75,6 @@
 
 ## Files created by C5
 
-- `data/catalog/cs2.json` (C6 appends to it)
+- `data/catalog/cs2.json` (extended by C6)
 - `src/Synex.Core/Settings/Catalog/SettingsCatalogLoader.cs`
 - `tests/Synex.Tests/Settings/Catalog/Cs2CatalogTests.cs`
