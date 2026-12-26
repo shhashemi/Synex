@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <None Include="..\..\data\definitions\*.json" Link="Definitions\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\catalog\*.json" Link="Catalog\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Remove="GameDefinitions\Samples\**\*" />
     <Content Include="GameDefinitions\Samples\**\*" CopyToOutputDirectory="PreserveNewest" Link="Samples\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
