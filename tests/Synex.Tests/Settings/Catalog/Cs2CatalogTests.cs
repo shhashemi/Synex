@@ -37,6 +37,20 @@ public class Cs2CatalogTests
         Assert.False(byKey["name"].IsKnown);
     }
 
+    [Fact]
+    public void ResolutionIsMachineSpecificVideoAndVolumeIsNot()
+    {
+        var video = ClassifySample("cs2.video", "cs2_video.txt")
+            .ToDictionary(result => result.Entry.Path.Segments[^1]);
+        var machine = ClassifySample("cs2.machine_convars", "cs2_machine_convars.vcfg")
+            .ToDictionary(result => result.Entry.Path.Segments[^1]);
+
+        Assert.Equal(SettingCategory.Video, video["setting.defaultres"].Category);
+        Assert.True(video["setting.defaultres"].IsMachineSpecific);
+        Assert.Equal(SettingCategory.Audio, machine["volume"].Category);
+        Assert.False(machine["volume"].IsMachineSpecific);
+    }
+
     [Theory]
     [InlineData("{\"gameId\":\"cs2\",\"entries\":[{\"documentKind\":\"r6.x\",\"path\":[\"a\"],\"label\":\"l\",\"category\":\"Mouse\"}]}")]
     [InlineData("{\"gameId\":\"cs2\",\"entries\":[{\"documentKind\":\"cs2.x\",\"path\":[],\"label\":\"l\",\"category\":\"Mouse\"}]}")]
