@@ -46,8 +46,9 @@ EVERY RUN ENDS with a Persian message of at most ~120 words: (1) what was done (
 
 ## Phase C — Real games
 
-- `C1` | Synex.Probe console tool: scans likely CS2/R6 locations and prints a redacted structure report (file names, sizes, key names only, no personal values) so I can run it and send you the output | `B2,B3`
-- `C2` | Windows detection layer: Steam path from registry, userdata account discovery, Ubisoft account folders, running-process checks (interfaces in Core, implementations in Client) | `B4`
+- `C1` | Synex.Probe console tool: scans likely CS2/R6 locations and prints a redacted structure report (file names, sizes, key names only, no personal values), finds the games in all Steam libraries and Ubisoft Connect, with --steam-path/--cs2-path/--r6-path overrides so I can run it and send you the output | `B2,B3`
+- `C2` | Windows detection layer: Steam path from registry, multi-library detection (all folders in libraryfolders.vdf; client part is C2b), userdata account discovery, Ubisoft account folders, running-process checks (interfaces in Core, implementations in Client) | `B4`
+- `C2b` | Client install-folder detection for CS2/R6: every Steam library (reuse Core `SteamLibraries`) and Ubisoft Connect installs | `C1,C2`
 - `C3` | CS2 game definition JSON + sample files + tests (adjust after Probe output if I provide it) | `B4,C1,C2`
 - `C4` | R6 game definition JSON + sample files + tests | `B4,C1,C2`
 - `C5` | Persian catalog CS2 batch 1 (key bindings, mouse; at most ~40 settings) | `B5,C3`
