@@ -16,15 +16,13 @@
 - `C1` — done
 - `C2` — done
 - `C2b` — done
-- `C3` — next
+- `C3` — done
+- `C4` — next
 
 ## Decisions / assumptions
 
-- `Synex.Probe` (C1) finds games in all Steam libraries and Ubisoft
-  Connect; reports install folder and settings location separately; prints
-  redacted paths, sizes and key names, never values.
-- Fixed: 32-bit `userdata` account ids were not redacted.
-- `--cs2-path`/`--r6-path` are install folders; `--steam-path` is the main
+- `Synex.Probe` (C1) prints redacted paths and key names, never values.
+  `--cs2-path`/`--r6-path` are install folders; `--steam-path` is the main
   Steam folder.
 - C2: interfaces and OS-independent rules (`DetectionRules`) are in Core so
   they are testable; registry, folder and process access are in Client.
@@ -37,7 +35,10 @@
   - CS2: all files are in `<Steam>/userdata/<id>/730/local/cfg`; game found
     in a secondary library. `cs2_user_keys_0_slot1..3` are empty. Some
     convar names end in `$N`; `video.cfg` keys contain dots.
-  - C3: `config.convars.name` is the player name; never share or apply it.
+  - C3: `data/definitions/cs2.json` covers slot 0 only. Sample values are
+    invented; only key names come from the real install.
+- **Must do** in E/F steps: enforce `PrivateSettings` (CS2 player name) on
+  share, import and apply. It is declared but nothing enforces it yet.
   - R6: `GameSettings.ini` under Documents; install folder is outside Steam.
     No key bindings in it. GPU/CPU, monitor and audio-device keys are
     machine-specific (C4).
@@ -51,6 +52,8 @@
 - VERIFY: Client detection classes have no unit tests; CI only compiles them.
 - VERIFY: R6 Steam app id 359550; Ubisoft `Launcher\Installs` registry
   layout; fallback game folder names.
+- VERIFY: CS2 slot 0 is the active slot; process name `cs2.exe`; exact
+  file syntax of the vcfg/video files (the Probe shows key names only).
 
 ## Files created by C1
 
@@ -73,3 +76,9 @@
 ## Files created by C2b
 
 - `src/Synex.Client/Detection/GameInstallLocator.cs`
+
+## Files created by C3
+
+- `data/definitions/cs2.json`
+- `tests/Synex.Tests/GameDefinitions/Cs2DefinitionTests.cs`
+- `tests/Synex.Tests/GameDefinitions/Samples/cs2/` (four sample files)
