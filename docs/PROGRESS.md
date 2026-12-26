@@ -14,9 +14,9 @@
 - `B8` — done
 - `B9` — done
 - `C1` — done
-- `C2` — done, except multi-library install detection (C2b)
-- `C2b` — next
-- `C3` — pending
+- `C2` — done
+- `C2b` — done
+- `C3` — next
 
 ## Decisions / assumptions
 
@@ -30,6 +30,8 @@
   they are testable; registry, folder and process access are in Client.
 - C2: `GameAccount.AccountId`/`RootPath` are personal data; never upload or
   log them. Steam persona names are not read yet (E1 may need them).
+- C2b: `GameInstallLocator` takes a game id (`cs2`, `r6`). The Probe keeps
+  its own registry reader (it cannot reference Client).
 - C2: process checks only report; nothing is ever closed. DI wiring is D1.
 - Real-install key names are in `docs/PROBE-FINDINGS.md` (read it in C3/C4).
   - CS2: all files are in `<Steam>/userdata/<id>/730/local/cfg`; game found
@@ -42,8 +44,6 @@
 
 ## VERIFY
 
-- VERIFY: an earlier R6 report listed four `GameSettings.ini`, the latest
-  only one.
 - VERIFY: Steam registry values (`HKCU\Software\Valve\Steam\SteamPath`,
   32-bit `HKLM\SOFTWARE\Valve\Steam\InstallPath`).
 - VERIFY: `userdata` folder names are non-zero 32-bit account ids; R6 folder
@@ -69,3 +69,7 @@
 - `src/Synex.Client/Detection/AccountDiscovery.cs`
 - `src/Synex.Client/Detection/RunningProcessChecker.cs`
 - `tests/Synex.Tests/Detection/DetectionRulesTests.cs`
+
+## Files created by C2b
+
+- `src/Synex.Client/Detection/GameInstallLocator.cs`
