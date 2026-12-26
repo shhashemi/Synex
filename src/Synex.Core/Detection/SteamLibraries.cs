@@ -15,6 +15,10 @@ public static class SteamLibraries
     /// <summary>VERIFY: Steam app id of Rainbow Six Siege.</summary>
     public const int R6AppId = 359550;
 
+    // VERIFY: folder names used only when a library has no app manifest.
+    public const string Cs2FolderName = "Counter-Strike Global Offensive";
+    public const string R6FolderName = "Tom Clancy's Rainbow Six Siege";
+
     /// <summary>
     /// Extracts the library paths from <c>libraryfolders.vdf</c>, in both
     /// the current (<c>"0" { "path" ... }</c>) and old (<c>"1" "path"</c>)

@@ -27,6 +27,14 @@ public class DetectionRulesTests
     }
 
     [Theory]
+    [InlineData("Tom Clancy's Rainbow Six Siege", true)]
+    [InlineData("Another Game", false)]
+    public void RecognizesR6InstallFolderByName(string folderName, bool expected)
+    {
+        Assert.Equal(expected, DetectionRules.IsR6InstallFolder(Path.Combine("games", folderName)));
+    }
+
+    [Theory]
     [InlineData("steam.exe", "steam")]
     [InlineData("Steam.EXE", "Steam")]
     [InlineData(" upc ", "upc")]

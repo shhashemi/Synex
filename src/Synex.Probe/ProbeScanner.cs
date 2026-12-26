@@ -33,10 +33,6 @@ public static class ProbeScanner
 
     private const int MaxRecursionDepth = 12;
 
-    // VERIFY: folder names used only when a library has no app manifest.
-    private const string Cs2FolderName = "Counter-Strike Global Offensive";
-    private const string R6FolderName = "Tom Clancy's Rainbow Six Siege";
-
     /// <summary>The override, else the registry, else a conventional default.</summary>
     private static string? FindSteamPath(string? overridePath)
     {
@@ -200,12 +196,12 @@ public static class ProbeScanner
         WriteInstallFolders(
             writer,
             options.Cs2Path,
-            SteamLibraries.FindInstallFolders(libraries, SteamLibraries.Cs2AppId, Cs2FolderName),
+            SteamLibraries.FindInstallFolders(libraries, SteamLibraries.Cs2AppId, SteamLibraries.Cs2FolderName),
             "--cs2-path");
         WriteCs2Settings(writer, steamPath);
 
         writer.WriteLine("== Rainbow Six Siege (r6) ==");
-        var r6Folders = SteamLibraries.FindInstallFolders(libraries, SteamLibraries.R6AppId, R6FolderName)
+        var r6Folders = SteamLibraries.FindInstallFolders(libraries, SteamLibraries.R6AppId, SteamLibraries.R6FolderName)
             .Concat(InstallRegistry.FindUbisoftR6Folders())
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();

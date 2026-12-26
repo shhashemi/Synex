@@ -33,3 +33,13 @@ public interface IRunningProcessChecker
     /// <summary>Returns the subset of <paramref name="processes"/> that is currently running.</summary>
     IReadOnlyList<LauncherProcess> FindRunning(IEnumerable<LauncherProcess> processes);
 }
+
+/// <summary>Finds where a game is installed. Settings are located separately.</summary>
+public interface IGameInstallLocator
+{
+    /// <summary>
+    /// Returns every install folder found for a game id (<c>cs2</c>,
+    /// <c>r6</c>); empty for unknown ids or if nothing was found.
+    /// </summary>
+    IReadOnlyList<string> FindInstallFolders(string gameId);
+}

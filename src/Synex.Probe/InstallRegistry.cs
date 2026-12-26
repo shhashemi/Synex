@@ -1,6 +1,7 @@
 using System.Runtime.Versioning;
 using System.Security;
 using Microsoft.Win32;
+using Synex.Core.Detection;
 
 namespace Synex.Probe;
 
@@ -33,8 +34,7 @@ public static class InstallRegistry
         }
 
         return ReadUbisoftInstallDirs()
-            .Where(path => path.Contains("Rainbow Six Siege", StringComparison.OrdinalIgnoreCase)
-                || File.Exists(Path.Combine(path, "RainbowSix.exe")))
+            .Where(DetectionRules.IsR6InstallFolder)
             .ToList();
     }
 

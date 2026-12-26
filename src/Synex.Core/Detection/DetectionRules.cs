@@ -25,6 +25,18 @@ public static class DetectionRules
     };
 
     /// <summary>
+    /// Whether a Ubisoft Connect install folder holds Rainbow Six Siege.
+    /// VERIFY: folder name and executable name.
+    /// </summary>
+    public static bool IsR6InstallFolder(string path)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+
+        return path.Contains("Rainbow Six Siege", StringComparison.OrdinalIgnoreCase)
+            || File.Exists(Path.Combine(path, "RainbowSix.exe"));
+    }
+
+    /// <summary>
     /// Turns an executable name (<c>steam.exe</c>) into the form the
     /// Windows process list is queried with (<c>steam</c>).
     /// </summary>
