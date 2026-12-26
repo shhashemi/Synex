@@ -1,15 +1,14 @@
 <Window x:Class="Synex.Client.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Synex"
-        FlowDirection="RightToLeft"
         Width="1024"
         Height="640">
-    <!-- Real navigation, shell chrome and Persian RTL layout are built
-         starting from step D4. This is a placeholder window so the
-         skeleton project builds and runs. -->
+    <!-- FlowDirection comes from App.xaml's implicit Window style. Real
+         navigation, shell chrome and Persian RTL layout are built starting
+         from step D4; Title/TextBlock text are set in code-behind from
+         ILocalizationService so nothing here is a hardcoded UI string. -->
     <Grid>
-        <TextBlock Text="Synex"
+        <TextBlock x:Name="TitleText"
                    FontSize="24"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Center" />
