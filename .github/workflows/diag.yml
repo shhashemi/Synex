@@ -1,0 +1,29 @@
+name: diag-window
+
+on:
+  push:
+    branches: ["diag/**"]
+
+jobs:
+  run:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet build src/Synex.Client/Synex.Client.csproj -c Debug
+      - shell: pwsh
+        run: |
+          $exe = "src/Synex.Client/bin/Debug/net8.0-windows/Synex.exe"
+          $p = Start-Process $exe -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          Start-Sleep 15
+          $p.Refresh()
+          "HasExited=$($p.HasExited)"
+          if ($p.HasExited) { "ExitCode=$($p.ExitCode)" } else { "Handle=$($p.MainWindowHandle) Title=$($p.MainWindowTitle) Responding=$($p.Responding)" }
+          "--- stdout"; Get-Content out.txt
+          "--- stderr"; Get-Content err.txt
+          "--- log"; Get-Content "$env:LOCALAPPDATA\Synex\logs\*.log" -Encoding utf8
+          "--- events"
+          Get-WinEvent -FilterHashtable @{LogName='Application'; Level=2; StartTime=(Get-Date).AddMinutes(-3)} -ErrorAction SilentlyContinue | ForEach-Object { $_.Message }
+          if (-not $p.HasExited) { $p.Kill() }
