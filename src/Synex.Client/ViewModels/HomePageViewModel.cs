@@ -9,10 +9,18 @@ using Synex.Core.Detection;
 namespace Synex.Client.ViewModels;
 
 /// <summary>One game row in the picker.</summary>
-public sealed record GameItem(GameScanResult Scan, string Name, string Status);
+public sealed record GameItem(GameScanResult Scan, string Name, string Status)
+{
+    // Screen readers announce list rows through ToString.
+    public override string ToString() => $"{Name} {Status}";
+}
 
 /// <summary>One account row in the picker. <paramref name="Id"/> is personal data: never log it.</summary>
-public sealed record AccountItem(GameAccount Account, string Id, string Status, bool HasSettings);
+public sealed record AccountItem(GameAccount Account, string Id, string Status, bool HasSettings)
+{
+    // Screen readers announce list rows through ToString; keeps paths out of it.
+    public override string ToString() => $"{Id} {Status}";
+}
 
 /// <summary>Start page: pick a game, then one of its accounts.</summary>
 public sealed class HomePageViewModel : PageViewModel

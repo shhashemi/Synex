@@ -37,6 +37,7 @@ public static class ServiceCollectionExtensions
 
         // Pages are singletons so their state survives switching screens.
         services.AddSingleton<HomePageViewModel>();
+        services.AddSingleton<CurrentSettingsPageViewModel>();
         services.AddSingleton<SettingsPageViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();

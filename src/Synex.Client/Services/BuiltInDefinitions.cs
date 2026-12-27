@@ -1,5 +1,6 @@
 using System.IO;
 using Synex.Core.GameDefinitions;
+using Synex.Core.Settings.Catalog;
 using Synex.Shared.GameDefinitions;
 
 namespace Synex.Client.Services;
@@ -15,6 +16,19 @@ public sealed class BuiltInDefinitions
     private readonly Lazy<IReadOnlyList<GameDefinition>> _all = new(Load);
 
     public IReadOnlyList<GameDefinition> All => _all.Value;
+
+    /// <summary>The embedded Persian catalog (data/catalog); empty if the game has none.</summary>
+    public SettingsCatalog GetCatalog(string gameId)
+    {
+        using var stream = typeof(BuiltInDefinitions).Assembly.GetManifestResourceStream($"Catalog.{gameId}.json");
+        if (stream is null)
+        {
+            return SettingsCatalog.Empty;
+        }
+
+        using var reader = new StreamReader(stream);
+        return SettingsCatalogLoader.Load(reader.ReadToEnd());
+    }
 
     private static IReadOnlyList<GameDefinition> Load()
     {
