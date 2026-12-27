@@ -86,6 +86,24 @@ jobs:
           Press "پیش‌نمایش تغییرات"
           "summary: $(Texts '*از قبل یکسان*')"
           "--- diff rows"; Items | ForEach-Object { $_.Current.Name } | Where-Object { $_ -like '*→*' }
+          # Blocked while a process named like the game launcher runs.
+          Copy-Item "$env:SystemRoot\System32\PING.EXE" "$env:TEMP\steam.exe"
+          $fake = Start-Process "$env:TEMP\steam.exe" -ArgumentList "-n 120 127.0.0.1" -PassThru -WindowStyle Hidden
+          Start-Sleep 2
+          $before = (Get-FileHash $v).Hash
+          Press "اعمال تنظیمات"
+          "blocked: $(Texts '*را ببندید*')"
+          "unchanged while running: $((Get-FileHash $v).Hash -eq $before)"
+          $fake.Kill(); Start-Sleep 2
+          Press "اعمال تنظیمات"
+          [System.Windows.Forms.SendKeys]::SendWait("{TAB} ")
+          Start-Sleep 4
+          "status: $(Texts '*پشتیبان:*')"
+          "summary after: $(Texts '*از قبل یکسان*')"
+          "--- video after"; Get-Content $v
+          $b = Get-ChildItem "$env:LOCALAPPDATA\Synex\backups\cs2" -Directory
+          "backup files: $((Get-ChildItem $b.FullName).Name -join ', ')"
+          "backup byte-exact: $((Get-FileHash (Join-Path $b.FullName 'cs2.video.bak')).Hash -eq $before)"
           Press "بازگشت"
           "ticks kept: $(Texts '*انتخاب شده است*')"
           Press "بازگشت"
