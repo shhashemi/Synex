@@ -15,9 +15,7 @@
   catalog (C7/C8).
 - **Must do** in E/F: enforce `PrivateSettings` (CS2 player name, R6 audio
   devices) on share/import/apply. E3 already strips them on save.
-- `ApplyCardShadow` never unsubscribes: long-lived cards only.
-- D4: view-model-first navigation; views mapped in
-  `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
+- Views are mapped in `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
   Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
 - Log: `%LOCALAPPDATA%\Synex\logs`; unhandled UI errors exit after a dialog.
 - E6: preview shows changed and missing-in-target settings; missing ones
@@ -53,7 +51,7 @@
 
 ## Files created per step
 
-- C1–D4: see the fixed folders (Probe, Core, Client, data).
+- C1–D4: see the fixed folders.
 - E1: `Core/Detection/GameScanner.cs`, `Client/Services/BuiltInDefinitions.cs`,
   `SelectionContext.cs`, `Views/GamePickerView.xaml`.
 - E2: `Core/Settings/Viewing/*`, `CurrentSettingsPageViewModel.cs`,
