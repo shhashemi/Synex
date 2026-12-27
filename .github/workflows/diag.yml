@@ -104,6 +104,22 @@ jobs:
           $b = Get-ChildItem "$env:LOCALAPPDATA\Synex\backups\cs2" -Directory
           "backup files: $((Get-ChildItem $b.FullName).Name -join ', ')"
           "backup byte-exact: $((Get-FileHash (Join-Path $b.FullName 'cs2.video.bak')).Hash -eq $before)"
+          $applied = (Get-FileHash $v).Hash
+          Pick "پشتیبان‌ها"
+          "backup rows: $(@(Items | Where-Object { $_.Current.Name -like '*فایل' }).Count)"
+          Pick "*فایل"
+          Press "بازیابی"
+          [System.Windows.Forms.SendKeys]::SendWait("{TAB} ")
+          Start-Sleep 4
+          "restore status: $(Texts 'بازیابی انجام*')"
+          "restored to pre-apply: $((Get-FileHash $v).Hash -eq $before)"
+          "rows after: $(@(Items | Where-Object { $_.Current.Name -like '*فایل' }).Count)"
+          $safety = Get-ChildItem "$env:LOCALAPPDATA\Synex\backups\cs2\*_before_restore"
+          "safety copy holds applied state: $((Get-FileHash (Join-Path $safety.FullName 'cs2.video.bak')).Hash -eq $applied)"
+          Pick "پروفایل‌ها"
+          Pick "*·*"
+          Press "اعمال…"
+          Press "پیش‌نمایش تغییرات"
           Press "بازگشت"
           "ticks kept: $(Texts '*انتخاب شده است*')"
           Press "بازگشت"
