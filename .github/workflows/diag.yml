@@ -77,9 +77,7 @@ jobs:
           "--- boxes"; Boxes
           Press "همه"
           "after All: $(Texts '*انتخاب شده است*')"
-          (Find $root "کلیدها").SetFocus()
-          [System.Windows.Forms.SendKeys]::SendWait(" ")
-          Start-Sleep 2
+          Press "باز و بسته کردن کلیدها"
           "--- expanded"; Boxes
           Press "بازگشت"
           "back in library: $($null -ne (Find $root 'تغییر نام'))"
