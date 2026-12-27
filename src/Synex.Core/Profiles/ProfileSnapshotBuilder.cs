@@ -45,13 +45,11 @@ public static class ProfileSnapshotBuilder
             }
 
             var kind = new DocumentKind(file.DocumentKind);
-            var privatePaths = new HashSet<string>(file.PrivateSettings, StringComparer.OrdinalIgnoreCase);
-
             var text = Remove(
                 file.StorageType,
                 kind,
                 fileSystem.ReadAllText(path),
-                (settingPath, _) => privatePaths.Contains(WithoutSuffix(settingPath)));
+                (settingPath, _) => PrivateSettingRules.IsPrivate(settingPath, file.PrivateSettings));
 
             text = Remove(
                 file.StorageType,
@@ -63,15 +61,6 @@ public static class ProfileSnapshotBuilder
         }
 
         return documents;
-    }
-
-    // CS2 convar keys may carry a "$<number>" suffix (docs/PROBE-FINDINGS.md).
-    private static string WithoutSuffix(SettingPath path)
-    {
-        var text = path.ToString();
-        var marker = text.LastIndexOf('$');
-
-        return marker > 0 && text[(marker + 1)..].All(char.IsAsciiDigit) ? text[..marker] : text;
     }
 
     private static string Remove(

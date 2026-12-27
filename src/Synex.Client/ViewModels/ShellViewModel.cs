@@ -34,6 +34,14 @@ public sealed class ShellViewModel : ObservableObject
             new NavigationItem(localization.GetString("Nav.Settings"), typeof(SettingsPageViewModel)),
         };
 
+        // Pages reached from another page are not in the list: highlight nothing,
+        // so that clicking any entry navigates again.
+        navigation.PropertyChanged += (_, _) =>
+        {
+            _selectedItem = Items.FirstOrDefault(i => i.PageType == navigation.CurrentPage?.GetType());
+            OnPropertyChanged(nameof(SelectedItem));
+        };
+
         RefreshToday();
         SelectedItem = Items[0];
     }

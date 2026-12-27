@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`
-- Next: `E5` (selective-apply tri-state tree)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`
+- Next: `E6` (diff preview screen)
 
 ## Decisions / assumptions
 
@@ -26,6 +26,8 @@
 - Log file: `%LOCALAPPDATA%\Synex\logs\synex-yyyyMMdd.log` (path printed to
   console). Unhandled UI errors show a dialog, then exit.
 
+- E5: default ticks = known, non-machine-specific settings; unknown ones
+  are opt-in. E6/E7 read `ApplySession` (target = `SelectionContext`).
 - E3: profiles in `%APPDATA%\Synex\profiles\<guid>.json`; private and
   redacted settings are removed lines, so apply keeps the target value.
   Files not named after their id are ignored.
@@ -70,3 +72,7 @@
 - E4: `Client/ViewModels/ProfileLibraryPageViewModel.cs`,
   `Views/ProfileLibraryView.xaml(.cs)`, `Services/IConfirmDialog.cs`;
   changed name dialog, `ProfileRepository.cs`, shell, DI, localization.
+- E5: `Core/Profiles/ProfileEntries.cs`, `PrivateSettingRules.cs` + test,
+  `Client/Services/ApplySession.cs`, `ViewModels/SelectionTreeViewModel.cs`,
+  `ApplyPageViewModel.cs`, `Views/SelectionTreeView.xaml(.cs)`,
+  `ApplyView.xaml(.cs)`; changed library, shell.

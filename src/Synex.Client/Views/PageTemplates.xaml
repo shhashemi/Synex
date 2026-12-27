@@ -16,6 +16,10 @@
         <views:ProfileLibraryView />
     </DataTemplate>
 
+    <DataTemplate DataType="{x:Type vm:ApplyPageViewModel}">
+        <views:ApplyView />
+    </DataTemplate>
+
     <DataTemplate DataType="{x:Type vm:SettingsPageViewModel}">
         <Border Style="{DynamicResource Style.Card}" VerticalAlignment="Top">
             <TextBlock Style="{DynamicResource Text.Body}" Text="{Binding Description}" TextWrapping="Wrap" />
