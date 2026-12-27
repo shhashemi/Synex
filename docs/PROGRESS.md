@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`
-- Next: `E9` (app settings screen)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`
+- Next: `E10` (offline milestone; PR #1 from `dev` is already open)
 
 ## Decisions / assumptions
 
@@ -31,6 +31,7 @@
 
 ## VERIFY
 
+- E9 folder picker dialog is untested.
 - Games write UTF-8 without BOM (apply drops a BOM; non-UTF-8 files are
   refused). Apply on a real install, including Steam cloud sync.
 - CS2 convar `$N` suffixes are the same across accounts (else shown as missing).
@@ -68,3 +69,5 @@
   `ViewModels/ApplyRunViewModel.cs`.
 - E8: `Core/Settings/Apply/BackupLibrary.cs`, `Client/Services/AppPaths.cs`,
   `BackupsPageViewModel.cs`, `BackupsView.xaml`.
+- E9: `Client/Services/PathOverrides.cs`, `SettingsView.xaml`,
+  `Core/Detection/PathOverrideRules.cs`.

@@ -44,7 +44,9 @@ public sealed class MotionService : IMotionService
             return;
         }
 
-        _settings = _settings with { LightAppearanceEnabled = enabled };
+        // Reload first: the settings screen also stores folder overrides.
+        var stored = await _settingsStore.LoadAsync(cancellationToken);
+        _settings = stored with { LightAppearanceEnabled = enabled };
         await _settingsStore.SaveAsync(_settings, cancellationToken);
         _logger.LogInformation("Light appearance changed to {Enabled}.", enabled);
 

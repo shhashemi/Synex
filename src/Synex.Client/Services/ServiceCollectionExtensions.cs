@@ -31,6 +31,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IJalaliDateService, JalaliDateService>();
         services.AddSingleton<INavigationService, NavigationService>();
 
+        services.AddSingleton<PathOverrides>();
         services.AddSingleton<ISteamLocator, SteamLocator>();
         services.AddSingleton<IAccountDiscovery, AccountDiscovery>();
         services.AddSingleton<IGameInstallLocator, GameInstallLocator>();

@@ -40,8 +40,16 @@ public sealed class HomePageViewModel : PageViewModel
         BuiltInDefinitions definitions,
         GameScanner scanner,
         SelectionContext selection,
-        ILogger<HomePageViewModel> logger)
+        ILogger<HomePageViewModel> logger,
+        PathOverrides overrides)
     {
+        // Other folders mean other accounts: drop the choice and scan again.
+        overrides.Changed += (_, _) =>
+        {
+            SelectedAccount = null;
+            selection.Current = null;
+            _scanned = false;
+        };
         _localization = localization;
         _definitions = definitions;
         _scanner = scanner;

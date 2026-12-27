@@ -10,7 +10,11 @@ namespace Synex.Client.Services;
 /// "ظاهر سبک": disables blur/shadows/animations, set by step D3's motion
 /// service and the step E9 settings screen.
 /// </param>
-public sealed record UserSettings(string Culture = "fa-IR", bool LightAppearanceEnabled = false);
+public sealed record UserSettings(
+    string Culture = "fa-IR",
+    bool LightAppearanceEnabled = false,
+    string? SteamPathOverride = null,
+    string? R6DocumentsOverride = null);
 
 /// <summary>Loads and saves <see cref="UserSettings"/> between app runs.</summary>
 public interface IUserSettingsStore

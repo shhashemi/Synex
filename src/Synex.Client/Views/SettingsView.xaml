@@ -1,0 +1,58 @@
+<UserControl x:Class="Synex.Client.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Style="{DynamicResource Style.Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Margin="0,0,0,8" Style="{DynamicResource Text.Heading2}" Text="{Binding AppearanceHeader}" />
+                    <CheckBox IsChecked="{Binding LightAppearance}" AutomationProperties.Name="{Binding LightText}">
+                        <TextBlock Text="{Binding LightText}" />
+                    </CheckBox>
+                    <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding LightNote}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{DynamicResource Style.Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Style="{DynamicResource Text.Heading2}" Text="{Binding PathsHeader}" />
+                    <TextBlock Margin="0,0,0,12" Style="{DynamicResource Text.Caption}" Text="{Binding PathsNote}" />
+
+                    <TextBlock Margin="0,0,0,4" Text="{Binding SteamLabel}" />
+                    <DockPanel Margin="0,0,0,12">
+                        <Button DockPanel.Dock="Right"
+                                Margin="8,0,0,0"
+                                Style="{DynamicResource Style.SecondaryButton}"
+                                Command="{Binding BrowseSteamCommand}"
+                                Content="{Binding BrowseText}" />
+                        <TextBox FlowDirection="LeftToRight"
+                                 Text="{Binding SteamPath, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{Binding SteamLabel}" />
+                    </DockPanel>
+
+                    <TextBlock Margin="0,0,0,4" Text="{Binding R6Label}" />
+                    <DockPanel Margin="0,0,0,12">
+                        <Button DockPanel.Dock="Right"
+                                Margin="8,0,0,0"
+                                Style="{DynamicResource Style.SecondaryButton}"
+                                Command="{Binding BrowseR6Command}"
+                                Content="{Binding BrowseText}" />
+                        <TextBox FlowDirection="LeftToRight"
+                                 Text="{Binding R6Path, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{Binding R6Label}" />
+                    </DockPanel>
+
+                    <Button HorizontalAlignment="Left" Command="{Binding SavePathsCommand}" Content="{Binding SaveText}" />
+                    <TextBlock Margin="0,8,0,0" Text="{Binding Message}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{DynamicResource Style.Card}">
+                <StackPanel>
+                    <TextBlock Margin="0,0,0,8" Style="{DynamicResource Text.Heading2}" Text="{Binding LanguageHeader}" />
+                    <TextBlock Text="{Binding LanguageNote}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
