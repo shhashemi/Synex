@@ -46,10 +46,13 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton<IConfirmDialog, ConfirmDialog>();
 
+        services.AddSingleton<ApplySession>();
+
         // Pages are singletons so their state survives switching screens.
         services.AddSingleton<HomePageViewModel>();
         services.AddSingleton<CurrentSettingsPageViewModel>();
         services.AddSingleton<ProfileLibraryPageViewModel>();
+        services.AddSingleton<ApplyPageViewModel>();
         services.AddSingleton<SettingsPageViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();

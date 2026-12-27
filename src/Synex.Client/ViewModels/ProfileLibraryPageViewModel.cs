@@ -14,7 +14,7 @@ public sealed record ProfileRow(GameProfile Profile, string Name, string Details
     public override string ToString() => $"{Name} {Details}";
 }
 
-/// <summary>Lists the saved profiles and lets the user rename or delete them.</summary>
+/// <summary>Lists the saved profiles to apply, rename or delete.</summary>
 public sealed class ProfileLibraryPageViewModel : PageViewModel
 {
     private readonly ILocalizationService _localization;
@@ -35,8 +35,20 @@ public sealed class ProfileLibraryPageViewModel : PageViewModel
         IJalaliDateService dates,
         IProfileNameDialog nameDialog,
         IConfirmDialog confirmDialog,
-        ILogger<ProfileLibraryPageViewModel> logger)
+        ILogger<ProfileLibraryPageViewModel> logger,
+        ApplySession session,
+        INavigationService navigation)
     {
+        ApplyCommand = new RelayCommand(
+            () =>
+            {
+                if (Selected is { } row)
+                {
+                    session.Start(row.Profile);
+                    navigation.NavigateTo<ApplyPageViewModel>();
+                }
+            },
+            () => Selected is not null);
         _localization = localization;
         _profiles = profiles;
         _definitions = definitions;
@@ -53,6 +65,10 @@ public sealed class ProfileLibraryPageViewModel : PageViewModel
     public string RenameText => _localization.GetString("Library.Rename");
 
     public string DeleteText => _localization.GetString("Library.Delete");
+
+    public string ApplyText => _localization.GetString("Library.Apply");
+
+    public IRelayCommand ApplyCommand { get; }
 
     public IRelayCommand RenameCommand { get; }
 
@@ -71,6 +87,7 @@ public sealed class ProfileLibraryPageViewModel : PageViewModel
         {
             if (SetProperty(ref _selected, value))
             {
+                ApplyCommand.NotifyCanExecuteChanged();
                 RenameCommand.NotifyCanExecuteChanged();
                 DeleteCommand.NotifyCanExecuteChanged();
             }
