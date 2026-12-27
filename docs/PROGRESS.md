@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`
-- Next: `F1` (PR #1 `dev` → `main` covers phases A-E; user reviews/merges)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`
+- Next: `F2` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
 
 ## Decisions / assumptions
 
@@ -25,6 +25,13 @@
   are removed lines, so apply keeps the target value.
 - E1: definitions are embedded; the chosen game/account is in
   `SelectionContext.Current`.
+
+- F1: DB is SQLite in dev (created from the model; delete
+  `synex-dev.db` after schema changes), PostgreSQL in production. Before
+  deploying: `dotnet tool restore`, then `dotnet ef migrations add Initial
+  --project src/Synex.Server -o Data/Migrations`. Behind a proxy (H4) set
+  `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`. Plan limits are placeholders.
+- .NET 8 support ended 2026-11: plan a move to .NET 10 (LTS).
 
 ## VERIFY
 
@@ -50,25 +57,16 @@
 ## Files created per step
 
 - C1–D4: see the fixed folders.
-- E1: `Core/Detection/GameScanner.cs`, `Client/Services/BuiltInDefinitions.cs`,
-  `SelectionContext.cs`, `Views/GamePickerView.xaml`.
-- E2: `Core/Settings/Viewing/*`, `CurrentSettingsPageViewModel.cs`,
-  `CurrentSettingsView.xaml`.
-- E3: `Core/Profiles/ProfileSnapshotBuilder.cs`, `ProfileRepository.cs`,
-  `IProfileNameDialog.cs`, `SaveProfileViewModel.cs`, `SaveProfileDialog.xaml`.
-- E4: `ProfileLibraryPageViewModel.cs`, `ProfileLibraryView.xaml`,
-  `IConfirmDialog.cs`.
-- E5: `Core/Profiles/ProfileEntries.cs`, `PrivateSettingRules.cs`,
-  `Client/Services/ApplySession.cs`, `ViewModels/SelectionTreeViewModel.cs`,
-  `ApplyPageViewModel.cs`, `Views/SelectionTreeView.xaml`, `ApplyView.xaml`.
-- E6: `Core/Profiles/DiffPreview.cs`, `ViewModels/DiffPageViewModel.cs`,
-  `Views/DiffView.xaml`.
-- E7: `Core/Settings/Apply/ApplyFlow.cs`, `BackupManifestStorage.cs`,
-  `ViewModels/ApplyRunViewModel.cs`.
-- E8: `Core/Settings/Apply/BackupLibrary.cs`, `Client/Services/AppPaths.cs`,
-  `BackupsPageViewModel.cs`, `BackupsView.xaml`.
-- E9: `Client/Services/PathOverrides.cs`, `SettingsView.xaml`,
-  `Core/Detection/PathOverrideRules.cs`.
-- E10: `Core/Diagnostics/LogRedactor.cs`,
-  `tests/Synex.Tests/Diagnostics/LogRedactorTests.cs`,
-  `docs/TEST-CHECKLIST.md`.
+- E1–E4: `GameScanner`, `BuiltInDefinitions`, `SelectionContext`,
+  `GamePickerView`, `Core/Settings/Viewing/*`, `CurrentSettings*`,
+  `Core/Profiles/Profile{SnapshotBuilder,Repository}`, `SaveProfile*`,
+  `ProfileLibrary*`, `IConfirmDialog`.
+- E5–E7: `Core/Profiles/{ProfileEntries,PrivateSettingRules,DiffPreview}`,
+  `ApplySession`, `SelectionTree*`, `Apply*`, `Diff*`,
+  `Core/Settings/Apply/{ApplyFlow,BackupManifestStorage}`.
+- E8–E10: `BackupLibrary`, `AppPaths`, `Backups*`, `PathOverrides`,
+  `SettingsView`, `PathOverrideRules`, `Core/Diagnostics/LogRedactor`,
+  `LogRedactorTests`, `docs/TEST-CHECKLIST.md`.
+- F1: `Server/Data/{Entities,SynexDbContext,DatabaseSetup}.cs`,
+  `Server/appsettings{,.example}.json`, `.config/dotnet-tools.json`,
+  `tests/Synex.Tests/Server/SynexDbContextTests.cs`.
