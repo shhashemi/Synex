@@ -6,7 +6,10 @@ using Synex.Core.Formatting;
 namespace Synex.Client.ViewModels;
 
 /// <summary>One entry in the shell's side navigation list.</summary>
-public sealed record NavigationItem(string Title, Type PageType);
+public sealed record NavigationItem(string Title, Type PageType)
+{
+    public override string ToString() => Title;
+}
 
 /// <summary>State behind <see cref="MainWindow"/>: navigation list, current page and today's date.</summary>
 public sealed class ShellViewModel : ObservableObject

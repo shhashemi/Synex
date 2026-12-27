@@ -31,7 +31,7 @@
 
 ## VERIFY
 
-- E1 picker not yet tried against a real Steam/Ubisoft install.
+- E1 picker tested only with a fake Steam folder on CI.
 - D4 shell layout/RTL not yet seen by eye (startup verified on CI).
 - R6/CS2 setting meanings inferred from key names alone (not confirmed in
   the Probe report): R6 sensitivity keys, R6 `DynamicRangeMode`/
