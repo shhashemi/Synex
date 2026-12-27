@@ -162,4 +162,14 @@ public sealed class IniDocument
 
         return new IniDocument(Kind, updatedLines.ToImmutableArray(), _newLine, _trailingNewLine);
     }
+
+    /// <summary>Returns a copy without the entry lines matching <paramref name="shouldRemove"/> (path, raw value).</summary>
+    public IniDocument WithoutEntries(Func<SettingPath, string, bool> shouldRemove)
+    {
+        ArgumentNullException.ThrowIfNull(shouldRemove);
+
+        var kept = Lines.Where(line => line is not IniEntryLine entry || !shouldRemove(new SettingPath(entry.Section, entry.Key), entry.Value));
+
+        return new IniDocument(Kind, kept.ToImmutableArray(), _newLine, _trailingNewLine);
+    }
 }
