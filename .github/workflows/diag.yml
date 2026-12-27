@@ -79,6 +79,15 @@ jobs:
           "after All: $(Texts '*انتخاب شده است*')"
           Press "باز و بسته کردن کلیدها"
           "--- expanded"; Boxes
+          # Change the target after saving the profile, so the preview has differences.
+          $v = "$steam\userdata\12345678\730\local\cfg\cs2_video.txt"
+          $lines = Get-Content $v; "--- video before"; $lines
+          (Get-Content $v -Raw) -replace '("setting\.[^"]+"\s+")\d+(")', '${1}7${2}' | Set-Content $v
+          Press "پیش‌نمایش تغییرات"
+          "summary: $(Texts '*از قبل یکسان*')"
+          "--- diff rows"; Items | ForEach-Object { $_.Current.Name } | Where-Object { $_ -like '*→*' }
+          Press "بازگشت"
+          "ticks kept: $(Texts '*انتخاب شده است*')"
           Press "بازگشت"
           "back in library: $($null -ne (Find $root 'تغییر نام'))"
           $p.CloseMainWindow() | Out-Null
