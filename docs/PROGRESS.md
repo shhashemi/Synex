@@ -3,14 +3,13 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`
-- Next: `E1` (game and account picker)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`
+- Next: `E2` (current-settings viewer)
 
 ## Decisions / assumptions
 
-- `Synex.Probe` prints redacted paths and key names, never values.
-  Detection rules/interfaces are in Core; registry, folders, processes in
-  Client (processes only reported, never closed).
+- `Synex.Probe` prints redacted paths/key names only. Detection rules in
+  Core, registry/process code in Client (processes reported, never closed).
 - `GameAccount.AccountId`/`RootPath` are personal data; never upload or log.
 - Real-install key names: `docs/PROBE-FINDINGS.md`. CS2 convars may end in
   `$N`; `video.cfg` keys contain dots. R6 has no key bindings in
@@ -19,18 +18,20 @@
 - **Must do** in E/F: enforce `PrivateSettings` (CS2 player name, R6 audio
   devices) on share/import/apply. Declared, not yet enforced.
 - D1: manual DI, file logger, Persian string dictionary, RTL app-wide.
-- D2: dark surface + red accent; `FontLoader` falls back to a Windows font
-  until the `docs/ASSETS.md` font is added.
-- D3: `MotionService` = Light appearance + Windows "Show animations".
-  `ApplyCardShadow` never unsubscribes: long-lived cards only.
+- D2/D3: dark + red theme; font falls back until `docs/ASSETS.md` font is
+  added. `ApplyCardShadow` never unsubscribes: long-lived cards only.
 - D4: view-model-first navigation; views mapped in
   `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
   Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
 - Log file: `%LOCALAPPDATA%\Synex\logs\synex-yyyyMMdd.log` (path printed to
   console). Unhandled UI errors show a dialog, then exit.
 
+- E1: definitions are embedded in the client; the chosen game/account is in
+  `SelectionContext.Current` (null if the account has no settings files).
+
 ## VERIFY
 
+- E1 picker not yet tried against a real Steam/Ubisoft install.
 - D4 shell layout/RTL not yet seen by eye (startup verified on CI).
 - R6/CS2 setting meanings inferred from key names alone (not confirmed in
   the Probe report): R6 sensitivity keys, R6 `DynamicRangeMode`/
@@ -75,3 +76,7 @@
   `Synex.Client/Navigation/*`, `ViewModels/*`, `Views/PageTemplates.xaml`;
   `Services/CrashReporter.cs`, `WindowPlacement.cs`; changed
   `MainWindow.xaml(.cs)`, `App.xaml(.cs)`, localization, DI, themes.
+- E1: `Synex.Core/Detection/GameScanner.cs` + test,
+  `Synex.Client/Services/BuiltInDefinitions.cs`, `SelectionContext.cs`,
+  `Views/GamePickerView.xaml(.cs)`; changed `HomePageViewModel.cs`, DI,
+  templates, localization, csproj.

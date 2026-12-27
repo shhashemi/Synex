@@ -1,19 +1,164 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
+using Synex.Client.Services;
+using Synex.Core.Detection;
 
 namespace Synex.Client.ViewModels;
 
-/// <summary>Start page. Step E1 adds the game and account picker.</summary>
+/// <summary>One game row in the picker.</summary>
+public sealed record GameItem(GameScanResult Scan, string Name, string Status);
+
+/// <summary>One account row in the picker. <paramref name="Id"/> is personal data: never log it.</summary>
+public sealed record AccountItem(GameAccount Account, string Id, string Status, bool HasSettings);
+
+/// <summary>Start page: pick a game, then one of its accounts.</summary>
 public sealed class HomePageViewModel : PageViewModel
 {
     private readonly ILocalizationService _localization;
+    private readonly BuiltInDefinitions _definitions;
+    private readonly GameScanner _scanner;
+    private readonly SelectionContext _selection;
+    private readonly ILogger<HomePageViewModel> _logger;
+    private GameItem? _selectedGame;
+    private AccountItem? _selectedAccount;
+    private string _message = string.Empty;
+    private bool _scanned;
 
-    public HomePageViewModel(ILocalizationService localization)
+    public HomePageViewModel(
+        ILocalizationService localization,
+        BuiltInDefinitions definitions,
+        GameScanner scanner,
+        SelectionContext selection,
+        ILogger<HomePageViewModel> logger)
     {
         _localization = localization;
+        _definitions = definitions;
+        _scanner = scanner;
+        _selection = selection;
+        _logger = logger;
+        RefreshCommand = new AsyncRelayCommand(RefreshAsync);
     }
 
     public override string Title => _localization.GetString("Nav.Home");
 
-    public string Description => _localization.GetString("Page.Home.Description");
+    public string GamesHeader => _localization.GetString("Picker.Games");
+
+    public string AccountsHeader => _localization.GetString("Picker.Accounts");
+
+    public string RefreshText => _localization.GetString("Picker.Refresh");
+
+    public IAsyncRelayCommand RefreshCommand { get; }
+
+    public ObservableCollection<GameItem> Games { get; } = [];
+
+    public ObservableCollection<AccountItem> Accounts { get; } = [];
+
+    /// <summary>Loading, empty, error or selection text below the lists.</summary>
+    public string Message
+    {
+        get => _message;
+        private set => SetProperty(ref _message, value);
+    }
+
+    public GameItem? SelectedGame
+    {
+        get => _selectedGame;
+        set
+        {
+            if (SetProperty(ref _selectedGame, value))
+            {
+                ShowAccounts();
+            }
+        }
+    }
+
+    public AccountItem? SelectedAccount
+    {
+        get => _selectedAccount;
+        set
+        {
+            if (!SetProperty(ref _selectedAccount, value))
+            {
+                return;
+            }
+
+            // An account without settings files cannot be worked on.
+            _selection.Current = value is { HasSettings: true } && SelectedGame is not null
+                ? new GameSelection(SelectedGame.Scan.Definition, value.Account)
+                : null;
+
+            if (value is not null)
+            {
+                Message = _localization.GetString(value.HasSettings ? "Picker.Selected" : "Picker.NoSettings");
+            }
+        }
+    }
+
+    public override void OnNavigatedTo()
+    {
+        if (!_scanned)
+        {
+            RefreshCommand.Execute(null);
+        }
+    }
+
+    private async Task RefreshAsync()
+    {
+        var previousGame = SelectedGame?.Scan.Definition.GameId;
+        var previousAccount = _selection.Current?.Account.AccountId;
+        Message = _localization.GetString("Loading");
+
+        try
+        {
+            // Registry and disk access stay off the UI thread.
+            var results = await Task.Run(() => _definitions.All.Select(_scanner.Scan).ToList());
+
+            SelectedGame = null;
+            Games.Clear();
+            foreach (var result in results)
+            {
+                Games.Add(new GameItem(
+                    result,
+                    result.Definition.DisplayName,
+                    _localization.GetString(result.IsInstalled ? "Picker.Installed" : "Picker.NotInstalled")));
+            }
+
+            _scanned = true;
+            SelectedGame = Games.FirstOrDefault(g => g.Scan.Definition.GameId == previousGame)
+                ?? Games.FirstOrDefault(g => g.Scan.Accounts.Any(a => a.HasSettings))
+                ?? Games.FirstOrDefault();
+
+            var again = Accounts.FirstOrDefault(a => a.Id == previousAccount);
+            if (again is not null)
+            {
+                SelectedAccount = again;
+            }
+        }
+        catch (Exception ex)
+        {
+            // Only the type: messages may contain paths with account ids.
+            _logger.LogError("Game scan failed: {Error}.", ex.GetType().Name);
+            Message = _localization.GetString("Picker.Failed");
+        }
+    }
+
+    private void ShowAccounts()
+    {
+        SelectedAccount = null;
+        Accounts.Clear();
+
+        foreach (var item in SelectedGame?.Scan.Accounts ?? [])
+        {
+            Accounts.Add(new AccountItem(
+                item.Account,
+                item.Account.AccountId,
+                _localization.GetString(item.HasSettings ? "Picker.HasSettings" : "Picker.NoSettings"),
+                item.HasSettings));
+        }
+
+        Message = _localization.GetString(Accounts.Count == 0 ? "Picker.NoAccounts" : "Picker.ChooseAccount");
+    }
 }

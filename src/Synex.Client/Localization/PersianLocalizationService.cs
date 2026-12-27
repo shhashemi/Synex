@@ -20,7 +20,17 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Error.Message"] = "خطای پیش‌بینی‌نشده‌ای رخ داد. جزئیات در این فایل ثبت شد:",
         ["Nav.Home"] = "خانه",
         ["Nav.Settings"] = "تنظیمات",
-        ["Page.Home.Description"] = "به سینکس خوش آمدید. انتخاب بازی و حساب به‌زودی در اینجا قرار می‌گیرد.",
+        ["Picker.Games"] = "بازی‌ها",
+        ["Picker.Accounts"] = "حساب‌ها",
+        ["Picker.Refresh"] = "جستجوی دوباره",
+        ["Picker.Installed"] = "نصب شده",
+        ["Picker.NotInstalled"] = "محل نصب پیدا نشد",
+        ["Picker.HasSettings"] = "فایل تنظیمات موجود است",
+        ["Picker.NoSettings"] = "فایل تنظیماتی پیدا نشد",
+        ["Picker.NoAccounts"] = "حسابی پیدا نشد. یک بار بازی را اجرا کنید و دوباره جستجو کنید.",
+        ["Picker.ChooseAccount"] = "یک حساب را انتخاب کنید.",
+        ["Picker.Selected"] = "حساب انتخاب شد.",
+        ["Picker.Failed"] = "جستجوی بازی‌ها انجام نشد.",
         ["Page.Settings.Description"] = "تنظیمات برنامه به‌زودی در اینجا قرار می‌گیرد.",
     };
 

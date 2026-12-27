@@ -1,0 +1,68 @@
+<UserControl x:Class="Synex.Client.Views.GamePickerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- DynamicResource for styles: the theme lives in Application resources. -->
+    <DockPanel>
+        <Button DockPanel.Dock="Bottom"
+                HorizontalAlignment="Left"
+                Margin="0,12,0,0"
+                Command="{Binding RefreshCommand}"
+                Content="{Binding RefreshText}" />
+        <TextBlock DockPanel.Dock="Bottom"
+                   Margin="0,12,0,0"
+                   Style="{DynamicResource Text.Caption}"
+                   Text="{Binding Message}" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{DynamicResource Style.Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
+                               Margin="0,0,0,12"
+                               Style="{DynamicResource Text.Heading2}"
+                               Text="{Binding GamesHeader}" />
+                    <ListBox ItemsSource="{Binding Games}"
+                             SelectedItem="{Binding SelectedGame}"
+                             HorizontalContentAlignment="Stretch">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" />
+                                    <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{DynamicResource Style.Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
+                               Margin="0,0,0,12"
+                               Style="{DynamicResource Text.Heading2}"
+                               Text="{Binding AccountsHeader}" />
+                    <ListBox ItemsSource="{Binding Accounts}"
+                             SelectedItem="{Binding SelectedAccount}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <!-- Ids are Latin text; keep their order inside the RTL layout. -->
+                                    <TextBlock FlowDirection="LeftToRight"
+                                               HorizontalAlignment="Left"
+                                               Text="{Binding Id, Mode=OneWay}" />
+                                    <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>
