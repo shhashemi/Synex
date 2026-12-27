@@ -12,18 +12,31 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-      - run: dotnet build src/Synex.Client/Synex.Client.csproj -c Debug
       - shell: pwsh
         run: |
-          $exe = "src/Synex.Client/bin/Debug/net8.0-windows/Synex.exe"
-          $p = Start-Process $exe -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
-          Start-Sleep 15
-          $p.Refresh()
-          "HasExited=$($p.HasExited)"
-          if ($p.HasExited) { "ExitCode=$($p.ExitCode)" } else { "Handle=$($p.MainWindowHandle) Title=$($p.MainWindowTitle) Responding=$($p.Responding)" }
-          "--- stdout"; Get-Content out.txt
-          "--- stderr"; Get-Content err.txt
-          "--- log"; Get-Content "$env:LOCALAPPDATA\Synex\logs\*.log" -Encoding utf8
-          "--- events"
-          Get-WinEvent -FilterHashtable @{LogName='Application'; Level=2; StartTime=(Get-Date).AddMinutes(-3)} -ErrorAction SilentlyContinue | ForEach-Object { $_.Message }
-          if (-not $p.HasExited) { $p.Kill() }
+          function Run($label) {
+            "=================== $label"
+            dotnet build src/Synex.Client/Synex.Client.csproj -c Debug --nologo -v q | Select-String -Pattern "error|Warn|Error"
+            Remove-Item "$env:LOCALAPPDATA\Synex\logs" -Recurse -Force -ErrorAction SilentlyContinue
+            $p = Start-Process "src/Synex.Client/bin/Debug/net8.0-windows/Synex.exe" -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+            Start-Sleep 12
+            $p.Refresh()
+            "HasExited=$($p.HasExited)"
+            if (-not $p.HasExited) {
+              "Title=$($p.MainWindowTitle) Responding=$($p.Responding)"
+              "CloseSent=$($p.CloseMainWindow())"
+              Start-Sleep 4
+              "ExitedAfterClose=$($p.HasExited)"
+              if (-not $p.HasExited) { $p.Kill() }
+            }
+            "--- stdout"; Get-Content out.txt
+            "--- stderr"; Get-Content err.txt
+            "--- log"; Get-Content "$env:LOCALAPPDATA\Synex\logs\*.log" -Encoding utf8 | Select-Object -First 25
+          }
+          Run "clean"
+          New-Item -ItemType Directory -Force "$env:APPDATA\Synex" | Out-Null
+          '{"LightAppearanceEnabled": true}' | Set-Content "$env:APPDATA\Synex\settings.json"
+          Run "light-with-settings-file"
+          $f = "src/Synex.Client/Themes/Typography.xaml"
+          (Get-Content $f -Raw).Replace('<ResourceDictionary Source="Colors.xaml" />', '') | Set-Content $f
+          Run "forced-startup-error"

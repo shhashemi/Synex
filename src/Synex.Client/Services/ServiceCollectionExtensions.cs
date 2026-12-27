@@ -11,12 +11,12 @@ namespace Synex.Client.Services;
 /// <summary>Composition root: registers everything the client resolves through DI.</summary>
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddSynexClient(this IServiceCollection services)
+    public static IServiceCollection AddSynexClient(this IServiceCollection services, FileLoggerProvider fileLogger)
     {
         services.AddLogging(builder =>
         {
             builder.SetMinimumLevel(LogLevel.Information);
-            builder.AddProvider(new FileLoggerProvider());
+            builder.AddProvider(fileLogger);
         });
 
         services.AddSingleton<ILocalizationService, PersianLocalizationService>();

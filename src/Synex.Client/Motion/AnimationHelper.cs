@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
+using System.Windows.Threading;
 
 namespace Synex.Client.Motion;
 
@@ -15,6 +16,9 @@ namespace Synex.Client.Motion;
 public static class AnimationHelper
 {
     private static readonly TimeSpan DefaultDuration = TimeSpan.FromMilliseconds(180);
+
+    private static readonly DependencyProperty CurrentFadeProperty = DependencyProperty.RegisterAttached(
+        "CurrentFade", typeof(AnimationTimeline), typeof(AnimationHelper));
 
     public static void FadeIn(this UIElement element, IMotionService motion, TimeSpan? duration = null, Action? onCompleted = null)
     {
@@ -32,6 +36,35 @@ public static class AnimationHelper
         }
 
         element.BeginAnimation(UIElement.OpacityProperty, animation);
+
+        // Safety net: an entrance fade must never leave content invisible.
+        element.EnsureOpaqueAfter(TimeSpan.FromSeconds(1), animation);
+    }
+
+    /// <summary>
+    /// After <paramref name="delay"/>, drops any opacity animation and forces
+    /// the element fully visible. When <paramref name="entrance"/> is given,
+    /// does nothing if it completed or another fade replaced it.
+    /// </summary>
+    public static void EnsureOpaqueAfter(this UIElement element, TimeSpan delay, AnimationTimeline? entrance = null)
+    {
+        if (entrance is not null)
+        {
+            element.SetValue(CurrentFadeProperty, entrance);
+        }
+
+        var timer = new DispatcherTimer { Interval = delay };
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            var replaced = entrance is not null && !ReferenceEquals(element.GetValue(CurrentFadeProperty), entrance);
+            if (!replaced)
+            {
+                element.BeginAnimation(UIElement.OpacityProperty, null);
+                element.Opacity = 1;
+            }
+        };
+        timer.Start();
     }
 
     public static void FadeOut(this UIElement element, IMotionService motion, TimeSpan? duration = null, Action? onCompleted = null)
@@ -43,6 +76,7 @@ public static class AnimationHelper
             return;
         }
 
+        element.ClearValue(CurrentFadeProperty);
         var animation = new DoubleAnimation(element.Opacity, 0, duration ?? DefaultDuration) { FillBehavior = FillBehavior.HoldEnd };
         if (onCompleted is not null)
         {

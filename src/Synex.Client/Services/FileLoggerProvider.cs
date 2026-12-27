@@ -26,6 +26,9 @@ public sealed class FileLoggerProvider : ILoggerProvider
         _filePath = Path.Combine(logDirectory, $"synex-{DateTime.Now:yyyyMMdd}.log");
     }
 
+    /// <summary>Full path of the log file this instance writes to.</summary>
+    public string FilePath => _filePath;
+
     private static string DefaultLogDirectory() => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "Synex",

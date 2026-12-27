@@ -24,8 +24,11 @@
   until the `docs/ASSETS.md` font is added.
 - D3: `MotionService` = Light appearance + Windows "Show animations".
   `ApplyCardShadow` never unsubscribes: long-lived cards only.
-- D4: view-model-first navigation; pages are DI singletons, views mapped in
+- D4: view-model-first navigation; views mapped in
   `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
+  Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
+- Log file: `%LOCALAPPDATA%\Synex\logs\synex-yyyyMMdd.log` (path printed to
+  console). Unhandled UI errors show a dialog, then exit.
 
 ## VERIFY
 
@@ -71,4 +74,5 @@
   `ServiceCollectionExtensions.cs`.
 - D4: `Synex.Core/Formatting/JalaliDateService.cs` + test,
   `Synex.Client/Navigation/*`, `ViewModels/*`, `Views/PageTemplates.xaml`;
-  changed `MainWindow.xaml(.cs)`, `App.xaml(.cs)`, localization, DI.
+  `Services/CrashReporter.cs`, `WindowPlacement.cs`; changed
+  `MainWindow.xaml(.cs)`, `App.xaml(.cs)`, localization, DI, themes.
