@@ -14,29 +14,24 @@ jobs:
           dotnet-version: "8.0.x"
       - shell: pwsh
         run: |
-          function Run($label) {
-            "=================== $label"
-            dotnet build src/Synex.Client/Synex.Client.csproj -c Debug --nologo -v q | Select-String -Pattern "error|Warn|Error"
-            Remove-Item "$env:LOCALAPPDATA\Synex\logs" -Recurse -Force -ErrorAction SilentlyContinue
-            $p = Start-Process "src/Synex.Client/bin/Debug/net8.0-windows/Synex.exe" -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
-            Start-Sleep 12
-            $p.Refresh()
-            "HasExited=$($p.HasExited)"
-            if (-not $p.HasExited) {
-              "Title=$($p.MainWindowTitle) Responding=$($p.Responding)"
-              "CloseSent=$($p.CloseMainWindow())"
-              Start-Sleep 4
-              "ExitedAfterClose=$($p.HasExited)"
-              if (-not $p.HasExited) { $p.Kill() }
-            }
-            "--- stdout"; Get-Content out.txt
-            "--- stderr"; Get-Content err.txt
-            "--- log"; Get-Content "$env:LOCALAPPDATA\Synex\logs\*.log" -Encoding utf8 | Select-Object -First 25
-          }
-          Run "clean"
-          New-Item -ItemType Directory -Force "$env:APPDATA\Synex" | Out-Null
-          '{"LightAppearanceEnabled": true}' | Set-Content "$env:APPDATA\Synex\settings.json"
-          Run "light-with-settings-file"
-          $f = "src/Synex.Client/Themes/Typography.xaml"
-          (Get-Content $f -Raw).Replace('<ResourceDictionary Source="Colors.xaml" />', '') | Set-Content $f
-          Run "forced-startup-error"
+          # Fake Steam install with one account that has CS2 settings.
+          $steam = "$env:TEMP\fakesteam"
+          New-Item -ItemType Directory -Force "$steam\userdata\12345678\730\local\cfg" | Out-Null
+          New-Item -ItemType Directory -Force "$steam\userdata\87654321" | Out-Null
+          "x" | Set-Content "$steam\userdata\12345678\730\local\cfg\cs2_video.txt"
+          New-Item -Force "HKCU:\Software\Valve\Steam" | Out-Null
+          Set-ItemProperty "HKCU:\Software\Valve\Steam" SteamPath $steam
+          dotnet build src/Synex.Client/Synex.Client.csproj -c Debug --nologo -v q | Select-String "error"
+          $p = Start-Process "src/Synex.Client/bin/Debug/net8.0-windows/Synex.exe" -PassThru -RedirectStandardError err.txt
+          Start-Sleep 12
+          $p.Refresh()
+          "HasExited=$($p.HasExited) Title=$($p.MainWindowTitle)"
+          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+          $root = [System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
+          $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+          "--- ui"; $all | ForEach-Object { $_.Current.Name } | Where-Object { $_ }
+          $p.CloseMainWindow() | Out-Null
+          Start-Sleep 3
+          if (-not $p.HasExited) { $p.Kill() }
+          "--- stderr"; Get-Content err.txt
+          "--- log"; Get-Content "$env:LOCALAPPDATA\Synex\logs\*.log" -Encoding utf8
