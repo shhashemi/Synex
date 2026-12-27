@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`
-- Next: `E2` (current-settings viewer)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`
+- Next: `E3` (profile storage service + save-profile dialog)
 
 ## Decisions / assumptions
 
@@ -26,13 +26,15 @@
 - Log file: `%LOCALAPPDATA%\Synex\logs\synex-yyyyMMdd.log` (path printed to
   console). Unhandled UI errors show a dialog, then exit.
 
+- E2: the viewer is read-only and shows all values locally, including
+  private ones. Catalogs are embedded too.
 - E1: definitions are embedded in the client; the chosen game/account is in
   `SelectionContext.Current` (null if the account has no settings files).
 
 ## VERIFY
 
 - E1 picker tested only with a fake Steam folder on CI.
-- D4 shell layout/RTL not yet seen by eye (startup verified on CI).
+- D4/E2 layout and RTL not yet seen by eye.
 - R6/CS2 setting meanings inferred from key names alone (not confirmed in
   the Probe report): R6 sensitivity keys, R6 `DynamicRangeMode`/
   `StunVFXMode`/`TinnitusSFXMode`/`HearingFatigueAid`, CS2 crosshair keys
@@ -43,7 +45,7 @@
   are non-zero 32-bit ids, R6 folders are GUIDs; R6 Steam app id 359550;
   process names `cs2.exe`, `RainbowSix.exe` (may differ per renderer),
   `upc.exe`.
-- Client detection classes have no unit tests.
+- Client detection classes and view models have no unit tests.
 - NuGet versions restore on CI: `Microsoft.Extensions.DependencyInjection`/
   `Logging` 8.0.0, `CommunityToolkit.Mvvm` 8.2.2 (D1).
 
@@ -80,3 +82,7 @@
   `Synex.Client/Services/BuiltInDefinitions.cs`, `SelectionContext.cs`,
   `Views/GamePickerView.xaml(.cs)`; changed `HomePageViewModel.cs`, DI,
   templates, localization, csproj.
+- E2: `Synex.Core/Settings/Viewing/*` + test,
+  `ViewModels/CurrentSettingsPageViewModel.cs`,
+  `Views/CurrentSettingsView.xaml(.cs)`; changed `BuiltInDefinitions.cs`,
+  shell, DI, templates, localization, csproj.

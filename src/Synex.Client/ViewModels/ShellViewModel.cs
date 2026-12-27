@@ -29,6 +29,7 @@ public sealed class ShellViewModel : ObservableObject
         Items = new[]
         {
             new NavigationItem(localization.GetString("Nav.Home"), typeof(HomePageViewModel)),
+            new NavigationItem(localization.GetString("Nav.Current"), typeof(CurrentSettingsPageViewModel)),
             new NavigationItem(localization.GetString("Nav.Settings"), typeof(SettingsPageViewModel)),
         };
 

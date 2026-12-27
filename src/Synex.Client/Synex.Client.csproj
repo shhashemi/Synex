@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="..\..\data\definitions\*.json" LogicalName="Definitions.%(Filename).json" />
+    <EmbeddedResource Include="..\..\data\catalog\*.json" LogicalName="Catalog.%(Filename).json" />
   </ItemGroup>
 
   <ItemGroup>
