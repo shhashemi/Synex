@@ -12,7 +12,7 @@
                         Style="{DynamicResource Style.SecondaryButton}"
                         Command="{Binding ToggleCommand}"
                         Content="{Binding ExpandGlyph}"
-                        AutomationProperties.Name="{Binding Name}" />
+                        AutomationProperties.Name="{Binding ExpandName, Mode=OneWay}" />
                 <CheckBox VerticalAlignment="Center"
                           IsChecked="{Binding IsChecked}"
                           AutomationProperties.Name="{Binding Name}">

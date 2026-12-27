@@ -72,7 +72,8 @@ public sealed class CategoryNodeViewModel : ObservableObject
     public bool? IsChecked
     {
         get => SelectionTreeViewModel.StateOf(Leaves);
-        set => _tree.SetAll(Leaves, value == true);
+        // WPF reports a click on an indeterminate box as false; it means "select all".
+        set => _tree.SetAll(Leaves, value == true || IsChecked is null);
     }
 
     public bool IsExpanded
@@ -87,6 +88,9 @@ public sealed class CategoryNodeViewModel : ObservableObject
             }
         }
     }
+
+    /// <summary>Accessible name of the expand button.</summary>
+    public string ExpandName => _tree.ExpandName(Name);
 
     public string ExpandGlyph => IsExpanded ? "▾" : "◂";
 
@@ -121,10 +125,13 @@ public sealed class SelectionTreeViewModel : ObservableObject
 
     public string AllText => _localization.GetString("Category.All");
 
+    public string ExpandName(string category) =>
+        string.Format(_localization.GetString("Apply.Expand"), category);
+
     public bool? AllChecked
     {
         get => StateOf(Leaves.ToList());
-        set => SetAll(Leaves.ToList(), value == true);
+        set => SetAll(Leaves.ToList(), value == true || AllChecked is null);
     }
 
     public SettingsSelection Selection =>
