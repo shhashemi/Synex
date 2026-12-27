@@ -8,8 +8,6 @@
 
 ## Decisions / assumptions
 
-- `Synex.Probe` prints redacted paths/key names only. Detection rules in
-  Core, registry/process code in Client (processes reported, never closed).
 - `GameAccount.AccountId`/`RootPath` are personal data; never upload or log.
 - Real-install key names: `docs/PROBE-FINDINGS.md`. CS2 convars may end in
   `$N`; `video.cfg` keys contain dots. R6 has no key bindings in
@@ -21,11 +19,7 @@
 - D4: view-model-first navigation; views mapped in
   `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
   Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
-- Log file: `%LOCALAPPDATA%\Synex\logs\synex-yyyyMMdd.log` (path printed to
-  console). Unhandled UI errors show a dialog, then exit.
-
-- E5: default ticks = known, non-machine-specific settings; unknown ones
-  are opt-in. E6/E7 read `ApplySession` (target = `SelectionContext`).
+- Log: `%LOCALAPPDATA%\Synex\logs`; unhandled UI errors exit after a dialog.
 - E6: preview shows changed and missing-in-target settings; missing ones
   are never written. E7 must plan from the same session and selection.
 - E3: profiles in `%APPDATA%\Synex\profiles\<guid>.json`; private and
