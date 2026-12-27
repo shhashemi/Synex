@@ -124,6 +124,23 @@ jobs:
           "ticks kept: $(Texts '*انتخاب شده است*')"
           Press "بازگشت"
           "back in library: $($null -ne (Find $root 'تغییر نام'))"
+          $other = "$env:TEMP\othersteam"
+          New-Item -ItemType Directory -Force "$other\userdata\55555555" | Out-Null
+          Pick "تنظیمات برنامه"
+          function ByName($n) { Find $root $n }
+          function Fill($name, $value) { (ByName $name).GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($value) }
+          Fill "پوشه‌ی نصب استیم" "C:\no\such"
+          Press "ذخیره‌ی مسیرها"
+          "bad path message: $(Texts 'این پوشه پیدا نشد*')"
+          Fill "پوشه‌ی نصب استیم" $other
+          Press "ذخیره‌ی مسیرها"
+          "saved: $(Texts 'مسیرها ذخیره*')"
+          $box = $root.FindFirst($scope, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::CheckBox)))
+          $box.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle()
+          Start-Sleep 2
+          "settings.json: $((Get-Content "$env:APPDATA\Synex\settings.json" -Raw) -replace '\s+', ' ')"
+          Pick "خانه"
+          "--- home after override"; Items | ForEach-Object { $_.Current.Name }
           $p.CloseMainWindow() | Out-Null
           Start-Sleep 3
           if (-not $p.HasExited) { $p.Kill() }
