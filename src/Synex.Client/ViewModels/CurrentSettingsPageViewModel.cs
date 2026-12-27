@@ -3,7 +3,10 @@ using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
 using Synex.Client.Services;
+using Synex.Core.Formatting;
+using Synex.Core.Profiles;
 using Synex.Core.Settings;
+using Synex.Core.Settings.Apply;
 using Synex.Core.Settings.Catalog;
 using Synex.Core.Settings.Viewing;
 
@@ -21,7 +24,7 @@ public sealed record SettingRow(string Name, string Value, string Key, string No
     public override string ToString() => $"{Name} {Value}";
 }
 
-/// <summary>Read-only view of the selected account's current settings.</summary>
+/// <summary>Shows the selected account's current settings and saves them as a profile.</summary>
 public sealed class CurrentSettingsPageViewModel : PageViewModel
 {
     private readonly ILocalizationService _localization;
@@ -36,14 +39,29 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
     private string _message = string.Empty;
     private string _warning = string.Empty;
     private string _heading = string.Empty;
+    private readonly ProfileRepository _profiles;
+    private readonly IFileSystem _fileSystem;
+    private readonly IProfileNameDialog _nameDialog;
+    private readonly IJalaliDateService _dates;
+    private GameSelection? _shown;
+    private string _status = string.Empty;
     private int _loadVersion;
 
     public CurrentSettingsPageViewModel(
         ILocalizationService localization,
         BuiltInDefinitions definitions,
         SelectionContext selection,
-        ILogger<CurrentSettingsPageViewModel> logger)
+        ILogger<CurrentSettingsPageViewModel> logger,
+        ProfileRepository profiles,
+        IFileSystem fileSystem,
+        IProfileNameDialog nameDialog,
+        IJalaliDateService dates)
     {
+        _profiles = profiles;
+        _fileSystem = fileSystem;
+        _nameDialog = nameDialog;
+        _dates = dates;
+        SaveProfileCommand = new AsyncRelayCommand(SaveProfileAsync, () => _shown is not null);
         _localization = localization;
         _definitions = definitions;
         _selection = selection;
@@ -58,6 +76,18 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
     public string RefreshText => _localization.GetString("Viewer.Refresh");
 
     public IAsyncRelayCommand RefreshCommand { get; }
+
+    public string SaveProfileText => _localization.GetString("Viewer.SaveProfile");
+
+    /// <summary>Saves the shown account's settings files as a new local profile.</summary>
+    public IAsyncRelayCommand SaveProfileCommand { get; }
+
+    /// <summary>Result of the last save.</summary>
+    public string Status
+    {
+        get => _status;
+        private set => SetProperty(ref _status, value);
+    }
 
     public IReadOnlyList<CategoryItem> Categories
     {
@@ -124,6 +154,8 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
         var version = ++_loadVersion;
         var selection = _selection.Current;
         Warning = string.Empty;
+        Status = string.Empty;
+        SetShown(null);
 
         if (selection is null)
         {
@@ -155,6 +187,7 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
             }
 
             Show(result.Entries);
+            SetShown(result.Entries.Count > 0 ? selection : null);
             Warning = result.Failures.Count > 0 ? _localization.GetString("Viewer.SomeFailed") : string.Empty;
         }
         catch (Exception ex)
@@ -165,6 +198,52 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
                 Show([]);
                 Message = _localization.GetString("Viewer.Failed");
             }
+        }
+    }
+
+    private void SetShown(GameSelection? selection)
+    {
+        _shown = selection;
+        SaveProfileCommand.NotifyCanExecuteChanged();
+    }
+
+    private async Task SaveProfileAsync()
+    {
+        var selection = _shown;
+        if (selection is null)
+        {
+            return;
+        }
+
+        Status = string.Empty;
+        var now = DateTimeOffset.UtcNow;
+        var name = _nameDialog.Ask($"{selection.Definition.DisplayName} {_dates.FormatShortDate(now)}");
+        if (name is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var saved = await Task.Run(() =>
+            {
+                var documents = ProfileSnapshotBuilder.Capture(selection.Definition, selection.Account, _fileSystem);
+                if (documents.Count == 0)
+                {
+                    return false;
+                }
+
+                _profiles.Save(GameProfile.Create(
+                    Guid.NewGuid().ToString(), selection.Definition.GameId, name, now, documents));
+                return true;
+            });
+
+            Status = _localization.GetString(saved ? "Save.Done" : "Viewer.Empty");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("Saving a profile failed: {Error}.", ex.GetType().Name);
+            Status = _localization.GetString("Save.Failed");
         }
     }
 

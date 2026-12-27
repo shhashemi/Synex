@@ -261,4 +261,14 @@ public sealed class KeyValuesDocument
 
         return new KeyValuesDocument(Kind, updatedLines.ToImmutableArray(), _newLine, _trailingNewLine);
     }
+
+    /// <summary>Returns a copy without the entry lines matching <paramref name="shouldRemove"/> (path, raw value).</summary>
+    public KeyValuesDocument WithoutEntries(Func<SettingPath, string, bool> shouldRemove)
+    {
+        ArgumentNullException.ThrowIfNull(shouldRemove);
+
+        var kept = Lines.Where(line => line is not KvEntryLine entry || !shouldRemove(new SettingPath(entry.Path), entry.Value));
+
+        return new KeyValuesDocument(Kind, kept.ToImmutableArray(), _newLine, _trailingNewLine);
+    }
 }

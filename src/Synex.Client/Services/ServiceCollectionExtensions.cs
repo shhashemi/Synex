@@ -1,3 +1,4 @@
+using System.IO;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Synex.Client.Detection;
@@ -7,6 +8,8 @@ using Synex.Client.Navigation;
 using Synex.Client.ViewModels;
 using Synex.Core.Detection;
 using Synex.Core.Formatting;
+using Synex.Core.Profiles;
+using Synex.Core.Settings.Apply;
 
 namespace Synex.Client.Services;
 
@@ -34,6 +37,12 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<GameScanner>();
         services.AddSingleton<BuiltInDefinitions>();
         services.AddSingleton<SelectionContext>();
+
+        services.AddSingleton<IFileSystem, PhysicalFileSystem>();
+        services.AddSingleton(provider => new ProfileRepository(
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Synex", "profiles"),
+            provider.GetRequiredService<IFileSystem>()));
+        services.AddSingleton<IProfileNameDialog, ProfileNameDialog>();
 
         // Pages are singletons so their state survives switching screens.
         services.AddSingleton<HomePageViewModel>();

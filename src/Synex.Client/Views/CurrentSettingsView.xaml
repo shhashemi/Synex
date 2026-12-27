@@ -6,6 +6,10 @@
             <Button DockPanel.Dock="Right"
                     Command="{Binding RefreshCommand}"
                     Content="{Binding RefreshText}" />
+            <Button DockPanel.Dock="Right"
+                    Margin="0,0,8,0"
+                    Command="{Binding SaveProfileCommand}"
+                    Content="{Binding SaveProfileText}" />
             <TextBlock VerticalAlignment="Center"
                        Style="{DynamicResource Text.Heading2}"
                        Text="{Binding Heading}" />
@@ -30,6 +34,9 @@
             </ListBox.ItemsPanel>
         </ListBox>
 
+        <TextBlock DockPanel.Dock="Top"
+                   Foreground="{DynamicResource Brush.Success}"
+                   Text="{Binding Status}" />
         <TextBlock DockPanel.Dock="Top" Foreground="{DynamicResource Brush.Warning}" Text="{Binding Warning}" />
         <TextBlock DockPanel.Dock="Top" Style="{DynamicResource Text.Caption}" Text="{Binding Message}" />
 
