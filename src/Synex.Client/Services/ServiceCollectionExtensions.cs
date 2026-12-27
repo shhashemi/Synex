@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
+using Synex.Client.Motion;
 
 namespace Synex.Client.Services;
 
@@ -17,6 +18,7 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton<ILocalizationService, PersianLocalizationService>();
         services.AddSingleton<IUserSettingsStore, JsonUserSettingsStore>();
+        services.AddSingleton<IMotionService, MotionService>();
 
         services.AddSingleton<MainWindow>();
 

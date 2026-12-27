@@ -5,6 +5,7 @@ using System.Windows.Markup;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
+using Synex.Client.Motion;
 using Synex.Client.Services;
 using Synex.Client.Themes;
 
@@ -12,9 +13,9 @@ namespace Synex.Client;
 
 /// <summary>
 /// Application entry point: builds the DI container, applies the Persian UI
-/// culture and red theme, and shows the main window. The real navigation
-/// shell and animations are added in D3-D4; this wiring stays stable under
-/// them.
+/// culture and red theme, loads the Light-appearance choice, and shows the
+/// main window. The real navigation shell is added in D4; this wiring
+/// stays stable under it.
 /// </summary>
 public partial class App : Application
 {
@@ -41,8 +42,17 @@ public partial class App : Application
         // pick this up automatically.
         Resources["AppFontFamily"] = FontLoader.ResolveAppFontFamily();
 
+        // Blocking: this only reads a small local JSON file (or finds none
+        // and keeps defaults), and must finish before any window shows so
+        // the very first frame already respects Light appearance.
+        var motion = _services.GetRequiredService<IMotionService>();
+        motion.InitializeAsync().GetAwaiter().GetResult();
+
         var logger = _services.GetRequiredService<ILogger<App>>();
-        logger.LogInformation("Synex starting up (culture {Culture}).", localization.CurrentCulture.Name);
+        logger.LogInformation(
+            "Synex starting up (culture {Culture}, light appearance {LightAppearance}).",
+            localization.CurrentCulture.Name,
+            motion.LightAppearanceEnabled);
 
         var mainWindow = _services.GetRequiredService<MainWindow>();
         mainWindow.Show();
