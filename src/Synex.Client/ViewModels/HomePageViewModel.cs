@@ -34,6 +34,8 @@ public sealed class HomePageViewModel : PageViewModel
     private AccountItem? _selectedAccount;
     private string _message = string.Empty;
     private bool _scanned;
+    private readonly IUserSettingsStore _store;
+    private bool _showWelcome;
 
     public HomePageViewModel(
         ILocalizationService localization,
@@ -41,7 +43,8 @@ public sealed class HomePageViewModel : PageViewModel
         GameScanner scanner,
         SelectionContext selection,
         ILogger<HomePageViewModel> logger,
-        PathOverrides overrides)
+        PathOverrides overrides,
+        IUserSettingsStore store)
     {
         // Other folders mean other accounts: drop the choice and scan again.
         overrides.Changed += (_, _) =>
@@ -55,7 +58,10 @@ public sealed class HomePageViewModel : PageViewModel
         _scanner = scanner;
         _selection = selection;
         _logger = logger;
+        _store = store;
         RefreshCommand = new AsyncRelayCommand(RefreshAsync);
+        DismissWelcomeCommand = new AsyncRelayCommand(DismissWelcomeAsync);
+        _ = LoadWelcomeAsync();
     }
 
     public override string Title => _localization.GetString("Nav.Home");
@@ -67,6 +73,21 @@ public sealed class HomePageViewModel : PageViewModel
     public string RefreshText => _localization.GetString("Picker.Refresh");
 
     public IAsyncRelayCommand RefreshCommand { get; }
+
+    public string WelcomeTitle => _localization.GetString("Welcome.Title");
+
+    public string WelcomeSteps => _localization.GetString("Welcome.Steps");
+
+    public string DismissWelcomeText => _localization.GetString("Welcome.Dismiss");
+
+    public IAsyncRelayCommand DismissWelcomeCommand { get; }
+
+    /// <summary>The first-run guide; stays visible until the user closes it.</summary>
+    public bool ShowWelcome
+    {
+        get => _showWelcome;
+        private set => SetProperty(ref _showWelcome, value);
+    }
 
     public ObservableCollection<GameItem> Games { get; } = [];
 
@@ -118,6 +139,25 @@ public sealed class HomePageViewModel : PageViewModel
         if (!_scanned)
         {
             RefreshCommand.Execute(null);
+        }
+    }
+
+    // The store handles unreadable files itself and returns the defaults.
+    private async Task LoadWelcomeAsync() => ShowWelcome = !(await _store.LoadAsync()).WelcomeDismissed;
+
+    private async Task DismissWelcomeAsync()
+    {
+        ShowWelcome = false;
+
+        try
+        {
+            var settings = await _store.LoadAsync();
+            await _store.SaveAsync(settings with { WelcomeDismissed = true });
+        }
+        catch (Exception ex)
+        {
+            // Not worth a message: the guide simply shows again next time.
+            _logger.LogWarning("Saving the first-run choice failed: {Error}.", ex.GetType().Name);
         }
     }
 

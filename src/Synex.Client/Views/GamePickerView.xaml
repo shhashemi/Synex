@@ -2,7 +2,25 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!-- DynamicResource for styles: the theme lives in Application resources. -->
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </UserControl.Resources>
     <DockPanel>
+        <Border DockPanel.Dock="Top"
+                Margin="0,0,0,12"
+                Style="{DynamicResource Style.Card}"
+                Visibility="{Binding ShowWelcome, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+                <TextBlock Margin="0,0,0,8"
+                           Style="{DynamicResource Text.Heading2}"
+                           Text="{Binding WelcomeTitle}" />
+                <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding WelcomeSteps}" />
+                <Button HorizontalAlignment="Left"
+                        Style="{DynamicResource Style.SecondaryButton}"
+                        Command="{Binding DismissWelcomeCommand}"
+                        Content="{Binding DismissWelcomeText}" />
+            </StackPanel>
+        </Border>
         <Button DockPanel.Dock="Bottom"
                 HorizontalAlignment="Left"
                 Margin="0,12,0,0"
