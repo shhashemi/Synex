@@ -19,6 +19,7 @@ namespace Synex.Client;
 public partial class App : Application
 {
     private IServiceProvider? _services;
+    private ILogger? _logger;
 
     /// <summary>The app's DI container, available once <see cref="OnStartup"/> has run.</summary>
     public IServiceProvider Services => _services
@@ -28,7 +29,35 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        var services = new ServiceCollection().AddSynexClient();
+        // Logging and error handlers come first, so any later failure is visible.
+        var fileLogger = new FileLoggerProvider();
+        var logger = fileLogger.CreateLogger(typeof(App).FullName!);
+        _logger = logger;
+        Console.WriteLine($"Synex log file: {fileLogger.FilePath}");
+
+        var crashReporter = new CrashReporter(this, logger, fileLogger.FilePath);
+        crashReporter.Attach();
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => logger.LogInformation("Process exit.");
+
+        try
+        {
+            Start(fileLogger, logger);
+        }
+        catch (Exception ex)
+        {
+            crashReporter.Fail(ex, "startup");
+        }
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _logger?.LogInformation("Application exit with code {ExitCode}.", e.ApplicationExitCode);
+        base.OnExit(e);
+    }
+
+    private void Start(FileLoggerProvider fileLogger, ILogger logger)
+    {
+        var services = new ServiceCollection().AddSynexClient(fileLogger);
         _services = services.BuildServiceProvider();
 
         var localization = _services.GetRequiredService<ILocalizationService>();
@@ -41,20 +70,22 @@ public partial class App : Application
         // pick this up automatically.
         Resources["AppFontFamily"] = FontLoader.ResolveAppFontFamily();
 
-        // Blocking: this only reads a small local JSON file (or finds none
-        // and keeps defaults), and must finish before any window shows so
-        // the very first frame already respects Light appearance.
+        // Blocking: must finish before any window shows. Run on the thread
+        // pool, because awaiting on the blocked UI thread would deadlock as
+        // soon as the settings file exists.
         var motion = _services.GetRequiredService<IMotionService>();
-        motion.InitializeAsync().GetAwaiter().GetResult();
+        Task.Run(() => motion.InitializeAsync()).GetAwaiter().GetResult();
 
-        var logger = _services.GetRequiredService<ILogger<App>>();
         logger.LogInformation(
             "Synex starting up (culture {Culture}, light appearance {LightAppearance}).",
             localization.CurrentCulture.Name,
             motion.LightAppearanceEnabled);
 
         var mainWindow = _services.GetRequiredService<MainWindow>();
+        MainWindow = mainWindow;
+        WindowPlacement.FitToWorkingArea(mainWindow);
         mainWindow.Show();
+        mainWindow.Activate();
     }
 
     private static void ApplyCulture(CultureInfo culture)

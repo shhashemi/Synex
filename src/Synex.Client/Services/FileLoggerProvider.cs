@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Text;
 using Microsoft.Extensions.Logging;
@@ -23,8 +24,11 @@ public sealed class FileLoggerProvider : ILoggerProvider
     public FileLoggerProvider(string logDirectory)
     {
         Directory.CreateDirectory(logDirectory);
-        _filePath = Path.Combine(logDirectory, $"synex-{DateTime.Now:yyyyMMdd}.log");
+        _filePath = Path.Combine(logDirectory, string.Create(CultureInfo.InvariantCulture, $"synex-{DateTime.Now:yyyyMMdd}.log"));
     }
+
+    /// <summary>Full path of the log file this instance writes to.</summary>
+    public string FilePath => _filePath;
 
     private static string DefaultLogDirectory() => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -57,7 +61,7 @@ public sealed class FileLoggerProvider : ILoggerProvider
             }
 
             var line = new StringBuilder()
-                .Append(DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss.fff zzz"))
+                .Append(DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss.fff zzz", CultureInfo.InvariantCulture))
                 .Append(" [").Append(logLevel).Append("] ")
                 .Append(categoryName).Append(": ")
                 .Append(formatter(state, exception));

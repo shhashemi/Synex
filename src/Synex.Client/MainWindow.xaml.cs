@@ -23,6 +23,17 @@ public partial class MainWindow : Window
         shell.Navigation.PropertyChanged += OnNavigationChanged;
         Activated += (_, _) => shell.RefreshToday();
 
+        Loaded += (_, _) =>
+        {
+            logger.LogInformation(
+                "Main window loaded at {Left},{Top}, size {Width}x{Height}.", Left, Top, ActualWidth, ActualHeight);
+            this.EnsureOpaqueAfter(TimeSpan.FromSeconds(1));
+        };
+        ContentRendered += (_, _) => logger.LogInformation("Main window content rendered.");
+        IsVisibleChanged += (_, e) => logger.LogInformation("Main window visible: {Visible}.", e.NewValue);
+        Closing += (_, _) => logger.LogInformation("Main window closing.");
+        Closed += (_, _) => logger.LogInformation("Main window closed.");
+
         logger.LogInformation("Main window created.");
     }
 

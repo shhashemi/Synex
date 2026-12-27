@@ -18,18 +18,20 @@
   catalog (C7/C8).
 - **Must do** in E/F: enforce `PrivateSettings` (CS2 player name, R6 audio
   devices) on share/import/apply. Declared, not yet enforced.
-- D1: manual `ServiceCollection`, custom file logger, Persian string
-  dictionary (no .resx), fa-IR + RTL app-wide.
+- D1: manual DI, file logger, Persian string dictionary, RTL app-wide.
 - D2: dark surface + red accent; `FontLoader` falls back to a Windows font
   until the `docs/ASSETS.md` font is added.
 - D3: `MotionService` = Light appearance + Windows "Show animations".
   `ApplyCardShadow` never unsubscribes: long-lived cards only.
-- D4: view-model-first navigation; pages are DI singletons, views mapped in
+- D4: view-model-first navigation; views mapped in
   `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
+  Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
+- Log file: `%LOCALAPPDATA%\Synex\logs\synex-yyyyMMdd.log` (path printed to
+  console). Unhandled UI errors show a dialog, then exit.
 
 ## VERIFY
 
-- D4 shell layout/RTL not yet seen on a real Windows machine.
+- D4 shell layout/RTL not yet seen by eye (startup verified on CI).
 - R6/CS2 setting meanings inferred from key names alone (not confirmed in
   the Probe report): R6 sensitivity keys, R6 `DynamicRangeMode`/
   `StunVFXMode`/`TinnitusSFXMode`/`HearingFatigueAid`, CS2 crosshair keys
@@ -71,4 +73,5 @@
   `ServiceCollectionExtensions.cs`.
 - D4: `Synex.Core/Formatting/JalaliDateService.cs` + test,
   `Synex.Client/Navigation/*`, `ViewModels/*`, `Views/PageTemplates.xaml`;
-  changed `MainWindow.xaml(.cs)`, `App.xaml(.cs)`, localization, DI.
+  `Services/CrashReporter.cs`, `WindowPlacement.cs`; changed
+  `MainWindow.xaml(.cs)`, `App.xaml(.cs)`, localization, DI, themes.

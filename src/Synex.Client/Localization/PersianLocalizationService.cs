@@ -16,6 +16,8 @@ public sealed class PersianLocalizationService : ILocalizationService
     {
         ["AppTitle"] = "سینکس",
         ["Loading"] = "در حال بارگذاری...",
+        ["Error.Title"] = "خطای سینکس",
+        ["Error.Message"] = "خطای پیش‌بینی‌نشده‌ای رخ داد. جزئیات در این فایل ثبت شد:",
         ["Nav.Home"] = "خانه",
         ["Nav.Settings"] = "تنظیمات",
         ["Page.Home.Description"] = "به سینکس خوش آمدید. انتخاب بازی و حساب به‌زودی در اینجا قرار می‌گیرد.",
