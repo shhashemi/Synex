@@ -23,8 +23,12 @@ jobs:
           Set-ItemProperty "HKCU:\Software\Valve\Steam" SteamPath $steam
           dotnet build src/Synex.Client/Synex.Client.csproj -c Debug --nologo -v q | Select-String "error"
           $p = Start-Process "src/Synex.Client/bin/Debug/net8.0-windows/Synex.exe" -PassThru -RedirectStandardError err.txt
-          Start-Sleep 12
+          for ($i = 0; $i -lt 60; $i++) { Start-Sleep 1; $p.Refresh(); if ($p.HasExited -or $p.MainWindowTitle) { break } }
+          "waited ${i}s"
+          Start-Sleep 3
           $p.Refresh()
+          "--- early log"; Get-Content "$env:LOCALAPPDATA\Synex\logs\*.log" -Encoding utf8 -ErrorAction SilentlyContinue
+          "--- early err"; Get-Content err.txt
           "HasExited=$($p.HasExited) Title=$($p.MainWindowTitle)"
           Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
           $scope = [System.Windows.Automation.TreeScope]::Descendants
