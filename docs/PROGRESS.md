@@ -3,35 +3,33 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`
-- Next: `E10` (offline milestone; PR #1 from `dev` is already open)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`
+- Next: `F1` (PR #1 `dev` → `main` covers phases A-E; user reviews/merges)
 
 ## Decisions / assumptions
 
 - `GameAccount.AccountId`/`RootPath` are personal data; never upload or log.
-- Real-install key names: `docs/PROBE-FINDINGS.md`. CS2 convars may end in
-  `$N`; `video.cfg` keys contain dots. R6 has no key bindings in
-  `GameSettings.ini`; GPU/CPU/monitor keys flagged machine-specific in the
-  catalog (C7/C8).
+- Real-install key names: `docs/PROBE-FINDINGS.md` (CS2 `$N` suffixes,
+  dotted `video.cfg` keys, no R6 key bindings).
 - **Must do** in E/F: enforce `PrivateSettings` (CS2 player name, R6 audio
   devices) on share/import/apply. E3 already strips them on save.
 - Views are mapped in `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
   Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
-- Log: `%LOCALAPPDATA%\Synex\logs`.
+- Log: `%LOCALAPPDATA%\Synex\logs`, redacted, kept 14 days.
 - E6: preview shows changed and missing-in-target settings; missing ones
   are never written.
 - E7: backups in `%LOCALAPPDATA%\Synex\backups\<gameId>\<utc>\` with
   `manifest.json`. Restore only accepts detected accounts' settings files
   and first saves a `_before_restore` backup. Old backups are never pruned.
-- E3: profiles in `%APPDATA%\Synex\profiles\<guid>.json`; private and
-  redacted settings are removed lines, so apply keeps the target value.
-  Files not named after their id are ignored.
-- E1: definitions are embedded in the client; the chosen game/account is in
-  `SelectionContext.Current` (null if the account has no settings files).
+- E3: profiles in `%APPDATA%\Synex\profiles\<guid>.json`; private settings
+  are removed lines, so apply keeps the target value.
+- E1: definitions are embedded; the chosen game/account is in
+  `SelectionContext.Current`.
 
 ## VERIFY
 
-- E9 folder picker dialog is untested.
+- E9 folder picker and E10 welcome card are untested; run
+  `docs/TEST-CHECKLIST.md` on a real PC.
 - Games write UTF-8 without BOM (apply drops a BOM; non-UTF-8 files are
   refused). Apply on a real install, including Steam cloud sync.
 - CS2 convar `$N` suffixes are the same across accounts (else shown as missing).
@@ -71,3 +69,6 @@
   `BackupsPageViewModel.cs`, `BackupsView.xaml`.
 - E9: `Client/Services/PathOverrides.cs`, `SettingsView.xaml`,
   `Core/Detection/PathOverrideRules.cs`.
+- E10: `Core/Diagnostics/LogRedactor.cs`,
+  `tests/Synex.Tests/Diagnostics/LogRedactorTests.cs`,
+  `docs/TEST-CHECKLIST.md`.
