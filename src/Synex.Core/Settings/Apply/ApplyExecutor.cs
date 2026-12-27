@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Globalization;
 using System.Text;
 
 namespace Synex.Core.Settings.Apply;
@@ -101,7 +102,7 @@ public sealed class ApplyExecutor(IFileSystem fileSystem, IClock clock)
             throw new ArgumentException($"No file path provided for: {string.Join(", ", missingPaths)}.", nameof(filePaths));
         }
 
-        var backupId = clock.UtcNow.ToString("yyyyMMdd_HHmmss_fff");
+        var backupId = clock.UtcNow.ToString("yyyyMMdd_HHmmss_fff", CultureInfo.InvariantCulture);
         var backupDirectory = fileSystem.CombinePath(backupRootDirectory, backupId);
         fileSystem.CreateDirectory(backupDirectory);
 
@@ -111,8 +112,24 @@ public sealed class ApplyExecutor(IFileSystem fileSystem, IClock clock)
         foreach (var file in modifiedFiles)
         {
             var originalPath = filePaths[file.Kind];
-            var backupPath = BackUpIfPresent(file.Kind, originalPath, backupDirectory);
-            manifestEntries.Add(new BackupManifestEntry(file.Kind, originalPath, backupPath));
+            string? backupPath;
+
+            try
+            {
+                backupPath = BackUpIfPresent(file.Kind, originalPath, backupDirectory);
+                manifestEntries.Add(new BackupManifestEntry(file.Kind, originalPath, backupPath));
+
+                // Saved before writing, so an interrupted apply can still be restored.
+                BackupManifestStorage.Save(
+                    new BackupManifest(backupId, backupDirectory, manifestEntries.ToImmutable()), fileSystem);
+            }
+            catch (Exception ex)
+            {
+                // No backup, no write.
+                outcomes.Add(new FileApplyOutcome(
+                    file.Kind, originalPath, null, FileApplyStatus.Failed, $"Backup failed: {ex.GetType().Name}"));
+                continue;
+            }
 
             outcomes.Add(ApplyOneFile(file, originalPath, backupPath));
         }
@@ -129,7 +146,7 @@ public sealed class ApplyExecutor(IFileSystem fileSystem, IClock clock)
         }
 
         var backupPath = fileSystem.CombinePath(backupDirectory, SafeFileName(kind) + ".bak");
-        fileSystem.WriteAllText(backupPath, fileSystem.ReadAllText(originalPath));
+        fileSystem.Copy(originalPath, backupPath);
         return backupPath;
     }
 
@@ -148,7 +165,16 @@ public sealed class ApplyExecutor(IFileSystem fileSystem, IClock clock)
             return new FileApplyOutcome(file.Kind, originalPath, backupPath, FileApplyStatus.Failed, $"Write failed: {ex.Message}");
         }
 
-        var writtenContent = fileSystem.ReadAllText(originalPath);
+        string? writtenContent;
+
+        try
+        {
+            writtenContent = fileSystem.ReadAllText(originalPath);
+        }
+        catch (Exception)
+        {
+            writtenContent = null;
+        }
 
         if (string.Equals(writtenContent, file.NewText, StringComparison.Ordinal))
         {
@@ -205,7 +231,7 @@ public sealed class ApplyExecutor(IFileSystem fileSystem, IClock clock)
 
             var backupContent = fileSystem.ReadAllText(backupPath);
             var tempPath = UniqueTempPath(originalPath);
-            fileSystem.WriteAllText(tempPath, backupContent);
+            fileSystem.Copy(backupPath, tempPath);
             fileSystem.Move(tempPath, originalPath);
 
             var writtenContent = fileSystem.ReadAllText(originalPath);

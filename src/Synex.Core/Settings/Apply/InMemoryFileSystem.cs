@@ -38,6 +38,8 @@ public sealed class InMemoryFileSystem : IFileSystem
 
     public void WriteAllText(string path, string content) => _files[path] = content;
 
+    public void Copy(string sourcePath, string destinationPath) => _files[destinationPath] = ReadAllText(sourcePath);
+
     public void Move(string sourcePath, string destinationPath)
     {
         if (FailMoveToDestination?.Invoke(destinationPath) == true)

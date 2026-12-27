@@ -36,6 +36,10 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IGameInstallLocator, GameInstallLocator>();
         services.AddSingleton<GameScanner>();
         services.AddSingleton<BuiltInDefinitions>();
+        services.AddSingleton<IRunningProcessChecker, RunningProcessChecker>();
+        services.AddSingleton<IClock, SystemClock>();
+        services.AddSingleton<ApplyFlow>();
+        services.AddSingleton<ApplyRunViewModel>();
         services.AddSingleton<SelectionContext>();
 
         services.AddSingleton<IFileSystem, PhysicalFileSystem>();

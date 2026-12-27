@@ -22,6 +22,9 @@ public interface IFileSystem
 
     void WriteAllText(string path, string content);
 
+    /// <summary>Copies a file byte for byte, overwriting the destination.</summary>
+    void Copy(string sourcePath, string destinationPath);
+
     /// <summary>
     /// Moves/renames a file, overwriting the destination if it exists.
     /// Used to turn a plain write into an atomic replace: write new
@@ -51,7 +54,11 @@ public sealed class PhysicalFileSystem : IFileSystem
 {
     public bool FileExists(string path) => File.Exists(path);
 
-    public string ReadAllText(string path) => File.ReadAllText(path);
+    // Throws on bytes that are not UTF-8: rewriting such a file would damage it.
+    public string ReadAllText(string path) =>
+        File.ReadAllText(path, new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true));
+
+    public void Copy(string sourcePath, string destinationPath) => File.Copy(sourcePath, destinationPath, overwrite: true);
 
     public void WriteAllText(string path, string content) => File.WriteAllText(path, content);
 

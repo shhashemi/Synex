@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`
-- Next: `E7` (apply flow)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`
+- Next: `E8` (backup/restore screen)
 
 ## Decisions / assumptions
 
@@ -21,7 +21,9 @@
   Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
 - Log: `%LOCALAPPDATA%\Synex\logs`; unhandled UI errors exit after a dialog.
 - E6: preview shows changed and missing-in-target settings; missing ones
-  are never written. E7 must plan from the same session and selection.
+  are never written.
+- E7: backups in `%LOCALAPPDATA%\Synex\backups\<gameId>\<utc>\` with
+  `manifest.json` (E8: `BackupManifestStorage.Load`, `ApplyExecutor.Restore`).
 - E3: profiles in `%APPDATA%\Synex\profiles\<guid>.json`; private and
   redacted settings are removed lines, so apply keeps the target value.
   Files not named after their id are ignored.
@@ -32,6 +34,8 @@
 
 ## VERIFY
 
+- Games write UTF-8 without BOM (apply drops a BOM; non-UTF-8 files are
+  refused). Apply on a real install, including Steam cloud sync.
 - CS2 convar `$N` suffixes are the same across accounts (else shown as missing).
 - E1 picker tested only with a fake Steam folder on CI.
 - Screen layout and RTL not yet seen by eye.
@@ -63,3 +67,5 @@
   `ApplyPageViewModel.cs`, `Views/SelectionTreeView.xaml`, `ApplyView.xaml`.
 - E6: `Core/Profiles/DiffPreview.cs`, `ViewModels/DiffPageViewModel.cs`,
   `Views/DiffView.xaml`.
+- E7: `Core/Settings/Apply/ApplyFlow.cs`, `BackupManifestStorage.cs`,
+  `ViewModels/ApplyRunViewModel.cs`.

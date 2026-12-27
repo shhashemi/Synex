@@ -14,7 +14,7 @@ public sealed record DiffRow(string Name, string CurrentValue, string NewValue, 
     public override string ToString() => $"{Name}: {CurrentValue} → {NewValue} {Note}".TrimEnd();
 }
 
-/// <summary>Shows what applying the ticked settings would change. Writes nothing.</summary>
+/// <summary>Shows what applying the ticked settings would change; <see cref="Run"/> applies them.</summary>
 public sealed class DiffPageViewModel : PageViewModel
 {
     private const string NoValue = "—";
@@ -34,8 +34,11 @@ public sealed class DiffPageViewModel : PageViewModel
         SelectionContext selection,
         BuiltInDefinitions definitions,
         INavigationService navigation,
-        ILogger<DiffPageViewModel> logger)
+        ILogger<DiffPageViewModel> logger,
+        ApplyRunViewModel run)
     {
+        Run = run;
+        Run.Applied += (_, _) => Refresh();
         _localization = localization;
         _session = session;
         _selection = selection;
@@ -55,6 +58,8 @@ public sealed class DiffPageViewModel : PageViewModel
     public string NewHeader => _localization.GetString("Diff.New");
 
     public IRelayCommand BackCommand { get; }
+
+    public ApplyRunViewModel Run { get; }
 
     public IReadOnlyList<DiffRow> Rows
     {
@@ -77,6 +82,13 @@ public sealed class DiffPageViewModel : PageViewModel
     // The game's files can change outside Synex, so every visit reads them again.
     public override void OnNavigatedTo()
     {
+        Run.Reset();
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        Run.Offer(null, 0);
         Rows = [];
         Summary = string.Empty;
         Warning = string.Empty;
@@ -102,7 +114,9 @@ public sealed class DiffPageViewModel : PageViewModel
                 return;
             }
 
-            Show(DiffPreview.Build(_session.Entries, settings.Entries, _session.Selection));
+            var preview = DiffPreview.Build(_session.Entries, settings.Entries, _session.Selection);
+            Show(preview);
+            Run.Offer(current, preview.ChangedCount);
         }
         catch (Exception ex)
         {
