@@ -1,7 +1,20 @@
-// Skeleton ASP.NET Core host. Real configuration, EF Core context, auth
-// and endpoints are added starting from step F1 (server skeleton).
+using Synex.Server.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddSynexDatabase(builder.Configuration);
+builder.Services.AddHealthChecks().AddDbContextCheck<SynexDbContext>();
+
 var app = builder.Build();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+    app.UseHttpsRedirection();
+}
+
+app.MapHealthChecks("/health");
+
+await app.Services.InitializeDatabaseAsync();
 
 app.Run();

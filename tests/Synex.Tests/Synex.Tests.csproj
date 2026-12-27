@@ -25,6 +25,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Synex.Core\Synex.Core.csproj" />
     <ProjectReference Include="..\..\src\Synex.Shared\Synex.Shared.csproj" />
+    <ProjectReference Include="..\..\src\Synex.Server\Synex.Server.csproj" />
   </ItemGroup>
 
 </Project>
