@@ -59,10 +59,20 @@ public static class EmailAuth
             })
             .RequireRateLimiting(RequestPolicy);
 
-        group.MapPost("/verify", async (EmailCodeVerification body, OtpService otp, CancellationToken cancellationToken) =>
-            await otp.VerifyAsync(body.Email, body.Code, cancellationToken) is { } user
-                ? Results.Ok(new SignInResponse(user.Id))
-                : Results.Unauthorized())
+        group.MapPost("/verify", async (
+                EmailCodeVerification body,
+                OtpService otp,
+                TokenService tokens,
+                CancellationToken cancellationToken) =>
+            {
+                if (await otp.VerifyAsync(body.Email, body.Code, cancellationToken) is not { } user)
+                {
+                    return Results.Unauthorized();
+                }
+
+                var result = await tokens.IssueTokensAsync(user, cancellationToken);
+                return Results.Ok(new SignInResponse(user.Id, result.AccessToken, result.AccessTokenExpiresAtUtc, result.RefreshToken));
+            })
             .RequireRateLimiting(VerifyPolicy);
     }
 

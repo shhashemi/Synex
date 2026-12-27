@@ -6,6 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Requests are small; profile uploads (F4) fit well within this.
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 1024 * 1024);
 
+builder.Services.AddTokenAuth(builder.Configuration, builder.Environment);
+builder.Services.AddGoogleAuth(builder.Configuration);
 builder.Services.AddEmailAuth(builder.Configuration, builder.Environment);
 builder.Services.AddSynexDatabase(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<SynexDbContext>();
@@ -19,9 +21,13 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapHealthChecks("/health");
 app.MapEmailAuth();
+app.MapGoogleAuth();
+app.MapTokenAuth();
 
 await app.Services.InitializeDatabaseAsync();
 
