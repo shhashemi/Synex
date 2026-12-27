@@ -20,8 +20,8 @@ public sealed class ProfileRepository(string directory, IFileSystem fileSystem)
     public void Delete(string id) => fileSystem.DeleteFile(PathFor(id));
 
     /// <summary>
-    /// Loads every readable profile, newest first. Damaged files are skipped
-    /// and left in place. Lists the real disk folder.
+    /// Loads every readable profile, newest first. Damaged files, and files not
+    /// named after their id, are skipped and left in place. Lists the real disk folder.
     /// </summary>
     public IReadOnlyList<GameProfile> List()
     {
@@ -36,7 +36,13 @@ public sealed class ProfileRepository(string directory, IFileSystem fileSystem)
         {
             try
             {
-                profiles.Add(ProfileStorage.LoadFromFile(fileSystem, path));
+                var profile = ProfileStorage.LoadFromFile(fileSystem, path);
+
+                // A renamed or copied file could not be updated or deleted by id.
+                if (string.Equals(Path.GetFileNameWithoutExtension(path), profile.Id, StringComparison.OrdinalIgnoreCase))
+                {
+                    profiles.Add(profile);
+                }
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException)
             {

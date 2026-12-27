@@ -54,6 +54,20 @@ public sealed class ProfileSnapshotTests : IDisposable
     }
 
     [Fact]
+    public void Repository_IgnoresCopiedFiles()
+    {
+        var repository = new ProfileRepository(_directory, new PhysicalFileSystem());
+        var profile = GameProfile.Create(
+            Guid.NewGuid().ToString(), "cs2", "a", DateTimeOffset.UnixEpoch, []);
+        repository.Save(profile);
+        File.Copy(
+            Path.Combine(_directory, profile.Id + ".json"),
+            Path.Combine(_directory, "copy.json"));
+
+        Assert.Single(repository.List());
+    }
+
+    [Fact]
     public void Repository_RejectsNonGuidIds()
     {
         var repository = new ProfileRepository(_directory, new PhysicalFileSystem());
