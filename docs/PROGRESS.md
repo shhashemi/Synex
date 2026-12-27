@@ -3,9 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`
-- Next: `D3` (light-appearance mode + motion service + animation
-  helpers)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`
+- Next: `D4` (main window shell + navigation + Jalali date service)
 
 ## Decisions / assumptions
 
@@ -27,6 +26,13 @@
   Windows font until `docs/ASSETS.md`'s font asset is added;
   `AppFontFamily` overridden in `App.xaml.cs`. Control styles use Trigger
   colors only, no Storyboards — animation/drop-shadow are D3's job.
+- D3: `MotionService` combines Light appearance (persisted) AND Windows'
+  "Show animations" (`SystemParameters.ClientAreaAnimation`) for
+  `AnimationsEnabled`; only Light appearance gates `EffectsEnabled`.
+  `AnimationHelper.ApplyCardShadow` subscribes to the singleton service's
+  `PropertyChanged` and never unsubscribes — fine for long-lived cards,
+  revisit with a weak-event pattern before using it on short-lived list
+  items in Phase E.
 
 ## VERIFY
 
@@ -66,3 +72,6 @@
 - D2: `Synex.Client/Themes/Colors.xaml`, `Typography.xaml`,
   `Controls.xaml`, `Theme.xaml`, `FontLoader.cs`; changed `App.xaml(.cs)`,
   `MainWindow.xaml`, `Synex.Client.csproj`.
+- D3: `Synex.Client/Motion/IMotionService.cs`, `MotionService.cs`,
+  `AnimationHelper.cs`; changed `App.xaml.cs`,
+  `ServiceCollectionExtensions.cs`.
