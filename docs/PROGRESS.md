@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`
-- Next: `F4` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`
+- Next: `F5` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
 
 ## Decisions / assumptions
 
@@ -31,6 +31,14 @@
   the resulting ID token to `/api/auth/google`; the server only verifies it
   (`Google:ClientId`, no client secret needed server-side). Unset
   `Google:ClientId` → the endpoint returns 503 instead of crashing.
+- F4: `/api/profiles` stores the client's already-sanitized B9
+  `ProfileStorage` JSON blob as `Profile.Content` as-is (re-parsed only to
+  validate); it does not re-derive `Profile.GameId`/`Name` from inside it.
+  The server re-checks sanitization (B9 `ProfileSanitizer`) and refuses an
+  unredacted upload (400) rather than silently cleaning it — a client bug
+  must not look like a successful sanitized save. Per-plan `MaxProfiles` is
+  enforced on create only; content is capped at 256 KB, well under the
+  1 MB whole-request limit from F1.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -47,6 +55,9 @@
 - F3: no `Google:ClientId` obtained yet; `/api/auth/google` untried against
   a real Google ID token. JWT access/refresh flow never run against a live
   client.
+- F4: `/api/profiles` never called by a real client; update does not yet
+  check `MaxProfiles` differently from create (not needed — it can't add a
+  row), but share/import size limits (F5) still need their own check.
 
 ## Files created per step
 
@@ -74,3 +85,7 @@
   `Shared/Auth/EmailAuthContracts.cs` (`SignInResponse` carries tokens),
   `Server/Auth/EmailAuth.cs` (verify issues tokens), `Server/Program.cs`,
   `Server/Synex.Server.csproj`, `Server/appsettings.example.json`.
+- F4: `Server/Profiles/{ProfilesService,ProfilesApi}.cs`,
+  `Shared/Profiles/ProfileApiContracts.cs`,
+  `tests/Synex.Tests/Server/ProfilesServiceTests.cs`. Changed:
+  `Server/Program.cs`.

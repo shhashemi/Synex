@@ -1,5 +1,6 @@
 using Synex.Server.Auth;
 using Synex.Server.Data;
+using Synex.Server.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,7 @@ builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 
 builder.Services.AddTokenAuth(builder.Configuration, builder.Environment);
 builder.Services.AddGoogleAuth(builder.Configuration);
 builder.Services.AddEmailAuth(builder.Configuration, builder.Environment);
+builder.Services.AddProfilesApi();
 builder.Services.AddSynexDatabase(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<SynexDbContext>();
 
@@ -28,6 +30,7 @@ app.MapHealthChecks("/health");
 app.MapEmailAuth();
 app.MapGoogleAuth();
 app.MapTokenAuth();
+app.MapProfilesApi();
 
 await app.Services.InitializeDatabaseAsync();
 
