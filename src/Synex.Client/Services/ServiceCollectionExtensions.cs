@@ -44,9 +44,12 @@ public static class ServiceCollectionExtensions
             provider.GetRequiredService<IFileSystem>()));
         services.AddSingleton<IProfileNameDialog, ProfileNameDialog>();
 
+        services.AddSingleton<IConfirmDialog, ConfirmDialog>();
+
         // Pages are singletons so their state survives switching screens.
         services.AddSingleton<HomePageViewModel>();
         services.AddSingleton<CurrentSettingsPageViewModel>();
+        services.AddSingleton<ProfileLibraryPageViewModel>();
         services.AddSingleton<SettingsPageViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();

@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`
-- Next: `E4` (profile library view)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`
+- Next: `E5` (selective-apply tri-state tree)
 
 ## Decisions / assumptions
 
@@ -28,7 +28,7 @@
 
 - E3: profiles in `%APPDATA%\Synex\profiles\<guid>.json`; private and
   redacted settings are removed lines, so apply keeps the target value.
-  `ProfileRepository` already has List/Delete for E4.
+  Files not named after their id are ignored.
 - E2: the viewer shows all values locally, including
   private ones. Catalogs are embedded too.
 - E1: definitions are embedded in the client; the chosen game/account is in
@@ -49,16 +49,12 @@
   process names `cs2.exe`, `RainbowSix.exe` (may differ per renderer),
   `upc.exe`.
 - Client detection classes and view models have no unit tests.
-- NuGet versions restore on CI: `Microsoft.Extensions.DependencyInjection`/
-  `Logging` 8.0.0, `CommunityToolkit.Mvvm` 8.2.2 (D1).
 
 ## Files created per step
 
 - C1–D3: see the fixed folders (Probe, Detection, Catalog, Client).
-- D4: `Synex.Core/Formatting/JalaliDateService.cs` + test,
-  `Synex.Client/Navigation/*`, `ViewModels/*`, `Views/PageTemplates.xaml`;
-  `Services/CrashReporter.cs`, `WindowPlacement.cs`; changed
-  `MainWindow.xaml(.cs)`, `App.xaml(.cs)`, localization, DI, themes.
+- D4: `Core/Formatting/*`, `Client/Navigation/*`, `Views/PageTemplates.xaml`,
+  `Services/CrashReporter.cs`, `WindowPlacement.cs`.
 - E1: `Synex.Core/Detection/GameScanner.cs` + test,
   `Synex.Client/Services/BuiltInDefinitions.cs`, `SelectionContext.cs`,
   `Views/GamePickerView.xaml(.cs)`; changed `HomePageViewModel.cs`, DI,
@@ -71,3 +67,6 @@
   `ProfileRepository.cs` + test, `Client/Services/IProfileNameDialog.cs`,
   `ViewModels/SaveProfileViewModel.cs`, `Views/SaveProfileDialog.xaml(.cs)`;
   added `WithoutEntries` to the INI/KeyValues documents.
+- E4: `Client/ViewModels/ProfileLibraryPageViewModel.cs`,
+  `Views/ProfileLibraryView.xaml(.cs)`, `Services/IConfirmDialog.cs`;
+  changed name dialog, `ProfileRepository.cs`, shell, DI, localization.
