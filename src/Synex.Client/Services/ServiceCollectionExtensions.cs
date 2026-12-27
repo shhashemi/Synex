@@ -53,6 +53,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<CurrentSettingsPageViewModel>();
         services.AddSingleton<ProfileLibraryPageViewModel>();
         services.AddSingleton<ApplyPageViewModel>();
+        services.AddSingleton<DiffPageViewModel>();
         services.AddSingleton<SettingsPageViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();

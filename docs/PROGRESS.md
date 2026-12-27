@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`
-- Next: `E6` (diff preview screen)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`
+- Next: `E7` (apply flow)
 
 ## Decisions / assumptions
 
@@ -17,9 +17,7 @@
   catalog (C7/C8).
 - **Must do** in E/F: enforce `PrivateSettings` (CS2 player name, R6 audio
   devices) on share/import/apply. E3 already strips them on save.
-- D1: manual DI, file logger, Persian string dictionary, RTL app-wide.
-- D2/D3: dark + red theme; font falls back until `docs/ASSETS.md` font is
-  added. `ApplyCardShadow` never unsubscribes: long-lived cards only.
+- `ApplyCardShadow` never unsubscribes: long-lived cards only.
 - D4: view-model-first navigation; views mapped in
   `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
   Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
@@ -28,6 +26,8 @@
 
 - E5: default ticks = known, non-machine-specific settings; unknown ones
   are opt-in. E6/E7 read `ApplySession` (target = `SelectionContext`).
+- E6: preview shows changed and missing-in-target settings; missing ones
+  are never written. E7 must plan from the same session and selection.
 - E3: profiles in `%APPDATA%\Synex\profiles\<guid>.json`; private and
   redacted settings are removed lines, so apply keeps the target value.
   Files not named after their id are ignored.
@@ -38,6 +38,7 @@
 
 ## VERIFY
 
+- CS2 convar `$N` suffixes are the same across accounts (else shown as missing).
 - E1 picker tested only with a fake Steam folder on CI.
 - Screen layout and RTL not yet seen by eye.
 - R6/CS2 setting meanings inferred from key names alone (not confirmed in
@@ -50,29 +51,21 @@
   are non-zero 32-bit ids, R6 folders are GUIDs; R6 Steam app id 359550;
   process names `cs2.exe`, `RainbowSix.exe` (may differ per renderer),
   `upc.exe`.
-- Client detection classes and view models have no unit tests.
+- Client classes and view models have no unit tests.
 
 ## Files created per step
 
-- C1–D3: see the fixed folders (Probe, Detection, Catalog, Client).
-- D4: `Core/Formatting/*`, `Client/Navigation/*`, `Views/PageTemplates.xaml`,
-  `Services/CrashReporter.cs`, `WindowPlacement.cs`.
-- E1: `Synex.Core/Detection/GameScanner.cs` + test,
-  `Synex.Client/Services/BuiltInDefinitions.cs`, `SelectionContext.cs`,
-  `Views/GamePickerView.xaml(.cs)`; changed `HomePageViewModel.cs`, DI,
-  templates, localization, csproj.
-- E2: `Synex.Core/Settings/Viewing/*` + test,
-  `ViewModels/CurrentSettingsPageViewModel.cs`,
-  `Views/CurrentSettingsView.xaml(.cs)`; changed `BuiltInDefinitions.cs`,
-  shell, DI, templates, localization, csproj.
-- E3: `Synex.Core/Profiles/ProfileSnapshotBuilder.cs`,
-  `ProfileRepository.cs` + test, `Client/Services/IProfileNameDialog.cs`,
-  `ViewModels/SaveProfileViewModel.cs`, `Views/SaveProfileDialog.xaml(.cs)`;
-  added `WithoutEntries` to the INI/KeyValues documents.
-- E4: `Client/ViewModels/ProfileLibraryPageViewModel.cs`,
-  `Views/ProfileLibraryView.xaml(.cs)`, `Services/IConfirmDialog.cs`;
-  changed name dialog, `ProfileRepository.cs`, shell, DI, localization.
-- E5: `Core/Profiles/ProfileEntries.cs`, `PrivateSettingRules.cs` + test,
+- C1–D4: see the fixed folders (Probe, Core, Client, data).
+- E1: `Core/Detection/GameScanner.cs`, `Client/Services/BuiltInDefinitions.cs`,
+  `SelectionContext.cs`, `Views/GamePickerView.xaml`.
+- E2: `Core/Settings/Viewing/*`, `CurrentSettingsPageViewModel.cs`,
+  `CurrentSettingsView.xaml`.
+- E3: `Core/Profiles/ProfileSnapshotBuilder.cs`, `ProfileRepository.cs`,
+  `IProfileNameDialog.cs`, `SaveProfileViewModel.cs`, `SaveProfileDialog.xaml`.
+- E4: `ProfileLibraryPageViewModel.cs`, `ProfileLibraryView.xaml`,
+  `IConfirmDialog.cs`.
+- E5: `Core/Profiles/ProfileEntries.cs`, `PrivateSettingRules.cs`,
   `Client/Services/ApplySession.cs`, `ViewModels/SelectionTreeViewModel.cs`,
-  `ApplyPageViewModel.cs`, `Views/SelectionTreeView.xaml(.cs)`,
-  `ApplyView.xaml(.cs)`; changed library, shell.
+  `ApplyPageViewModel.cs`, `Views/SelectionTreeView.xaml`, `ApplyView.xaml`.
+- E6: `Core/Profiles/DiffPreview.cs`, `ViewModels/DiffPageViewModel.cs`,
+  `Views/DiffView.xaml`.

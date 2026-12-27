@@ -14,7 +14,12 @@
             </StackPanel>
         </DockPanel>
 
-        <TextBlock DockPanel.Dock="Bottom" Margin="0,8,0,0" Text="{Binding Message}" />
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <Button DockPanel.Dock="Right"
+                    Command="{Binding PreviewCommand}"
+                    Content="{Binding PreviewText}" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding Message}" />
+        </DockPanel>
 
         <Border Style="{DynamicResource Style.Card}" Padding="8">
             <views:SelectionTreeView DataContext="{Binding Tree}" />

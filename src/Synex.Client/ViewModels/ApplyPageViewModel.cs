@@ -35,6 +35,9 @@ public sealed class ApplyPageViewModel : PageViewModel
         Tree = new SelectionTreeViewModel(localization);
         Tree.SelectionChanged += (_, _) => OnSelectionChanged();
         BackCommand = new RelayCommand(navigation.NavigateTo<ProfileLibraryPageViewModel>);
+        PreviewCommand = new RelayCommand(
+            navigation.NavigateTo<DiffPageViewModel>,
+            () => _session.Selection.Count > 0);
     }
 
     public override string Title => _localization.GetString("Apply.Title");
@@ -42,6 +45,10 @@ public sealed class ApplyPageViewModel : PageViewModel
     public string BackText => _localization.GetString("Apply.Back");
 
     public IRelayCommand BackCommand { get; }
+
+    public string PreviewText => _localization.GetString("Apply.Preview");
+
+    public IRelayCommand PreviewCommand { get; }
 
     public SelectionTreeViewModel Tree { get; }
 
@@ -92,8 +99,10 @@ public sealed class ApplyPageViewModel : PageViewModel
                 definition.DisplayName,
                 "\u200E" + current.Account.AccountId);
 
+            // Coming back from the preview keeps the ticks; a new session has no entries yet.
+            var keepTicks = _session.Entries.Count > 0;
             _session.Entries = ProfileEntries.Read(definition, profile, _definitions.GetCatalog(definition.GameId));
-            Tree.Load(_session.Entries, ProfileEntries.DefaultSelection(_session.Entries));
+            Tree.Load(_session.Entries, keepTicks ? _session.Selection : ProfileEntries.DefaultSelection(_session.Entries));
         }
         catch (Exception ex)
         {
@@ -112,6 +121,7 @@ public sealed class ApplyPageViewModel : PageViewModel
     private void OnSelectionChanged()
     {
         _session.Selection = Tree.Selection;
+        PreviewCommand.NotifyCanExecuteChanged();
         Message = string.Format(
             _localization.GetString("Apply.Count"), _session.Selection.Count, _session.Entries.Count);
     }
