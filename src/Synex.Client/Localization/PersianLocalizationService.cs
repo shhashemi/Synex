@@ -96,7 +96,20 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Category.CrosshairGameplay"] = "نشانه و بازی",
         ["Category.Other"] = "سایر / پیشرفته",
         ["Picker.Failed"] = "جستجوی بازی‌ها انجام نشد.",
-        ["Page.Settings.Description"] = "تنظیمات برنامه به‌زودی در اینجا قرار می‌گیرد.",
+        ["Settings.Appearance"] = "ظاهر",
+        ["Settings.Light"] = "ظاهر سبک",
+        ["Settings.LightNote"] = "سایه‌ها و انیمیشن‌ها خاموش می‌شوند.",
+        ["Settings.Paths"] = "مسیر پوشه‌ها",
+        ["Settings.PathsNote"] = "خالی یعنی تشخیص خودکار. فقط اگر بازی یا حساب پیدا نشد پر کنید.",
+        ["Settings.SteamPath"] = "پوشه‌ی نصب استیم",
+        ["Settings.R6Path"] = "پوشه‌ی Rainbow Six - Siege در اسناد",
+        ["Settings.Browse"] = "انتخاب پوشه…",
+        ["Settings.SavePaths"] = "ذخیره‌ی مسیرها",
+        ["Settings.Saved"] = "مسیرها ذخیره شدند.",
+        ["Settings.BadPath"] = "این پوشه پیدا نشد. مسیر کامل یک پوشه‌ی موجود را وارد کنید.",
+        ["Settings.SaveFailed"] = "تنظیمات ذخیره نشد.",
+        ["Settings.Language"] = "زبان",
+        ["Settings.LanguageNote"] = "فارسی (زبان‌های دیگر بعداً اضافه می‌شوند)",
     };
 
     public CultureInfo CurrentCulture => Culture;

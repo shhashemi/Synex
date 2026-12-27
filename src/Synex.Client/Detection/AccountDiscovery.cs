@@ -1,11 +1,12 @@
 using System.IO;
+using Synex.Client.Services;
 using Synex.Core.Detection;
 using Synex.Shared.GameDefinitions;
 
 namespace Synex.Client.Detection;
 
 /// <summary>Lists the account folders under each known root family.</summary>
-public sealed class AccountDiscovery(ISteamLocator steamLocator) : IAccountDiscovery
+public sealed class AccountDiscovery(ISteamLocator steamLocator, PathOverrides overrides) : IAccountDiscovery
 {
     public IReadOnlyList<GameAccount> Discover(KnownRootKind kind)
     {
@@ -39,6 +40,11 @@ public sealed class AccountDiscovery(ISteamLocator steamLocator) : IAccountDisco
                 return steamPath is null ? null : Path.Combine(steamPath, "userdata");
 
             case KnownRootKind.UbisoftR6Documents:
+                if (overrides.R6DocumentsPath is { } chosen && Directory.Exists(chosen))
+                {
+                    return chosen;
+                }
+
                 // MyDocuments follows folder redirection (e.g. OneDrive).
                 var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
                 return string.IsNullOrEmpty(documents)

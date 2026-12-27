@@ -76,6 +76,11 @@ public partial class App : Application
         var motion = _services.GetRequiredService<IMotionService>();
         Task.Run(() => motion.InitializeAsync()).GetAwaiter().GetResult();
 
+        var store = _services.GetRequiredService<IUserSettingsStore>();
+        var settings = Task.Run(() => store.LoadAsync()).GetAwaiter().GetResult();
+        _services.GetRequiredService<PathOverrides>()
+            .Set(settings.SteamPathOverride, settings.R6DocumentsOverride);
+
         logger.LogInformation(
             "Synex starting up (culture {Culture}, light appearance {LightAppearance}).",
             localization.CurrentCulture.Name,
