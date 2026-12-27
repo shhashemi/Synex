@@ -25,6 +25,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\data\definitions\*.json" LogicalName="Definitions.%(Filename).json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- DI + logging composition root (App.xaml.cs) and MVVM base classes
          (ViewModelBase etc., used starting from step D4). -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />

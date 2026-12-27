@@ -1,9 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Synex.Client.Detection;
 using Synex.Client.Localization;
 using Synex.Client.Motion;
 using Synex.Client.Navigation;
 using Synex.Client.ViewModels;
+using Synex.Core.Detection;
 using Synex.Core.Formatting;
 
 namespace Synex.Client.Services;
@@ -25,6 +27,13 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton<IJalaliDateService, JalaliDateService>();
         services.AddSingleton<INavigationService, NavigationService>();
+
+        services.AddSingleton<ISteamLocator, SteamLocator>();
+        services.AddSingleton<IAccountDiscovery, AccountDiscovery>();
+        services.AddSingleton<IGameInstallLocator, GameInstallLocator>();
+        services.AddSingleton<GameScanner>();
+        services.AddSingleton<BuiltInDefinitions>();
+        services.AddSingleton<SelectionContext>();
 
         // Pages are singletons so their state survives switching screens.
         services.AddSingleton<HomePageViewModel>();
