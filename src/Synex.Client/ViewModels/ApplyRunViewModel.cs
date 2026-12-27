@@ -103,11 +103,7 @@ public sealed class ApplyRunViewModel : ObservableObject
             }
 
             IsBusy = true;
-            var backups = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Synex",
-                "backups",
-                target.Definition.GameId);
+            var backups = Path.Combine(AppPaths.Backups, target.Definition.GameId);
 
             // Progress<T> posts back to the UI thread.
             var progress = new Progress<ApplyStage>(stage =>

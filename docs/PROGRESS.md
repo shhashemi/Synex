@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`
-- Next: `E8` (backup/restore screen)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`
+- Next: `E9` (app settings screen)
 
 ## Decisions / assumptions
 
@@ -15,15 +15,14 @@
   catalog (C7/C8).
 - **Must do** in E/F: enforce `PrivateSettings` (CS2 player name, R6 audio
   devices) on share/import/apply. E3 already strips them on save.
-- `ApplyCardShadow` never unsubscribes: long-lived cards only.
-- D4: view-model-first navigation; views mapped in
-  `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
+- Views are mapped in `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
   Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
 - Log: `%LOCALAPPDATA%\Synex\logs`; unhandled UI errors exit after a dialog.
 - E6: preview shows changed and missing-in-target settings; missing ones
   are never written.
 - E7: backups in `%LOCALAPPDATA%\Synex\backups\<gameId>\<utc>\` with
-  `manifest.json` (E8: `BackupManifestStorage.Load`, `ApplyExecutor.Restore`).
+  `manifest.json`. Restore only accepts detected accounts' settings files
+  and first saves a `_before_restore` backup. Old backups are never pruned.
 - E3: profiles in `%APPDATA%\Synex\profiles\<guid>.json`; private and
   redacted settings are removed lines, so apply keeps the target value.
   Files not named after their id are ignored.
@@ -53,7 +52,7 @@
 
 ## Files created per step
 
-- C1–D4: see the fixed folders (Probe, Core, Client, data).
+- C1–D4: see the fixed folders.
 - E1: `Core/Detection/GameScanner.cs`, `Client/Services/BuiltInDefinitions.cs`,
   `SelectionContext.cs`, `Views/GamePickerView.xaml`.
 - E2: `Core/Settings/Viewing/*`, `CurrentSettingsPageViewModel.cs`,
@@ -69,3 +68,5 @@
   `Views/DiffView.xaml`.
 - E7: `Core/Settings/Apply/ApplyFlow.cs`, `BackupManifestStorage.cs`,
   `ViewModels/ApplyRunViewModel.cs`.
+- E8: `Core/Settings/Apply/BackupLibrary.cs`, `Client/Services/AppPaths.cs`,
+  `BackupsPageViewModel.cs`, `BackupsView.xaml`.
