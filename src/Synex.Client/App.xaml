@@ -4,12 +4,19 @@
     <!-- No StartupUri: App.xaml.cs resolves MainWindow through DI and shows
          it itself, once the service container is built. -->
     <Application.Resources>
-        <!-- Applies to every window (implicit style, no x:Key): the whole
-             app reads right-to-left. Theme resource dictionaries (red
-             theme, typography, control styles) are merged in here starting
-             from step D2. -->
-        <Style TargetType="{x:Type Window}">
-            <Setter Property="FlowDirection" Value="RightToLeft" />
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Applies to every window (implicit style, no x:Key): the
+                 whole app reads right-to-left and uses the theme's
+                 background/text colors and font. -->
+            <Style TargetType="{x:Type Window}">
+                <Setter Property="FlowDirection" Value="RightToLeft" />
+                <Setter Property="Background" Value="{StaticResource Brush.Background}" />
+                <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}" />
+            </Style>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -3,13 +3,14 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Width="1024"
         Height="640">
-    <!-- FlowDirection comes from App.xaml's implicit Window style. Real
-         navigation, shell chrome and Persian RTL layout are built starting
-         from step D4; Title/TextBlock text are set in code-behind from
-         ILocalizationService so nothing here is a hardcoded UI string. -->
+    <!-- FlowDirection/Background/font come from App.xaml's implicit Window
+         style (red theme, see Themes/). Real navigation and shell chrome
+         are built starting from step D4; Title/TextBlock text are set in
+         code-behind from ILocalizationService so nothing here is a
+         hardcoded UI string. -->
     <Grid>
         <TextBlock x:Name="TitleText"
-                   FontSize="24"
+                   Style="{StaticResource Text.Heading1}"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Center" />
     </Grid>

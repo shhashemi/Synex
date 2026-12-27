@@ -17,6 +17,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Embeds the bundled Persian font as a WPF resource once it exists
+         (see docs/ASSETS.md); a wildcard that currently matches nothing is
+         fine, MSBuild does not fail on it. Themes.FontLoader checks for it
+         at runtime and falls back to a Windows font until it's added. -->
+    <Resource Include="Assets\Fonts\*.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- DI + logging composition root (App.xaml.cs) and MVVM base classes
          (ViewModelBase etc., used starting from step D4). -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />

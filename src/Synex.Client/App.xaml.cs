@@ -6,13 +6,15 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
 using Synex.Client.Services;
+using Synex.Client.Themes;
 
 namespace Synex.Client;
 
 /// <summary>
 /// Application entry point: builds the DI container, applies the Persian UI
-/// culture, and shows the main window. The real navigation shell, theme and
-/// animations are added in D2-D4; this wiring stays stable under them.
+/// culture and red theme, and shows the main window. The real navigation
+/// shell and animations are added in D3-D4; this wiring stays stable under
+/// them.
 /// </summary>
 public partial class App : Application
 {
@@ -31,6 +33,13 @@ public partial class App : Application
 
         var localization = _services.GetRequiredService<ILocalizationService>();
         ApplyCulture(localization.CurrentCulture);
+
+        // Overrides Themes/Typography.xaml's placeholder "AppFontFamily"
+        // entry with the bundled Persian font, or keeps the same
+        // Windows-font fallback if that asset hasn't been added yet (see
+        // docs/ASSETS.md). DynamicResource consumers throughout the theme
+        // pick this up automatically.
+        Resources["AppFontFamily"] = FontLoader.ResolveAppFontFamily();
 
         var logger = _services.GetRequiredService<ILogger<App>>();
         logger.LogInformation("Synex starting up (culture {Culture}).", localization.CurrentCulture.Name);
