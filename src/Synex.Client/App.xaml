@@ -7,6 +7,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Themes/Theme.xaml" />
+                <ResourceDictionary Source="Views/PageTemplates.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Applies to every window (implicit style, no x:Key): the

@@ -1,23 +1,36 @@
+using System.ComponentModel;
 using System.Windows;
 using Microsoft.Extensions.Logging;
-using Synex.Client.Localization;
+using Synex.Client.Motion;
+using Synex.Client.Navigation;
+using Synex.Client.ViewModels;
 
 namespace Synex.Client;
 
-/// <summary>
-/// Placeholder shell window. Replaced by the real navigation shell in D4;
-/// for now it only proves the window is resolved through DI, logs and
-/// localization work.
-/// </summary>
+/// <summary>The navigation shell: side list, header with today's Jalali date and the current page.</summary>
 public partial class MainWindow : Window
 {
-    public MainWindow(ILocalizationService localization, ILogger<MainWindow> logger)
+    private readonly IMotionService _motion;
+
+    public MainWindow(ShellViewModel shell, IMotionService motion, ILogger<MainWindow> logger)
     {
         InitializeComponent();
 
-        Title = localization.GetString("AppTitle");
-        TitleText.Text = localization.GetString("AppTitle");
+        _motion = motion;
+        DataContext = shell;
+
+        // Both the window and the navigation service live as long as the app.
+        shell.Navigation.PropertyChanged += OnNavigationChanged;
+        Activated += (_, _) => shell.RefreshToday();
 
         logger.LogInformation("Main window created.");
+    }
+
+    private void OnNavigationChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(INavigationService.CurrentPage))
+        {
+            PageHost.FadeIn(_motion);
+        }
     }
 }

@@ -16,6 +16,10 @@ public sealed class PersianLocalizationService : ILocalizationService
     {
         ["AppTitle"] = "سینکس",
         ["Loading"] = "در حال بارگذاری...",
+        ["Nav.Home"] = "خانه",
+        ["Nav.Settings"] = "تنظیمات",
+        ["Page.Home.Description"] = "به سینکس خوش آمدید. انتخاب بازی و حساب به‌زودی در اینجا قرار می‌گیرد.",
+        ["Page.Settings.Description"] = "تنظیمات برنامه به‌زودی در اینجا قرار می‌گیرد.",
     };
 
     public CultureInfo CurrentCulture => Culture;

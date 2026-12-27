@@ -1,0 +1,62 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using Synex.Client.Localization;
+using Synex.Client.Navigation;
+using Synex.Core.Formatting;
+
+namespace Synex.Client.ViewModels;
+
+/// <summary>One entry in the shell's side navigation list.</summary>
+public sealed record NavigationItem(string Title, Type PageType);
+
+/// <summary>State behind <see cref="MainWindow"/>: navigation list, current page and today's date.</summary>
+public sealed class ShellViewModel : ObservableObject
+{
+    private readonly IJalaliDateService _dates;
+    private NavigationItem? _selectedItem;
+    private string _today = string.Empty;
+
+    public ShellViewModel(
+        INavigationService navigation,
+        ILocalizationService localization,
+        IJalaliDateService dates)
+    {
+        Navigation = navigation;
+        _dates = dates;
+        AppTitle = localization.GetString("AppTitle");
+        Items = new[]
+        {
+            new NavigationItem(localization.GetString("Nav.Home"), typeof(HomePageViewModel)),
+            new NavigationItem(localization.GetString("Nav.Settings"), typeof(SettingsPageViewModel)),
+        };
+
+        RefreshToday();
+        SelectedItem = Items[0];
+    }
+
+    public string AppTitle { get; }
+
+    public IReadOnlyList<NavigationItem> Items { get; }
+
+    public INavigationService Navigation { get; }
+
+    public string Today
+    {
+        get => _today;
+        private set => SetProperty(ref _today, value);
+    }
+
+    public NavigationItem? SelectedItem
+    {
+        get => _selectedItem;
+        set
+        {
+            if (value is not null && SetProperty(ref _selectedItem, value))
+            {
+                Navigation.NavigateTo(value.PageType);
+            }
+        }
+    }
+
+    /// <summary>Re-reads the clock, so a window left open past midnight shows the right day.</summary>
+    public void RefreshToday() => Today = _dates.FormatLongDate(DateTimeOffset.Now);
+}

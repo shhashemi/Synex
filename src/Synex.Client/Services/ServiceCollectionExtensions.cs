@@ -2,6 +2,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
 using Synex.Client.Motion;
+using Synex.Client.Navigation;
+using Synex.Client.ViewModels;
+using Synex.Core.Formatting;
 
 namespace Synex.Client.Services;
 
@@ -20,6 +23,13 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IUserSettingsStore, JsonUserSettingsStore>();
         services.AddSingleton<IMotionService, MotionService>();
 
+        services.AddSingleton<IJalaliDateService, JalaliDateService>();
+        services.AddSingleton<INavigationService, NavigationService>();
+
+        // Pages are singletons so their state survives switching screens.
+        services.AddSingleton<HomePageViewModel>();
+        services.AddSingleton<SettingsPageViewModel>();
+        services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();
 
         return services;

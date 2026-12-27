@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`
-- Next: `D4` (main window shell + navigation + Jalali date service)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`
+- Next: `E1` (game and account picker)
 
 ## Decisions / assumptions
 
@@ -18,24 +18,18 @@
   catalog (C7/C8).
 - **Must do** in E/F: enforce `PrivateSettings` (CS2 player name, R6 audio
   devices) on share/import/apply. Declared, not yet enforced.
-- D1: manual `ServiceCollection` (no `Microsoft.Extensions.Hosting`), a
-  custom file `ILoggerProvider`, plain Persian dictionary behind
-  `ILocalizationService` (no .resx). fa-IR culture + RTL applied app-wide.
-- D2: dark surface + red accent (SPEC only said "red theme"). `FontLoader`
-  checks for the embedded font resource at runtime, falls back to a
-  Windows font until `docs/ASSETS.md`'s font asset is added;
-  `AppFontFamily` overridden in `App.xaml.cs`. Control styles use Trigger
-  colors only, no Storyboards — animation/drop-shadow are D3's job.
-- D3: `MotionService` combines Light appearance (persisted) AND Windows'
-  "Show animations" (`SystemParameters.ClientAreaAnimation`) for
-  `AnimationsEnabled`; only Light appearance gates `EffectsEnabled`.
-  `AnimationHelper.ApplyCardShadow` subscribes to the singleton service's
-  `PropertyChanged` and never unsubscribes — fine for long-lived cards,
-  revisit with a weak-event pattern before using it on short-lived list
-  items in Phase E.
+- D1: manual `ServiceCollection`, custom file logger, Persian string
+  dictionary (no .resx), fa-IR + RTL app-wide.
+- D2: dark surface + red accent; `FontLoader` falls back to a Windows font
+  until the `docs/ASSETS.md` font is added.
+- D3: `MotionService` = Light appearance + Windows "Show animations".
+  `ApplyCardShadow` never unsubscribes: long-lived cards only.
+- D4: view-model-first navigation; pages are DI singletons, views mapped in
+  `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
 
 ## VERIFY
 
+- D4 shell layout/RTL not yet seen on a real Windows machine.
 - R6/CS2 setting meanings inferred from key names alone (not confirmed in
   the Probe report): R6 sensitivity keys, R6 `DynamicRangeMode`/
   `StunVFXMode`/`TinnitusSFXMode`/`HearingFatigueAid`, CS2 crosshair keys
@@ -75,3 +69,6 @@
 - D3: `Synex.Client/Motion/IMotionService.cs`, `MotionService.cs`,
   `AnimationHelper.cs`; changed `App.xaml.cs`,
   `ServiceCollectionExtensions.cs`.
+- D4: `Synex.Core/Formatting/JalaliDateService.cs` + test,
+  `Synex.Client/Navigation/*`, `ViewModels/*`, `Views/PageTemplates.xaml`;
+  changed `MainWindow.xaml(.cs)`, `App.xaml(.cs)`, localization, DI.

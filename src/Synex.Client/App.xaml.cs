@@ -14,8 +14,7 @@ namespace Synex.Client;
 /// <summary>
 /// Application entry point: builds the DI container, applies the Persian UI
 /// culture and red theme, loads the Light-appearance choice, and shows the
-/// main window. The real navigation shell is added in D4; this wiring
-/// stays stable under it.
+/// main window. The window itself is the navigation shell.
 /// </summary>
 public partial class App : Application
 {
