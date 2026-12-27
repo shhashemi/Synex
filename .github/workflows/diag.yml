@@ -46,8 +46,22 @@ jobs:
           Shot "home"
           Pick "12345678*"
           Pick "تنظیمات بازی"
-          Shot "viewer"
-          "--- ui"; Items | ForEach-Object { $_.Current.Name } | Select-Object -First 25
+          function Find($root2, $name) {
+            $root2.FindFirst($scope, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)))
+          }
+          # Opening a modal dialog blocks UIA Invoke, so send keys to the focused button instead.
+          (Find $root "ذخیره‌ی پروفایل").SetFocus()
+          [System.Windows.Forms.SendKeys]::SendWait(" ")
+          Start-Sleep 3
+          "dialog open: $($null -ne (Find ([System.Windows.Automation.AutomationElement]::RootElement) 'نام پروفایل'))"
+          [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+          Start-Sleep 3
+          "status shown: $($null -ne (Find $root 'پروفایل ذخیره شد.'))"
+          $files = Get-ChildItem "$env:APPDATA\Synex\profiles\*.json"
+          "profiles: $($files.Count)"
+          $text = Get-Content $files[0] -Raw
+          "contains account id: $($text.Contains('12345678'))"
+          "contains private name key: $($text -match 'convars.*\\u0022name\\u0022')"
           $p.CloseMainWindow() | Out-Null
           Start-Sleep 3
           if (-not $p.HasExited) { $p.Kill() }
