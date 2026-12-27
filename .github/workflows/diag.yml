@@ -65,20 +65,20 @@ jobs:
           Pick "پروفایل‌ها"
           "rows: $((Items | Where-Object { $_.Current.Name -like '*·*' }).Count)"
           Pick "*·*"
-          (Find $root "تغییر نام").SetFocus()
+          function Press($name) { (Find $root $name).SetFocus(); [System.Windows.Forms.SendKeys]::SendWait(" "); Start-Sleep 2 }
+          function Texts($like) { $root.FindAll($scope, [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name } | Where-Object { $_ -like $like } }
+          function Boxes { $root.FindAll($scope, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::CheckBox))) | ForEach-Object { "$($_.Current.Name)=$($_.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Current.ToggleState)" } }
+          Press "اعمال…"
+          "count: $(Texts '*انتخاب شده است*')"
+          "--- boxes"; Boxes
+          Press "همه"
+          "after All: $(Texts '*انتخاب شده است*')"
+          (Find $root "کلیدها").SetFocus()
           [System.Windows.Forms.SendKeys]::SendWait(" ")
           Start-Sleep 2
-          [System.Windows.Forms.SendKeys]::SendWait("Renamed{ENTER}")
-          Start-Sleep 3
-          "renamed row: $((Items | Where-Object { $_.Current.Name -like 'Renamed*' }).Count)"
-          Pick "Renamed*"
-          (Find $root "حذف").SetFocus()
-          [System.Windows.Forms.SendKeys]::SendWait(" ")
-          Start-Sleep 2
-          [System.Windows.Forms.SendKeys]::SendWait("{TAB} ")
-          Start-Sleep 3
-          "files after delete: $(@(Get-ChildItem "$env:APPDATA\Synex\profiles\*.json").Count)"
-          "empty shown: $($null -ne (Find $root 'هنوز پروفایلی ذخیره نشده است.'))"
+          "--- expanded"; Boxes
+          Press "بازگشت"
+          "back in library: $($null -ne (Find $root 'تغییر نام'))"
           $p.CloseMainWindow() | Out-Null
           Start-Sleep 3
           if (-not $p.HasExited) { $p.Kill() }
