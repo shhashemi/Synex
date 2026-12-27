@@ -40,6 +40,12 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<ApplyFlow>();
         services.AddSingleton<ApplyRunViewModel>();
+        services.AddSingleton(provider => new BackupLibrary(
+            AppPaths.Backups,
+            provider.GetRequiredService<IFileSystem>(),
+            provider.GetRequiredService<IRunningProcessChecker>(),
+            provider.GetRequiredService<IAccountDiscovery>(),
+            provider.GetRequiredService<IClock>()));
         services.AddSingleton<SelectionContext>();
 
         services.AddSingleton<IFileSystem, PhysicalFileSystem>();
@@ -58,6 +64,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ProfileLibraryPageViewModel>();
         services.AddSingleton<ApplyPageViewModel>();
         services.AddSingleton<DiffPageViewModel>();
+        services.AddSingleton<BackupsPageViewModel>();
         services.AddSingleton<SettingsPageViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();
