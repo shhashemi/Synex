@@ -51,29 +51,10 @@
 
 ## Files created per step
 
-- C1: `src/Synex.Probe/*`, `Synex.Core/Detection/SteamLibraries.cs` + test.
-- C2: `Synex.Core/Detection/DetectionContracts.cs`, `DetectionRules.cs`,
-  `Synex.Client/Detection/SteamLocator.cs`, `AccountDiscovery.cs`,
-  `RunningProcessChecker.cs` + test.
-- C2b: `Synex.Client/Detection/GameInstallLocator.cs`.
-- C3: `data/definitions/cs2.json` + test + samples.
-- C4: `data/definitions/r6.json` + test + sample.
-- C5/C6: `data/catalog/cs2.json`,
-  `Synex.Core/Settings/Catalog/SettingsCatalogLoader.cs` + test.
-- C7/C8: `data/catalog/r6.json` + test (C8 appended audio/quality/
-  accessibility/gamepad entries; device-name AUDIO keys left unclassified
-  on purpose).
-- D1: `Synex.Client/Localization/ILocalizationService.cs`,
-  `PersianLocalizationService.cs`; `Synex.Client/Services/
-  IUserSettingsStore.cs`, `JsonUserSettingsStore.cs`,
-  `FileLoggerProvider.cs`, `ServiceCollectionExtensions.cs`; changed
-  `App.xaml(.cs)`, `MainWindow.xaml(.cs)`, `Synex.Client.csproj`.
-- D2: `Synex.Client/Themes/Colors.xaml`, `Typography.xaml`,
-  `Controls.xaml`, `Theme.xaml`, `FontLoader.cs`; changed `App.xaml(.cs)`,
-  `MainWindow.xaml`, `Synex.Client.csproj`.
-- D3: `Synex.Client/Motion/IMotionService.cs`, `MotionService.cs`,
-  `AnimationHelper.cs`; changed `App.xaml.cs`,
-  `ServiceCollectionExtensions.cs`.
+- C1–C4: `src/Synex.Probe/*`, `Synex.Core/Detection/*`,
+  `Synex.Client/Detection/*`, `data/definitions/*.json`.
+- C5–C8: `data/catalog/*.json`, `Core/Settings/Catalog/SettingsCatalogLoader.cs`.
+- D1–D3: `Client/Localization/*`, `Services/*`, `Themes/*`, `Motion/*`.
 - D4: `Synex.Core/Formatting/JalaliDateService.cs` + test,
   `Synex.Client/Navigation/*`, `ViewModels/*`, `Views/PageTemplates.xaml`;
   `Services/CrashReporter.cs`, `WindowPlacement.cs`; changed
