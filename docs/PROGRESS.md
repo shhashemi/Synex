@@ -39,7 +39,7 @@
 ## VERIFY
 
 - E1 picker tested only with a fake Steam folder on CI.
-- D4/E2 layout and RTL not yet seen by eye.
+- Screen layout and RTL not yet seen by eye.
 - R6/CS2 setting meanings inferred from key names alone (not confirmed in
   the Probe report): R6 sensitivity keys, R6 `DynamicRangeMode`/
   `StunVFXMode`/`TinnitusSFXMode`/`HearingFatigueAid`, CS2 crosshair keys

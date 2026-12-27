@@ -59,6 +59,7 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Apply.Target"] = "مقصد: {0}، حساب {1}",
         ["Apply.Count"] = "{0} مورد از {1} انتخاب شده است.",
         ["Apply.NeedAccount"] = "ابتدا در «خانه» حسابی از بازی همین پروفایل را انتخاب کنید.",
+        ["Apply.Expand"] = "باز و بسته کردن {0}",
         ["Apply.Failed"] = "این پروفایل خوانده نشد.",
         ["Category.All"] = "همه",
         ["Category.KeyBindings"] = "کلیدها",
