@@ -9,55 +9,34 @@
 ## Decisions / assumptions
 
 - `GameAccount.AccountId`/`RootPath` are personal data; never upload or log.
-- Real-install key names: `docs/PROBE-FINDINGS.md` (CS2 `$N` suffixes,
-  dotted `video.cfg` keys, no R6 key bindings).
-- **Must do** in E/F: enforce `PrivateSettings` (CS2 player name, R6 audio
-  devices) on share/import/apply. E3 already strips them on save.
-- Views are mapped in `Views/PageTemplates.xaml`. Window subclasses need an explicit `Style`.
-  Theme dictionaries using `StaticResource` must merge `Colors.xaml`.
-- Log: `%LOCALAPPDATA%\Synex\logs`, redacted, kept 14 days.
-- E6: preview shows changed and missing-in-target settings; missing ones
-  are never written.
-- E7: backups in `%LOCALAPPDATA%\Synex\backups\<gameId>\<utc>\` with
-  `manifest.json`. Restore only accepts detected accounts' settings files
-  and first saves a `_before_restore` backup. Old backups are never pruned.
-- E3: profiles in `%APPDATA%\Synex\profiles\<guid>.json`; private settings
-  are removed lines, so apply keeps the target value.
-- E1: definitions are embedded; the chosen game/account is in
-  `SelectionContext.Current`.
-
-- F1: DB is SQLite in dev (created from the model; delete
-  `synex-dev.db` after schema changes), PostgreSQL in production. Before
-  deploying: `dotnet tool restore`, then `dotnet ef migrations add Initial
-  --project src/Synex.Server -o Data/Migrations`. Behind a proxy (H4) set
-  `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`. Plan limits are placeholders.
-- .NET 8 support ended 2026-11: plan a move to .NET 10 (LTS).
-- F2: **F3 must issue JWTs from `/api/auth/email/verify`** (now returns the
-  user id only). Secrets (`Smtp:Password`, `Otp:HashKey`) via
-  `dotnet user-secrets --project src/Synex.Server` or environment
-  (`Smtp__Password`). Without `Smtp:Host`, Development logs the code.
+- Key names: `docs/PROBE-FINDINGS.md`.
+- **Must do** in F/G: enforce `PrivateSettings` on share/import (save and
+  apply already do).
+- WPF: views map in `PageTemplates.xaml`; Window subclasses need an explicit
+  `Style`; dictionaries using `StaticResource` merge `Colors.xaml`.
+- Local data: logs, backups in `%LOCALAPPDATA%\Synex`; profiles in
+  `%APPDATA%\Synex\profiles`.
+- F1: SQLite in dev (delete `synex-dev.db` after schema changes), PostgreSQL
+  in production. Before deploying: `dotnet tool restore`, `dotnet ef
+  migrations add Initial --project src/Synex.Server -o Data/Migrations`.
+  Behind a proxy set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`. Plan limits
+  are placeholders.
+- F2: **F3 must issue JWTs from `/api/auth/email/verify`** (returns only the
+  user id now). Set `Smtp:Password`, `Otp:HashKey` by user-secrets or
+  environment. Without `Smtp:Host`, Development logs the code.
+- .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
 
-- E9 folder picker and E10 welcome card are untested; run
-  `docs/TEST-CHECKLIST.md` on a real PC.
-- Games write UTF-8 without BOM (apply drops a BOM; non-UTF-8 files are
-  refused). Apply on a real install, including Steam cloud sync.
-- CS2 convar `$N` suffixes are the same across accounts (else shown as missing).
-- Client tested only against a fake Steam folder on CI.
-- F2: SMTP delivery not tried against a real server.
-- Screen layout and RTL not yet seen by eye.
-- R6/CS2 setting meanings inferred from key names alone (not confirmed in
-  the Probe report): R6 sensitivity keys, R6 `DynamicRangeMode`/
-  `StunVFXMode`/`TinnitusSFXMode`/`HearingFatigueAid`, CS2 crosshair keys
-  (`cl_crosshairsize` vs `cl_crosshair_length` family), which video/quality
-  values are hardware-dependent, CS2 bind key names (`CTRL`/`ALT`/`TAB`/
-  `SPACE`/`MOUSE2`/`MOUSE5`), where R6 stores key bindings.
-- Steam/Ubisoft `Launcher\Installs` registry values; `userdata` folders
-  are non-zero 32-bit ids, R6 folders are GUIDs; R6 Steam app id 359550;
-  process names `cs2.exe`, `RainbowSix.exe` (may differ per renderer),
-  `upc.exe`.
-- Client classes and view models have no unit tests.
+- Client never run on a real PC: follow `docs/TEST-CHECKLIST.md` (layout,
+  RTL, folder picker, welcome card, apply with Steam cloud sync).
+- Games write UTF-8 without BOM.
+- CS2 convar `$N` suffixes are the same across accounts.
+- Meanings inferred from key names: R6 sensitivity, `DynamicRangeMode`,
+  `StunVFXMode`, `TinnitusSFXMode`, `HearingFatigueAid`; CS2 crosshair and
+  bind key names; hardware-dependent video values; R6 key binding storage.
+- Registry values, account folder formats, process names (see code).
+- F2: SMTP delivery untried against a real server.
 
 ## Files created per step
 
