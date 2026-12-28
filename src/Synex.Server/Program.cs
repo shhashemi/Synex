@@ -1,3 +1,4 @@
+using Synex.Server.Ads;
 using Synex.Server.Auth;
 using Synex.Server.Data;
 using Synex.Server.Definitions;
@@ -21,6 +22,7 @@ builder.Services.AddGoogleAuth(builder.Configuration);
 builder.Services.AddEmailAuth(builder.Configuration, builder.Environment);
 builder.Services.AddProfilesApi();
 builder.Services.AddShareCodeApi();
+builder.Services.AddAdsApi();
 builder.Services.AddDefinitionsApi(builder.Configuration, builder.Environment);
 builder.Services.AddSynexDatabase(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<SynexDbContext>();
@@ -45,6 +47,7 @@ app.MapProfilesApi();
 app.MapShareCodeApi();
 app.MapDefinitionsApi();
 app.MapEntitlements();
+app.MapAdsApi();
 
 await app.Services.InitializeDatabaseAsync();
 
