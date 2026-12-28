@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>@ViewData["Title"] — مدیریت سینکس</title>
+    <style>
+        body { margin: 0; font-family: Vazirmatn, Tahoma, sans-serif; background: #121214; color: #f2f2f3; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #1c1c20; border-bottom: 3px solid #e0203a; }
+        main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+        a { color: #f2566c; }
+        input { font: inherit; padding: 8px; border-radius: 6px; border: 1px solid #35353a; background: #262629; color: inherit; }
+        input[type=email], input[type=url] { direction: ltr; }
+        button { font: inherit; padding: 8px 16px; border: 0; border-radius: 6px; background: #e0203a; color: #fff; cursor: pointer; }
+        label { display: block; margin: 12px 0 4px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: right; padding: 8px; border-bottom: 1px solid #35353a; }
+        .error { color: #ff5c5c; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>مدیریت سینکس</strong>
+        @* Only admin pages other than the login page are behind the cookie. *@
+        @if (User.Identity?.AuthenticationType == Synex.Server.Admin.AdminAuth.Scheme)
+        {
+            <form method="post" asp-page="/Admin/Index" asp-page-handler="Logout">
+                <button type="submit">خروج</button>
+            </form>
+        }
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>
