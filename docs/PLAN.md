@@ -86,8 +86,9 @@ EVERY RUN ENDS with a Persian message of at most ~120 words: (1) what was done (
 - `F6` | Game-definition delivery + signing tool + versioning endpoint | `F1,B4`
 - `F7` | Plans/entitlements + profile/account limits | `F4`
 - `F8` | Ads API (serve, impression/click tracking) | `F1`
-- `F9` | Admin panel A: admin auth + ads management | `F8`
-- `F10` | Admin panel B: plans/users view, basic stats | `F7,F9`
+- `F9a` | Admin panel A1: admin auth (email code + cookie), layout | `F8`
+- `F9b` | Admin panel A2: ads management pages | `F9a`
+- `F10` | Admin panel B: plans/users view, basic stats | `F7,F9b`
 - `F11` | Public website A: layout (Persian RTL) + landing + download page | `F1`
 - `F12` | Public website B: privacy, terms, tutorial pages | `F11`
 - `F13` | Update hosting endpoints + minimum-version endpoint | `F1`

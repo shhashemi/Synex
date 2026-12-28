@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`, `F5`, `F6`, `F7`, `F8`
-- Next: `F9` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`, `F5`, `F6`, `F7`, `F8`, `F9a`
+- Next: `F9b` (`F9` was split; see PLAN) (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
 
 ## Decisions / assumptions
 
@@ -35,6 +35,8 @@
   Open product question: do limits apply offline? Assumed no (cloud only).
 - F8: `/api/ads` (+ `/{id}/impression|click`), HTTPS URLs only, empty for
   Pro; events carry no user. F9 must validate with `AdsService.IsSafeUrl`.
+- F9a: Razor panel at `/Admin`, email-code sign-in, own 1h cookie. Admins:
+  `Admin:Emails` (env `Admin__Emails__0`) or `User.IsAdmin`.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -67,3 +69,6 @@
   `tests/Synex.Tests/Server/EntitlementsTests.cs`.
 - F8: `Server/Ads/Ads{Service,Api}.cs`, `Shared/Ads/AdContracts.cs`,
   `tests/Synex.Tests/Server/AdsServiceTests.cs`.
+- F9a: `Server/Admin/AdminAuth.cs`, `Server/Pages/{_ViewImports.cshtml,
+  Shared/_AdminLayout.cshtml,Admin/{Login,Index}.cshtml(.cs)}`,
+  `tests/Synex.Tests/Server/AdminAccessTests.cs`.
