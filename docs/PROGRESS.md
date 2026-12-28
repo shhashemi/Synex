@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`, `F5`, `F6`, `F7`, `F8`, `F9a`, `F9b`
-- Next: `F10` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`, `F5`, `F6`, `F7`, `F8`, `F9a`, `F9b`, `F10`
+- Next: `F11` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
 
 ## Decisions / assumptions
 
@@ -39,6 +39,8 @@
   `Admin:Emails` (env `Admin__Emails__0`) or `User.IsAdmin`.
 - F9b: `/Admin/Ads`; ad days are UTC, end day included; images are external
   HTTPS URLs (no upload).
+- F10: `/Admin` stats, `/Admin/Users` (grant Pro with a last day; only way,
+  no payment), `/Admin/Plans` (limits).
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -63,4 +65,5 @@
 - F9a: `Server/Admin/AdminAuth.cs`, `Server/Pages/{_ViewImports.cshtml,
   Shared/_AdminLayout.cshtml,Admin/{Login,Index}.cshtml(.cs)}`.
 - F9b: `Server/Admin/AdForm.cs`, `Server/Pages/Admin/Ads/*`.
+- F10: `Server/Admin/AdminData.cs`, `Server/Pages/Admin/{Users,Plans}.cshtml(.cs)`.
 - Server tests: `tests/Synex.Tests/Server/`.
