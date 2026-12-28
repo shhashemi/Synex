@@ -21,7 +21,7 @@
 </head>
 <body>
     <header>
-        <strong>مدیریت سینکس</strong>
+        <strong><a asp-page="/Admin/Index">مدیریت سینکس</a></strong>
         @* Only admin pages other than the login page are behind the cookie. *@
         @if (User.Identity?.AuthenticationType == Synex.Server.Admin.AdminAuth.Scheme)
         {
