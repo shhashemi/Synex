@@ -81,6 +81,14 @@ public static class ServiceCollectionExtensions
             },
             provider.GetRequiredService<ITokenStore>()));
 
+        // Ad images come from third-party hosts, so this client never carries a token.
+        services.AddSingleton(provider => new AdFeed(
+            provider.GetRequiredService<SynexApiClient>(),
+            new HttpClient { Timeout = TimeSpan.FromSeconds(15) },
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "ads"),
+            TimeProvider.System));
+        services.AddSingleton<AdSlotViewModel>();
+
         services.AddSingleton(_ => new GoogleSignInFlow(
             new HttpClient { Timeout = TimeSpan.FromSeconds(30) },
             Environment.GetEnvironmentVariable("SYNEX_GOOGLE_CLIENT_ID"),

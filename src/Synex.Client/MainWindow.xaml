@@ -7,6 +7,9 @@
         Height="640"
         MinWidth="800"
         MinHeight="520">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+    </Window.Resources>
     <!-- The implicit Window style in App.xaml does not apply to subclasses,
          hence the explicit Style reference above. -->
     <Grid>
@@ -22,6 +25,21 @@
                            Margin="8,8,8,20"
                            Style="{StaticResource Text.Heading1}"
                            Text="{Binding AppTitle}" />
+                <StackPanel DockPanel.Dock="Bottom"
+                            DataContext="{Binding Ad}"
+                            Visibility="{Binding IsVisible, Converter={StaticResource Visible}}">
+                    <TextBlock Margin="0,0,0,4" Style="{StaticResource Text.Caption}" Text="{Binding Label}" />
+                    <Button Command="{Binding ClickCommand}"
+                            Style="{DynamicResource Style.SecondaryButton}"
+                            Padding="4"
+                            ToolTip="{Binding Title}"
+                            AutomationProperties.Name="{Binding Title}">
+                        <StackPanel>
+                            <Image Source="{Binding Image}" MaxWidth="180" MaxHeight="150" StretchDirection="DownOnly" />
+                            <TextBlock MaxWidth="180" TextWrapping="Wrap" Text="{Binding Title}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
                 <ListBox ItemsSource="{Binding Items}"
                          SelectedItem="{Binding SelectedItem}"
                          DisplayMemberPath="Title"

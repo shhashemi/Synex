@@ -16,6 +16,9 @@ public sealed class SynexApiClient(HttpClient http, ITokenStore tokenStore) : ID
     // Refresh tokens rotate on use, so only one caller may change the session at a time.
     private readonly SemaphoreSlim _session = new(1, 1);
 
+    /// <summary>Raised after a successful sign-in and after sign-out.</summary>
+    public event EventHandler? SessionChanged;
+
     public void Dispose() => _session.Dispose();
 
     public async Task<bool> IsSignedInAsync(CancellationToken cancellationToken = default) =>
@@ -49,6 +52,8 @@ public sealed class SynexApiClient(HttpClient http, ITokenStore tokenStore) : ID
         {
             _session.Release();
         }
+
+        SessionChanged?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>A GET that needs no account and sends no token.</summary>
@@ -61,6 +66,14 @@ public sealed class SynexApiClient(HttpClient http, ITokenStore tokenStore) : ID
                 ? new ApiResult<T>(error)
                 : await ReadAsync<T>(response, cancellationToken);
         }
+    }
+
+    /// <summary>A POST with no body that needs no account and sends no token.</summary>
+    public async Task<ApiResult> PostPublicAsync(string path, CancellationToken cancellationToken = default)
+    {
+        var (error, response) = await TrySendAsync(HttpMethod.Post, path, null, null, cancellationToken);
+        response?.Dispose();
+        return new ApiResult(error);
     }
 
     public Task<ApiResult<T>> GetAsync<T>(string path, CancellationToken cancellationToken = default) =>
@@ -98,6 +111,7 @@ public sealed class SynexApiClient(HttpClient http, ITokenStore tokenStore) : ID
                 {
                     await tokenStore.SaveAsync(
                         new AuthTokens(signedIn.AccessToken, signedIn.RefreshToken), cancellationToken);
+                    SessionChanged?.Invoke(this, EventArgs.Empty);
                     return result;
                 }
 

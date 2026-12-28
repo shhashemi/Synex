@@ -28,6 +28,7 @@ public partial class MainWindow : Window
             logger.LogInformation(
                 "Main window loaded at {Left},{Top}, size {Width}x{Height}.", Left, Top, ActualWidth, ActualHeight);
             this.EnsureOpaqueAfter(TimeSpan.FromSeconds(1));
+            shell.Ad.Start();
         };
         ContentRendered += (_, _) => logger.LogInformation("Main window content rendered.");
         IsVisibleChanged += (_, e) => logger.LogInformation("Main window visible: {Visible}.", e.NewValue);

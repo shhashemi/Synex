@@ -21,8 +21,10 @@ public sealed class ShellViewModel : ObservableObject
     public ShellViewModel(
         INavigationService navigation,
         ILocalizationService localization,
-        IJalaliDateService dates)
+        IJalaliDateService dates,
+        AdSlotViewModel ad)
     {
+        Ad = ad;
         Navigation = navigation;
         _dates = dates;
         AppTitle = localization.GetString("AppTitle");
@@ -47,6 +49,8 @@ public sealed class ShellViewModel : ObservableObject
         RefreshToday();
         SelectedItem = Items[0];
     }
+
+    public AdSlotViewModel Ad { get; }
 
     public string AppTitle { get; }
 

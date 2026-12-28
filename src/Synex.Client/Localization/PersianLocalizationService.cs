@@ -15,6 +15,7 @@ public sealed class PersianLocalizationService : ILocalizationService
     private static readonly Dictionary<string, string> Strings = new(StringComparer.Ordinal)
     {
         ["AppTitle"] = "سینکس",
+        ["Ad.Label"] = "تبلیغ",
         ["Loading"] = "در حال بارگذاری...",
         ["Error.Title"] = "خطای سینکس",
         ["Error.Message"] = "خطای پیش‌بینی‌نشده‌ای رخ داد. جزئیات در این فایل ثبت شد:",
