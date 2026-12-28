@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`
-- Next: `G5` (PR #1 `dev` → `main` is open; unmerged, it includes F)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`, `G5`
+- Next: `G6` (PR #1 `dev` → `main` is open; unmerged, it includes F)
 
 ## Decisions / assumptions
 
@@ -57,6 +57,9 @@
   upload and on import; imports get a new local id. Sharing recreates a
   deleted server record. `InvalidRequest` usually means the plan limit.
   The share panel disables the library while a request runs.
+- G5: definitions download at startup, apply at the next start; only bundled
+  games. **Before release** add `data/keys/definitions.public.pem`
+  (`docs/ASSETS.md`); bump `definitionVersion` on every definition change.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -100,4 +103,6 @@
   `tests/Synex.Tests/Profiles/ProfileShareServiceTests.cs`.
 - G4b: `Client/ViewModels/ShareViewModel.cs`,
   `Client/Views/ShareView.xaml(.cs)`.
+- G5: `Core/GameDefinitions/DefinitionUpdater.cs`,
+  `tests/Synex.Tests/GameDefinitions/DefinitionUpdaterTests.cs`.
 - Server tests: `tests/Synex.Tests/Server/`.

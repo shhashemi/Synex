@@ -13,5 +13,12 @@ just without a custom icon).
 | App icon (.ico, red rounded square / white "S" / cloud / sync arrows) | `src/Synex.Client/Assets/synex.ico` | Wired into `Synex.Client.csproj`'s `ApplicationIcon` once present; the csproj currently omits that property so the skeleton builds without it. |
 | App icon, PNG variants (for the website / store listing) | `docs/assets/synex-icon-*.png` | Used by the public website (Phase F11) and any store listing later. |
 
+## Definition-signing public key (text, not secret)
+
+Path: `data/keys/definitions.public.pem`. Create the pair once with
+`definitions keygen` (see docs/PROGRESS.md, F6), copy only the **public** file
+there, commit it and rebuild the client. Never commit the private key. Without
+this file the client uses only its bundled definitions.
+
 Nothing else is expected to be binary for the lifetime of this plan —
 game definitions, catalogs, and profiles are all JSON/text by design.
