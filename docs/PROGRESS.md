@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`
-- Next: `G2b` (PR #1 `dev` → `main` is open; unmerged, it includes F)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`
+- Next: `G3` (PR #1 `dev` → `main` is open; unmerged, it includes F)
 
 ## Decisions / assumptions
 
@@ -45,6 +45,9 @@
   `/api/updates/version` (H1 enforces it).
 - G1: server URL is `SYNEX_SERVER_URL` (HTTPS, or HTTP on localhost),
   else `ServerAddress.Default`. No server-side logout yet.
+- G2b: Google needs a "Desktop app" OAuth client: client reads
+  `SYNEX_GOOGLE_CLIENT_ID`/`_SECRET` (button hidden if unset), server
+  `Google:ClientId` uses the same ID. H2 must inject both into releases.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -56,6 +59,7 @@
 - Registry values, account folder formats, process names (see code).
 - Server never used by a real client; SMTP and Google sign-in untried.
 - Admin and public pages never opened in a browser.
+- G2b: Google flow untried against Google.
 - G1: production domain (`ServerAddress.Default` is a placeholder).
 - F13: Velopack release file names (check in H2).
 - F12: legal texts are a draft; need review by the owner/a lawyer.
@@ -81,4 +85,5 @@
   `tests/Synex.Tests/Online`.
 - G2a: `Core/Online/SignInInput.cs`, `Client/ViewModels/AccountPageViewModel.cs`,
   `Client/Views/AccountView.xaml(.cs)`.
+- G2b: `Core/Online/GoogleSignInFlow.cs`.
 - Server tests: `tests/Synex.Tests/Server/`.

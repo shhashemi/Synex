@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using CommunityToolkit.Mvvm.Input;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
@@ -5,22 +6,27 @@ using Synex.Core.Online;
 
 namespace Synex.Client.ViewModels;
 
-/// <summary>Sign-in with an emailed code, and sign-out. Everything offline works without it.</summary>
+/// <summary>Sign-in with an emailed code or Google, and sign-out. Everything offline works without it.</summary>
 public sealed class AccountPageViewModel : PageViewModel
 {
     private readonly ILocalizationService _localization;
     private readonly SynexApiClient _api;
+    private readonly GoogleSignInFlow _google;
     private string _email = string.Empty;
     private string _code = string.Empty;
     private string _message = string.Empty;
     private bool _isSignedIn;
     private bool _codeSent;
     private bool _isBusy;
+    private bool _isWaitingForBrowser;
 
-    public AccountPageViewModel(ILocalizationService localization, SynexApiClient api)
+    public AccountPageViewModel(ILocalizationService localization, SynexApiClient api, GoogleSignInFlow google)
     {
         _localization = localization;
         _api = api;
+        _google = google;
+        GoogleCommand = new AsyncRelayCommand(token => RunAsync(() => SignInWithGoogleAsync(token)));
+        CancelGoogleCommand = new RelayCommand(GoogleCommand.Cancel);
         SendCodeCommand = new AsyncRelayCommand(() => RunAsync(SendCodeAsync));
         VerifyCommand = new AsyncRelayCommand(() => RunAsync(VerifyAsync));
         SignOutCommand = new AsyncRelayCommand(() => RunAsync(SignOutAsync));
@@ -51,6 +57,14 @@ public sealed class AccountPageViewModel : PageViewModel
     public string SignedInText => _localization.GetString("Account.SignedIn");
 
     public string SignOutText => _localization.GetString("Account.SignOut");
+
+    public string GoogleText => _localization.GetString("Account.Google");
+
+    public string CancelText => _localization.GetString("Account.Cancel");
+
+    public IAsyncRelayCommand GoogleCommand { get; }
+
+    public IRelayCommand CancelGoogleCommand { get; }
 
     public IAsyncRelayCommand SendCodeCommand { get; }
 
@@ -101,6 +115,15 @@ public sealed class AccountPageViewModel : PageViewModel
     public bool ShowEmailStep => !IsSignedIn && !CodeSent;
 
     public bool ShowCodeStep => !IsSignedIn && CodeSent;
+
+    /// <summary>Hidden until the Google client is configured.</summary>
+    public bool ShowGoogle => _google.IsConfigured && ShowEmailStep;
+
+    public bool IsWaitingForBrowser
+    {
+        get => _isWaitingForBrowser;
+        private set => SetProperty(ref _isWaitingForBrowser, value);
+    }
 
     /// <summary>Disables the whole form, so two requests never overlap.</summary>
     public bool IsIdle => !_isBusy;
@@ -175,6 +198,46 @@ public sealed class AccountPageViewModel : PageViewModel
         IsSignedIn = true;
     }
 
+    private async Task SignInWithGoogleAsync(CancellationToken cancellationToken)
+    {
+        GoogleSignInResult browser;
+        IsWaitingForBrowser = true;
+        Message = _localization.GetString("Account.GoogleWaiting");
+        try
+        {
+            browser = await _google.RunAsync(OpenBrowser, cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            Message = string.Empty;
+            return;
+        }
+        finally
+        {
+            IsWaitingForBrowser = false;
+        }
+
+        if (browser.IdToken is not { } idToken)
+        {
+            Message = _localization.GetString(
+                browser.Error == GoogleSignInError.Offline ? "Account.Offline" : "Account.GoogleFailed");
+            return;
+        }
+
+        var result = await _api.SignInWithGoogleAsync(idToken, CancellationToken.None);
+        if (!result.IsSuccess)
+        {
+            Message = Describe(result.Error, "Account.GoogleFailed");
+            return;
+        }
+
+        Message = string.Empty;
+        IsSignedIn = true;
+    }
+
+    private static void OpenBrowser(Uri address) =>
+        Process.Start(new ProcessStartInfo(address.AbsoluteUri) { UseShellExecute = true });
+
     private async Task SignOutAsync()
     {
         await _api.SignOutAsync();
@@ -195,5 +258,6 @@ public sealed class AccountPageViewModel : PageViewModel
     {
         OnPropertyChanged(nameof(ShowEmailStep));
         OnPropertyChanged(nameof(ShowCodeStep));
+        OnPropertyChanged(nameof(ShowGoogle));
     }
 }

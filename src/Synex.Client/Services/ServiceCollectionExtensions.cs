@@ -75,6 +75,11 @@ public static class ServiceCollectionExtensions
             },
             provider.GetRequiredService<ITokenStore>()));
 
+        services.AddSingleton(_ => new GoogleSignInFlow(
+            new HttpClient { Timeout = TimeSpan.FromSeconds(30) },
+            Environment.GetEnvironmentVariable("SYNEX_GOOGLE_CLIENT_ID"),
+            Environment.GetEnvironmentVariable("SYNEX_GOOGLE_CLIENT_SECRET")));
+
         // Pages are singletons so their state survives switching screens.
         services.AddSingleton<HomePageViewModel>();
         services.AddSingleton<CurrentSettingsPageViewModel>();

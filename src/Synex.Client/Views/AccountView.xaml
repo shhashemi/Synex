@@ -6,6 +6,7 @@
     </UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <Border Style="{DynamicResource Style.Card}" VerticalAlignment="Top">
+            <StackPanel>
             <StackPanel IsEnabled="{Binding IsIdle}">
                 <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding IntroText}" />
 
@@ -19,6 +20,12 @@
                             IsDefault="True"
                             Command="{Binding SendCodeCommand}"
                             Content="{Binding SendCodeText}" />
+                    <Button Margin="0,12,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{DynamicResource Style.SecondaryButton}"
+                            Visibility="{Binding ShowGoogle, Converter={StaticResource Visible}}"
+                            Command="{Binding GoogleCommand}"
+                            Content="{Binding GoogleText}" />
                 </StackPanel>
 
                 <StackPanel Visibility="{Binding ShowCodeStep, Converter={StaticResource Visible}}">
@@ -51,6 +58,15 @@
                 </StackPanel>
 
                 <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Text="{Binding Message}" />
+            </StackPanel>
+
+                <!-- Outside the disabled form, so waiting can be cancelled. -->
+                <Button Margin="0,8,0,0"
+                        HorizontalAlignment="Left"
+                        Style="{DynamicResource Style.SecondaryButton}"
+                        Visibility="{Binding IsWaitingForBrowser, Converter={StaticResource Visible}}"
+                        Command="{Binding CancelGoogleCommand}"
+                        Content="{Binding CancelText}" />
             </StackPanel>
         </Border>
     </ScrollViewer>
