@@ -27,6 +27,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\data\definitions\*.json" LogicalName="Definitions.%(Filename).json" />
     <EmbeddedResource Include="..\..\data\catalog\*.json" LogicalName="Catalog.%(Filename).json" />
+    <EmbeddedResource Include="..\..\data\keys\definitions.public.pem" LogicalName="Keys.definitions.public.pem" Condition="Exists('..\..\data\keys\definitions.public.pem')" />
   </ItemGroup>
 
   <ItemGroup>

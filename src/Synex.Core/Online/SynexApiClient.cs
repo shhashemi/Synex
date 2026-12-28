@@ -51,6 +51,18 @@ public sealed class SynexApiClient(HttpClient http, ITokenStore tokenStore) : ID
         }
     }
 
+    /// <summary>A GET that needs no account and sends no token.</summary>
+    public async Task<ApiResult<T>> GetPublicAsync<T>(string path, CancellationToken cancellationToken = default)
+    {
+        var (error, response) = await TrySendAsync(HttpMethod.Get, path, null, null, cancellationToken);
+        using (response)
+        {
+            return response is null
+                ? new ApiResult<T>(error)
+                : await ReadAsync<T>(response, cancellationToken);
+        }
+    }
+
     public Task<ApiResult<T>> GetAsync<T>(string path, CancellationToken cancellationToken = default) =>
         SendAuthorizedAsync<T>(HttpMethod.Get, path, null, cancellationToken);
 

@@ -9,6 +9,7 @@ using Synex.Client.Navigation;
 using Synex.Client.ViewModels;
 using Synex.Core.Detection;
 using Synex.Core.Formatting;
+using Synex.Core.GameDefinitions;
 using Synex.Core.Online;
 using Synex.Core.Profiles;
 using Synex.Core.Settings.Apply;
@@ -38,6 +39,11 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IAccountDiscovery, AccountDiscovery>();
         services.AddSingleton<IGameInstallLocator, GameInstallLocator>();
         services.AddSingleton<GameScanner>();
+        services.AddSingleton(provider => new DefinitionUpdater(
+            Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "definitions"),
+            provider.GetRequiredService<IFileSystem>(),
+            BuiltInDefinitions.LoadPublicKey()));
         services.AddSingleton<BuiltInDefinitions>();
         services.AddSingleton<IRunningProcessChecker, RunningProcessChecker>();
         services.AddSingleton<IClock, SystemClock>();

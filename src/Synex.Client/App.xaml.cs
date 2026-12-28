@@ -8,6 +8,7 @@ using Synex.Client.Localization;
 using Synex.Client.Motion;
 using Synex.Client.Services;
 using Synex.Client.Themes;
+using Synex.Core.Online;
 
 namespace Synex.Client;
 
@@ -91,6 +92,24 @@ public partial class App : Application
         WindowPlacement.FitToWorkingArea(mainWindow);
         mainWindow.Show();
         mainWindow.Activate();
+
+        // In the background: startup never waits for the server.
+        _ = Task.Run(() => UpdateDefinitionsAsync(logger));
+    }
+
+    private async Task UpdateDefinitionsAsync(ILogger logger)
+    {
+        try
+        {
+            var count = await Services.GetRequiredService<BuiltInDefinitions>()
+                .UpdateAsync(Services.GetRequiredService<SynexApiClient>());
+            logger.LogInformation("Downloaded {Count} game definition update(s).", count);
+        }
+        catch (Exception ex)
+        {
+            // Only the type: messages may contain local paths.
+            logger.LogWarning("Definition update failed: {Error}.", ex.GetType().Name);
+        }
     }
 
     private static void ApplyCulture(CultureInfo culture)
