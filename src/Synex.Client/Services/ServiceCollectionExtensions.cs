@@ -1,4 +1,5 @@
 using System.IO;
+using System.Net.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Synex.Client.Detection;
@@ -8,6 +9,7 @@ using Synex.Client.Navigation;
 using Synex.Client.ViewModels;
 using Synex.Core.Detection;
 using Synex.Core.Formatting;
+using Synex.Core.Online;
 using Synex.Core.Profiles;
 using Synex.Core.Settings.Apply;
 
@@ -58,6 +60,20 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IConfirmDialog, ConfirmDialog>();
 
         services.AddSingleton<ApplySession>();
+
+        // Online features. No redirects: a token must never follow one elsewhere.
+        services.AddSingleton<ITokenStore, DpapiTokenStore>();
+        services.AddSingleton(provider => new SynexApiClient(
+            new HttpClient(new SocketsHttpHandler
+            {
+                AllowAutoRedirect = false,
+                PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+            })
+            {
+                BaseAddress = ServerAddress.Resolve(Environment.GetEnvironmentVariable("SYNEX_SERVER_URL")),
+                Timeout = TimeSpan.FromSeconds(30),
+            },
+            provider.GetRequiredService<ITokenStore>()));
 
         // Pages are singletons so their state survives switching screens.
         services.AddSingleton<HomePageViewModel>();

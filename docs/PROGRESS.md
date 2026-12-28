@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`
-- Next: `G1` (PR #1 `dev` → `main` is open; unmerged, it includes F)
+  `E1`–`E10`, `F1`–`F13`, `G1`
+- Next: `G2` (PR #1 `dev` → `main` is open; unmerged, it includes F)
 
 ## Decisions / assumptions
 
@@ -43,6 +43,8 @@
 - F13: `vpk pack` output goes flat into `Updates:Directory` (default
   `updates`), served at `/updates/`; `Updates:MinimumVersion` is returned by
   `/api/updates/version` (H1 enforces it).
+- G1: server URL is `SYNEX_SERVER_URL` (HTTPS, or HTTP on localhost),
+  else `ServerAddress.Default`. No server-side logout yet.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -54,6 +56,7 @@
 - Registry values, account folder formats, process names (see code).
 - Server never used by a real client; SMTP and Google sign-in untried.
 - Admin and public pages never opened in a browser.
+- G1: production domain (`ServerAddress.Default` is a placeholder).
 - F13: Velopack release file names (check in H2).
 - F12: legal texts are a draft; need review by the owner/a lawyer.
 
@@ -74,4 +77,6 @@
   `Pages/Shared/_SiteLayout.cshtml`, `wwwroot/css/site.css`.
 - F12: `Server/Pages/{Privacy,Terms,Tutorial}.cshtml`.
 - F13: `Server/Updates`, `Shared/Updates`.
+- G1: `Core/Online`, `Client/Services/DpapiTokenStore.cs`,
+  `tests/Synex.Tests/Online`.
 - Server tests: `tests/Synex.Tests/Server/`.

@@ -10,4 +10,10 @@ public static class AppPaths
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "Synex",
         "backups");
+
+    /// <summary>The encrypted sign-in session; local, because DPAPI is per machine.</summary>
+    public static string Session { get; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "Synex",
+        "session.bin");
 }
