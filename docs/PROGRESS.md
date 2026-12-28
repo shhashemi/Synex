@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`, `G5`, `G6`, `G7`
-- Next: `H1` (PR #1 `dev` → `main` is open; unmerged, it has A–G)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`, `G5`, `G6`, `G7`, `H1`
+- Next: `H2` (PR #1 `dev` → `main` is open; unmerged, it has A–G)
 
 ## Decisions / assumptions
 
@@ -67,6 +67,9 @@
 - G7: account limit is per game, on this PC, only when signed in and online
   (signing out lifts it); a slot unused 30 days is freed. Upgrade button opens
   the website (no payment). Open product questions: these three rules.
+- H1: Velopack 1.2.161 (H2 must use the same `vpk` version and pass
+  `-p:Version=x.y.z`; entry point is `Client/Program.cs`). Below the minimum
+  version every API call is answered locally (426); offline features work.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -116,4 +119,7 @@
   `tests/Synex.Tests/Online/AdFeedTests.cs`.
 - G7: `Core/Online/{PlanService,AccountSlots}.cs`,
   `tests/Synex.Tests/Online/AccountSlotsTests.cs`.
+- H1: `Core/Online/MinimumVersionHandler.cs`, `Client/Program.cs`,
+  `Client/ViewModels/UpdateViewModel.cs`,
+  `tests/Synex.Tests/Online/MinimumVersionHandlerTests.cs`.
 - Server tests: `tests/Synex.Tests/Server/`.
