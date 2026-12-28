@@ -11,6 +11,7 @@ builder.Services.AddTokenAuth(builder.Configuration, builder.Environment);
 builder.Services.AddGoogleAuth(builder.Configuration);
 builder.Services.AddEmailAuth(builder.Configuration, builder.Environment);
 builder.Services.AddProfilesApi();
+builder.Services.AddShareCodeApi();
 builder.Services.AddSynexDatabase(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<SynexDbContext>();
 
@@ -31,6 +32,7 @@ app.MapEmailAuth();
 app.MapGoogleAuth();
 app.MapTokenAuth();
 app.MapProfilesApi();
+app.MapShareCodeApi();
 
 await app.Services.InitializeDatabaseAsync();
 

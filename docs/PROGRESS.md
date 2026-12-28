@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`
-- Next: `F5` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`, `F5`
+- Next: `F6` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
 
 ## Decisions / assumptions
 
@@ -39,6 +39,17 @@
   must not look like a successful sanitized save. Per-plan `MaxProfiles` is
   enforced on create only; content is capped at 256 KB, well under the
   1 MB whole-request limit from F1.
+- F5: a share code is 6 digits, unique only among not-yet-revoked codes
+  (`SynexDbContext`'s partial index); `ShareCodeService.GenerateAsync`
+  retries on a collision. Default lifetime 30 days, caller can ask for up
+  to 90 (`MaxLifetimeDays`); an expired or revoked code reads the same as
+  unknown to `redeem`. Redeem imports a copy through `ProfilesService`, so
+  F4's size/validation/plan-limit checks run again on the copy; it does not
+  re-run B9 sanitization (the source profile's content was already
+  validated when it was saved). `/api/share/redeem` has its own per-user
+  rate limit (the "lockout" PLAN.md calls for) on top of F4/F2's existing
+  limiters, since a 6-digit code is brute-forceable. `RedeemCount` only
+  counts successful redemptions, not failed attempts.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -58,6 +69,11 @@
 - F4: `/api/profiles` never called by a real client; update does not yet
   check `MaxProfiles` differently from create (not needed — it can't add a
   row), but share/import size limits (F5) still need their own check.
+- F5: `/api/share` never called by a real client. The client-side "enforce
+  `PrivateSettings` on share/import" item above is still open — F5 is only
+  the server's code plumbing; a future client step (`G4`) must call
+  `PrivateSettingRules` before building the content it shares, the same
+  way save/apply already do.
 
 ## Files created per step
 
@@ -89,3 +105,8 @@
   `Shared/Profiles/ProfileApiContracts.cs`,
   `tests/Synex.Tests/Server/ProfilesServiceTests.cs`. Changed:
   `Server/Program.cs`.
+- F5: `Server/Profiles/{ShareCodeService,ShareCodeApi}.cs`,
+  `Shared/Profiles/ShareCodeContracts.cs`,
+  `tests/Synex.Tests/Server/ShareCodeServiceTests.cs`. Changed:
+  `Server/Program.cs`. (`ShareCode` entity/`DbSet`/index already existed
+  from F1's `Entities.cs`/`SynexDbContext.cs`.)
