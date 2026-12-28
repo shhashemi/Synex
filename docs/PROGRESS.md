@@ -3,8 +3,9 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`, `G5`, `G6`, `G7`, `H1`, `H2`, `H3`, `H4`
-- Next: `H5` (PR #1 `dev` → `main` is open; unmerged, it has A–G)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`, `G5`, `G6`, `G7`, `H1`–`H5`
+- Next: none — plan complete. PR #1 `dev` → `main` updated to be the final
+  PR (everything, A–H); awaiting your review/merge.
 
 ## Decisions / assumptions
 
@@ -83,6 +84,10 @@
   `/var/lib/synex/{definitions,updates}` (same path H2's
   `publish-updates.ps1` uploads to). `deploy/env.example` (not
   `.env.example`: `.gitignore` has `.env.*`).
+- H5: `docs/ADDING-A-GAME.md`, `docs/SECURITY-CHECKLIST.md`; README
+  polished (features, dev commands, doc links, real status). No code
+  changed. Plan (A–H) is now complete; nothing left to implement unless the
+  user adds new steps.
 
 ## VERIFY
 
@@ -140,4 +145,5 @@
 - H3: `docs/UPDATING.fa.md`.
 - H4: `deploy/{Dockerfile,docker-compose.yml,nginx.conf,synex-server.service,
   env.example,synex.env.example}`, `docs/DEPLOY.md`.
+- H5: `docs/{ADDING-A-GAME.md,SECURITY-CHECKLIST.md}`, `README.md` (edited).
 - Server tests: `tests/Synex.Tests/Server/`.
