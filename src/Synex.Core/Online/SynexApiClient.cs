@@ -245,6 +245,7 @@ public sealed class SynexApiClient(HttpClient http, ITokenStore tokenStore) : ID
                 HttpStatusCode.NotFound => ApiError.NotFound,
                 HttpStatusCode.TooManyRequests => ApiError.TooManyRequests,
                 HttpStatusCode.ServiceUnavailable => ApiError.Unavailable,
+                HttpStatusCode.UpgradeRequired => ApiError.UpdateRequired,
                 >= HttpStatusCode.BadRequest and < HttpStatusCode.InternalServerError => ApiError.InvalidRequest,
                 _ => ApiError.ServerError,
             };

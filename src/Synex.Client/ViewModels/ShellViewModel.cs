@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
 using Synex.Core.Formatting;
@@ -22,9 +23,13 @@ public sealed class ShellViewModel : ObservableObject
         INavigationService navigation,
         ILocalizationService localization,
         IJalaliDateService dates,
-        AdSlotViewModel ad)
+        AdSlotViewModel ad,
+        UpdateViewModel update)
     {
         Ad = ad;
+        Update = update;
+        OpenUpdateText = localization.GetString("Update.Open");
+        OpenUpdateCommand = new RelayCommand(navigation.NavigateTo<SettingsPageViewModel>);
         Navigation = navigation;
         _dates = dates;
         AppTitle = localization.GetString("AppTitle");
@@ -51,6 +56,12 @@ public sealed class ShellViewModel : ObservableObject
     }
 
     public AdSlotViewModel Ad { get; }
+
+    public UpdateViewModel Update { get; }
+
+    public string OpenUpdateText { get; }
+
+    public IRelayCommand OpenUpdateCommand { get; }
 
     public string AppTitle { get; }
 

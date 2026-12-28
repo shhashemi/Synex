@@ -335,6 +335,7 @@ public sealed class AccountPageViewModel : PageViewModel
         ApiError.Unauthorized or ApiError.InvalidRequest => rejectedKey,
         ApiError.Offline => "Account.Offline",
         ApiError.TooManyRequests => "Account.TooMany",
+        ApiError.UpdateRequired => "Update.Required",
         _ => "Account.ServerError",
     });
 

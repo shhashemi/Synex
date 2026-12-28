@@ -25,8 +25,10 @@ public sealed class SettingsPageViewModel : PageViewModel
         IMotionService motion,
         IUserSettingsStore store,
         PathOverrides overrides,
-        ILogger<SettingsPageViewModel> logger)
+        ILogger<SettingsPageViewModel> logger,
+        UpdateViewModel update)
     {
+        Update = update;
         _localization = localization;
         _motion = motion;
         _store = store;
@@ -60,6 +62,8 @@ public sealed class SettingsPageViewModel : PageViewModel
     public string LanguageHeader => _localization.GetString("Settings.Language");
 
     public string LanguageNote => _localization.GetString("Settings.LanguageNote");
+
+    public UpdateViewModel Update { get; }
 
     public IAsyncRelayCommand SavePathsCommand { get; }
 

@@ -3,6 +3,22 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel>
+            <Border Style="{DynamicResource Style.Card}" Margin="0,0,0,12" DataContext="{Binding Update}">
+                <StackPanel>
+                    <TextBlock Margin="0,0,0,8" Style="{DynamicResource Text.Heading2}" Text="{Binding HeaderText}" />
+                    <TextBlock Margin="0,0,0,8" Text="{Binding VersionText}" />
+                    <WrapPanel>
+                        <Button Margin="0,0,8,0"
+                                Style="{DynamicResource Style.SecondaryButton}"
+                                Command="{Binding CheckCommand}"
+                                Content="{Binding CheckText}" />
+                        <Button Margin="0,0,8,0" Command="{Binding DownloadCommand}" Content="{Binding DownloadText}" />
+                        <Button Command="{Binding RestartCommand}" Content="{Binding RestartText}" />
+                    </WrapPanel>
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding Message}" />
+                </StackPanel>
+            </Border>
+
             <Border Style="{DynamicResource Style.Card}" Margin="0,0,0,12">
                 <StackPanel>
                     <TextBlock Margin="0,0,0,8" Style="{DynamicResource Text.Heading2}" Text="{Binding AppearanceHeader}" />

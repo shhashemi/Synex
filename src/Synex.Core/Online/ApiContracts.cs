@@ -25,6 +25,9 @@ public enum ApiError
     TooManyRequests,
     Unavailable,
     ServerError,
+
+    /// <summary>This client is older than the server's minimum version.</summary>
+    UpdateRequired,
 }
 
 public sealed record ApiResult(ApiError Error)

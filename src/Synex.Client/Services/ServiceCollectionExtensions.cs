@@ -13,6 +13,7 @@ using Synex.Core.GameDefinitions;
 using Synex.Core.Online;
 using Synex.Core.Profiles;
 using Synex.Core.Settings.Apply;
+using Synex.Shared.Updates;
 
 namespace Synex.Client.Services;
 
@@ -69,14 +70,23 @@ public static class ServiceCollectionExtensions
 
         // Online features. No redirects: a token must never follow one elsewhere.
         services.AddSingleton<ITokenStore, DpapiTokenStore>();
-        services.AddSingleton(provider => new SynexApiClient(
-            new HttpClient(new SocketsHttpHandler
+        services.AddSingleton(_ => ServerAddress.Resolve(Environment.GetEnvironmentVariable("SYNEX_SERVER_URL")));
+        services.AddSingleton(provider => new MinimumVersionHandler(
+            new Uri(provider.GetRequiredService<Uri>(), UpdateRoutes.VersionPolicy.TrimStart('/')),
+            UpdateViewModel.CurrentVersion,
+            TimeProvider.System)
+        {
+            InnerHandler = new SocketsHttpHandler
             {
                 AllowAutoRedirect = false,
                 PooledConnectionLifetime = TimeSpan.FromMinutes(5),
-            })
+            },
+        });
+        services.AddSingleton<UpdateViewModel>();
+        services.AddSingleton(provider => new SynexApiClient(
+            new HttpClient(provider.GetRequiredService<MinimumVersionHandler>())
             {
-                BaseAddress = ServerAddress.Resolve(Environment.GetEnvironmentVariable("SYNEX_SERVER_URL")),
+                BaseAddress = provider.GetRequiredService<Uri>(),
                 Timeout = TimeSpan.FromSeconds(30),
             },
             provider.GetRequiredService<ITokenStore>()));

@@ -6,6 +6,9 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>Synex.Client</RootNamespace>
     <AssemblyName>Synex</AssemblyName>
+    <!-- Releases override this with -p:Version=x.y.z. -->
+    <Version>0.1.0</Version>
+    <StartupObject>Synex.Client.Program</StartupObject>
     <!-- The app icon (Assets\synex.ico) is a binary asset added manually,
          see docs/ASSETS.md. ApplicationIcon is wired up once that file
          exists, in a later step, so this skeleton always builds. -->
@@ -35,6 +38,7 @@
          (ViewModelBase etc., used starting from step D4). -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
   </ItemGroup>

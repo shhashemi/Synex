@@ -8,6 +8,7 @@ using Synex.Client.Localization;
 using Synex.Client.Motion;
 using Synex.Client.Services;
 using Synex.Client.Themes;
+using Synex.Client.ViewModels;
 using Synex.Core.Online;
 
 namespace Synex.Client;
@@ -95,6 +96,7 @@ public partial class App : Application
 
         // In the background: startup never waits for the server.
         _ = Task.Run(() => UpdateDefinitionsAsync(logger));
+        _ = _services.GetRequiredService<UpdateViewModel>().CheckCommand.ExecuteAsync(null);
     }
 
     private async Task UpdateDefinitionsAsync(ILogger logger)

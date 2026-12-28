@@ -284,6 +284,7 @@ public sealed class ShareViewModel : ObservableObject
         ApiError.InvalidRequest => "Share.Limit",
         ApiError.Offline => "Account.Offline",
         ApiError.TooManyRequests => "Account.TooMany",
+        ApiError.UpdateRequired => "Update.Required",
         _ => "Share.Failed",
     });
 

@@ -57,6 +57,20 @@
                 <TextBlock Style="{StaticResource Text.Heading2}"
                            Text="{Binding Navigation.CurrentPage.Title}" />
             </DockPanel>
+            <Border DockPanel.Dock="Top"
+                    Margin="0,0,0,12"
+                    Padding="12,8"
+                    Style="{DynamicResource Style.Card}"
+                    Visibility="{Binding Update.ShowBanner, Converter={StaticResource Visible}}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right"
+                            Margin="12,0,0,0"
+                            Style="{DynamicResource Style.SecondaryButton}"
+                            Command="{Binding OpenUpdateCommand}"
+                            Content="{Binding OpenUpdateText}" />
+                    <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Update.BannerText}" />
+                </DockPanel>
+            </Border>
             <ContentControl x:Name="PageHost"
                             Content="{Binding Navigation.CurrentPage}"
                             Focusable="False" />
