@@ -1,6 +1,14 @@
 using Synex.Server.Auth;
 using Synex.Server.Data;
+using Synex.Server.Definitions;
 using Synex.Server.Profiles;
+
+// The signing tool shares this program but never starts the web server.
+if (args is ["definitions", ..])
+{
+    Environment.ExitCode = DefinitionsCli.Run(args[1..], Console.Out);
+    return;
+}
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +20,7 @@ builder.Services.AddGoogleAuth(builder.Configuration);
 builder.Services.AddEmailAuth(builder.Configuration, builder.Environment);
 builder.Services.AddProfilesApi();
 builder.Services.AddShareCodeApi();
+builder.Services.AddDefinitionsApi(builder.Configuration, builder.Environment);
 builder.Services.AddSynexDatabase(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<SynexDbContext>();
 
@@ -33,6 +42,7 @@ app.MapGoogleAuth();
 app.MapTokenAuth();
 app.MapProfilesApi();
 app.MapShareCodeApi();
+app.MapDefinitionsApi();
 
 await app.Services.InitializeDatabaseAsync();
 

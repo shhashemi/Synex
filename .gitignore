@@ -37,6 +37,9 @@ secrets.json
 .env
 .env.*
 
+## Signing keys (never commit the private one)
+*.private.pem
+
 ## Local data (dev DB, local profile cache)
 *.db
 *.db-shm
