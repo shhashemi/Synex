@@ -9,7 +9,11 @@ using Synex.Server.Auth;
 namespace Synex.Server.Pages.Admin;
 
 [EnableRateLimiting(AdminAuth.LoginPolicy)]
-public sealed class LoginModel(OtpService otp, AdminAccess access) : PageModel
+public sealed class LoginModel(
+    OtpService otp,
+    AdminAccess access,
+    IHostEnvironment environment,
+    ILogger<LoginModel> logger) : PageModel
 {
     [BindProperty]
     public string? Email { get; set; }
@@ -30,7 +34,15 @@ public sealed class LoginModel(OtpService otp, AdminAccess access) : PageModel
         // The same answer for everyone, so the page does not reveal who is an admin.
         if (await access.IsAdminAsync(Email, cancellationToken))
         {
-            await otp.RequestAsync(Email, cancellationToken);
+            var result = await otp.RequestAsync(Email, cancellationToken);
+            if (result != OtpRequestResult.Sent && environment.IsDevelopment())
+            {
+                logger.LogWarning("[DEV ONLY] No admin login code: {Result}.", result);
+            }
+        }
+        else if (environment.IsDevelopment())
+        {
+            logger.LogWarning("[DEV ONLY] No admin login code: this email is not in Admin:Emails.");
         }
 
         CodeSent = true;

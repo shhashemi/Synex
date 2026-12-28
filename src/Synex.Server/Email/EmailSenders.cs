@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -58,8 +59,11 @@ public sealed class SmtpEmailSender(SmtpOptions options) : IEmailSender
     }
 }
 
-/// <summary>Development only, when no SMTP host is set: writes the message to the console log.</summary>
-public sealed class LoggingEmailSender(ILogger<LoggingEmailSender> logger) : IEmailSender
+/// <summary>
+/// Development only, when no SMTP host is set: prints the sign-in code on one
+/// console line instead of sending it.
+/// </summary>
+public sealed partial class LoggingEmailSender(ILogger<LoggingEmailSender> logger) : IEmailSender
 {
     public Task SendAsync(
         string recipient,
@@ -67,7 +71,19 @@ public sealed class LoggingEmailSender(ILogger<LoggingEmailSender> logger) : IEm
         string body,
         CancellationToken cancellationToken = default)
     {
-        logger.LogWarning("Email not sent (no SMTP host). To {Recipient}: {Body}", recipient, body);
+        var code = SignInCode().Match(body);
+        if (code.Success)
+        {
+            logger.LogWarning("[DEV ONLY] Login code for {Recipient}: {Code}", recipient, code.Value);
+        }
+        else
+        {
+            logger.LogWarning("[DEV ONLY] Email not sent to {Recipient}: {Body}", recipient, body);
+        }
+
         return Task.CompletedTask;
     }
+
+    [GeneratedRegex(@"\b[0-9]{6}\b")]
+    private static partial Regex SignInCode();
 }
