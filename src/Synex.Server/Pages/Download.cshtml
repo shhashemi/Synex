@@ -1,0 +1,26 @@
+@page
+@model DownloadModel
+@{
+    Layout = "_SiteLayout";
+    ViewData["Title"] = "دانلود";
+}
+
+<h1>دانلود سینکس</h1>
+
+@if (Model.DownloadUrl is null)
+{
+    <p>نسخه‌ی قابل نصب هنوز منتشر نشده است.</p>
+}
+else
+{
+    <p><a class="button" href="@Model.DownloadUrl">دانلود نصب‌کننده</a></p>
+}
+
+<div class="card">
+    <h2>نیازمندی‌ها</h2>
+    <ul>
+        <li>ویندوز ۱۰ یا ۱۱</li>
+        <li>Counter-Strike 2 یا Rainbow Six Siege که دست‌کم یک بار اجرا شده باشد</li>
+    </ul>
+    <p class="muted">پیش از اعمال تنظیمات، بازی و لانچر آن را ببندید. همگام‌سازی ابری استیم یا یوبی‌سافت ممکن است تغییرات را بازنویسی کند.</p>
+</div>
