@@ -80,6 +80,14 @@ public static class ServiceCollectionExtensions
             Environment.GetEnvironmentVariable("SYNEX_GOOGLE_CLIENT_ID"),
             Environment.GetEnvironmentVariable("SYNEX_GOOGLE_CLIENT_SECRET")));
 
+        // Cloud profiles and share codes; the sync bookkeeping sits next to the profiles.
+        services.AddSingleton(provider => new SyncLinkStore(
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Synex", "profiles", "sync-links.json"),
+            provider.GetRequiredService<IFileSystem>()));
+        services.AddSingleton<ProfileSyncService>();
+        services.AddSingleton<ProfileShareService>();
+        services.AddSingleton<ShareViewModel>();
+
         // Pages are singletons so their state survives switching screens.
         services.AddSingleton<HomePageViewModel>();
         services.AddSingleton<CurrentSettingsPageViewModel>();

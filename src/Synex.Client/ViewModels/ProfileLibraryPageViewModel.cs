@@ -37,8 +37,11 @@ public sealed class ProfileLibraryPageViewModel : PageViewModel
         IConfirmDialog confirmDialog,
         ILogger<ProfileLibraryPageViewModel> logger,
         ApplySession session,
-        INavigationService navigation)
+        INavigationService navigation,
+        ShareViewModel share)
     {
+        Share = share;
+        share.LibraryChanged += (_, _) => Reload();
         ApplyCommand = new RelayCommand(
             () =>
             {
@@ -68,6 +71,8 @@ public sealed class ProfileLibraryPageViewModel : PageViewModel
 
     public string ApplyText => _localization.GetString("Library.Apply");
 
+    public ShareViewModel Share { get; }
+
     public IRelayCommand ApplyCommand { get; }
 
     public IRelayCommand RenameCommand { get; }
@@ -90,6 +95,7 @@ public sealed class ProfileLibraryPageViewModel : PageViewModel
                 ApplyCommand.NotifyCanExecuteChanged();
                 RenameCommand.NotifyCanExecuteChanged();
                 DeleteCommand.NotifyCanExecuteChanged();
+                Share.Select(value?.Profile);
             }
         }
     }

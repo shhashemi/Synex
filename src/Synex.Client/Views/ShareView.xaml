@@ -1,0 +1,54 @@
+<UserControl x:Class="Synex.Client.Views.ShareView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+    </UserControl.Resources>
+    <Border Style="{DynamicResource Style.Card}">
+        <StackPanel>
+            <TextBlock Margin="0,0,0,8" Style="{DynamicResource Text.Heading2}" Text="{Binding TitleText}" />
+
+            <StackPanel Visibility="{Binding HasProfile, Converter={StaticResource Visible}}">
+                <ListBox MaxHeight="96"
+                         ItemsSource="{Binding Codes}"
+                         SelectedItem="{Binding SelectedCode}"
+                         AutomationProperties.Name="{Binding TitleText}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FlowDirection="LeftToRight" Text="{Binding Code}" />
+                                <TextBlock Margin="12,0,0,0"
+                                           Style="{DynamicResource Text.Caption}"
+                                           Text="{Binding Details}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <WrapPanel Margin="0,8,0,12">
+                    <Button Margin="0,0,8,0" Command="{Binding CreateCommand}" Content="{Binding CreateText}" />
+                    <Button Margin="0,0,8,0"
+                            Style="{DynamicResource Style.SecondaryButton}"
+                            Command="{Binding CopyCommand}"
+                            Content="{Binding CopyText}" />
+                    <Button Style="{DynamicResource Style.SecondaryButton}"
+                            Command="{Binding RevokeCommand}"
+                            Content="{Binding RevokeText}" />
+                </WrapPanel>
+            </StackPanel>
+
+            <TextBlock Margin="0,0,0,4" Text="{Binding ImportLabel}" />
+            <WrapPanel>
+                <TextBox Width="140"
+                         Margin="0,0,8,0"
+                         FlowDirection="LeftToRight"
+                         Text="{Binding ImportCode, UpdateSourceTrigger=PropertyChanged}"
+                         AutomationProperties.Name="{Binding ImportLabel}" />
+                <Button Style="{DynamicResource Style.SecondaryButton}"
+                        Command="{Binding ImportCommand}"
+                        Content="{Binding ImportText}" />
+            </WrapPanel>
+
+            <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding Message}" />
+        </StackPanel>
+    </Border>
+</UserControl>
