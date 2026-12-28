@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`, `G5`, `G6`, `G7`, `H1`, `H2`
-- Next: `H3` (PR #1 `dev` → `main` is open; unmerged, it has A–G)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`, `G5`, `G6`, `G7`, `H1`, `H2`, `H3`
+- Next: `H4` (PR #1 `dev` → `main` is open; unmerged, it has A–G)
 
 ## Decisions / assumptions
 
@@ -75,6 +75,9 @@
   secrets `SYNEX_GOOGLE_CLIENT_ID`/`_SECRET`, optional `WINDOWS_CERT_BASE64`/
   `_PASSWORD`. Manual dispatch works once the workflow is on `main`.
 - .NET 8 support ended 2026-11: move to .NET 10.
+- H3: `docs/UPDATING.fa.md` — rollback has no automatic "go back" in Velopack;
+  policy is keep old packages on the server and ship a new fixed version
+  instead. Channels: `win` (stable), suggested `beta` for staged rollout.
 
 ## VERIFY
 
@@ -129,4 +132,5 @@
   `tests/Synex.Tests/Online/MinimumVersionHandlerTests.cs`.
 - H2: `scripts/{build-release,publish-updates}.ps1`,
   `.github/workflows/release.yml`, `Client/Services/BuildSettings.cs`.
+- H3: `docs/UPDATING.fa.md`.
 - Server tests: `tests/Synex.Tests/Server/`.
