@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`, `F5`, `F6`, `F7`, `F8`, `F9a`
-- Next: `F9b` (`F9` was split; see PLAN) (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
+  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`, `F5`, `F6`, `F7`, `F8`, `F9a`, `F9b`
+- Next: `F10` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
 
 ## Decisions / assumptions
 
@@ -37,6 +37,8 @@
   Pro; events carry no user. F9 must validate with `AdsService.IsSafeUrl`.
 - F9a: Razor panel at `/Admin`, email-code sign-in, own 1h cookie. Admins:
   `Admin:Emails` (env `Admin__Emails__0`) or `User.IsAdmin`.
+- F9b: `/Admin/Ads`; ad days are UTC, end day included; images are external
+  HTTPS URLs (no upload).
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -47,28 +49,18 @@
   and binds, hardware-dependent video values, R6 key binding storage).
 - Registry values, account folder formats, process names (see code).
 - Server never used by a real client; SMTP and Google sign-in untried.
+- Admin pages never opened in a browser.
 
 ## Files created per step
 
-- C1–D4: see the fixed folders.
-- E1–E10: `Core/{Detection,Profiles,Settings/Viewing,Diagnostics}`,
-  `Core/Settings/Apply/{ApplyFlow,BackupLibrary,BackupManifestStorage}`,
+- C1–E10: `Core/{Detection,Profiles,Settings,Diagnostics}`,
   `Client/{Services,ViewModels,Views}`, `docs/TEST-CHECKLIST.md`.
-- F1: `Server/Data/*`, `Server/appsettings*.json`, `.config/dotnet-tools.json`.
-- F2: `Server/Email/*`, `Server/Auth/{OtpService,EmailAuth}.cs`,
-  `Shared/Auth/EmailAuthContracts.cs`.
-- F3: `Server/Auth/{TokenService,GoogleAuth}.cs`, `Shared/Auth/TokenContracts.cs`.
-- F4: `Server/Profiles/Profiles{Service,Api}.cs`,
-  `Shared/Profiles/ProfileApiContracts.cs`.
-- F5: `Server/Profiles/ShareCode{Service,Api}.cs`,
-  `Shared/Profiles/ShareCodeContracts.cs`.
-- F6: `Server/Definitions/*`, `Core/GameDefinitions/DefinitionSignature.cs`,
-  `Shared/GameDefinitions/DefinitionContracts.cs`,
-  `tests/Synex.Tests/Server/DefinitionSigningTests.cs`.
-- F7: `Server/Plans/Entitlements.cs`, `Shared/Plans/PlanContracts.cs`,
-  `tests/Synex.Tests/Server/EntitlementsTests.cs`.
-- F8: `Server/Ads/Ads{Service,Api}.cs`, `Shared/Ads/AdContracts.cs`,
-  `tests/Synex.Tests/Server/AdsServiceTests.cs`.
+- F1–F3: `Server/{Data,Email,Auth}`, `Shared/Auth`, `appsettings*.json`.
+- F4–F5: `Server/Profiles`, `Shared/Profiles`.
+- F6: `Server/Definitions`, `Core/GameDefinitions/DefinitionSignature.cs`,
+  `Shared/GameDefinitions/DefinitionContracts.cs`.
+- F7–F8: `Server/{Plans,Ads}`, `Shared/{Plans,Ads}`.
 - F9a: `Server/Admin/AdminAuth.cs`, `Server/Pages/{_ViewImports.cshtml,
-  Shared/_AdminLayout.cshtml,Admin/{Login,Index}.cshtml(.cs)}`,
-  `tests/Synex.Tests/Server/AdminAccessTests.cs`.
+  Shared/_AdminLayout.cshtml,Admin/{Login,Index}.cshtml(.cs)}`.
+- F9b: `Server/Admin/AdForm.cs`, `Server/Pages/Admin/Ads/*`.
+- Server tests: `tests/Synex.Tests/Server/`.
