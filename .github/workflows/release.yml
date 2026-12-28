@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+    # A dry run when the release tooling itself changes.
+    branches: [dev]
+    paths: ["scripts/**", ".github/workflows/release.yml"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (x.y.z)"
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_VERSION: "8.0.x"
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  IS_RELEASE: ${{ github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Run tests
+        run: dotnet test tests/Synex.Tests/Synex.Tests.csproj -c Release
+
+      # User input reaches the script only through environment variables.
+      - name: Build release
+        shell: pwsh
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+          SYNEX_SERVER_URL: ${{ vars.SYNEX_SERVER_URL }}
+          SYNEX_GOOGLE_CLIENT_ID: ${{ env.IS_RELEASE == 'true' && secrets.SYNEX_GOOGLE_CLIENT_ID || '' }}
+          SYNEX_GOOGLE_CLIENT_SECRET: ${{ env.IS_RELEASE == 'true' && secrets.SYNEX_GOOGLE_CLIENT_SECRET || '' }}
+          CERT_BASE64: ${{ env.IS_RELEASE == 'true' && secrets.WINDOWS_CERT_BASE64 || '' }}
+          CERT_PASSWORD: ${{ env.IS_RELEASE == 'true' && secrets.WINDOWS_CERT_PASSWORD || '' }}
+        run: |
+          $options = @{}
+          if ($env:IS_RELEASE -eq 'true') {
+              $version = if ($env:INPUT_VERSION) { $env:INPUT_VERSION } else { $env:REF_NAME -replace '^v', '' }
+              $options.DownloadPrevious = $true
+          } else {
+              $version = "0.0.$env:GITHUB_RUN_NUMBER"
+              $options.AllowPlaceholderServer = $true
+              $env:SYNEX_SERVER_URL = ''
+          }
+
+          $certificate = Join-Path $env:RUNNER_TEMP 'codesign.pfx'
+          if ($env:CERT_BASE64) {
+              [IO.File]::WriteAllBytes($certificate, [Convert]::FromBase64String($env:CERT_BASE64))
+              $options.SignParams = "/fd sha256 /td sha256 /tr http://timestamp.digicert.com /f `"$certificate`" /p `"$env:CERT_PASSWORD`""
+          }
+
+          try {
+              ./scripts/build-release.ps1 -Version $version @options
+          } finally {
+              if (Test-Path $certificate) { Remove-Item $certificate -Force }
+          }
+
+      - name: Upload release files
+        uses: actions/upload-artifact@v4
+        with:
+          name: synex-release
+          path: releases/
+          if-no-files-found: error
+          retention-days: ${{ env.IS_RELEASE == 'true' && 30 || 3 }}

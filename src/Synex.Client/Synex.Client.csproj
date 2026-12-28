@@ -14,6 +14,13 @@
          exists, in a later step, so this skeleton always builds. -->
   </PropertyGroup>
 
+  <!-- Set by scripts/build-release.ps1; read by Services/BuildSettings.cs. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="SYNEX_SERVER_URL" Value="$(SynexServerUrl)" Condition="'$(SynexServerUrl)' != ''" />
+    <AssemblyMetadata Include="SYNEX_GOOGLE_CLIENT_ID" Value="$(SynexGoogleClientId)" Condition="'$(SynexGoogleClientId)' != ''" />
+    <AssemblyMetadata Include="SYNEX_GOOGLE_CLIENT_SECRET" Value="$(SynexGoogleClientSecret)" Condition="'$(SynexGoogleClientSecret)' != ''" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Synex.Core\Synex.Core.csproj" />
     <ProjectReference Include="..\Synex.Shared\Synex.Shared.csproj" />

@@ -70,7 +70,7 @@ public static class ServiceCollectionExtensions
 
         // Online features. No redirects: a token must never follow one elsewhere.
         services.AddSingleton<ITokenStore, DpapiTokenStore>();
-        services.AddSingleton(_ => ServerAddress.Resolve(Environment.GetEnvironmentVariable("SYNEX_SERVER_URL")));
+        services.AddSingleton(_ => ServerAddress.Resolve(BuildSettings.ServerUrl));
         services.AddSingleton(provider => new MinimumVersionHandler(
             new Uri(provider.GetRequiredService<Uri>(), UpdateRoutes.VersionPolicy.TrimStart('/')),
             UpdateViewModel.CurrentVersion,
@@ -107,8 +107,8 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton(_ => new GoogleSignInFlow(
             new HttpClient { Timeout = TimeSpan.FromSeconds(30) },
-            Environment.GetEnvironmentVariable("SYNEX_GOOGLE_CLIENT_ID"),
-            Environment.GetEnvironmentVariable("SYNEX_GOOGLE_CLIENT_SECRET")));
+            BuildSettings.GoogleClientId,
+            BuildSettings.GoogleClientSecret));
 
         // Cloud profiles and share codes; the sync bookkeeping sits next to the profiles.
         services.AddSingleton(provider => new SyncLinkStore(

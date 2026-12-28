@@ -2,6 +2,7 @@ using System.Diagnostics;
 using CommunityToolkit.Mvvm.Input;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
+using Synex.Client.Services;
 using Synex.Core.Formatting;
 using Synex.Core.Online;
 
@@ -213,7 +214,7 @@ public sealed class AccountPageViewModel : PageViewModel
     {
         try
         {
-            OpenBrowser(ServerAddress.Resolve(Environment.GetEnvironmentVariable("SYNEX_SERVER_URL")));
+            OpenBrowser(ServerAddress.Resolve(BuildSettings.ServerUrl));
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
