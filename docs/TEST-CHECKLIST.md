@@ -43,3 +43,10 @@ Run: `dotnet run --project src/Synex.Client -c Release`
 - [ ] `%LOCALAPPDATA%\Synex\logs` contains no Windows user name or account id.
 
 When something fails, send the newest log file and the step that failed.
+
+## Share codes (needs a running server and sign-in)
+
+- [ ] Signed out: creating or importing shows a sign-in hint.
+- [ ] Create a code, copy it, and check it is listed with its expiry.
+- [ ] Import it from a second account: a new profile appears, without the player name.
+- [ ] Revoke the code: importing it again is refused.

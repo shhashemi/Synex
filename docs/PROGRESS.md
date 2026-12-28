@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`
-- Next: `G4b` (PR #1 `dev` → `main` is open; unmerged, it includes F)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`
+- Next: `G5` (PR #1 `dev` → `main` is open; unmerged, it includes F)
 
 ## Decisions / assumptions
 
@@ -56,9 +56,7 @@
 - G4a: `ProfileShareService` cleans a profile (`ProfilePrivacy`) before
   upload and on import; imports get a new local id. Sharing recreates a
   deleted server record. `InvalidRequest` usually means the plan limit.
-  G4b: normalize the code with `SignInInput.NormalizeCode`; register
-  `SyncLinkStore`, `ProfileSyncService`, `ProfileShareService` in DI;
-  handle exceptions from damaged local files.
+  The share panel disables the library while a request runs.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -100,4 +98,6 @@
 - G3: `Core/Profiles/{ProfileSyncService.cs,SyncLinkStore.cs}`.
 - G4a: `Core/Profiles/{ProfilePrivacy,ProfileShareService}.cs`,
   `tests/Synex.Tests/Profiles/ProfileShareServiceTests.cs`.
+- G4b: `Client/ViewModels/ShareViewModel.cs`,
+  `Client/Views/ShareView.xaml(.cs)`.
 - Server tests: `tests/Synex.Tests/Server/`.
