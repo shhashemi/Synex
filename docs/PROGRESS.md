@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`, `G5`, `G6`, `G7`, `H1`, `H2`, `H3`
-- Next: `H4` (PR #1 `dev` → `main` is open; unmerged, it has A–G)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`, `G4b`, `G5`, `G6`, `G7`, `H1`, `H2`, `H3`, `H4`
+- Next: `H5` (PR #1 `dev` → `main` is open; unmerged, it has A–G)
 
 ## Decisions / assumptions
 
@@ -78,6 +78,11 @@
 - H3: `docs/UPDATING.fa.md` — rollback has no automatic "go back" in Velopack;
   policy is keep old packages on the server and ship a new fixed version
   instead. Channels: `win` (stable), suggested `beta` for staged rollout.
+- H4: Docker Compose (nginx + server + Postgres) or systemd, both behind
+  nginx/certbot; see `docs/DEPLOY.md`. Container/systemd UID 10001 owns
+  `/var/lib/synex/{definitions,updates}` (same path H2's
+  `publish-updates.ps1` uploads to). `deploy/env.example` (not
+  `.env.example`: `.gitignore` has `.env.*`).
 
 ## VERIFY
 
@@ -133,4 +138,6 @@
 - H2: `scripts/{build-release,publish-updates}.ps1`,
   `.github/workflows/release.yml`, `Client/Services/BuildSettings.cs`.
 - H3: `docs/UPDATING.fa.md`.
+- H4: `deploy/{Dockerfile,docker-compose.yml,nginx.conf,synex-server.service,
+  env.example,synex.env.example}`, `docs/DEPLOY.md`.
 - Server tests: `tests/Synex.Tests/Server/`.

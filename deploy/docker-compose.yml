@@ -1,0 +1,74 @@
+# Usage (from the repo root):
+#   cp deploy/env.example deploy/.env   # fill in secrets, never commit it
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#
+# First deploy only, before "up": generate the PostgreSQL migration locally
+# (see docs/DEPLOY.md) so Synex.Server has something to apply on startup.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: synex
+      POSTGRES_USER: synex
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synex"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Not published to the host: only "server" talks to it, over the compose network.
+
+  server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__Provider: Postgres
+      ConnectionStrings__Synex: Host=db;Database=synex;Username=synex;Password=${POSTGRES_PASSWORD}
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?set JWT_SIGNING_KEY in .env}
+      Jwt__Issuer: ${JWT_ISSUER:-https://synex.example.ir}
+      Otp__HashKey: ${OTP_HASH_KEY:?set OTP_HASH_KEY in .env}
+      Smtp__Host: ${SMTP_HOST:-}
+      Smtp__Port: ${SMTP_PORT:-587}
+      Smtp__User: ${SMTP_USER:-}
+      Smtp__Password: ${SMTP_PASSWORD:-}
+      Smtp__From: ${SMTP_FROM:-}
+      Google__ClientId: ${GOOGLE_CLIENT_ID:-}
+      Admin__Emails__0: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
+      Updates__MinimumVersion: ${UPDATES_MINIMUM_VERSION:-0.0.0}
+      Site__DownloadUrl: ${SITE_DOWNLOAD_URL:-}
+      Site__ContactEmail: ${SITE_CONTACT_EMAIL:-}
+    volumes:
+      # Signed definitions (F6) and release packages (H2/publish-updates.ps1)
+      # live on the host so they survive rebuilds and match the scp
+      # destination used in docs/UPDATING.fa.md.
+      - /var/lib/synex/definitions:/app/definitions:ro
+      - /var/lib/synex/updates:/app/updates
+    expose:
+      - "8080"
+    # Not published to the host either: nginx is the only public entry point.
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/synex.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - certbot-webroot:/var/www/certbot:ro
+
+volumes:
+  db-data:
+  certbot-webroot:
