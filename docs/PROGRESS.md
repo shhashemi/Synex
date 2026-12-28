@@ -22,25 +22,19 @@
   environment. Development: random keys per run, codes are logged.
 - Sign-in: HS256 access token + rotating refresh token. The client does the
   Google flow itself (G2) and posts the ID token; unset `Google:ClientId` → 503.
-- F4/F5: uploads must already be sanitized (else 400), 256 KB, plan profile
-  limit on create. Share codes: 6 digits, 30 days (max 90), rate limited.
+- F4/F5: uploads must already be sanitized, 256 KB max. Share codes: 6
+  digits, 30 days (max 90).
 - F6: ECDSA P-256. On your PC: `dotnet run --project src/Synex.Server --
   definitions keygen ../../definitions.private.pem
   ../../definitions.public.pem`, then `definitions sign
   ../../definitions.private.pem ../../data/definitions definitions`; deploy
   that `definitions` folder. Client (G) embeds the public key and must refuse
   older versions. Catalogs are not delivered by the server.
-- F7: `/api/entitlements`; an expired paid plan counts as Free. Server
-  enforces the profile limit; the client enforces the account limit (G).
-  Open product question: do limits apply offline? Assumed no (cloud only).
-- F8: `/api/ads` (+ `/{id}/impression|click`), HTTPS URLs only, empty for
-  Pro; events carry no user. F9 must validate with `AdsService.IsSafeUrl`.
-- F9a: Razor panel at `/Admin`, email-code sign-in, own 1h cookie. Admins:
-  `Admin:Emails` (env `Admin__Emails__0`) or `User.IsAdmin`.
-- F9b: `/Admin/Ads`; ad days are UTC, end day included; images are external
-  HTTPS URLs (no upload).
-- F10: `/Admin` stats, `/Admin/Users` (grant Pro with a last day; only way,
-  no payment), `/Admin/Plans` (limits).
+- F7: an expired paid plan counts as Free; the client enforces the account
+  limit. Assumed: limits do not apply offline (open product question).
+- F8–F10: panel at `/Admin` (email code). Admins: `Admin:Emails`
+  (`Admin__Emails__0`) or `User.IsAdmin`. No payment: Pro is granted there.
+  Ad days are UTC; ad URLs HTTPS only, no upload.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
