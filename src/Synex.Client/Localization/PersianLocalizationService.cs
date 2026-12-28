@@ -15,6 +15,13 @@ public sealed class PersianLocalizationService : ILocalizationService
     private static readonly Dictionary<string, string> Strings = new(StringComparer.Ordinal)
     {
         ["AppTitle"] = "سینکس",
+        ["Picker.AccountLimit"] = "طرح شما برای هر بازی تا {0} حساب دارد. حسابی که ۳۰ روز استفاده نشود جایش آزاد می‌شود. برای ظرفیت بیشتر صفحه‌ی «حساب» را ببینید.",
+        ["Plan.Summary"] = "طرح: {0}\nپروفایل‌های ابری: {1} از {2}\nحساب بازی برای هر بازی: {3}",
+        ["Plan.Expires"] = "اعتبار طرح تا {0}",
+        ["Plan.Unavailable"] = "اطلاعات طرح دریافت نشد.",
+        ["Plan.UpgradeHint"] = "طرح Pro تبلیغ ندارد و پروفایل و حساب بیشتری می‌دهد. برای ارتقا از طریق وب‌سایت با پشتیبانی تماس بگیرید.",
+        ["Plan.Upgrade"] = "ارتقا به Pro",
+        ["Plan.OpenFailed"] = "وب‌سایت باز نشد.",
         ["Ad.Label"] = "تبلیغ",
         ["Loading"] = "در حال بارگذاری...",
         ["Error.Title"] = "خطای سینکس",
@@ -76,7 +83,7 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Share.Imported"] = "پروفایل «{0}» اضافه شد.",
         ["Share.BadCode"] = "کد درست نیست، باطل شده یا منقضی است.",
         ["Share.SignedOut"] = "برای اشتراک‌گذاری ابتدا در «حساب» وارد شوید.",
-        ["Share.Limit"] = "سرور درخواست را نپذیرفت. شاید به سقف تعداد پروفایل‌های طرح خود رسیده‌اید.",
+        ["Share.Limit"] = "سرور درخواست را نپذیرفت. شاید به سقف تعداد پروفایل‌های طرح خود رسیده‌اید؛ صفحه‌ی «حساب» را ببینید.",
         ["Share.Failed"] = "اشتراک‌گذاری انجام نشد. کمی بعد دوباره تلاش کنید.",
         ["Apply.Title"] = "انتخاب تنظیمات برای اعمال",
         ["Apply.Back"] = "بازگشت",

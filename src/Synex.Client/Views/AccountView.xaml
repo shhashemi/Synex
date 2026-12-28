@@ -51,6 +51,14 @@
 
                 <StackPanel Visibility="{Binding IsSignedIn, Converter={StaticResource Visible}}">
                     <TextBlock Margin="0,0,0,12" Text="{Binding SignedInText}" />
+                    <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding PlanText}" />
+                    <StackPanel Margin="0,0,0,12"
+                                Visibility="{Binding ShowUpgrade, Converter={StaticResource Visible}}">
+                        <TextBlock Margin="0,0,0,8" TextWrapping="Wrap" Text="{Binding UpgradeHint}" />
+                        <Button HorizontalAlignment="Left"
+                                Command="{Binding UpgradeCommand}"
+                                Content="{Binding UpgradeText}" />
+                    </StackPanel>
                     <Button HorizontalAlignment="Left"
                             Style="{DynamicResource Style.SecondaryButton}"
                             Command="{Binding SignOutCommand}"
