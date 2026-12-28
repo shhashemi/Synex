@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Synex.Core.Profiles;
 using Synex.Server.Data;
+using Synex.Server.Plans;
 using Synex.Shared.Profiles;
 
 namespace Synex.Server.Profiles;
@@ -111,9 +112,14 @@ public sealed class ProfilesService(SynexDbContext db, TimeProvider time)
     public async Task<(ProfileWriteResult Result, ProfileSummary? Profile)> CreateAsync(
         Guid userId, string gameId, string name, string content, CancellationToken cancellationToken = default)
     {
-        var limit = await db.Users.Where(u => u.Id == userId)
-            .Select(u => u.Plan!.MaxProfiles)
-            .FirstOrDefaultAsync(cancellationToken);
+        // Writing the user row first locks it until commit, so parallel
+        // uploads of one user cannot all pass the count check.
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await db.Users.Where(u => u.Id == userId)
+            .ExecuteUpdateAsync(s => s.SetProperty(u => u.PlanId, u => u.PlanId), cancellationToken);
+
+        var plan = await db.GetEffectivePlanAsync(userId, time.GetUtcNow(), cancellationToken);
+        var limit = plan?.Plan.MaxProfiles ?? 0;
         var count = await db.Profiles.CountAsync(p => p.OwnerId == userId, cancellationToken);
 
         if (count >= limit)
@@ -135,6 +141,7 @@ public sealed class ProfilesService(SynexDbContext db, TimeProvider time)
 
         db.Profiles.Add(profile);
         await db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
 
         return (ProfileWriteResult.Ok, new ProfileSummary(profile.Id, profile.GameId, profile.Name, profile.CreatedAtUtc, profile.UpdatedAtUtc));
     }

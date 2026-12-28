@@ -1,6 +1,7 @@
 using Synex.Server.Auth;
 using Synex.Server.Data;
 using Synex.Server.Definitions;
+using Synex.Server.Plans;
 using Synex.Server.Profiles;
 
 // The signing tool shares this program but never starts the web server.
@@ -43,6 +44,7 @@ app.MapTokenAuth();
 app.MapProfilesApi();
 app.MapShareCodeApi();
 app.MapDefinitionsApi();
+app.MapEntitlements();
 
 await app.Services.InitializeDatabaseAsync();
 

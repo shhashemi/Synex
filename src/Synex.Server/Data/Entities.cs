@@ -34,6 +34,9 @@ public sealed class User
 
     public Plan? Plan { get; set; }
 
+    /// <summary>When the paid plan ends; null for Free or a plan without an end.</summary>
+    public DateTimeOffset? PlanExpiresAtUtc { get; set; }
+
     public bool IsAdmin { get; set; }
 
     public DateTimeOffset CreatedAtUtc { get; set; }
