@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`
-- Next: `G3` (PR #1 `dev` → `main` is open; unmerged, it includes F)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`
+- Next: `G4` (PR #1 `dev` → `main` is open; unmerged, it includes F)
 
 ## Decisions / assumptions
 
@@ -48,6 +48,12 @@
 - G2b: Google needs a "Desktop app" OAuth client: client reads
   `SYNEX_GOOGLE_CLIENT_ID`/`_SECRET` (button hidden if unset), server
   `Google:ClientId` uses the same ID. H2 must inject both into releases.
+- G3: the server assigns its own `Guid` id on create, never the local
+  `GameProfile.Id` — `SyncLinkStore` keeps the local-id↔remote-id map
+  (`sync-links.json`, next to local profiles). Changed = timestamp newer
+  than at last sync; both changed → newer `UpdatedAtUtc` wins (ties favor
+  remote). A local delete is never undone by re-downloading; a remote
+  delete is reported (`RemoteDeleted`), not re-uploaded or deleted locally.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -86,4 +92,5 @@
 - G2a: `Core/Online/SignInInput.cs`, `Client/ViewModels/AccountPageViewModel.cs`,
   `Client/Views/AccountView.xaml(.cs)`.
 - G2b: `Core/Online/GoogleSignInFlow.cs`.
+- G3: `Core/Profiles/{ProfileSyncService.cs,SyncLinkStore.cs}`.
 - Server tests: `tests/Synex.Tests/Server/`.
