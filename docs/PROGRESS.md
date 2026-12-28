@@ -3,14 +3,13 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`
-- Next: `G4` (PR #1 `dev` → `main` is open; unmerged, it includes F)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`, `G2b`, `G3`, `G4a`
+- Next: `G4b` (PR #1 `dev` → `main` is open; unmerged, it includes F)
 
 ## Decisions / assumptions
 
 - `GameAccount.AccountId`/`RootPath` are personal data; never upload or log.
 - Key names: `docs/PROBE-FINDINGS.md`.
-- **Must do** in G4: client applies `PrivateSettingRules` before sharing.
 - WPF: views map in `PageTemplates.xaml`; Window subclasses need an explicit
   `Style`; dictionaries using `StaticResource` merge `Colors.xaml`.
 - Local data: `%LOCALAPPDATA%\Synex` (logs, backups), `%APPDATA%\Synex`.
@@ -54,6 +53,12 @@
   than at last sync; both changed → newer `UpdatedAtUtc` wins (ties favor
   remote). A local delete is never undone by re-downloading; a remote
   delete is reported (`RemoteDeleted`), not re-uploaded or deleted locally.
+- G4a: `ProfileShareService` cleans a profile (`ProfilePrivacy`) before
+  upload and on import; imports get a new local id. Sharing recreates a
+  deleted server record. `InvalidRequest` usually means the plan limit.
+  G4b: normalize the code with `SignInInput.NormalizeCode`; register
+  `SyncLinkStore`, `ProfileSyncService`, `ProfileShareService` in DI;
+  handle exceptions from damaged local files.
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -93,4 +98,6 @@
   `Client/Views/AccountView.xaml(.cs)`.
 - G2b: `Core/Online/GoogleSignInFlow.cs`.
 - G3: `Core/Profiles/{ProfileSyncService.cs,SyncLinkStore.cs}`.
+- G4a: `Core/Profiles/{ProfilePrivacy,ProfileShareService}.cs`,
+  `tests/Synex.Tests/Profiles/ProfileShareServiceTests.cs`.
 - Server tests: `tests/Synex.Tests/Server/`.
