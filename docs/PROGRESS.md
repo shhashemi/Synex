@@ -87,7 +87,8 @@
 - Admin and public pages never opened in a browser.
 - G2b: Google flow untried against Google.
 - G1: production domain (`ServerAddress.Default` is a placeholder).
-- F13: Velopack release file names (check in H2).
+- H2: tagged release, signing, delta download and `publish-updates.ps1`
+  untried (CI dry run builds; file names match the F13 server allowlist).
 - F12: legal texts are a draft; need review by the owner/a lawyer.
 
 ## Files created per step
