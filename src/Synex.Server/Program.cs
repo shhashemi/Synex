@@ -5,6 +5,7 @@ using Synex.Server.Data;
 using Synex.Server.Definitions;
 using Synex.Server.Plans;
 using Synex.Server.Profiles;
+using Synex.Server.Updates;
 
 // The signing tool shares this program but never starts the web server.
 if (args is ["definitions", ..])
@@ -26,6 +27,7 @@ builder.Services.AddShareCodeApi();
 builder.Services.AddAdsApi();
 builder.Services.AddAdminPanel(builder.Configuration, builder.Environment);
 builder.Services.AddDefinitionsApi(builder.Configuration, builder.Environment);
+builder.Services.AddUpdatesApi(builder.Configuration, builder.Environment);
 builder.Services.AddSynexDatabase(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<SynexDbContext>();
 
@@ -51,6 +53,7 @@ app.MapShareCodeApi();
 app.MapDefinitionsApi();
 app.MapEntitlements();
 app.MapAdsApi();
+app.MapUpdatesApi();
 app.MapRazorPages();
 
 await app.Services.InitializeDatabaseAsync();

@@ -2,9 +2,9 @@
 
 ## Step status
 
-- Done: `A1`, `A2`, `B1`–`B9`, `C1`, `C2`, `C2b`, `C3`, `C4`, `C5`,
-  `C6`, `C7`, `C8`, `D1`, `D2`, `D3`, `D4`, `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8`, `E9`, `E10`, `F1`, `F2`, `F3`, `F4`, `F5`, `F6`, `F7`, `F8`, `F9a`, `F9b`, `F10`, `F11`, `F12`
-- Next: `F13` (PR #1 `dev` → `main` is open; unmerged, it now picks up F)
+- Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
+  `E1`–`E10`, `F1`–`F13`
+- Next: `G1` (PR #1 `dev` → `main` is open; unmerged, it includes F)
 
 ## Decisions / assumptions
 
@@ -40,6 +40,9 @@
 - F12: `/Privacy`, `/Terms`, `/Tutorial`; footer contact from
   `Site:ContactEmail` (**set before launch**, deletion requests go there).
   No account-deletion endpoint or panel action yet (not in any step).
+- F13: `vpk pack` output goes flat into `Updates:Directory` (default
+  `updates`), served at `/updates/`; `Updates:MinimumVersion` is returned by
+  `/api/updates/version` (H1 enforces it).
 - .NET 8 support ended 2026-11: move to .NET 10.
 
 ## VERIFY
@@ -51,6 +54,7 @@
 - Registry values, account folder formats, process names (see code).
 - Server never used by a real client; SMTP and Google sign-in untried.
 - Admin and public pages never opened in a browser.
+- F13: Velopack release file names (check in H2).
 - F12: legal texts are a draft; need review by the owner/a lawyer.
 
 ## Files created per step
@@ -69,4 +73,5 @@
 - F11: `Server/Pages/{Index,Download}.cshtml*`,
   `Pages/Shared/_SiteLayout.cshtml`, `wwwroot/css/site.css`.
 - F12: `Server/Pages/{Privacy,Terms,Tutorial}.cshtml`.
+- F13: `Server/Updates`, `Shared/Updates`.
 - Server tests: `tests/Synex.Tests/Server/`.
