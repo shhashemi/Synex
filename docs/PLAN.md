@@ -96,7 +96,8 @@ EVERY RUN ENDS with a Persian message of at most ~120 words: (1) what was done (
 ## Phase G — Client online
 
 - `G1` | Typed API client, token storage (DPAPI), refresh handling | `E10,F3`
-- `G2` | Login screens: email OTP + Google flow | `G1,F2`
+- `G2a` | Login screen: email OTP sign-in and sign-out | `G1,F2`
+- `G2b` | Google sign-in flow (loopback + PKCE) on the login screen | `G2a,F3`
 - `G3` | Cloud sync service (upload/download, conflict rules) | `G1,F4`
 - `G4` | Share-by-code UI (create, revoke, import) | `G3,F5`
 - `G5` | Definition download + signature verification + fallback to bundled | `G1,F6`

@@ -82,6 +82,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ApplyPageViewModel>();
         services.AddSingleton<DiffPageViewModel>();
         services.AddSingleton<BackupsPageViewModel>();
+        services.AddSingleton<AccountPageViewModel>();
         services.AddSingleton<SettingsPageViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();

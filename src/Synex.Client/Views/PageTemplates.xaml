@@ -28,6 +28,10 @@
         <views:BackupsView />
     </DataTemplate>
 
+    <DataTemplate DataType="{x:Type vm:AccountPageViewModel}">
+        <views:AccountView />
+    </DataTemplate>
+
     <DataTemplate DataType="{x:Type vm:SettingsPageViewModel}">
         <views:SettingsView />
     </DataTemplate>

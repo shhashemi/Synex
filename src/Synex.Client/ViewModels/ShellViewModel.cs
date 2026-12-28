@@ -32,6 +32,7 @@ public sealed class ShellViewModel : ObservableObject
             new NavigationItem(localization.GetString("Nav.Current"), typeof(CurrentSettingsPageViewModel)),
             new NavigationItem(localization.GetString("Nav.Profiles"), typeof(ProfileLibraryPageViewModel)),
             new NavigationItem(localization.GetString("Nav.Backups"), typeof(BackupsPageViewModel)),
+            new NavigationItem(localization.GetString("Nav.Account"), typeof(AccountPageViewModel)),
             new NavigationItem(localization.GetString("Nav.Settings"), typeof(SettingsPageViewModel)),
         };
 

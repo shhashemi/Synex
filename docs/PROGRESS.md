@@ -3,8 +3,8 @@
 ## Step status
 
 - Done: `A1`–`A2`, `B1`–`B9`, `C1`–`C8` (incl. `C2b`), `D1`–`D4`,
-  `E1`–`E10`, `F1`–`F13`, `G1`
-- Next: `G2` (PR #1 `dev` → `main` is open; unmerged, it includes F)
+  `E1`–`E10`, `F1`–`F13`, `G1`, `G2a`
+- Next: `G2b` (PR #1 `dev` → `main` is open; unmerged, it includes F)
 
 ## Decisions / assumptions
 
@@ -79,4 +79,6 @@
 - F13: `Server/Updates`, `Shared/Updates`.
 - G1: `Core/Online`, `Client/Services/DpapiTokenStore.cs`,
   `tests/Synex.Tests/Online`.
+- G2a: `Core/Online/SignInInput.cs`, `Client/ViewModels/AccountPageViewModel.cs`,
+  `Client/Views/AccountView.xaml(.cs)`.
 - Server tests: `tests/Synex.Tests/Server/`.
