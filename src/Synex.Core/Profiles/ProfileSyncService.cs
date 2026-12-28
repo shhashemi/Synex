@@ -32,7 +32,8 @@ public enum ProfileSyncOutcome
     Failed,
 }
 
-public sealed record ProfileSyncResult(string LocalId, string Name, ProfileSyncOutcome Outcome);
+/// <summary><paramref name="Error"/> says why a server call failed, when one did.</summary>
+public sealed record ProfileSyncResult(string LocalId, string Name, ProfileSyncOutcome Outcome, ApiError Error = ApiError.None);
 
 public sealed record ProfileSyncReport(IReadOnlyList<ProfileSyncResult> Results)
 {
@@ -91,6 +92,38 @@ public sealed class ProfileSyncService(ProfileRepository repository, SynexApiCli
         return new ProfileSyncReport(results);
     }
 
+    /// <summary>
+    /// Brings one profile up to date on the server, under the same conflict rule
+    /// as <see cref="SyncAsync"/>, and returns its server id. Because the user
+    /// asked for this profile to be online, a deleted server record is recreated.
+    /// </summary>
+    public async Task<ApiResult<Guid>> PushAsync(GameProfile local, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(local);
+
+        var remoteList = await apiClient.GetAsync<List<ProfileSummary>>("api/profiles", cancellationToken);
+        if (!remoteList.IsSuccess || remoteList.Value is null)
+        {
+            return new ApiResult<Guid>(remoteList.Error);
+        }
+
+        var remoteSummaries = remoteList.Value.ToDictionary(summary => summary.Id);
+        var links = linkStore.Load();
+        if (links.TryGetValue(local.Id, out var link) && !remoteSummaries.ContainsKey(link.RemoteId))
+        {
+            links.Remove(local.Id);
+        }
+
+        var result = await SyncOneAsync(local, remoteSummaries, links, cancellationToken);
+        if (result.Outcome == ProfileSyncOutcome.Failed)
+        {
+            return new ApiResult<Guid>(result.Error == ApiError.None ? ApiError.ServerError : result.Error);
+        }
+
+        linkStore.Save(links);
+        return new ApiResult<Guid>(ApiError.None, links[local.Id].RemoteId);
+    }
+
     private async Task<ProfileSyncResult> SyncOneAsync(
         GameProfile local,
         Dictionary<Guid, ProfileSummary> remoteSummaries,
@@ -139,7 +172,7 @@ public sealed class ProfileSyncService(ProfileRepository repository, SynexApiCli
 
         if (!response.IsSuccess || response.Value is null)
         {
-            return new ProfileSyncResult(local.Id, local.Name, ProfileSyncOutcome.Failed);
+            return new ProfileSyncResult(local.Id, local.Name, ProfileSyncOutcome.Failed, response.Error);
         }
 
         links[local.Id] = new SyncLink(response.Value.Id, local.UpdatedAtUtc, response.Value.UpdatedAtUtc);
@@ -152,7 +185,7 @@ public sealed class ProfileSyncService(ProfileRepository repository, SynexApiCli
         var detail = await apiClient.GetAsync<ProfileDetail>($"api/profiles/{remote.Id}", cancellationToken);
         if (!detail.IsSuccess || detail.Value is null)
         {
-            return new ProfileSyncResult(remote.Id.ToString(), remote.Name, ProfileSyncOutcome.Failed);
+            return new ProfileSyncResult(remote.Id.ToString(), remote.Name, ProfileSyncOutcome.Failed, detail.Error);
         }
 
         GameProfile downloaded;

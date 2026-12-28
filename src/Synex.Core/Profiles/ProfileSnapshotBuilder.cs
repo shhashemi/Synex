@@ -44,23 +44,28 @@ public static class ProfileSnapshotBuilder
                 continue;
             }
 
-            var kind = new DocumentKind(file.DocumentKind);
-            var text = Remove(
-                file.StorageType,
-                kind,
-                fileSystem.ReadAllText(path),
-                (settingPath, _) => PrivateSettingRules.IsPrivate(settingPath, file.PrivateSettings));
-
-            text = Remove(
-                file.StorageType,
-                kind,
-                ProfileSanitizer.Sanitize(text, identifiers),
-                (_, value) => value.Contains(RedactionMarker, StringComparison.Ordinal));
-
-            documents.Add(new ProfileDocument(kind, text));
+            var text = Clean(file, fileSystem.ReadAllText(path), identifiers);
+            documents.Add(new ProfileDocument(new DocumentKind(file.DocumentKind), text));
         }
 
         return documents;
+    }
+
+    /// <summary>Removes private settings and redacted values from one settings file.</summary>
+    internal static string Clean(GameFileDefinition file, string rawText, IReadOnlyList<string> identifiers)
+    {
+        var kind = new DocumentKind(file.DocumentKind);
+        var text = Remove(
+            file.StorageType,
+            kind,
+            rawText,
+            (settingPath, _) => PrivateSettingRules.IsPrivate(settingPath, file.PrivateSettings));
+
+        return Remove(
+            file.StorageType,
+            kind,
+            ProfileSanitizer.Sanitize(text, identifiers),
+            (_, value) => value.Contains(RedactionMarker, StringComparison.Ordinal));
     }
 
     private static string Remove(
