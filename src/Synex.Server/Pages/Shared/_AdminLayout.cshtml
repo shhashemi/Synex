@@ -11,6 +11,8 @@
         main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
         a { color: #f2566c; }
         input { font: inherit; padding: 8px; border-radius: 6px; border: 1px solid #35353a; background: #262629; color: inherit; }
+        select { font: inherit; padding: 8px; border-radius: 6px; background: #262629; color: inherit; }
+        nav a { margin: 0 8px; }
         input[type=email], input[type=url] { direction: ltr; }
         button { font: inherit; padding: 8px 16px; border: 0; border-radius: 6px; background: #e0203a; color: #fff; cursor: pointer; }
         label { display: block; margin: 12px 0 4px; }
@@ -25,6 +27,11 @@
         @* Only admin pages other than the login page are behind the cookie. *@
         @if (User.Identity?.AuthenticationType == Synex.Server.Admin.AdminAuth.Scheme)
         {
+            <nav>
+                <a asp-page="/Admin/Users">کاربران</a>
+                <a asp-page="/Admin/Plans">پلن‌ها</a>
+                <a asp-page="/Admin/Ads/Index">تبلیغات</a>
+            </nav>
             <form method="post" asp-page="/Admin/Index" asp-page-handler="Logout">
                 <button type="submit">خروج</button>
             </form>

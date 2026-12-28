@@ -46,6 +46,7 @@ public static class AdminAuth
     {
         services.AddSingleton(configuration.GetSection("Admin").Get<AdminOptions>() ?? new AdminOptions());
         services.AddScoped<AdminAccess>();
+        services.AddScoped<AdminData>();
 
         services.AddAuthentication().AddCookie(Scheme, options =>
         {

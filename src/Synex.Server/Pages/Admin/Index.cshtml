@@ -7,4 +7,14 @@
 
 <h1>پنل مدیریت</h1>
 <p>وارد شده با: <span dir="ltr">@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</span></p>
-<p><a asp-page="/Admin/Ads/Index">مدیریت تبلیغات</a></p>
+
+<table>
+    <tbody>
+        <tr><th>کاربران</th><td>@Model.Stats.Users</td></tr>
+        <tr><th>کاربران Pro</th><td>@Model.Stats.ProUsers</td></tr>
+        <tr><th>پروفایل‌های ذخیره‌شده</th><td>@Model.Stats.Profiles</td></tr>
+        <tr><th>کدهای اشتراک فعال</th><td>@Model.Stats.ActiveShareCodes</td></tr>
+        <tr><th>نمایش تبلیغات</th><td>@Model.Stats.Impressions</td></tr>
+        <tr><th>کلیک تبلیغات</th><td>@Model.Stats.Clicks</td></tr>
+    </tbody>
+</table>
