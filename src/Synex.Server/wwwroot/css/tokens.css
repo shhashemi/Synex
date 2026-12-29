@@ -1,0 +1,98 @@
+/* Synex design tokens. Values and rules: docs/DESIGN.md. */
+:root {
+    color-scheme: dark;
+
+    /* Red scale (brand is 600) */
+    --red-50: #fff0f2;
+    --red-100: #ffdce0;
+    --red-200: #ffb8c0;
+    --red-300: #ff8a98;
+    --red-400: #f8586d;
+    --red-500: #ee2b46;
+    --red-600: #e0203a;
+    --red-700: #c4162f;
+    --red-800: #9f1128;
+    --red-900: #6b1222;
+    --red-950: #3d0610;
+
+    /* Surfaces, lines and text */
+    --bg: #0b0b0e;
+    --surface-1: #121217;
+    --surface-2: #18181f;
+    --surface-3: #202029;
+    --border: #2c2c37;
+    --border-strong: #6e6e7a;
+    --text: #f4f4f6;
+    --text-muted: #a2a2ae;
+    --text-disabled: #6e6e7a;
+
+    /* Semantic */
+    --accent: var(--red-600);
+    --accent-hover: var(--red-700);
+    --accent-active: var(--red-800);
+    --on-accent: #fff;
+    --link: var(--red-300);
+    --success: #3ddc84;
+    --warning: #f2b33d;
+    --danger: #ff7a59;
+    --info: #5ab4ff;
+
+    /* Effects */
+    --gradient-accent: linear-gradient(135deg, var(--red-500), var(--red-700));
+    --gradient-ambient: radial-gradient(60rem 32rem at 50% -8rem, rgb(224 32 58 / .16), transparent 70%);
+    --glow: 0 0 32px rgb(238 43 70 / .35);
+
+    /* Typography: fluid from 360px to 1920px */
+    --font: "Vazirmatn", "Vazir", "Segoe UI", Tahoma, sans-serif;
+    --text-display: clamp(2rem, 1.4rem + 2.8vw, 4rem);
+    --text-h1: clamp(1.65rem, 1.35rem + 1.3vw, 2.6rem);
+    --text-h2: clamp(1.3rem, 1.15rem + .7vw, 1.8rem);
+    --text-h3: 1.15rem;
+    --text-body: 1rem;
+    --text-caption: .85rem;
+    --leading-body: 1.9;
+    --leading-heading: 1.4;
+
+    /* Spacing */
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: .75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+    --gutter: clamp(1rem, .5rem + 2vw, 2rem);
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --radius-pill: 999px;
+
+    /* Elevation */
+    --shadow-1: 0 1px 2px rgb(0 0 0 / .4);
+    --shadow-2: 0 8px 24px rgb(0 0 0 / .45);
+    --shadow-3: 0 24px 64px rgb(0 0 0 / .55);
+
+    /* Motion */
+    --duration-instant: 80ms;
+    --duration-fast: 140ms;
+    --duration-base: 220ms;
+    --duration-slow: 360ms;
+    --duration-slower: 600ms;
+    --ease-standard: cubic-bezier(.2, 0, 0, 1);
+    --ease-decelerate: cubic-bezier(.05, .7, .1, 1);
+    --ease-accelerate: cubic-bezier(.3, 0, .8, .15);
+    --ease-overshoot: cubic-bezier(.34, 1.4, .64, 1);
+    --stagger: 40ms;
+    --travel-sm: 8px;
+    --travel-lg: 24px;
+
+    /* Layout */
+    --width-content: 960px;
+    --width-wide: 1200px;
+    --width-prose: 68ch;
+}

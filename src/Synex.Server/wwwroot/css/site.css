@@ -1,12 +1,4 @@
-:root {
-    --primary: #e0203a;
-    --primary-light: #f2566c;
-    --background: #121214;
-    --surface: #1c1c20;
-    --border: #35353a;
-    --text: #f2f2f3;
-    --muted: #a3a3aa;
-}
+/* Site styles. All colours, sizes and timings come from tokens.css. */
 
 /* Vazir, see wwwroot/fonts/LICENSE.txt. woff2 only: every browser Synex
    targets supports it, so there is no legacy woff/eot fallback to ship. */
@@ -34,69 +26,196 @@
     font-display: swap;
 }
 
-* { box-sizing: border-box; }
+/* ---------- Base reset ---------- */
 
-body {
-    margin: 0;
-    font-family: Vazir, "Segoe UI", Tahoma, sans-serif;
-    line-height: 1.9;
-    background: var(--background);
-    color: var(--text);
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--bg);
 }
 
-a { color: var(--primary-light); }
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    font-family: var(--font);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    background: var(--gradient-ambient) no-repeat, var(--bg);
+    color: var(--text);
+    overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+    margin-block: 0 var(--space-4);
+    line-height: var(--leading-heading);
+    text-wrap: balance;
+}
+
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); margin-block-start: var(--space-6); }
+h3 { font-size: var(--text-h3); }
+
+p, ul, ol { margin-block: 0 var(--space-4); }
+ul, ol { padding-inline-start: var(--space-5); }
+li { margin-block-end: var(--space-2); }
+li::marker { color: var(--red-400); }
+
+img, svg, video { max-width: 100%; }
+img, video { height: auto; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a {
+    color: var(--link);
+    text-underline-offset: .25em;
+    transition: color var(--duration-fast) var(--ease-standard);
+}
+
+a:hover { color: var(--red-200); }
+
+:focus-visible {
+    outline: 2px solid var(--red-300);
+    outline-offset: 3px;
+}
+
+::selection { background: var(--red-700); color: var(--on-accent); }
+
+/* ---------- Layout ---------- */
 
 .bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: var(--space-4);
     align-items: center;
-    padding: 12px 24px;
-    background: var(--surface);
+    padding: var(--space-3) var(--gutter);
+    background: var(--surface-1);
     border-bottom: 1px solid var(--border);
 }
 
+.bar nav { display: flex; gap: var(--space-2); }
+
+.bar nav a {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
+}
+
+.bar nav a:hover { color: var(--text); background: var(--surface-3); }
+
 .brand {
     display: flex;
-    gap: 8px;
+    gap: var(--space-2);
     align-items: center;
     margin-inline-end: auto;
     color: var(--text);
-    font-weight: bold;
+    font-weight: 700;
     text-decoration: none;
 }
+
+.brand:hover { color: var(--text); }
 
 .logo {
     display: inline-block;
     width: 32px;
     height: 32px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
 }
 
-main, footer { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+main, footer {
+    width: 100%;
+    max-width: var(--width-content);
+    margin-inline: auto;
+    padding: var(--space-6) var(--gutter);
+}
 
-footer { color: var(--muted); border-top: 1px solid var(--border); }
+main { flex: 1 0 auto; }
 
-.hero { text-align: center; padding: 32px 0; }
+footer {
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+    border-top: 1px solid var(--border);
+}
+
+/* ---------- Components ---------- */
+
+.hero { text-align: center; padding-block: var(--space-7); }
+.hero h1 { font-size: var(--text-display); }
+.hero p { color: var(--text-muted); }
 
 .button {
     display: inline-block;
-    padding: 10px 28px;
-    border-radius: 8px;
-    background: var(--primary);
-    color: #fff;
+    margin-block-start: var(--space-3);
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 500;
     text-decoration: none;
+    box-shadow: var(--shadow-1);
+    transition: background-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-base) var(--ease-standard),
+        transform var(--duration-instant) var(--ease-standard);
 }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.button:hover { background: var(--accent-hover); color: var(--on-accent); box-shadow: var(--glow); }
+.button:active { background: var(--accent-active); transform: scale(.98); }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-4);
+}
 
 .card {
-    padding: 16px 20px;
+    padding: var(--space-5);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+    box-shadow: var(--shadow-1);
 }
 
-.card h2 { margin-top: 0; font-size: 1.1rem; }
+.card h2 { margin-block: 0 var(--space-2); font-size: var(--text-h3); }
+.card p { margin-block-end: 0; color: var(--text-muted); }
 
-.muted { color: var(--muted); }
+/* ---------- Utilities ---------- */
+
+.muted { color: var(--text-muted); }
+.caption { font-size: var(--text-caption); }
+.center { text-align: center; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.stack > * + * { margin-block-start: var(--space-4); }
+.cluster { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.prose { max-width: var(--width-prose); }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- Reduced motion: colour changes only ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 100ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .button { transition-property: background-color; }
+    .button:active { transform: none; }
+    .button:hover { box-shadow: var(--shadow-1); }
+}

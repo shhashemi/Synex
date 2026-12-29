@@ -2,7 +2,8 @@
 
 ## Steps
 - [x] U0.1 — audit, branch, design docs
-- [ ] U0.2, U0.3
+- [x] U0.2 — web tokens and base
+- [ ] U0.3
 - [ ] W1–W8
 - [ ] P1–P12
 - [ ] Z1
@@ -19,6 +20,10 @@
 
 ## Open VISUAL CHECK
 - DESIGN.md: red and neutral palette looks right.
+- Web: header, hero and cards at phone and desktop width; focus ring on Tab.
 
 ## Files per step
 - U0.1: docs/DESIGN.md, docs/UI_PLAN.md, docs/UI_PROGRESS.md
+- U0.2: wwwroot/css/{tokens,site}.css, Pages/Shared/_SiteLayout.cshtml
+  (checked with a static render at 360/768/1280/1920, no overflow; admin
+  layout untouched until W7).
