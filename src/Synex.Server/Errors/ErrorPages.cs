@@ -18,6 +18,10 @@ public static class ErrorPages
             }
 
             branch.UseStatusCodePagesWithReExecute("/error/{0}");
+
+            // Matches the error page's route when a request is re-executed
+            // (skipped on the first pass, which already has its endpoint).
+            branch.UseRouting();
         });
     }
 
