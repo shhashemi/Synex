@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Diagnostics;
+
 namespace Synex.Server.Errors;
 
 /// <summary>
@@ -9,22 +11,37 @@ public static class ErrorPages
     /// <summary>Call before the middleware whose failures should be covered.</summary>
     public static void UseErrorPages(this WebApplication app)
     {
-        app.UseWhen(WantsHtml, branch =>
+        // Must sit on the main pipeline: branches (UseWhen) cannot re-route.
+        app.UseStatusCodePagesWithReExecute("/error/{0}");
+
+        app.Use(async (HttpContext context, RequestDelegate next) =>
         {
-            // Development keeps the detailed exception page.
-            if (!app.Environment.IsDevelopment())
+            var wantsHtml = context.Request.Headers.Accept.ToString()
+                .Contains("text/html", StringComparison.OrdinalIgnoreCase);
+            if (!wantsHtml && context.Features.Get<IStatusCodePagesFeature>() is { } statusPages)
             {
-                branch.UseExceptionHandler("/error/500");
+                statusPages.Enabled = false;
             }
 
-            branch.UseStatusCodePagesWithReExecute("/error/{0}");
+            // Development keeps the detailed exception page.
+            if (!wantsHtml || app.Environment.IsDevelopment())
+            {
+                await next(context);
+                return;
+            }
 
-            // Matches the error page's route when a request is re-executed
-            // (skipped on the first pass, which already has its endpoint).
-            branch.UseRouting();
+            try
+            {
+                await next(context);
+            }
+            catch (Exception exception) when (!context.Response.HasStarted)
+            {
+                app.Logger.LogError(exception, "Unhandled error on {Path}.", context.Request.Path);
+
+                // The empty 500 is then filled in by the status code pages.
+                context.Response.Clear();
+                context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            }
         });
     }
-
-    private static bool WantsHtml(HttpContext context) =>
-        context.Request.Headers.Accept.ToString().Contains("text/html", StringComparison.OrdinalIgnoreCase);
 }

@@ -20,6 +20,7 @@ public sealed class ErrorPagesTests
     [InlineData("/boom", "text/html", HttpStatusCode.InternalServerError, "error 500")]
     [InlineData("/missing", "application/json", HttpStatusCode.NotFound, "")]
     [InlineData("/api/item", "application/json", HttpStatusCode.NotFound, "")]
+    [InlineData("/boom", "application/json", HttpStatusCode.InternalServerError, "")]
     public async Task OnlyBrowsersGetAnErrorPage(string path, string accept, HttpStatusCode status, string body)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production });
