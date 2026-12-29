@@ -11,7 +11,7 @@
 - [x] W5 — download, tutorial, privacy, terms
 - [x] W6 — error page, empty-state and form components
 - [x] W7 — admin panel
-- [ ] W8
+- [x] W8 — compression, cache headers, meta/OG, quality-pass checklist
 - [ ] P1–P12
 - [ ] Z1
 
@@ -28,11 +28,46 @@
 - CI runs only for main/dev pushes and PRs: commits on `ui-redesign` are not
   checked until a PR is opened.
 - A PR to main will also carry dev's unmerged commits.
+- No .NET SDK is available in this run's environment, so W8's server change
+  (Program.cs) was reviewed by hand only, not built or tested locally; CI on
+  the eventual PR is the first real build/test of it.
+- robots.txt/sitemap.xml use `https://synex.app` (the domain already used as
+  `Jwt:Issuer` in appsettings.example.json); update both if the real
+  production domain differs.
+- Cache-Control is based on the `v` query key that `asp-append-version` adds:
+  versioned assets (css/js, linked with `asp-append-version="true"`) get a
+  1-year immutable cache; everything else served from wwwroot (fonts, icons,
+  robots.txt, sitemap.xml) gets 7 days, since those have no cache-busting key.
 
 ## Open VISUAL CHECK
 - App (U0.3): starts, darker surfaces, darker red button hover.
 - Web: mobile menu, motion, FAQ, tutorial steps, /error/404.
 - Admin: tables as cards on a phone, forms save as before, logout.
+- W8: view-source on any public page — canonical link, og:/twitter: tags, and
+  title all point at the right URL/text. `curl -I` a css/js link (should show
+  `cache-control: public,max-age=31536000,immutable`) and a page response
+  (should show `content-encoding: br` or `gzip` with `Accept-Encoding`).
+  `/robots.txt` and `/sitemap.xml` load as plain text/XML, not the 404 page.
+
+## W8 quality-pass checklist
+- [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
+  long-lived immutable cache for versioned css/js, short cache for
+  unversioned static files (see Decisions).
+- [x] SEO/meta/OG: per-page `<title>`/description already existed; added
+  canonical link, `og:*` and `twitter:*` tags (reuse the same title/
+  description/site image), `robots.txt`, `sitemap.xml` for the public pages.
+  Admin and `/error/*` already send `noindex` (W6/W7) and are excluded in
+  `robots.txt`.
+- [x] Contrast/focus states: re-checked against docs/DESIGN.md's contrast
+  rules (red-300 text/links, red-400/red-700 interactive, border-strong
+  ≥3:1) and the global `:focus-visible` ring from W1 — still correct;
+  nothing in this step touches colour or focus CSS.
+- [x] Widths 360/768/1280/1920: no CSS changed in this step, so the renders
+  already checked per-step (see Files per step) stand; nothing new to
+  re-render.
+- [ ] Accessibility/perf audit with real tooling (Lighthouse/axe) — not run:
+  no browser-plus-running-server environment available here. Worth a manual
+  pass once this is live or run locally.
 
 ## Files per step
 - U0.1: docs/DESIGN.md, docs/UI_PLAN.md, docs/UI_PROGRESS.md
@@ -52,3 +87,6 @@
   wwwroot/css/components.css, tests/Server/ErrorPagesTests.cs
 - W7: Pages/Shared/_AdminLayout.cshtml, Pages/Admin/**.cshtml,
   wwwroot/css/admin.css (field names and handlers unchanged)
+- W8: Server/{Program.cs,Infrastructure/StaticAssetCaching.cs},
+  Pages/Shared/_SiteLayout.cshtml, wwwroot/{robots.txt,sitemap.xml}
+  (no .NET SDK here to build/test; reviewed by hand, see Decisions)

@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.ResponseCompression;
 using Synex.Server.Admin;
 using Synex.Server.Ads;
 using Synex.Server.Auth;
 using Synex.Server.Data;
 using Synex.Server.Definitions;
 using Synex.Server.Errors;
+using Synex.Server.Infrastructure;
 using Synex.Server.Plans;
 using Synex.Server.Profiles;
 using Synex.Server.Updates;
@@ -31,6 +33,14 @@ builder.Services.AddDefinitionsApi(builder.Configuration, builder.Environment);
 builder.Services.AddUpdatesApi(builder.Configuration, builder.Environment);
 builder.Services.AddSynexDatabase(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<SynexDbContext>();
+builder.Services.AddResponseCompression(options =>
+{
+    // HTTPS is on by default outside Development; gzip/br over TLS is safe here
+    // because every compressed response is static or page markup, never a
+    // token or secret reflected back to the requester (no BREACH exposure).
+    options.EnableForHttps = true;
+    options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(["image/svg+xml"]);
+});
 
 var app = builder.Build();
 
@@ -42,7 +52,15 @@ if (!app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
-app.UseStaticFiles();
+app.UseResponseCompression();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = context =>
+    {
+        var hasVersion = context.Context.Request.Query.ContainsKey("v");
+        context.Context.Response.Headers.CacheControl = StaticAssetCaching.CacheControlFor(hasVersion);
+    },
+});
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
