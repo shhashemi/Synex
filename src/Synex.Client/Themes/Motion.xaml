@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!--
+        Motion tokens, see docs/DESIGN.md. Only animate Opacity and
+        RenderTransform, and only when IMotionService.AnimationsEnabled.
+    -->
+
+    <Duration x:Key="Motion.Duration.Instant">0:0:0.08</Duration>
+    <Duration x:Key="Motion.Duration.Fast">0:0:0.14</Duration>
+    <Duration x:Key="Motion.Duration.Base">0:0:0.22</Duration>
+    <Duration x:Key="Motion.Duration.Slow">0:0:0.36</Duration>
+    <Duration x:Key="Motion.Duration.Slower">0:0:0.6</Duration>
+
+    <!-- For SplineDoubleKeyFrame. -->
+    <KeySpline x:Key="Motion.Spline.Standard">0.2,0 0,1</KeySpline>
+    <KeySpline x:Key="Motion.Spline.Decelerate">0.05,0.7 0.1,1</KeySpline>
+    <KeySpline x:Key="Motion.Spline.Accelerate">0.3,0 0.8,0.15</KeySpline>
+
+    <!-- Small overshoot; KeySpline cannot go outside 0..1. -->
+    <BackEase x:Key="Motion.Ease.Overshoot" Amplitude="0.4" EasingMode="EaseOut" />
+
+    <!-- Delay between list items (at most 8 items) and travel distances. -->
+    <sys:TimeSpan x:Key="Motion.Stagger">0:0:0.04</sys:TimeSpan>
+    <sys:Double x:Key="Motion.TravelSmall">8</sys:Double>
+    <sys:Double x:Key="Motion.TravelLarge">24</sys:Double>
+
+</ResourceDictionary>
