@@ -4,10 +4,43 @@
     ViewData["Title"] = "تنظیمات بازی، همیشه همراه شما";
 }
 
-<section class="hero">
-    <h1>تنظیمات بازی‌تان را یک بار بچینید</h1>
-    <p>سینکس تنظیمات Counter-Strike 2 و Rainbow Six Siege را ذخیره می‌کند و روی حساب دیگر برمی‌گرداند.</p>
-    <p><a class="button" asp-page="/Download">دانلود برای ویندوز</a></p>
+@section Styles {
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+}
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">
+        <span class="hero__grid"></span>
+        <span class="hero__orb hero__orb--a"></span>
+        <span class="hero__orb hero__orb--b"></span>
+    </div>
+
+    <p class="hero__eyebrow">برنامه‌ی ویندوز برای Counter-Strike 2 و Rainbow Six Siege</p>
+    <h1 id="hero-title">تنظیمات بازی‌تان را <span class="hero__accent">یک بار</span> بچینید</h1>
+    <p class="hero__lead">سینکس تنظیمات Counter-Strike 2 و Rainbow Six Siege را ذخیره می‌کند و روی حساب دیگر برمی‌گرداند.</p>
+
+    <div class="hero__actions">
+        <a class="button button--lg button--shine" asp-page="/Download">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+            </svg>
+            دانلود برای ویندوز
+        </a>
+        <a class="button button--lg button--ghost" asp-page="/Tutorial">
+            آموزش استفاده
+            <svg class="button__arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+        </a>
+    </div>
+
+    <ul class="hero__points">
+        <li>فقط فایل‌های تنظیمات</li>
+        <li>پشتیبان پیش از هر تغییر</li>
+        <li>بدون اینترنت هم کار می‌کند</li>
+    </ul>
+
+    <partial name="_HeroArt" />
 </section>
 
 <section class="cards">

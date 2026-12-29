@@ -258,7 +258,6 @@ main:focus { outline: none; }
 
 /* ---------- Components ---------- */
 
-.hero { text-align: center; padding-block: var(--space-7); }
 .hero h1 { font-size: var(--text-display); }
 .hero p { color: var(--text-muted); }
 

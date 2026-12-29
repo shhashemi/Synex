@@ -1,0 +1,212 @@
+/* Landing page only. Tokens: tokens.css; rules: docs/DESIGN.md. */
+
+/* ---------- Hero ---------- */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    text-align: center;
+    padding-block: var(--space-7) var(--space-7);
+}
+
+.hero__bg {
+    position: absolute;
+    inset: calc(-1 * var(--space-6)) 0 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+    mask-image: radial-gradient(closest-side, #000 40%, transparent);
+}
+
+.hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgb(244 244 246 / .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(244 244 246 / .06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+}
+
+/* Soft light from gradients only; no blur filter. */
+.hero__orb {
+    position: absolute;
+    width: min(34rem, 80%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.hero__orb--a {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    background: radial-gradient(closest-side, rgb(238 43 70 / .28), transparent);
+}
+
+.hero__orb--b {
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    background: radial-gradient(closest-side, rgb(159 17 40 / .38), transparent);
+}
+
+.hero__eyebrow {
+    display: inline-block;
+    padding: var(--space-1) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    font-size: var(--text-caption);
+}
+
+.hero h1 { max-width: 16ch; margin-inline: auto; }
+
+.hero__accent { color: var(--red-400); }
+
+.hero .hero__lead { max-width: 52ch; margin-inline: auto; }
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+    margin-block: var(--space-6) var(--space-5);
+}
+
+.hero__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    justify-content: center;
+    padding: 0;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+}
+
+.hero__points li {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin: 0;
+}
+
+.hero__points li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red-500);
+}
+
+/* ---------- CTA buttons ---------- */
+
+.button--lg {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    margin: 0;
+}
+
+.button--ghost {
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+    color: var(--text);
+}
+
+.button--ghost:hover {
+    background: var(--surface-3);
+    box-shadow: inset 0 0 0 1px var(--red-400);
+    color: var(--text);
+}
+
+.button--ghost:active { background: var(--surface-3); }
+.button__arrow { transition: transform var(--duration-base) var(--ease-overshoot); }
+.button--ghost:hover .button__arrow { transform: translateX(-4px); }
+
+.button--shine { position: relative; overflow: hidden; }
+
+.button--shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .22) 50%, transparent 65%);
+    transform: translateX(110%);
+    pointer-events: none;
+}
+
+.button--shine:hover::after {
+    transform: translateX(-110%);
+    transition: transform var(--duration-slower) var(--ease-standard);
+}
+
+/* ---------- Product illustration ---------- */
+
+.art { max-width: 46rem; margin: var(--space-7) auto 0; }
+.art__svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---------- Motion (only when the user allows it) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero__eyebrow, .hero h1, .hero__lead, .hero__actions, .hero__points, .art {
+        animation: hero-rise var(--duration-slower) var(--ease-decelerate) both;
+    }
+
+    .hero h1 { animation-delay: var(--stagger); }
+    .hero__lead { animation-delay: calc(var(--stagger) * 2); }
+    .hero__actions { animation-delay: calc(var(--stagger) * 3); }
+    .hero__points { animation-delay: calc(var(--stagger) * 4); }
+    .art { animation-delay: calc(var(--stagger) * 5); }
+
+    .hero__orb--a { animation: hero-drift 14s ease-in-out infinite alternate; }
+    .hero__orb--b { animation: hero-drift 18s ease-in-out infinite alternate-reverse; }
+
+    /* RTL: rows arrive from the right, the reading start. */
+    .art__row {
+        animation: art-row var(--duration-slow) var(--ease-decelerate) both;
+        animation-delay: calc(400ms + var(--i) * 90ms);
+    }
+
+    .art__float { animation: art-float 6s ease-in-out infinite alternate; }
+
+    .art__digit {
+        animation: art-digit var(--duration-slow) var(--ease-overshoot) both;
+        animation-delay: calc(900ms + var(--i) * 80ms);
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    .art__badge {
+        animation: art-digit var(--duration-slow) var(--ease-overshoot) 1.5s both;
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+}
+
+@keyframes hero-rise {
+    from { opacity: 0; transform: translateY(var(--travel-lg)); }
+}
+
+@keyframes hero-drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(3rem, 1.5rem, 0) scale(1.12); }
+}
+
+@keyframes art-row {
+    from { opacity: 0; transform: translateX(32px); }
+}
+
+@keyframes art-float {
+    from { transform: translateY(-6px); }
+    to { transform: translateY(6px); }
+}
+
+@keyframes art-digit {
+    from { opacity: 0; transform: scale(.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button__arrow, .button--shine::after { transition: none; transform: none; }
+    .button--shine::after { display: none; }
+}

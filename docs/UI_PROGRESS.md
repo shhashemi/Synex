@@ -5,7 +5,8 @@
 - [x] U0.2 — web tokens and base
 - [x] U0.3 — app tokens and icons (phase U closed, PR opened)
 - [x] W1 — header, mobile menu, footer, layout utilities
-- [ ] W2–W8
+- [x] W2 — hero, background, SVG app illustration
+- [ ] W3–W8
 - [ ] P1–P12
 - [ ] Z1
 
@@ -15,6 +16,8 @@
 - Font stays Vazir; "Vazirmatn" is first in the stack if added later.
 
 ## Open points
+- Home card says share codes are "coming soon" but the app has a share view:
+  confirm before the W3 showcase.
 - CI runs only for main/dev pushes and PRs: commits on `ui-redesign` are not
   checked until a PR is opened.
 - A PR to main will also carry dev's unmerged commits.
@@ -22,6 +25,7 @@
 ## Open VISUAL CHECK
 - DESIGN.md: red and neutral palette looks right.
 - App: starts normally; darker surfaces; button hover is darker red.
+- Web hero: entrance, floating card, no motion with reduced motion.
 - Web: mobile menu (open, Esc), sticky header, footer, skip link.
 - Web: header, hero and cards at phone and desktop width; focus ring on Tab.
 
@@ -33,3 +37,5 @@
 - U0.3: Client/Themes/{Colors,Layout,Motion,Icons,Theme,Typography,Controls}.xaml
   (XML checked only; WPF not run here).
 - W1: Pages/Shared/_SiteLayout.cshtml, wwwroot/css/site.css, wwwroot/js/site.js
+- W2: Pages/Index.cshtml, Pages/Shared/{_HeroArt,_SiteLayout}.cshtml,
+  wwwroot/css/{landing,site}.css
