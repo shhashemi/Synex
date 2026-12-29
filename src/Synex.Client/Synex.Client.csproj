@@ -9,9 +9,7 @@
     <!-- Releases override this with -p:Version=x.y.z. -->
     <Version>0.1.0</Version>
     <StartupObject>Synex.Client.Program</StartupObject>
-    <!-- The app icon (Assets\synex.ico) is a binary asset added manually,
-         see docs/ASSETS.md. ApplicationIcon is wired up once that file
-         exists, in a later step, so this skeleton always builds. -->
+    <ApplicationIcon>Assets\synex.ico</ApplicationIcon>
   </PropertyGroup>
 
   <!-- Set by scripts/build-release.ps1; read by Services/BuildSettings.cs. -->
@@ -27,10 +25,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Embeds the bundled Persian font as a WPF resource once it exists
-         (see docs/ASSETS.md); a wildcard that currently matches nothing is
-         fine, MSBuild does not fail on it. Themes.FontLoader checks for it
-         at runtime and falls back to a Windows font until it's added. -->
+    <!-- Embeds the bundled Persian font (Vazir, Regular/Medium/Bold; see
+         Assets/Fonts/LICENSE.txt) as WPF resources. Themes.FontLoader
+         checks for Vazir-Regular.ttf at runtime and falls back to a
+         Windows font if it's ever missing from a build. -->
     <Resource Include="Assets\Fonts\*.ttf" />
   </ItemGroup>
 

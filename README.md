@@ -35,7 +35,7 @@ dotnet run --project src/Synex.Server          # لینوکس/ویندوز (ASP.
 - [`docs/SPEC.md`](docs/SPEC.md) — مشخصات کامل محصول
 - [`docs/PLAN.md`](docs/PLAN.md) — نقشه گام‌به‌گام ساخت
 - [`docs/PROGRESS.md`](docs/PROGRESS.md) — وضعیت فعلی و گام بعدی
-- [`docs/ASSETS.md`](docs/ASSETS.md) — فایل‌های باینری که باید دستی اضافه شوند
+- [`docs/ASSETS.md`](docs/ASSETS.md) — فایل‌های باینری پروژه (آیکون، فونت) و منبع هرکدام
 - [`docs/ADDING-A-GAME.md`](docs/ADDING-A-GAME.md) — افزودن یک بازی پشتیبانی‌شده‌ی جدید
 - [`docs/TEST-CHECKLIST.md`](docs/TEST-CHECKLIST.md) — چک‌لیست تست دستی کلاینت
 - [`docs/SECURITY-CHECKLIST.md`](docs/SECURITY-CHECKLIST.md) — چک‌لیست امنیت و QA پیش از انتشار

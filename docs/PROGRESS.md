@@ -88,6 +88,10 @@
   polished (features, dev commands, doc links, real status). No code
   changed. Plan (A–H) is now complete; nothing left to implement unless the
   user adds new steps.
+- Post-plan: real app icon and Vazir font (user-supplied) added, replacing
+  the D2/`docs/ASSETS.md` placeholders — see "Files created per step"
+  below and `docs/ASSETS.md`. Not a `PLAN.md` step; doesn't change step
+  status above.
 
 ## VERIFY
 
@@ -103,6 +107,10 @@
 - H2: tagged release, signing, delta download and `publish-updates.ps1`
   untried (CI dry run builds; file names match the F13 server allowlist).
 - F12: legal texts are a draft; need review by the owner/a lawyer.
+- App icon/Vazir font: wired by inspection only (no `dotnet build` available
+  in this environment) — confirm the WPF build picks up `synex.ico`/the
+  three `.ttf` weights, and that the website renders the Vazir `@font-face`s
+  and favicon, on a real build.
 
 ## Files created per step
 
@@ -146,4 +154,9 @@
 - H4: `deploy/{Dockerfile,docker-compose.yml,nginx.conf,synex-server.service,
   env.example,synex.env.example}`, `docs/DEPLOY.md`.
 - H5: `docs/{ADDING-A-GAME.md,SECURITY-CHECKLIST.md}`, `README.md` (edited).
+- Post-plan: `Client/Assets/{synex.ico,Fonts/Vazir-*.ttf}`,
+  `docs/assets/synex-icon-*.png`, `Server/wwwroot/{favicon.ico,img/*,
+  fonts/*,css/site.css}`, `Server/Pages/Shared/_{Site,Admin}Layout.cshtml`,
+  `Client/Themes/{FontLoader.cs,Typography.xaml}`, `Client.csproj`
+  (edited), `docs/ASSETS.md` (edited).
 - Server tests: `tests/Synex.Tests/Server/`.

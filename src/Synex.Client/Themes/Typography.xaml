@@ -10,9 +10,10 @@
     <!--
         "AppFontFamily" below is a placeholder; App.xaml.cs overrides it at
         startup with Themes.FontLoader.ResolveAppFontFamily(), which uses
-        the bundled Persian font (Assets/Fonts/Vazirmatn-Regular.ttf) once
-        docs/ASSETS.md's manual step adds it, or this same Windows-font
-        fallback until then. Every style below reads it as a
+        the bundled Persian font (Assets/Fonts/Vazir-Regular.ttf, with the
+        Medium/Bold weights alongside it picked up automatically for
+        FontWeight="SemiBold"/"Bold") when present, or this same
+        Windows-font fallback otherwise. Every style below reads it as a
         DynamicResource so that swap take effect without restarting.
     -->
     <FontFamily x:Key="AppFontFamily">Segoe UI, Tahoma</FontFamily>

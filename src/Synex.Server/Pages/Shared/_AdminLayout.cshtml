@@ -5,8 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>@ViewData["Title"] — مدیریت سینکس</title>
+    <link rel="icon" href="~/favicon.ico" sizes="any" />
     <style>
-        body { margin: 0; font-family: Vazirmatn, Tahoma, sans-serif; background: #121214; color: #f2f2f3; }
+        /* Vazir, see wwwroot/fonts/LICENSE.txt. */
+        @@font-face { font-family: "Vazir"; src: url("/fonts/Vazir-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+        @@font-face { font-family: "Vazir"; src: url("/fonts/Vazir-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+        @@font-face { font-family: "Vazir"; src: url("/fonts/Vazir-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+        body { margin: 0; font-family: Vazir, Tahoma, sans-serif; background: #121214; color: #f2f2f3; }
         header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #1c1c20; border-bottom: 3px solid #e0203a; }
         main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
         a { color: #f2566c; }

@@ -7,13 +7,15 @@ namespace Synex.Client.Themes;
 /// <summary>
 /// Resolves the app's Persian font family, falling back to Windows-shipped
 /// fonts when the bundled font file is not present. The font itself
-/// (Assets/Fonts/Vazirmatn-Regular.ttf) is a binary asset added manually
-/// per docs/ASSETS.md, so this must never assume it exists.
+/// (Assets/Fonts/Vazir-Regular.ttf, plus the Medium/Bold weights in the
+/// same folder) ships with the repo — see Assets/Fonts/LICENSE.txt — but
+/// this must still never assume the file exists, for builds taken before
+/// that commit.
 /// </summary>
 public static class FontLoader
 {
-    private const string FontFileResourcePath = "Assets/Fonts/Vazirmatn-Regular.ttf";
-    private const string PackFamilyReference = "./Assets/Fonts/#Vazirmatn";
+    private const string FontFileResourcePath = "Assets/Fonts/Vazir-Regular.ttf";
+    private const string PackFamilyReference = "./Assets/Fonts/#Vazir";
 
     /// <summary>
     /// Fonts installed with Windows that render Persian text reasonably;
