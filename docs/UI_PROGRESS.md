@@ -10,7 +10,8 @@
 - [x] W4 — scroll reveals, stagger, code roll, page transitions
 - [x] W5 — download, tutorial, privacy, terms
 - [x] W6 — error page, empty-state and form components
-- [ ] W7, W8
+- [x] W7 — admin panel
+- [ ] W8
 - [ ] P1–P12
 - [ ] Z1
 
@@ -22,7 +23,6 @@
 ## Open points
 - W3 presents sync and share codes as available (they are implemented); confirm.
 - Error pages are wired only for requests accepting HTML; APIs unchanged.
-- Admin empty states and form styles get applied in W7 (components.css).
 - No real statistics exist, so the only counter is the share-code roll.
 - Plan limits are admin-editable, so the page shows no numbers or prices.
 - CI runs only for main/dev pushes and PRs: commits on `ui-redesign` are not
@@ -31,9 +31,8 @@
 
 ## Open VISUAL CHECK
 - App (U0.3): starts, darker surfaces, darker red button hover.
-- Web: mobile menu, hero and scroll motion, FAQ, page transitions.
-- /error/404 and a wrong address show the new page.
-- Text pages: tutorial step numbers, panels, download button.
+- Web: mobile menu, motion, FAQ, tutorial steps, /error/404.
+- Admin: tables as cards on a phone, forms save as before, logout.
 
 ## Files per step
 - U0.1: docs/DESIGN.md, docs/UI_PLAN.md, docs/UI_PROGRESS.md
@@ -51,3 +50,5 @@
   wwwroot/js/motion.js (text unchanged)
 - W6: Server/{Errors/ErrorPages.cs,Program.cs}, Pages/Error.cshtml(.cs),
   wwwroot/css/components.css, tests/Server/ErrorPagesTests.cs
+- W7: Pages/Shared/_AdminLayout.cshtml, Pages/Admin/**.cshtml,
+  wwwroot/css/admin.css (field names and handlers unchanged)

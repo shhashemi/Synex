@@ -9,11 +9,13 @@
 
 @if (Model.Message is not null)
 {
-    <p>@Model.Message</p>
+    <p class="alert" role="status">@Model.Message</p>
 }
 
+<div class="grid">
 @foreach (var plan in Model.Plans)
 {
+    <section class="admin-card">
     <h2>@plan.Name</h2>
     <form method="post" asp-page-handler="Save">
         <input type="hidden" name="id" value="@plan.Id" />
@@ -22,4 +24,6 @@
         <label><input type="checkbox" name="showsAds" value="true" checked="@plan.ShowsAds" /> نمایش تبلیغ</label>
         <button type="submit">ذخیره</button>
     </form>
+    </section>
 }
+</div>
