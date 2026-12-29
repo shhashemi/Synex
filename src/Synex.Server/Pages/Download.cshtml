@@ -5,22 +5,37 @@
     ViewData["Title"] = "دانلود";
 }
 
-<h1>دانلود سینکس</h1>
-
-@if (Model.DownloadUrl is null)
-{
-    <p>نسخه‌ی قابل نصب هنوز منتشر نشده است.</p>
-}
-else
-{
-    <p><a class="button" href="@Model.DownloadUrl">دانلود نصب‌کننده</a></p>
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
 }
 
-<div class="card">
+<div class="doc">
+<header class="page-head page-head--center">
+    <h1>دانلود سینکس</h1>
+
+    @if (Model.DownloadUrl is null)
+    {
+        <p class="notice">نسخه‌ی قابل نصب هنوز منتشر نشده است.</p>
+    }
+    else
+    {
+        <p>
+            <a class="button" href="@Model.DownloadUrl">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+                </svg>
+                دانلود نصب‌کننده
+            </a>
+        </p>
+    }
+</header>
+
+<section class="panel">
     <h2>نیازمندی‌ها</h2>
     <ul>
         <li>ویندوز ۱۰ یا ۱۱</li>
         <li>Counter-Strike 2 یا Rainbow Six Siege که دست‌کم یک بار اجرا شده باشد</li>
     </ul>
     <p class="muted">پیش از اعمال تنظیمات، بازی و لانچر آن را ببندید. همگام‌سازی ابری استیم یا یوبی‌سافت ممکن است تغییرات را بازنویسی کند.</p>
+</section>
 </div>

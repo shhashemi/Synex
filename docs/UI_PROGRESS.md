@@ -8,7 +8,8 @@
 - [x] W2 — hero, background, SVG app illustration
 - [x] W3 — features, steps, games, share code, plans, FAQ
 - [x] W4 — scroll reveals, stagger, code roll, page transitions
-- [ ] W5–W8
+- [x] W5 — download, tutorial, privacy, terms
+- [ ] W6–W8
 - [ ] P1–P12
 - [ ] Z1
 
@@ -26,13 +27,9 @@
 - A PR to main will also carry dev's unmerged commits.
 
 ## Open VISUAL CHECK
-- DESIGN.md: red and neutral palette looks right.
-- App: starts normally; darker surfaces; button hover is darker red.
-- Web motion: reveals on scroll, header progress line, page transitions.
-- Web sections: card hover lift, FAQ open/close, share code order 482915.
-- Web hero: entrance, floating card, no motion with reduced motion.
-- Web: mobile menu (open, Esc), sticky header, footer, skip link.
-- Web: header, hero and cards at phone and desktop width; focus ring on Tab.
+- App (U0.3): starts, darker surfaces, darker red button hover.
+- Web: mobile menu, hero and scroll motion, FAQ, page transitions.
+- Text pages: tutorial step numbers, panels, download button.
 
 ## Files per step
 - U0.1: docs/DESIGN.md, docs/UI_PLAN.md, docs/UI_PROGRESS.md
@@ -46,3 +43,5 @@
   wwwroot/css/{landing,site}.css
 - W3: Pages/Index.cshtml, wwwroot/css/landing.css
 - W4: wwwroot/{css/motion.css,js/motion.js}, Pages/Shared/_SiteLayout.cshtml
+- W5: Pages/{Download,Tutorial,Privacy,Terms}.cshtml, wwwroot/css/pages.css,
+  wwwroot/js/motion.js (text unchanged)

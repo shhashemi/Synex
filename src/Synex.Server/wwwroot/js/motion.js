@@ -8,7 +8,7 @@
     }
 
     var MAX_STAGGER = 7;
-    var selector = ".section__title, .section__lead, .grid > *, .share__code, .faq__item, main > .card";
+    var selector = ".section__title, .section__lead, .grid > *, .share__code, .faq__item, main > .card, .panel";
 
     function cleanUp(element) {
         // Hand transform and transition back to the hover styles.

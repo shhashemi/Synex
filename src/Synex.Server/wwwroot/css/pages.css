@@ -1,0 +1,80 @@
+/* Text pages: download, tutorial, privacy, terms. */
+
+.doc { max-width: 46rem; margin-inline: auto; }
+
+.page-head { padding-block: var(--space-5) var(--space-6); }
+.page-head h1 { margin-block-end: var(--space-3); font-size: var(--text-display); }
+.page-head h1::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin-block-start: var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--gradient-accent);
+}
+.page-head p { margin-block-end: 0; color: var(--text-muted); }
+
+.page-head--center { text-align: center; }
+.page-head--center h1::after { margin-inline: auto; }
+
+.page-head .button {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.page-head .notice {
+    display: inline-block;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid var(--warning);
+    border-radius: var(--radius-md);
+    background: rgb(242 179 61 / .1);
+    color: var(--text);
+}
+
+.panel {
+    margin-block-end: var(--space-4);
+    padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-6));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+}
+
+.panel h2 { margin-block-start: 0; font-size: var(--text-h2); }
+.panel > :last-child { margin-block-end: 0; }
+
+/* Tutorial: numbered steps joined by a line on the reading side. */
+.doc--steps ol { padding: 0; list-style: none; counter-reset: step; }
+
+.doc--steps ol li {
+    position: relative;
+    min-height: 2.75rem;
+    padding-inline-start: 3rem;
+    counter-increment: step;
+}
+
+.doc--steps ol li::before {
+    content: counter(step, persian);
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgb(224 32 58 / .14);
+    color: var(--red-300);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.doc--steps ol li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(1rem - 1px);
+    inset-block: 2.25rem -.25rem;
+    width: 2px;
+    background: var(--border);
+}
