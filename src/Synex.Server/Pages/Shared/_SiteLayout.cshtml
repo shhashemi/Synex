@@ -1,4 +1,7 @@
 @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    var currentPage = ViewContext.RouteData.Values["page"] as string;
+}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -13,28 +16,47 @@
     <link rel="preload" href="/fonts/Vazir-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="~/js/site.js" asp-append-version="true" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
-    <header class="bar">
-        <a class="brand" asp-page="/Index"><img class="logo" src="~/img/synex-32.png" alt="" width="32" height="32" /> سینکس</a>
-        <nav>
-            <a asp-page="/Download">دانلود</a>
-            <a asp-page="/Tutorial">آموزش</a>
-        </nav>
+    <a class="skip-link" href="#content">رفتن به محتوای اصلی</a>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" asp-page="/Index"><img class="logo" src="~/img/synex-32.png" alt="" width="32" height="32" /> سینکس</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                    <path class="nav-toggle__open" d="M4 7h16M4 12h16M4 17h16" />
+                    <path class="nav-toggle__close" d="M6 6l12 12M18 6L6 18" />
+                </svg>
+                <span class="visually-hidden">فهرست</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="منوی اصلی">
+                <a asp-page="/Tutorial" aria-current="@(currentPage == "/Tutorial" ? "page" : null)">آموزش</a>
+                <a class="site-nav__cta" asp-page="/Download" aria-current="@(currentPage == "/Download" ? "page" : null)">دانلود</a>
+            </nav>
+        </div>
     </header>
-    <main>
+    <main class="container container--content" id="content" tabindex="-1">
         @RenderBody()
     </main>
-    <footer>
-        <p>
-            <a asp-page="/Privacy">حریم خصوصی</a> ·
-            <a asp-page="/Terms">شرایط استفاده</a>
-        </p>
-        @if (Configuration["Site:ContactEmail"] is { Length: > 0 } contact)
-        {
-            <p>تماس: <a href="mailto:@contact" dir="ltr">@contact</a></p>
-        }
-        <p>سینکس وابسته به Valve یا Ubisoft نیست. نام بازی‌ها نشان تجاری صاحبان آن‌هاست.</p>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div class="stack">
+                <a class="brand" asp-page="/Index"><img class="logo" src="~/img/synex-32.png" alt="" width="32" height="32" loading="lazy" /> سینکس</a>
+                <p class="prose">سینکس وابسته به Valve یا Ubisoft نیست. نام بازی‌ها نشان تجاری صاحبان آن‌هاست.</p>
+            </div>
+            <nav class="site-footer__links" aria-label="پیوندهای پایین صفحه">
+                <a asp-page="/Download">دانلود</a>
+                <a asp-page="/Tutorial">آموزش</a>
+                <a asp-page="/Privacy">حریم خصوصی</a>
+                <a asp-page="/Terms">شرایط استفاده</a>
+            </nav>
+            @if (Configuration["Site:ContactEmail"] is { Length: > 0 } contact)
+            {
+                <p class="site-footer__contact">تماس: <a href="mailto:@contact" dir="ltr">@contact</a></p>
+            }
+        </div>
     </footer>
 </body>
 </html>

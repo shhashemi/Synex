@@ -4,7 +4,8 @@
 - [x] U0.1 — audit, branch, design docs
 - [x] U0.2 — web tokens and base
 - [x] U0.3 — app tokens and icons (phase U closed, PR opened)
-- [ ] W1–W8
+- [x] W1 — header, mobile menu, footer, layout utilities
+- [ ] W2–W8
 - [ ] P1–P12
 - [ ] Z1
 
@@ -21,6 +22,7 @@
 ## Open VISUAL CHECK
 - DESIGN.md: red and neutral palette looks right.
 - App: starts normally; darker surfaces; button hover is darker red.
+- Web: mobile menu (open, Esc), sticky header, footer, skip link.
 - Web: header, hero and cards at phone and desktop width; focus ring on Tab.
 
 ## Files per step
@@ -30,3 +32,4 @@
   layout untouched until W7).
 - U0.3: Client/Themes/{Colors,Layout,Motion,Icons,Theme,Typography,Controls}.xaml
   (XML checked only; WPF not run here).
+- W1: Pages/Shared/_SiteLayout.cshtml, wwwroot/css/site.css, wwwroot/js/site.js
