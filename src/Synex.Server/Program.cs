@@ -3,6 +3,7 @@ using Synex.Server.Ads;
 using Synex.Server.Auth;
 using Synex.Server.Data;
 using Synex.Server.Definitions;
+using Synex.Server.Errors;
 using Synex.Server.Plans;
 using Synex.Server.Profiles;
 using Synex.Server.Updates;
@@ -32,6 +33,8 @@ builder.Services.AddSynexDatabase(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<SynexDbContext>();
 
 var app = builder.Build();
+
+app.UseErrorPages();
 
 if (!app.Environment.IsDevelopment())
 {
