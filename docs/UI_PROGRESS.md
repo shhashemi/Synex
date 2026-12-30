@@ -18,7 +18,8 @@
 - [x] P4 — motion behaviors: page transition, list stagger, press feedback
 - [x] P5 — game and account picker
 - [x] P6 — current-settings viewer and search
-- [ ] P7–P12
+- [x] P7 — profile library and save-profile dialog
+- [ ] P8–P12
 - [ ] Z1
 
 ## Decisions
@@ -116,6 +117,10 @@
   position), category pills (selected red, keyboard outline, wrapping), saved
   and warning lines, value boxes with long values, empty placeholder, scroll
   speed with a large settings file.
+- P7 (needs Windows): profile rows, empty placeholder, action bar (delete on
+  the left end, disabled states with nothing selected), share panel still fits
+  at 860x560; save dialog (height fits, Enter saves, Esc cancels) and rename
+  dialog (no empty privacy-note gap).
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -166,3 +171,4 @@
   Themes/Controls.xaml} (no .NET SDK here)
 - P5: Client/Views/GamePickerView.xaml (XML checked only; view model unchanged)
 - P6: Client/Views/CurrentSettingsView.xaml (view model unchanged)
+- P7: Client/Views/{ProfileLibraryView,SaveProfileDialog}.xaml
