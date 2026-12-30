@@ -19,7 +19,8 @@
 - [x] P5 — game and account picker
 - [x] P6 — current-settings viewer and search
 - [x] P7 — profile library and save-profile dialog
-- [ ] P8–P12
+- [x] P8 — selective-apply tree and diff preview (done in one run)
+- [ ] P9–P12
 - [ ] Z1
 
 ## Decisions
@@ -121,6 +122,10 @@
   the left end, disabled states with nothing selected), share panel still fits
   at 860x560; save dialog (height fits, Enter saves, Esc cancels) and rename
   dialog (no empty privacy-note gap).
+- P8 (needs Windows): tree (expand button and arrow direction, tri-state
+  boxes, count pill, value boxes), diff rows (old vs new value boxes, column
+  headers lined up with them), warning line, empty placeholder, long lists
+  scroll smoothly and do not replay the stagger.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -172,3 +177,4 @@
 - P5: Client/Views/GamePickerView.xaml (XML checked only; view model unchanged)
 - P6: Client/Views/CurrentSettingsView.xaml (view model unchanged)
 - P7: Client/Views/{ProfileLibraryView,SaveProfileDialog}.xaml
+- P8: Client/Views/{SelectionTreeView,DiffView}.xaml (view models unchanged)
