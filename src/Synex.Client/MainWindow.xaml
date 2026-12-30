@@ -1,6 +1,7 @@
 <Window x:Class="Synex.Client.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:motion="clr-namespace:Synex.Client.Motion"
         xmlns:themes="clr-namespace:Synex.Client.Themes"
         Style="{DynamicResource {x:Type Window}}"
         Title="{Binding AppTitle}"
@@ -210,6 +211,7 @@
                 </DockPanel>
             </Border>
             <ContentControl x:Name="PageHost"
+                            motion:MotionBehaviors.PageKey="{Binding Navigation.CurrentPage}"
                             Content="{Binding Navigation.CurrentPage}"
                             Focusable="False" />
         </DockPanel>

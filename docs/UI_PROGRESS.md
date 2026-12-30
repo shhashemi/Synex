@@ -15,7 +15,8 @@
 - [x] P1 — app shell: window layout, RTL sidebar nav, title/status areas
 - [x] P2 — control templates: buttons, inputs, toggle, checkbox, combo, scrollbar, tooltip
 - [x] P3 — list items, cards, dialog, toast, progress and skeleton styles
-- [ ] P4–P12
+- [x] P4 — motion behaviors: page transition, list stagger, press feedback
+- [ ] P5–P12
 - [ ] Z1
 
 ## Decisions
@@ -72,6 +73,10 @@
   them. DiffView's busy ProgressBar has a local style without `BasedOn`, so it
   keeps the default Windows template: P9 should switch it over together with a
   gated indeterminate animation (ours is static for now).
+- P4: `Motion/MotionBehaviors.cs` gates on IMotionService and on the window
+  being active and not minimized; disallowed means jump to the end state.
+  Stagger is on by default for every ListBox (first content only, max 8),
+  press scale for every Button. Hover stays colour-only (templates).
 
 ## Open VISUAL CHECK
 - App (U0.3): starts, darker surfaces, darker red button hover.
@@ -97,6 +102,10 @@
 - P3 (needs Windows): list rows on every screen (hover, selected fill with
   accent bar on the right, keyboard focus outline), incl. the horizontal
   category list in current settings.
+- P4 (needs Windows): switching pages fades and slides in from the left (end
+  side); list rows enter one after another, not again on scroll or search;
+  buttons shrink slightly while pressed. With "Light appearance" on, or
+  Windows animations off, none of this moves.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -143,3 +152,5 @@
   Themes/IconKeyConverter.cs} (no .NET/WPF SDK here; reviewed by hand)
 - P2: Client/Themes/Controls.xaml (XML checked only; no .NET SDK here)
 - P3: Client/Themes/{Controls,Surfaces,Theme}.xaml (no .NET SDK here)
+- P4: Client/{Motion/MotionBehaviors.cs,MainWindow.xaml(.cs),
+  Themes/Controls.xaml} (no .NET SDK here)
