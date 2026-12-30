@@ -5,23 +5,43 @@
         <BooleanToVisibilityConverter x:Key="Visible" />
     </UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Border Style="{DynamicResource Style.Card}" VerticalAlignment="Top">
+        <Border Style="{DynamicResource Style.Card}"
+                MaxWidth="460"
+                Padding="32"
+                VerticalAlignment="Top">
             <StackPanel>
+                <Border Width="56"
+                        Height="56"
+                        Margin="0,0,0,16"
+                        HorizontalAlignment="Center"
+                        Background="{StaticResource Brush.PrimarySubtle}"
+                        BorderBrush="{StaticResource Brush.Primary}"
+                        BorderThickness="1"
+                        CornerRadius="999">
+                    <Path Style="{StaticResource Style.Icon}"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource Icon.Account}"
+                          TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                </Border>
             <StackPanel IsEnabled="{Binding IsIdle}">
-                <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding IntroText}" />
+                <TextBlock Margin="0,0,0,24" TextAlignment="Center" TextWrapping="Wrap" Text="{Binding IntroText}" />
 
                 <StackPanel Visibility="{Binding ShowEmailStep, Converter={StaticResource Visible}}">
                     <TextBlock Margin="0,0,0,4" Text="{Binding EmailLabel}" />
                     <TextBox Margin="0,0,0,12"
+                             MinHeight="40"
                              FlowDirection="LeftToRight"
                              Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
                              AutomationProperties.Name="{Binding EmailLabel}" />
-                    <Button HorizontalAlignment="Left"
+                    <Button HorizontalAlignment="Stretch"
+                            MinHeight="40"
                             IsDefault="True"
                             Command="{Binding SendCodeCommand}"
                             Content="{Binding SendCodeText}" />
                     <Button Margin="0,12,0,0"
-                            HorizontalAlignment="Left"
+                            MinHeight="40"
+                            HorizontalAlignment="Stretch"
                             Style="{DynamicResource Style.SecondaryButton}"
                             Visibility="{Binding ShowGoogle, Converter={StaticResource Visible}}"
                             Command="{Binding GoogleCommand}"
@@ -31,46 +51,107 @@
                 <StackPanel Visibility="{Binding ShowCodeStep, Converter={StaticResource Visible}}">
                     <TextBlock Margin="0,0,0,4" Text="{Binding CodeLabel}" />
                     <TextBox Margin="0,0,0,12"
+                             MinHeight="48"
+                             FontFamily="Consolas, Segoe UI"
+                             FontSize="22"
+                             TextAlignment="Center"
                              FlowDirection="LeftToRight"
                              Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}"
                              AutomationProperties.Name="{Binding CodeLabel}" />
                     <WrapPanel>
-                        <Button Margin="0,0,8,0"
+                        <Button Margin="0,0,8,8"
                                 IsDefault="True"
                                 Command="{Binding VerifyCommand}"
                                 Content="{Binding VerifyText}" />
-                        <Button Margin="0,0,8,0"
+                        <Button Margin="0,0,8,8"
                                 Style="{DynamicResource Style.SecondaryButton}"
                                 Command="{Binding SendCodeCommand}"
                                 Content="{Binding ResendText}" />
-                        <Button Style="{DynamicResource Style.SecondaryButton}"
+                        <Button Margin="0,0,0,8"
+                                Style="{DynamicResource Style.SecondaryButton}"
                                 Command="{Binding ChangeEmailCommand}"
                                 Content="{Binding ChangeEmailText}" />
                     </WrapPanel>
                 </StackPanel>
 
                 <StackPanel Visibility="{Binding IsSignedIn, Converter={StaticResource Visible}}">
-                    <TextBlock Margin="0,0,0,12" Text="{Binding SignedInText}" />
-                    <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding PlanText}" />
-                    <StackPanel Margin="0,0,0,12"
-                                Visibility="{Binding ShowUpgrade, Converter={StaticResource Visible}}">
-                        <TextBlock Margin="0,0,0,8" TextWrapping="Wrap" Text="{Binding UpgradeHint}" />
-                        <Button HorizontalAlignment="Left"
-                                Command="{Binding UpgradeCommand}"
-                                Content="{Binding UpgradeText}" />
+                    <StackPanel Margin="0,0,0,12" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Path Style="{StaticResource Style.Icon}"
+                              Margin="0,0,8,0"
+                              Data="{StaticResource Icon.Check}"
+                              TextElement.Foreground="{StaticResource Brush.Success}" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding SignedInText}" />
                     </StackPanel>
-                    <Button HorizontalAlignment="Left"
+
+                    <!-- Plan name, usage and limits. -->
+                    <Border Margin="0,0,0,12"
+                            Padding="16,12"
+                            Background="{StaticResource Brush.SurfaceAlt}"
+                            CornerRadius="10">
+                        <Border.Style>
+                            <Style TargetType="{x:Type Border}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding PlanText}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock TextWrapping="Wrap" Text="{Binding PlanText}" />
+                    </Border>
+
+                    <!-- Upgrade prompt, free plan only. -->
+                    <Border Margin="0,0,0,12"
+                            Padding="16"
+                            Background="{StaticResource Brush.PrimarySubtle}"
+                            BorderBrush="{StaticResource Brush.Primary}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Visibility="{Binding ShowUpgrade, Converter={StaticResource Visible}}">
+                        <StackPanel>
+                            <Path Style="{StaticResource Style.Icon}"
+                                  Margin="0,0,0,8"
+                                  HorizontalAlignment="Center"
+                                  Data="{StaticResource Icon.Shield}"
+                                  TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                            <TextBlock Margin="0,0,0,12"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       Text="{Binding UpgradeHint}" />
+                            <Button HorizontalAlignment="Center"
+                                    MinWidth="160"
+                                    Command="{Binding UpgradeCommand}"
+                                    Content="{Binding UpgradeText}" />
+                        </StackPanel>
+                    </Border>
+                    <Button HorizontalAlignment="Center"
                             Style="{DynamicResource Style.SecondaryButton}"
                             Command="{Binding SignOutCommand}"
                             Content="{Binding SignOutText}" />
                 </StackPanel>
 
-                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Text="{Binding Message}" />
+                <DockPanel Margin="0,12,0,0">
+                    <DockPanel.Style>
+                        <Style TargetType="{x:Type DockPanel}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Message}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DockPanel.Style>
+                    <Path Style="{StaticResource Style.Icon}"
+                          Margin="0,0,8,0"
+                          VerticalAlignment="Top"
+                          Data="{StaticResource Icon.Info}"
+                          TextElement.Foreground="{StaticResource Brush.Info}" />
+                    <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Message}" />
+                </DockPanel>
             </StackPanel>
 
                 <!-- Outside the disabled form, so waiting can be cancelled. -->
                 <Button Margin="0,8,0,0"
-                        HorizontalAlignment="Left"
+                        HorizontalAlignment="Center"
                         Style="{DynamicResource Style.SecondaryButton}"
                         Visibility="{Binding IsWaitingForBrowser, Converter={StaticResource Visible}}"
                         Command="{Binding CancelGoogleCommand}"

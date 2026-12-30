@@ -1,12 +1,33 @@
 <UserControl x:Class="Synex.Client.Views.SettingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Icon tile in each section header. -->
+        <Style x:Key="Settings.Badge" TargetType="{x:Type Border}">
+            <Setter Property="Width" Value="36" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Background" Value="{StaticResource Brush.PrimarySubtle}" />
+        </Style>
+    </UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel>
+        <StackPanel MaxWidth="720">
             <Border Style="{DynamicResource Style.Card}" Margin="0,0,0,12" DataContext="{Binding Update}">
                 <StackPanel>
-                    <TextBlock Margin="0,0,0,8" Style="{DynamicResource Text.Heading2}" Text="{Binding HeaderText}" />
-                    <TextBlock Margin="0,0,0,8" Text="{Binding VersionText}" />
+                    <StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+                        <Border Style="{StaticResource Settings.Badge}">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Data="{StaticResource Icon.Refresh}"
+                                  TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                        </Border>
+                        <TextBlock Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Style="{DynamicResource Text.Heading3}"
+                                   Text="{Binding HeaderText}" />
+                    </StackPanel>
+                    <TextBlock Margin="0,0,0,12" Style="{DynamicResource Text.Caption}" Text="{Binding VersionText}" />
                     <WrapPanel>
                         <Button Margin="0,0,8,0"
                                 Style="{DynamicResource Style.SecondaryButton}"
@@ -15,23 +36,61 @@
                         <Button Margin="0,0,8,0" Command="{Binding DownloadCommand}" Content="{Binding DownloadText}" />
                         <Button Command="{Binding RestartCommand}" Content="{Binding RestartText}" />
                     </WrapPanel>
-                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding Message}" />
+                    <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Text="{Binding Message}">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Message}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </StackPanel>
             </Border>
 
             <Border Style="{DynamicResource Style.Card}" Margin="0,0,0,12">
                 <StackPanel>
-                    <TextBlock Margin="0,0,0,8" Style="{DynamicResource Text.Heading2}" Text="{Binding AppearanceHeader}" />
-                    <CheckBox IsChecked="{Binding LightAppearance}" AutomationProperties.Name="{Binding LightText}">
-                        <TextBlock Text="{Binding LightText}" />
+                    <StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+                        <Border Style="{StaticResource Settings.Badge}">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Data="{StaticResource Icon.CurrentSettings}"
+                                  TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                        </Border>
+                        <TextBlock Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Style="{DynamicResource Text.Heading3}"
+                                   Text="{Binding AppearanceHeader}" />
+                    </StackPanel>
+                    <CheckBox Style="{DynamicResource Style.ToggleSwitch}"
+                              IsChecked="{Binding LightAppearance}"
+                              AutomationProperties.Name="{Binding LightText}">
+                        <StackPanel>
+                            <TextBlock FontWeight="Medium" Text="{Binding LightText}" />
+                            <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding LightNote}" />
+                        </StackPanel>
                     </CheckBox>
-                    <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding LightNote}" />
                 </StackPanel>
             </Border>
 
             <Border Style="{DynamicResource Style.Card}" Margin="0,0,0,12">
                 <StackPanel>
-                    <TextBlock Style="{DynamicResource Text.Heading2}" Text="{Binding PathsHeader}" />
+                    <StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+                        <Border Style="{StaticResource Settings.Badge}">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Data="{StaticResource Icon.Search}"
+                                  TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                        </Border>
+                        <TextBlock Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Style="{DynamicResource Text.Heading3}"
+                                   Text="{Binding PathsHeader}" />
+                    </StackPanel>
                     <TextBlock Margin="0,0,0,12" Style="{DynamicResource Text.Caption}" Text="{Binding PathsNote}" />
 
                     <TextBlock Margin="0,0,0,4" Text="{Binding SteamLabel}" />
@@ -59,14 +118,36 @@
                     </DockPanel>
 
                     <Button HorizontalAlignment="Left" Command="{Binding SavePathsCommand}" Content="{Binding SaveText}" />
-                    <TextBlock Margin="0,8,0,0" Text="{Binding Message}" />
+                    <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Text="{Binding Message}">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Message}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </StackPanel>
             </Border>
 
             <Border Style="{DynamicResource Style.Card}">
                 <StackPanel>
-                    <TextBlock Margin="0,0,0,8" Style="{DynamicResource Text.Heading2}" Text="{Binding LanguageHeader}" />
-                    <TextBlock Text="{Binding LanguageNote}" />
+                    <StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+                        <Border Style="{StaticResource Settings.Badge}">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Data="{StaticResource Icon.Info}"
+                                  TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                        </Border>
+                        <TextBlock Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Style="{DynamicResource Text.Heading3}"
+                                   Text="{Binding LanguageHeader}" />
+                    </StackPanel>
+                    <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding LanguageNote}" />
                 </StackPanel>
             </Border>
         </StackPanel>

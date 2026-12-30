@@ -5,8 +5,12 @@
          defines the Brush.* resources Typography and Controls build on. -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="Colors.xaml" />
+        <ResourceDictionary Source="Layout.xaml" />
+        <ResourceDictionary Source="Motion.xaml" />
+        <ResourceDictionary Source="Icons.xaml" />
         <ResourceDictionary Source="Typography.xaml" />
         <ResourceDictionary Source="Controls.xaml" />
+        <ResourceDictionary Source="Surfaces.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
 </ResourceDictionary>

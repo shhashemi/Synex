@@ -6,15 +6,17 @@
 }
 
 <h1>تبلیغات</h1>
-<p><a asp-page="Edit">افزودن تبلیغ</a></p>
+<p><a class="button" asp-page="Edit">افزودن تبلیغ</a></p>
 
 @if (Model.Rows.Count == 0)
 {
-    <p>هنوز تبلیغی ساخته نشده است.</p>
+    <div class="empty-state admin-card">
+        <p>هنوز تبلیغی ساخته نشده است.</p>
+    </div>
 }
 else
 {
-    <table>
+    <table class="data-table">
         <thead>
             <tr><th>عنوان</th><th>وضعیت</th><th>بازه</th><th>نمایش</th><th>کلیک</th><th></th></tr>
         </thead>
@@ -22,16 +24,16 @@ else
             @foreach (var row in Model.Rows)
             {
                 <tr>
-                    <td><a asp-page="Edit" asp-route-id="@row.Id">@row.Title</a></td>
-                    <td>@row.Status</td>
-                    <td>@row.Period</td>
-                    <td>@row.Impressions</td>
-                    <td>@row.Clicks</td>
+                    <td data-label="عنوان"><a asp-page="Edit" asp-route-id="@row.Id">@row.Title</a></td>
+                    <td data-label="وضعیت"><span class="badge">@row.Status</span></td>
+                    <td data-label="بازه">@row.Period</td>
+                    <td data-label="نمایش">@row.Impressions</td>
+                    <td data-label="کلیک">@row.Clicks</td>
                     <td>
                         <form method="post" asp-page-handler="Toggle">
                             <input type="hidden" name="id" value="@row.Id" />
                             <input type="hidden" name="active" value="@(row.IsActive ? "false" : "true")" />
-                            <button type="submit">@(row.IsActive ? "خاموش کن" : "روشن کن")</button>
+                            <button class="btn-quiet" type="submit">@(row.IsActive ? "خاموش کن" : "روشن کن")</button>
                         </form>
                     </td>
                 </tr>

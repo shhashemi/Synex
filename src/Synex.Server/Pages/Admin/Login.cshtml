@@ -5,11 +5,12 @@
     ViewData["Title"] = "ورود";
 }
 
+<div class="admin-card admin-card--narrow">
 <h1>ورود مدیر</h1>
 
 @if (Model.Error is not null)
 {
-    <p class="error">@Model.Error</p>
+    <p class="error" role="alert">@Model.Error</p>
 }
 
 @if (!Model.CodeSent)
@@ -31,3 +32,4 @@ else
     </form>
     <p><a asp-page="/Admin/Login">شروع دوباره</a></p>
 }
+</div>

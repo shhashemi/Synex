@@ -4,32 +4,98 @@
     <!-- DynamicResource for styles: the theme lives in Application resources. -->
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+        <!-- Square tile holding the icon at the start of a row. -->
+        <Style x:Key="Picker.Badge" TargetType="{x:Type Border}">
+            <Setter Property="Width" Value="40" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
     </UserControl.Resources>
     <DockPanel>
+        <!-- First-run guide, until the user closes it. -->
         <Border DockPanel.Dock="Top"
-                Margin="0,0,0,12"
+                Margin="0,0,0,16"
+                Padding="20"
                 Style="{DynamicResource Style.Card}"
+                BorderBrush="{StaticResource Brush.Primary}"
                 Visibility="{Binding ShowWelcome, Converter={StaticResource BoolToVisibility}}">
-            <StackPanel>
-                <TextBlock Margin="0,0,0,8"
-                           Style="{DynamicResource Text.Heading2}"
-                           Text="{Binding WelcomeTitle}" />
-                <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding WelcomeSteps}" />
-                <Button HorizontalAlignment="Left"
-                        Style="{DynamicResource Style.SecondaryButton}"
-                        Command="{Binding DismissWelcomeCommand}"
-                        Content="{Binding DismissWelcomeText}" />
-            </StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Width="48"
+                        Height="48"
+                        VerticalAlignment="Top"
+                        Background="{StaticResource Brush.AccentGradient}"
+                        CornerRadius="14">
+                    <Path Style="{StaticResource Style.Icon}"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource Icon.Games}"
+                          TextElement.Foreground="{StaticResource Brush.OnPrimary}" />
+                </Border>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Margin="0,0,0,8"
+                               Style="{DynamicResource Text.Heading2}"
+                               Text="{Binding WelcomeTitle}" />
+                    <TextBlock Margin="0,0,0,12"
+                               LineHeight="26"
+                               TextWrapping="Wrap"
+                               Text="{Binding WelcomeSteps}" />
+                    <Button HorizontalAlignment="Left"
+                            Command="{Binding DismissWelcomeCommand}"
+                            Content="{Binding DismissWelcomeText}" />
+                </StackPanel>
+            </Grid>
         </Border>
-        <Button DockPanel.Dock="Bottom"
-                HorizontalAlignment="Left"
-                Margin="0,12,0,0"
-                Command="{Binding RefreshCommand}"
-                Content="{Binding RefreshText}" />
-        <TextBlock DockPanel.Dock="Bottom"
-                   Margin="0,12,0,0"
-                   Style="{DynamicResource Text.Caption}"
-                   Text="{Binding Message}" />
+
+        <!-- Status line and refresh action. -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+            <Button DockPanel.Dock="Right"
+                    VerticalAlignment="Center"
+                    Command="{Binding RefreshCommand}"
+                    AutomationProperties.Name="{Binding RefreshText}">
+                <StackPanel Orientation="Horizontal">
+                    <Path Style="{StaticResource Style.Icon}"
+                          Data="{StaticResource Icon.Refresh}"
+                          TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <Border Width="8" />
+                    <TextBlock VerticalAlignment="Center"
+                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                               Text="{Binding RefreshText}" />
+                </StackPanel>
+            </Button>
+            <Grid Margin="0,0,16,0" VerticalAlignment="Center">
+                <Grid.Style>
+                    <Style TargetType="{x:Type Grid}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Message}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Path Style="{StaticResource Style.Icon}"
+                      Data="{StaticResource Icon.Info}"
+                      TextElement.Foreground="{StaticResource Brush.Info}" />
+                <TextBlock Grid.Column="2"
+                           VerticalAlignment="Center"
+                           Style="{DynamicResource Text.Caption}"
+                           Text="{Binding Message}" />
+            </Grid>
+        </DockPanel>
 
         <Grid>
             <Grid.ColumnDefinitions>
@@ -38,47 +104,133 @@
                 <ColumnDefinition Width="2*" />
             </Grid.ColumnDefinitions>
 
-            <Border Style="{DynamicResource Style.Card}">
+            <Border Style="{DynamicResource Style.Card}" Padding="12">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top"
-                               Margin="0,0,0,12"
-                               Style="{DynamicResource Text.Heading2}"
+                               Margin="4,0,4,12"
+                               Style="{DynamicResource Text.Heading3}"
                                Text="{Binding GamesHeader}" />
-                    <ListBox ItemsSource="{Binding Games}"
+                    <ListBox AutomationProperties.Name="{Binding GamesHeader}"
+                             ItemsSource="{Binding Games}"
                              SelectedItem="{Binding SelectedGame}"
-                             HorizontalContentAlignment="Stretch">
+                             HorizontalContentAlignment="Stretch"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <StackPanel>
-                                    <TextBlock Text="{Binding Name}" />
-                                    <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
-                                </StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource Picker.Badge}">
+                                        <Path Style="{StaticResource Style.Icon}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Data="{StaticResource Icon.Games}"
+                                              TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                                    </Border>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                        <TextBlock FontWeight="Medium" Text="{Binding Name}" />
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="6" Height="6" VerticalAlignment="Center">
+                                                <Ellipse.Style>
+                                                    <Style TargetType="{x:Type Ellipse}">
+                                                        <Setter Property="Fill" Value="{StaticResource Brush.TextDisabled}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Scan.IsInstalled, Mode=OneWay}" Value="True">
+                                                                <Setter Property="Fill" Value="{StaticResource Brush.Success}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Ellipse.Style>
+                                            </Ellipse>
+                                            <Border Width="6" />
+                                            <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </DockPanel>
             </Border>
 
-            <Border Grid.Column="2" Style="{DynamicResource Style.Card}">
+            <Border Grid.Column="2" Style="{DynamicResource Style.Card}" Padding="12">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top"
-                               Margin="0,0,0,12"
-                               Style="{DynamicResource Text.Heading2}"
+                               Margin="4,0,4,12"
+                               Style="{DynamicResource Text.Heading3}"
                                Text="{Binding AccountsHeader}" />
-                    <ListBox ItemsSource="{Binding Accounts}"
-                             SelectedItem="{Binding SelectedAccount}">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <StackPanel>
-                                    <!-- Ids are Latin text; keep their order inside the RTL layout. -->
-                                    <TextBlock FlowDirection="LeftToRight"
-                                               HorizontalAlignment="Left"
-                                               Text="{Binding Id, Mode=OneWay}" />
-                                    <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
-                                </StackPanel>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
+                    <Grid>
+                        <!-- Empty placeholder; the status line explains why. -->
+                        <Path Style="{StaticResource Style.Icon}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Data="{StaticResource Icon.Account}"
+                              TextElement.Foreground="{StaticResource Brush.TextDisabled}">
+                            <Path.LayoutTransform>
+                                <ScaleTransform ScaleX="2" ScaleY="2" />
+                            </Path.LayoutTransform>
+                        </Path>
+                        <ListBox AutomationProperties.Name="{Binding AccountsHeader}"
+                                 ItemsSource="{Binding Accounts}"
+                                 SelectedItem="{Binding SelectedAccount}"
+                                 HorizontalContentAlignment="Stretch"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.Style>
+                                <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource {x:Type ListBox}}">
+                                    <Style.Triggers>
+                                        <Trigger Property="HasItems" Value="False">
+                                            <Setter Property="Opacity" Value="0" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListBox.Style>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="12" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Style="{StaticResource Picker.Badge}" CornerRadius="999">
+                                            <Path Style="{StaticResource Style.Icon}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  Data="{StaticResource Icon.Account}"
+                                                  TextElement.Foreground="{StaticResource Brush.TextSecondary}" />
+                                        </Border>
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                            <!-- Ids are Latin text; keep their order inside the RTL layout. -->
+                                            <TextBlock FlowDirection="LeftToRight"
+                                                       HorizontalAlignment="Left"
+                                                       FontWeight="Medium"
+                                                       Text="{Binding Id, Mode=OneWay}" />
+                                            <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
+                                        </StackPanel>
+                                        <!-- Shape differs too, so the state is not colour only. -->
+                                        <Path Grid.Column="3" VerticalAlignment="Center">
+                                            <Path.Style>
+                                                <Style TargetType="{x:Type Path}" BasedOn="{StaticResource Style.Icon}">
+                                                    <Setter Property="Data" Value="{StaticResource Icon.Warning}" />
+                                                    <Setter Property="TextElement.Foreground" Value="{StaticResource Brush.Warning}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasSettings, Mode=OneWay}" Value="True">
+                                                            <Setter Property="Data" Value="{StaticResource Icon.Check}" />
+                                                            <Setter Property="TextElement.Foreground" Value="{StaticResource Brush.Success}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Path.Style>
+                                        </Path>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
                 </DockPanel>
             </Border>
         </Grid>

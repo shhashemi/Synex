@@ -1,52 +1,74 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    mc:Ignorable="po">
 
     <!--
-        Synex red theme, dark surface. Per docs/SPEC.md: "polished modern
-        red UI". Brush.* names are the only color resources other
-        dictionaries/styles should reference (never a literal Color/Brush),
-        so a future theme swap (e.g. a true light mode) only means editing
-        this one file.
+        Colour tokens, see docs/DESIGN.md. Brush.* names are the only colour
+        resources other dictionaries/styles should reference (never a literal
+        Color/Brush). Dark only.
 
         "Light appearance" (ظاهر سبک, see Synex.Client.Services.UserSettings)
         is a different axis: it turns off blur/shadow/animation for weak
-        PCs, wired up in step D3. It does not change these colors.
+        PCs. It does not change these colours.
+
+        Surface1 = sidebar, Surface = cards and fields, SurfaceAlt = hover
+        and popups. PrimaryLight is for red text on dark surfaces; hover
+        fills use PrimaryHover.
     -->
 
     <Color x:Key="Color.Primary">#E0203A</Color>
-    <Color x:Key="Color.PrimaryDark">#A3142A</Color>
-    <Color x:Key="Color.PrimaryLight">#F2566C</Color>
+    <Color x:Key="Color.PrimaryHover">#C4162F</Color>
+    <Color x:Key="Color.PrimaryDark">#9F1128</Color>
+    <Color x:Key="Color.PrimaryLight">#FF8A98</Color>
     <Color x:Key="Color.OnPrimary">#FFFFFF</Color>
 
-    <Color x:Key="Color.Background">#121214</Color>
-    <Color x:Key="Color.Surface">#1C1C20</Color>
-    <Color x:Key="Color.SurfaceAlt">#262629</Color>
-    <Color x:Key="Color.Border">#35353A</Color>
+    <Color x:Key="Color.Background">#0B0B0E</Color>
+    <Color x:Key="Color.Surface1">#121217</Color>
+    <Color x:Key="Color.Surface">#18181F</Color>
+    <Color x:Key="Color.SurfaceAlt">#202029</Color>
+    <Color x:Key="Color.Border">#2C2C37</Color>
+    <Color x:Key="Color.BorderStrong">#6E6E7A</Color>
 
-    <Color x:Key="Color.TextPrimary">#F2F2F3</Color>
-    <Color x:Key="Color.TextSecondary">#A3A3AA</Color>
-    <Color x:Key="Color.TextDisabled">#6A6A70</Color>
+    <Color x:Key="Color.TextPrimary">#F4F4F6</Color>
+    <Color x:Key="Color.TextSecondary">#A2A2AE</Color>
+    <Color x:Key="Color.TextDisabled">#6E6E7A</Color>
 
     <Color x:Key="Color.Success">#3DDC84</Color>
     <Color x:Key="Color.Warning">#F2B33D</Color>
-    <Color x:Key="Color.Error">#FF5C5C</Color>
+    <Color x:Key="Color.Error">#FF7A59</Color>
+    <Color x:Key="Color.Info">#5AB4FF</Color>
 
-    <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Color.Primary}" />
-    <SolidColorBrush x:Key="Brush.PrimaryDark" Color="{StaticResource Color.PrimaryDark}" />
-    <SolidColorBrush x:Key="Brush.PrimaryLight" Color="{StaticResource Color.PrimaryLight}" />
-    <SolidColorBrush x:Key="Brush.OnPrimary" Color="{StaticResource Color.OnPrimary}" />
+    <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Color.Primary}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.PrimaryHover" Color="{StaticResource Color.PrimaryHover}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.PrimaryDark" Color="{StaticResource Color.PrimaryDark}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.PrimaryLight" Color="{StaticResource Color.PrimaryLight}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.OnPrimary" Color="{StaticResource Color.OnPrimary}" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="Brush.Background" Color="{StaticResource Color.Background}" />
-    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
-    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="{StaticResource Color.SurfaceAlt}" />
-    <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" />
+    <SolidColorBrush x:Key="Brush.Background" Color="{StaticResource Color.Background}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Surface1" Color="{StaticResource Color.Surface1}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="{StaticResource Color.SurfaceAlt}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.BorderStrong" Color="{StaticResource Color.BorderStrong}" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="Brush.TextPrimary" Color="{StaticResource Color.TextPrimary}" />
-    <SolidColorBrush x:Key="Brush.TextSecondary" Color="{StaticResource Color.TextSecondary}" />
-    <SolidColorBrush x:Key="Brush.TextDisabled" Color="{StaticResource Color.TextDisabled}" />
+    <SolidColorBrush x:Key="Brush.TextPrimary" Color="{StaticResource Color.TextPrimary}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="{StaticResource Color.TextSecondary}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.TextDisabled" Color="{StaticResource Color.TextDisabled}" po:Freeze="True" />
 
-    <SolidColorBrush x:Key="Brush.Success" Color="{StaticResource Color.Success}" />
-    <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Color.Warning}" />
-    <SolidColorBrush x:Key="Brush.Error" Color="{StaticResource Color.Error}" />
+    <SolidColorBrush x:Key="Brush.Success" Color="{StaticResource Color.Success}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Color.Warning}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Error" Color="{StaticResource Color.Error}" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Info" Color="{StaticResource Color.Info}" po:Freeze="True" />
+
+    <!-- Decorative accent; do not put small text on its light end. -->
+    <LinearGradientBrush x:Key="Brush.AccentGradient" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
+        <GradientStop Offset="0" Color="#EE2B46" />
+        <GradientStop Offset="1" Color="#C4162F" />
+    </LinearGradientBrush>
+
+    <!-- Translucent red for selected rows and soft highlights. -->
+    <SolidColorBrush x:Key="Brush.PrimarySubtle" Color="#29E0203A" po:Freeze="True" />
 
 </ResourceDictionary>

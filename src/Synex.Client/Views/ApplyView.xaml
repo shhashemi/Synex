@@ -3,22 +3,66 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:views="clr-namespace:Synex.Client.Views">
     <DockPanel>
-        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
             <Button DockPanel.Dock="Right"
+                    VerticalAlignment="Top"
                     Style="{DynamicResource Style.SecondaryButton}"
                     Command="{Binding BackCommand}"
                     Content="{Binding BackText}" />
             <StackPanel>
                 <TextBlock Style="{DynamicResource Text.Heading2}" Text="{Binding Heading}" />
-                <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Target}" />
+                <!-- Which account receives the settings. -->
+                <DockPanel VerticalAlignment="Center">
+                    <DockPanel.Style>
+                        <Style TargetType="{x:Type DockPanel}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Target}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DockPanel.Style>
+                    <Path Style="{StaticResource Style.Icon}"
+                          Margin="0,0,8,0"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource Icon.Account}"
+                          TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                    <TextBlock VerticalAlignment="Center" Style="{DynamicResource Text.Caption}" Text="{Binding Target}" />
+                </DockPanel>
             </StackPanel>
         </DockPanel>
 
-        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <Button DockPanel.Dock="Right"
                     Command="{Binding PreviewCommand}"
-                    Content="{Binding PreviewText}" />
-            <TextBlock VerticalAlignment="Center" Text="{Binding Message}" />
+                    AutomationProperties.Name="{Binding PreviewText}">
+                <StackPanel Orientation="Horizontal">
+                    <Path Style="{StaticResource Style.Icon}"
+                          Data="{StaticResource Icon.Diff}"
+                          TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <Border Width="8" />
+                    <TextBlock VerticalAlignment="Center"
+                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                               Text="{Binding PreviewText}" />
+                </StackPanel>
+            </Button>
+            <DockPanel VerticalAlignment="Center">
+                <DockPanel.Style>
+                    <Style TargetType="{x:Type DockPanel}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Message}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DockPanel.Style>
+                <Path Style="{StaticResource Style.Icon}"
+                      Margin="0,0,8,0"
+                      VerticalAlignment="Center"
+                      Data="{StaticResource Icon.Info}"
+                      TextElement.Foreground="{StaticResource Brush.Info}" />
+                <TextBlock VerticalAlignment="Center" Text="{Binding Message}" />
+            </DockPanel>
         </DockPanel>
 
         <Border Style="{DynamicResource Style.Card}" Padding="8">

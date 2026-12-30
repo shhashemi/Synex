@@ -1,0 +1,25 @@
+@page "/error/{code:int?}"
+@model ErrorModel
+@{
+    Layout = "_SiteLayout";
+    var (title, text) = Model.Code switch
+    {
+        404 => ("صفحه پیدا نشد", "نشانی را بررسی کنید یا از صفحه‌ی اصلی شروع کنید."),
+        429 => ("درخواست‌ها زیاد شد", "چند دقیقه صبر کنید و دوباره امتحان کنید."),
+        >= 500 => ("مشکلی در سرور پیش آمد", "کمی بعد دوباره امتحان کنید."),
+        _ => ("درخواست انجام نشد", "صفحه را تازه کنید یا از صفحه‌ی اصلی شروع کنید."),
+    };
+    ViewData["Title"] = title;
+}
+
+@section Styles {
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+}
+
+<div class="empty-state">
+    <p class="empty-state__code" dir="ltr">@Model.Code</p>
+    <h1>@title</h1>
+    <p>@text</p>
+    <p><a class="button" asp-page="/Index">بازگشت به صفحه‌ی اصلی</a></p>
+</div>

@@ -1,0 +1,79 @@
+/* Motion layer. Everything here is optional: without it, or with reduced
+   motion, the pages show their final state. Script side: js/motion.js. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* Set by motion.js on blocks that start below the fold. */
+    .reveal {
+        opacity: 0;
+        transform: translateY(var(--travel-lg));
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: opacity var(--duration-slow) var(--ease-decelerate),
+            transform var(--duration-slower) var(--ease-decelerate);
+        transition-delay: calc(var(--reveal-index, 0) * var(--stagger) * 2);
+    }
+
+    /* Press feedback. */
+    .nav-toggle, .site-nav a, .faq__item summary {
+        transition: transform var(--duration-instant) var(--ease-standard),
+            color var(--duration-fast) var(--ease-standard),
+            background-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .nav-toggle:active, .site-nav a:active, .faq__item summary:active { transform: scale(.98); }
+
+    .feature__icon, .step__number {
+        transition: transform var(--duration-base) var(--ease-overshoot);
+    }
+
+    .feature:hover .feature__icon, .step:hover .step__number { transform: scale(1.1); }
+
+    /* Reading progress under the header, where scroll timelines exist.
+       RTL: it grows from the right. */
+    @supports (animation-timeline: scroll()) {
+        .site-header::after {
+            content: "";
+            position: absolute;
+            inset-inline: 0;
+            inset-block-end: -1px;
+            height: 2px;
+            background: var(--gradient-accent);
+            transform-origin: right;
+            animation: read-progress linear both;
+            animation-timeline: scroll(root);
+        }
+    }
+}
+
+@keyframes read-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.faq__item summary:hover { background: var(--surface-3); border-radius: var(--radius-md); }
+
+/* Cross-document page transitions (ignored by browsers without them). */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    .site-header { view-transition-name: site-header; }
+
+    ::view-transition-old(root) {
+        animation: page-out var(--duration-fast) var(--ease-accelerate) both;
+    }
+
+    ::view-transition-new(root) {
+        animation: page-in var(--duration-slow) var(--ease-decelerate) both;
+    }
+}
+
+@keyframes page-out {
+    to { opacity: 0; }
+}
+
+@keyframes page-in {
+    from { opacity: 0; transform: translateY(var(--travel-sm)); }
+}

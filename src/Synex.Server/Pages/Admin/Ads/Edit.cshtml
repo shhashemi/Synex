@@ -11,10 +11,10 @@
 
 @foreach (var error in Model.Errors)
 {
-    <p class="error">@error</p>
+    <p class="error" role="alert">@error</p>
 }
 
-<form method="post" asp-page-handler="Save" asp-route-id="@Model.Id">
+<form class="admin-card admin-card--form" method="post" asp-page-handler="Save" asp-route-id="@Model.Id">
     <label for="title">عنوان</label>
     <input type="text" id="title" name="Form.Title" value="@Model.Form.Title" maxlength="100" required />
 
@@ -32,15 +32,17 @@
 
     <label><input type="checkbox" name="Form.IsActive" value="true" checked="@Model.Form.IsActive" /> روشن</label>
 
-    <p><button type="submit">ذخیره</button> <a asp-page="Index">بازگشت</a></p>
+    <p class="pager"><button type="submit">ذخیره</button> <a asp-page="Index">بازگشت</a></p>
 </form>
 
 @if (Model.Id is not null)
 {
+    <section class="admin-card admin-card--form admin-card--danger">
     <h2>حذف</h2>
     <p>آمار نمایش و کلیک این تبلیغ هم پاک می‌شود. برای نگه‌داشتن آمار، تبلیغ را خاموش کنید.</p>
     <form method="post" asp-page-handler="Delete" asp-route-id="@Model.Id">
         <label><input type="checkbox" name="confirm" value="true" required /> مطمئنم</label>
-        <button type="submit">حذف تبلیغ</button>
+        <button class="btn-danger" type="submit">حذف تبلیغ</button>
     </form>
+    </section>
 }
