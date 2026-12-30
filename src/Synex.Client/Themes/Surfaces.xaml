@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:motion="clr-namespace:Synex.Client.Motion">
 
     <!-- A StaticResource inside a merged dictionary cannot see sibling
          dictionaries, so Colors.xaml has to be merged here too. -->
@@ -9,7 +10,7 @@
 
     <!--
         Dialogs, toasts, progress and loading placeholders. No Storyboards and
-        no shadows here; motion is layered on by the motion system.
+        no shadows here; motion comes from Motion/MotionBehaviors.
     -->
 
     <!-- Dialog / modal: the panel and, for in-window modals, the dimmer. -->
@@ -48,7 +49,7 @@
     </Style>
 
     <!-- ProgressBar: fills from the start edge (mirrors in RTL). The
-         indeterminate state is a static soft fill until motion is added. -->
+         indeterminate state is a soft fill that pulses when motion is allowed. -->
     <Style TargetType="{x:Type ProgressBar}">
         <Setter Property="Height" Value="6" />
         <Setter Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
@@ -64,6 +65,7 @@
                                 Background="{TemplateBinding Foreground}"
                                 CornerRadius="3" />
                         <Border x:Name="Busy"
+                                motion:MotionBehaviors.BusyPulse="True"
                                 Background="{StaticResource Brush.Primary}"
                                 CornerRadius="3"
                                 Opacity="0.5"

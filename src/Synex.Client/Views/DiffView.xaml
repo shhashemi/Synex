@@ -31,30 +31,82 @@
             </StackPanel>
         </DockPanel>
 
-        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" DataContext="{Binding Run}">
-            <ProgressBar Height="4"
-                         Margin="0,0,0,8"
-                         IsIndeterminate="True"
-                         Foreground="{DynamicResource Brush.Primary}">
-                <ProgressBar.Style>
-                    <Style TargetType="ProgressBar">
-                        <Setter Property="Visibility" Value="Collapsed" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsBusy}" Value="True">
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </ProgressBar.Style>
-            </ProgressBar>
-            <DockPanel>
-                <Button DockPanel.Dock="Right" Command="{Binding ApplyCommand}" Content="{Binding ApplyText}" />
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="{Binding Status}" />
-                    <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding CloudWarning}" />
-                </StackPanel>
-            </DockPanel>
-        </StackPanel>
+        <!-- Apply action, progress and result. -->
+        <Border DockPanel.Dock="Bottom"
+                Margin="0,12,0,0"
+                Padding="12"
+                Style="{DynamicResource Style.Card}"
+                DataContext="{Binding Run}">
+            <StackPanel>
+                <ProgressBar Height="4"
+                             Margin="0,0,0,12"
+                             IsIndeterminate="True">
+                    <ProgressBar.Style>
+                        <Style TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource {x:Type ProgressBar}}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ProgressBar.Style>
+                </ProgressBar>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            Command="{Binding ApplyCommand}"
+                            AutomationProperties.Name="{Binding ApplyText}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  Data="{StaticResource Icon.Apply}"
+                                  TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <Border Width="8" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                       Text="{Binding ApplyText}" />
+                        </StackPanel>
+                    </Button>
+                    <StackPanel VerticalAlignment="Center">
+                        <DockPanel Margin="0,0,0,4" VerticalAlignment="Center">
+                            <DockPanel.Style>
+                                <Style TargetType="{x:Type DockPanel}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Status}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DockPanel.Style>
+                            <Path Style="{StaticResource Style.Icon}"
+                                  Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  Data="{StaticResource Icon.Info}"
+                                  TextElement.Foreground="{StaticResource Brush.Info}" />
+                            <TextBlock VerticalAlignment="Center" Text="{Binding Status}" />
+                        </DockPanel>
+                        <DockPanel VerticalAlignment="Center">
+                            <DockPanel.Style>
+                                <Style TargetType="{x:Type DockPanel}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CloudWarning}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DockPanel.Style>
+                            <Path Style="{StaticResource Style.Icon}"
+                                  Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  Data="{StaticResource Icon.Warning}"
+                                  TextElement.Foreground="{StaticResource Brush.Warning}" />
+                            <TextBlock VerticalAlignment="Center" Style="{DynamicResource Text.Caption}" Text="{Binding CloudWarning}" />
+                        </DockPanel>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </Border>
 
         <!-- Margin matches the card, row and scrollbar widths so headers sit over their columns. -->
         <Grid DockPanel.Dock="Top" Margin="16,0,26,4">

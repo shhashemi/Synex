@@ -20,7 +20,8 @@
 - [x] P6 — current-settings viewer and search
 - [x] P7 — profile library and save-profile dialog
 - [x] P8 — selective-apply tree and diff preview (done in one run)
-- [ ] P9–P12
+- [x] P9 — apply flow, progress, result line, backup/restore screen
+- [ ] P10–P12
 - [ ] Z1
 
 ## Decisions
@@ -81,6 +82,10 @@
   being active and not minimized; disallowed means jump to the end state.
   Stagger is on by default for every ListBox (first content only, max 8),
   press scale for every Button. Hover stays colour-only (templates).
+- P9: the busy bar pulses (opacity) only while visible and the window is
+  active. The view models expose results as plain text, so the result line is
+  neutral (info icon); success/failure colours would need a logic change.
+  This closes the DiffView ProgressBar note from P3.
 
 ## Open VISUAL CHECK
 - App (U0.3): starts, darker surfaces, darker red button hover.
@@ -126,6 +131,10 @@
   boxes, count pill, value boxes), diff rows (old vs new value boxes, column
   headers lined up with them), warning line, empty placeholder, long lists
   scroll smoothly and do not replay the stagger.
+- P9 (needs Windows): apply screen header and bottom bar; on the preview,
+  the apply panel, red pulsing bar while applying (static with Light
+  appearance, stops when the window loses focus), result text with a long
+  backup path wraps; backups list, empty state, restore button and messages.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -178,3 +187,5 @@
 - P6: Client/Views/CurrentSettingsView.xaml (view model unchanged)
 - P7: Client/Views/{ProfileLibraryView,SaveProfileDialog}.xaml
 - P8: Client/Views/{SelectionTreeView,DiffView}.xaml (view models unchanged)
+- P9: Client/{Views/{ApplyView,DiffView,BackupsView}.xaml,
+  Motion/MotionBehaviors.cs,Themes/Surfaces.xaml}

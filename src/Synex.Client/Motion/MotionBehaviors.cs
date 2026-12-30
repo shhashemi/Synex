@@ -10,8 +10,8 @@ using System.Windows.Threading;
 namespace Synex.Client.Motion;
 
 /// <summary>
-/// Attached behaviors for page transitions, staggered list entrance and
-/// press feedback. All of them do nothing when <see cref="IMotionService"/>
+/// Attached behaviors for page transitions, staggered list entrance, press
+/// feedback and the busy pulse. All of them do nothing when <see cref="IMotionService"/>
 /// disallows animations (Light appearance, Windows "Show animations" off)
 /// or when the element's window is inactive or minimized. Only Opacity and
 /// RenderTransform are animated.
@@ -219,6 +219,83 @@ public static class MotionBehaviors
         };
         scale.BeginAnimation(ScaleTransform.ScaleXProperty, animation);
         scale.BeginAnimation(ScaleTransform.ScaleYProperty, animation);
+    }
+
+    // ---- Busy pulse --------------------------------------------------------
+
+    /// <summary>
+    /// Set on a busy indicator: its opacity pulses only while it is visible,
+    /// and stops when the window is inactive or minimized.
+    /// </summary>
+    public static readonly DependencyProperty BusyPulseProperty = DependencyProperty.RegisterAttached(
+        "BusyPulse", typeof(bool), typeof(MotionBehaviors), new PropertyMetadata(false, OnBusyPulseChanged));
+
+    private static readonly DependencyProperty PulseUnhookProperty = DependencyProperty.RegisterAttached(
+        "PulseUnhook", typeof(Action), typeof(MotionBehaviors));
+
+    public static bool GetBusyPulse(DependencyObject element) => (bool)element.GetValue(BusyPulseProperty);
+
+    public static void SetBusyPulse(DependencyObject element, bool value) => element.SetValue(BusyPulseProperty, value);
+
+    private static void OnBusyPulseChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not FrameworkElement element)
+        {
+            return;
+        }
+
+        element.IsVisibleChanged -= OnPulseVisibleChanged;
+        element.Unloaded -= OnPulseUnloaded;
+        StopPulse(element);
+        if ((bool)e.NewValue)
+        {
+            element.IsVisibleChanged += OnPulseVisibleChanged;
+            element.Unloaded += OnPulseUnloaded;
+        }
+    }
+
+    private static void OnPulseVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        var element = (FrameworkElement)sender;
+        StopPulse(element);
+        if ((bool)e.NewValue && Window.GetWindow(element) is { } window)
+        {
+            // Window events are held only while the indicator is shown.
+            EventHandler update = (_, _) => UpdatePulse(element);
+            window.Activated += update;
+            window.Deactivated += update;
+            window.StateChanged += update;
+            element.SetValue(PulseUnhookProperty, new Action(() =>
+            {
+                window.Activated -= update;
+                window.Deactivated -= update;
+                window.StateChanged -= update;
+            }));
+            UpdatePulse(element);
+        }
+    }
+
+    private static void OnPulseUnloaded(object sender, RoutedEventArgs e) => StopPulse((FrameworkElement)sender);
+
+    private static void StopPulse(FrameworkElement element)
+    {
+        (element.GetValue(PulseUnhookProperty) as Action)?.Invoke();
+        element.ClearValue(PulseUnhookProperty);
+        element.BeginAnimation(UIElement.OpacityProperty, null);
+    }
+
+    private static void UpdatePulse(FrameworkElement element)
+    {
+        if (!CanAnimate(element))
+        {
+            element.BeginAnimation(UIElement.OpacityProperty, null);
+            return;
+        }
+
+        var half = Token("Motion.Duration.Slower", new Duration(TimeSpan.FromMilliseconds(600)));
+        element.BeginAnimation(
+            UIElement.OpacityProperty,
+            new DoubleAnimation(0.3, 1, half) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever });
     }
 
     // ---- Helpers ------------------------------------------------------------

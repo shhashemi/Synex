@@ -6,20 +6,90 @@
                 HorizontalAlignment="Left"
                 Margin="0,12,0,0"
                 Command="{Binding RestoreCommand}"
-                Content="{Binding RestoreText}" />
-        <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" Text="{Binding Message}" />
+                AutomationProperties.Name="{Binding RestoreText}">
+            <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Style.Icon}"
+                      Data="{StaticResource Icon.Backups}"
+                      TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <Border Width="8" />
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                           Text="{Binding RestoreText}" />
+            </StackPanel>
+        </Button>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8" VerticalAlignment="Center">
+            <DockPanel.Style>
+                <Style TargetType="{x:Type DockPanel}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Message}" Value="">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DockPanel.Style>
+            <Path Style="{StaticResource Style.Icon}"
+                  Margin="0,0,8,0"
+                  VerticalAlignment="Center"
+                  Data="{StaticResource Icon.Info}"
+                  TextElement.Foreground="{StaticResource Brush.Info}" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding Message}" />
+        </DockPanel>
 
         <Border Style="{DynamicResource Style.Card}" Padding="4">
-            <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel>
-                            <TextBlock Text="{Binding Name, Mode=OneWay}" />
-                            <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Details, Mode=OneWay}" />
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+            <Grid>
+                <!-- Empty placeholder; the line above explains why. -->
+                <Path Style="{StaticResource Style.Icon}"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Data="{StaticResource Icon.Backups}"
+                      TextElement.Foreground="{StaticResource Brush.TextDisabled}">
+                    <Path.LayoutTransform>
+                        <ScaleTransform ScaleX="2" ScaleY="2" />
+                    </Path.LayoutTransform>
+                </Path>
+                <ListBox ItemsSource="{Binding Rows}"
+                         SelectedItem="{Binding Selected}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.Style>
+                        <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource {x:Type ListBox}}">
+                            <Style.Triggers>
+                                <!-- Opaque so it covers the placeholder. -->
+                                <Trigger Property="HasItems" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListBox.Style>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="40"
+                                        Height="40"
+                                        VerticalAlignment="Center"
+                                        Background="{StaticResource Brush.SurfaceAlt}"
+                                        BorderBrush="{StaticResource Brush.Border}"
+                                        BorderThickness="1"
+                                        CornerRadius="10">
+                                    <Path Style="{StaticResource Style.Icon}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Data="{StaticResource Icon.Backups}"
+                                          TextElement.Foreground="{StaticResource Brush.TextSecondary}" />
+                                </Border>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                    <TextBlock FontWeight="Medium" Text="{Binding Name, Mode=OneWay}" />
+                                    <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Details, Mode=OneWay}" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
         </Border>
     </DockPanel>
 </UserControl>
