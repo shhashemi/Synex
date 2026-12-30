@@ -22,7 +22,8 @@
 - [x] P8 — selective-apply tree and diff preview (done in one run)
 - [x] P9 — apply flow, progress, result line, backup/restore screen
 - [x] P10 — sign-in, share codes, ad slot, upgrade prompt
-- [ ] P11–P12
+- [x] P11 — app settings and first-run card
+- [ ] P12
 - [ ] Z1
 
 ## Decisions
@@ -140,6 +141,10 @@
   cancel, signed in with plan box and upgrade panel; Enter still sends/
   verifies), share panel (large codes, fits under the library at 860x560),
   import field, ad slot label and frame in the sidebar.
+- P11 (needs Windows): settings sections with icon headers (centred, max
+  720), light-appearance toggle switch (thumb side in RTL, saves and applies
+  at once), folder rows, messages; first run: welcome card height at 860x560
+  leaves the game and account lists usable, button closes it for good.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -195,3 +200,4 @@
 - P9: Client/{Views/{ApplyView,DiffView,BackupsView}.xaml,
   Motion/MotionBehaviors.cs,Themes/Surfaces.xaml}
 - P10: Client/{Views/{AccountView,ShareView}.xaml,MainWindow.xaml}
+- P11: Client/Views/{SettingsView,GamePickerView}.xaml

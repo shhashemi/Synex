@@ -17,24 +17,39 @@
         </Style>
     </UserControl.Resources>
     <DockPanel>
+        <!-- First-run guide, until the user closes it. -->
         <Border DockPanel.Dock="Top"
                 Margin="0,0,0,16"
+                Padding="20"
                 Style="{DynamicResource Style.Card}"
+                BorderBrush="{StaticResource Brush.Primary}"
                 Visibility="{Binding ShowWelcome, Converter={StaticResource BoolToVisibility}}">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="3" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="16" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Background="{StaticResource Brush.AccentGradient}" CornerRadius="2" />
+                <Border Width="48"
+                        Height="48"
+                        VerticalAlignment="Top"
+                        Background="{StaticResource Brush.AccentGradient}"
+                        CornerRadius="14">
+                    <Path Style="{StaticResource Style.Icon}"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource Icon.Games}"
+                          TextElement.Foreground="{StaticResource Brush.OnPrimary}" />
+                </Border>
                 <StackPanel Grid.Column="2">
                     <TextBlock Margin="0,0,0,8"
                                Style="{DynamicResource Text.Heading2}"
                                Text="{Binding WelcomeTitle}" />
-                    <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding WelcomeSteps}" />
+                    <TextBlock Margin="0,0,0,12"
+                               LineHeight="26"
+                               TextWrapping="Wrap"
+                               Text="{Binding WelcomeSteps}" />
                     <Button HorizontalAlignment="Left"
-                            Style="{DynamicResource Style.SecondaryButton}"
                             Command="{Binding DismissWelcomeCommand}"
                             Content="{Binding DismissWelcomeText}" />
                 </StackPanel>
