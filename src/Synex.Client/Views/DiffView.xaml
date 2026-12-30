@@ -132,7 +132,8 @@
                         <ScaleTransform ScaleX="2" ScaleY="2" />
                     </Path.LayoutTransform>
                 </Path>
-                <ListBox ItemsSource="{Binding Rows}"
+                <ListBox AutomationProperties.Name="{Binding Title}"
+                         ItemsSource="{Binding Rows}"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                     <ListBox.Style>
                         <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource {x:Type ListBox}}">

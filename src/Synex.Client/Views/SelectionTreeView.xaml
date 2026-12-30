@@ -87,6 +87,7 @@
                 <TextBlock FontWeight="SemiBold" Text="{Binding AllText}" />
             </CheckBox>
         </Border>
-        <ListBox ItemsSource="{Binding Rows}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+        <ListBox AutomationProperties.Name="{Binding AllText}"
+                 ItemsSource="{Binding Rows}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
     </DockPanel>
 </UserControl>

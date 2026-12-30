@@ -16,8 +16,8 @@
         <themes:IconKeyConverter x:Key="IconKey" />
 
         <!-- Nav list: an explicit (not implicit) style, so the generic
-             ListBox/ListBoxItem look from Themes/Controls.xaml is untouched
-             until P3 restyles list items everywhere. -->
+             ListBox/ListBoxItem look from Themes/Controls.xaml does not
+             apply to the navigation. -->
         <Style x:Key="Style.NavList" TargetType="{x:Type ListBox}">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
@@ -29,6 +29,7 @@
             <Setter Property="Margin" Value="0,2" />
             <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
             <Setter Property="Focusable" Value="True" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -60,7 +61,9 @@
                                     Grid.Column="2"
                                     Padding="{TemplateBinding Padding}"
                                     CornerRadius="{StaticResource Radius.Small}"
-                                    Background="Transparent">
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="1">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
@@ -81,6 +84,9 @@
                             </Border>
                         </Grid>
                         <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
+                            </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
                             </Trigger>
@@ -195,6 +201,7 @@
                 <ListBox Margin="{StaticResource Inset.2}"
                          Style="{StaticResource Style.NavList}"
                          ItemContainerStyle="{StaticResource Style.NavListItem}"
+                         AutomationProperties.Name="{Binding AppTitle}"
                          ItemsSource="{Binding Items}"
                          SelectedItem="{Binding SelectedItem}" />
             </DockPanel>

@@ -110,7 +110,8 @@
                                Margin="4,0,4,12"
                                Style="{DynamicResource Text.Heading3}"
                                Text="{Binding GamesHeader}" />
-                    <ListBox ItemsSource="{Binding Games}"
+                    <ListBox AutomationProperties.Name="{Binding GamesHeader}"
+                             ItemsSource="{Binding Games}"
                              SelectedItem="{Binding SelectedGame}"
                              HorizontalContentAlignment="Stretch"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -172,7 +173,8 @@
                                 <ScaleTransform ScaleX="2" ScaleY="2" />
                             </Path.LayoutTransform>
                         </Path>
-                        <ListBox ItemsSource="{Binding Accounts}"
+                        <ListBox AutomationProperties.Name="{Binding AccountsHeader}"
+                                 ItemsSource="{Binding Accounts}"
                                  SelectedItem="{Binding SelectedAccount}"
                                  HorizontalContentAlignment="Stretch"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">

@@ -53,7 +53,8 @@
                         <ScaleTransform ScaleX="2" ScaleY="2" />
                     </Path.LayoutTransform>
                 </Path>
-                <ListBox ItemsSource="{Binding Rows}"
+                <ListBox AutomationProperties.Name="{Binding Title}"
+                         ItemsSource="{Binding Rows}"
                          SelectedItem="{Binding Selected}"
                          HorizontalContentAlignment="Stretch"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">

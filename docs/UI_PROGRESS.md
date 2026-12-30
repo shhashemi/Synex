@@ -23,7 +23,7 @@
 - [x] P9 — apply flow, progress, result line, backup/restore screen
 - [x] P10 — sign-in, share codes, ad slot, upgrade prompt
 - [x] P11 — app settings and first-run card
-- [ ] P12
+- [x] P12 — quality pass (phase P closed; checklist below)
 - [ ] Z1
 
 ## Decisions
@@ -145,6 +145,30 @@
   720), light-appearance toggle switch (thumb side in RTL, saves and applies
   at once), folder rows, messages; first run: welcome card height at 860x560
   leaves the game and account lists usable, button closes it for good.
+- P12 (needs Windows): see the P12 checklist; new here are the keyboard
+  outline on the sidebar items and layout rounding.
+
+## P12 quality-pass checklist
+Checked by reading code or static checks:
+- [x] Light appearance / Windows animations off: all movement goes through
+  `MotionBehaviors` (gated); the only other animation is the nav indicator's
+  80ms fade; the card shadow is gated; no blur or glow.
+- [x] Idle work: no looping animation except the busy pulse, which runs only
+  while visible, active and allowed; only timer is the 1-minute ad rotation.
+- [x] Minimized/inactive: new animations are skipped and the pulse stops.
+- [x] Resource keys: every Static/DynamicResource in XAML is defined, and
+  theme dictionaries resolve their StaticResources in order.
+- [x] Accessibility: lists have names, keyboard focus is outlined on buttons,
+  inputs, rows, chips and nav items, states are not colour only.
+
+Needs a Windows run:
+- [ ] Every screen at 100/125/150/200% DPI, and at 860x560.
+- [ ] RTL: sidebar right, chevrons, Latin ids/paths/codes left-to-right.
+- [ ] Keyboard-only pass and Narrator on each screen.
+- [ ] Task Manager: CPU/GPU near zero when idle and when minimized.
+- [ ] No `app.manifest` yet, so the app is system-DPI aware: text may blur
+  when moved between monitors with different scaling (not changed here,
+  since it is app configuration rather than a restyle).
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -201,3 +225,5 @@
   Motion/MotionBehaviors.cs,Themes/Surfaces.xaml}
 - P10: Client/{Views/{AccountView,ShareView}.xaml,MainWindow.xaml}
 - P11: Client/Views/{SettingsView,GamePickerView}.xaml
+- P12: Client/{App.xaml,MainWindow.xaml,Motion/MotionBehaviors.cs,
+  Views/*.xaml (accessible names)}

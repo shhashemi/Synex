@@ -1,4 +1,5 @@
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -260,16 +261,27 @@ public static class MotionBehaviors
         StopPulse(element);
         if ((bool)e.NewValue && Window.GetWindow(element) is { } window)
         {
-            // Window events are held only while the indicator is shown.
+            // Window and motion events are held only while the indicator is shown.
             EventHandler update = (_, _) => UpdatePulse(element);
             window.Activated += update;
             window.Deactivated += update;
             window.StateChanged += update;
+            var motion = _motion;
+            PropertyChangedEventHandler changed = (_, _) => UpdatePulse(element);
+            if (motion is not null)
+            {
+                motion.PropertyChanged += changed;
+            }
+
             element.SetValue(PulseUnhookProperty, new Action(() =>
             {
                 window.Activated -= update;
                 window.Deactivated -= update;
                 window.StateChanged -= update;
+                if (motion is not null)
+                {
+                    motion.PropertyChanged -= changed;
+                }
             }));
             UpdatePulse(element);
         }
