@@ -1,20 +1,22 @@
 # Synex — Design system
 
 Scope: visual and motion only. Website (Razor) and Windows app (WPF) share
-these values; U0.2 and U0.3 turn them into CSS properties and XAML resources.
+these values.
 
-## Current state (audit, U0.1)
+## Where it lives
 
-- Web: `css/site.css` (~100 lines, 7 colour variables), one public layout, an
-  admin layout with its own inline `<style>`. No JS, motion, mobile menu,
-  focus styles, compression or cache headers.
-- App: `Themes/{Colors,Typography,Controls}.xaml`; flat templates for button,
-  text/password box, list and card only. No storyboards or icons. Other
-  controls use Windows defaults.
-- `Motion/MotionService` already exposes `EffectsEnabled` (not Light
-  appearance) and `AnimationsEnabled` (also respects Windows reduced motion).
-  All new motion must be gated by these.
-- Font: the repo ships **Vazir**, not Vazirmatn.
+- Web: `wwwroot/css/tokens.css` (values), `site.css` (base, layout), per-area
+  files (`landing`, `pages`, `components`, `admin`, `motion`) and
+  `wwwroot/js/{site,motion}.js`.
+- App tokens: `Themes/{Colors,Typography,Layout,Motion,Icons}.xaml`.
+- App controls: `Themes/Controls.xaml` (buttons, inputs, toggle, checkbox,
+  combo box, scrollbar, tooltip, lists, cards); `Themes/Surfaces.xaml`
+  (dialog, toast, progress, skeleton).
+- App motion: `Motion/MotionBehaviors.cs` (page transition, list stagger,
+  press feedback, busy pulse), gated by `IMotionService` and window state.
+  New animations go through it.
+- Font: the repo ships **Vazir**; "Vazirmatn" is first in the web stack if
+  added later.
 
 ## Principles
 
@@ -23,7 +25,8 @@ these values; U0.2 and U0.3 turn them into CSS properties and XAML resources.
 3. Depth comes from surface steps and 1px borders first, shadow and glow second.
 4. RTL first: use start/end, never left/right; directional motion and arrows
    mirror. Latin ids, paths and share codes stay LTR.
-5. Motion explains a change, then stops. No idle loops in the app.
+5. Motion explains a change, then stops. No idle loops in the app; the only
+   loop is the busy pulse while work is running.
 
 ## Colour
 

@@ -24,7 +24,7 @@
 - [x] P10 — sign-in, share codes, ad slot, upgrade prompt
 - [x] P11 — app settings and first-run card
 - [x] P12 — quality pass (phase P closed; checklist below)
-- [ ] Z1
+- [x] Z1 — design doc, changelog, final checklist, PR #2 updated (all done)
 
 ## Decisions
 - `ui-redesign` branched from `dev` (main was 128 commits behind).
@@ -36,12 +36,8 @@
 - Error pages are wired only for requests accepting HTML; APIs unchanged.
 - No real statistics exist, so the only counter is the share-code roll.
 - Plan limits are admin-editable, so the page shows no numbers or prices.
-- CI runs only for main/dev pushes and PRs: commits on `ui-redesign` are not
-  checked until a PR is opened.
+- CI runs on PR #2 and is green.
 - A PR to main will also carry dev's unmerged commits.
-- No .NET SDK is available in this run's environment, so W8's server change
-  (Program.cs) was reviewed by hand only, not built or tested locally; CI on
-  the eventual PR is the first real build/test of it.
 - robots.txt/sitemap.xml use `https://synex.app` (the domain already used as
   `Jwt:Issuer` in appsettings.example.json); update both if the real
   production domain differs.
@@ -90,63 +86,7 @@
   This closes the DiffView ProgressBar note from P3.
 
 ## Open VISUAL CHECK
-- App (U0.3): starts, darker surfaces, darker red button hover.
-- Web: mobile menu, motion, FAQ, tutorial steps, /error/404.
-- Admin: tables as cards on a phone, forms save as before, logout.
-- W8: view-source on any public page — canonical link, og:/twitter: tags, and
-  title all point at the right URL/text. `curl -I` a css/js link (should show
-  `cache-control: public,max-age=31536000,immutable`) and a page response
-  (should show `content-encoding: br` or `gzip` with `Accept-Encoding`).
-  `/robots.txt` and `/sitemap.xml` load as plain text/XML, not the 404 page.
-- P1 (needs Windows to check): window opens at 1120x680, does not shrink
-  below 860x560. Sidebar is on the right (RTL), with the app title on top,
-  the nav list with icons in the middle, and version text + the ad slot at
-  the bottom. Clicking a nav item moves the small accent bar to the right
-  edge of the clicked row and highlights it; keyboard (arrow keys/Tab) does
-  the same. A red dot appears next to the version text only when an update
-  banner would show. The update banner (when shown) now has a visible drop
-  shadow.
-- P2 (needs Windows): primary/secondary button hover, pressed, disabled (grey
-  text) and keyboard focus ring; text and password fields; checkboxes in the
-  selection tree incl. the partial (dash) state; thin scrollbars; tooltips in
-  RTL. The toggle switch and ComboBox are not used by any screen yet.
-- P3 (needs Windows): list rows on every screen (hover, selected fill with
-  accent bar on the right, keyboard focus outline), incl. the horizontal
-  category list in current settings.
-- P4 (needs Windows): switching pages fades and slides in from the left (end
-  side); list rows enter one after another, not again on scroll or search;
-  buttons shrink slightly while pressed. With "Light appearance" on, or
-  Windows animations off, none of this moves.
-- P5 (needs Windows): game rows (icon tile, green/grey install dot), account
-  rows (LTR id, check or warning icon), empty accounts placeholder, welcome
-  card accent bar, status line beside the refresh button (icon and text white
-  on red), layout at the 860x560 minimum.
-- P6 (needs Windows): search field (icon on the right, placeholder, caret
-  position), category pills (selected red, keyboard outline, wrapping), saved
-  and warning lines, value boxes with long values, empty placeholder, scroll
-  speed with a large settings file.
-- P7 (needs Windows): profile rows, empty placeholder, action bar (delete on
-  the left end, disabled states with nothing selected), share panel still fits
-  at 860x560; save dialog (height fits, Enter saves, Esc cancels) and rename
-  dialog (no empty privacy-note gap).
-- P8 (needs Windows): tree (expand button and arrow direction, tri-state
-  boxes, count pill, value boxes), diff rows (old vs new value boxes, column
-  headers lined up with them), warning line, empty placeholder, long lists
-  scroll smoothly and do not replay the stagger.
-- P9 (needs Windows): apply screen header and bottom bar; on the preview,
-  the apply panel, red pulsing bar while applying (static with Light
-  appearance, stops when the window loses focus), result text with a long
-  backup path wraps; backups list, empty state, restore button and messages.
-- P10 (needs Windows): account page (email step, code step, Google waiting +
-  cancel, signed in with plan box and upgrade panel; Enter still sends/
-  verifies), share panel (large codes, fits under the library at 860x560),
-  import field, ad slot label and frame in the sidebar.
-- P11 (needs Windows): settings sections with icon headers (centred, max
-  720), light-appearance toggle switch (thumb side in RTL, saves and applies
-  at once), folder rows, messages; first run: welcome card height at 860x560
-  leaves the game and account lists usable, button closes it for good.
-- P12 (needs Windows): see the P12 checklist; new here are the keyboard
-  outline on the sidebar items and layout rounding.
+See docs/UI_CHECKLIST.md.
 
 ## P12 quality-pass checklist
 Checked by reading code or static checks:
@@ -227,3 +167,4 @@ Needs a Windows run:
 - P11: Client/Views/{SettingsView,GamePickerView}.xaml
 - P12: Client/{App.xaml,MainWindow.xaml,Motion/MotionBehaviors.cs,
   Views/*.xaml (accessible names)}
+- Z1: docs/{DESIGN,UI_CHANGELOG,UI_CHECKLIST,UI_PROGRESS}.md
