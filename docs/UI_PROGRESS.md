@@ -16,7 +16,8 @@
 - [x] P2 — control templates: buttons, inputs, toggle, checkbox, combo, scrollbar, tooltip
 - [x] P3 — list items, cards, dialog, toast, progress and skeleton styles
 - [x] P4 — motion behaviors: page transition, list stagger, press feedback
-- [ ] P5–P12
+- [x] P5 — game and account picker
+- [ ] P6–P12
 - [ ] Z1
 
 ## Decisions
@@ -106,6 +107,10 @@
   side); list rows enter one after another, not again on scroll or search;
   buttons shrink slightly while pressed. With "Light appearance" on, or
   Windows animations off, none of this moves.
+- P5 (needs Windows): game rows (icon tile, green/grey install dot), account
+  rows (LTR id, check or warning icon), empty accounts placeholder, welcome
+  card accent bar, status line beside the refresh button (icon and text white
+  on red), layout at the 860x560 minimum.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -154,3 +159,4 @@
 - P3: Client/Themes/{Controls,Surfaces,Theme}.xaml (no .NET SDK here)
 - P4: Client/{Motion/MotionBehaviors.cs,MainWindow.xaml(.cs),
   Themes/Controls.xaml} (no .NET SDK here)
+- P5: Client/Views/GamePickerView.xaml (XML checked only; view model unchanged)
