@@ -17,7 +17,8 @@
 - [x] P3 — list items, cards, dialog, toast, progress and skeleton styles
 - [x] P4 — motion behaviors: page transition, list stagger, press feedback
 - [x] P5 — game and account picker
-- [ ] P6–P12
+- [x] P6 — current-settings viewer and search
+- [ ] P7–P12
 - [ ] Z1
 
 ## Decisions
@@ -111,6 +112,10 @@
   rows (LTR id, check or warning icon), empty accounts placeholder, welcome
   card accent bar, status line beside the refresh button (icon and text white
   on red), layout at the 860x560 minimum.
+- P6 (needs Windows): search field (icon on the right, placeholder, caret
+  position), category pills (selected red, keyboard outline, wrapping), saved
+  and warning lines, value boxes with long values, empty placeholder, scroll
+  speed with a large settings file.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -160,3 +165,4 @@
 - P4: Client/{Motion/MotionBehaviors.cs,MainWindow.xaml(.cs),
   Themes/Controls.xaml} (no .NET SDK here)
 - P5: Client/Views/GamePickerView.xaml (XML checked only; view model unchanged)
+- P6: Client/Views/CurrentSettingsView.xaml (view model unchanged)
