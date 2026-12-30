@@ -21,7 +21,8 @@
 - [x] P7 — profile library and save-profile dialog
 - [x] P8 — selective-apply tree and diff preview (done in one run)
 - [x] P9 — apply flow, progress, result line, backup/restore screen
-- [ ] P10–P12
+- [x] P10 — sign-in, share codes, ad slot, upgrade prompt
+- [ ] P11–P12
 - [ ] Z1
 
 ## Decisions
@@ -135,6 +136,10 @@
   the apply panel, red pulsing bar while applying (static with Light
   appearance, stops when the window loses focus), result text with a long
   backup path wraps; backups list, empty state, restore button and messages.
+- P10 (needs Windows): account page (email step, code step, Google waiting +
+  cancel, signed in with plan box and upgrade panel; Enter still sends/
+  verifies), share panel (large codes, fits under the library at 860x560),
+  import field, ad slot label and frame in the sidebar.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -189,3 +194,4 @@
 - P8: Client/Views/{SelectionTreeView,DiffView}.xaml (view models unchanged)
 - P9: Client/{Views/{ApplyView,DiffView,BackupsView}.xaml,
   Motion/MotionBehaviors.cs,Themes/Surfaces.xaml}
+- P10: Client/{Views/{AccountView,ShareView}.xaml,MainWindow.xaml}

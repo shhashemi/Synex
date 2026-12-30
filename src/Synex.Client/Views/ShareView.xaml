@@ -4,20 +4,44 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="Visible" />
     </UserControl.Resources>
-    <Border Style="{DynamicResource Style.Card}">
+    <Border Style="{DynamicResource Style.Card}" Padding="12">
         <StackPanel>
-            <TextBlock Margin="0,0,0,8" Style="{DynamicResource Text.Heading2}" Text="{Binding TitleText}" />
+            <StackPanel Margin="0,0,0,8" Orientation="Horizontal">
+                <Path Style="{StaticResource Style.Icon}"
+                      Margin="0,0,8,0"
+                      Data="{StaticResource Icon.Share}"
+                      TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                <TextBlock VerticalAlignment="Center"
+                           Style="{DynamicResource Text.Heading3}"
+                           Text="{Binding TitleText}" />
+            </StackPanel>
 
             <StackPanel Visibility="{Binding HasProfile, Converter={StaticResource Visible}}">
                 <ListBox MaxHeight="96"
                          ItemsSource="{Binding Codes}"
                          SelectedItem="{Binding SelectedCode}"
                          AutomationProperties.Name="{Binding TitleText}">
+                    <ListBox.Style>
+                        <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource {x:Type ListBox}}">
+                            <Style.Triggers>
+                                <Trigger Property="HasItems" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListBox.Style>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock FlowDirection="LeftToRight" Text="{Binding Code}" />
+                                <TextBlock VerticalAlignment="Center"
+                                           FlowDirection="LeftToRight"
+                                           FontFamily="Consolas, Segoe UI"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource Brush.PrimaryLight}"
+                                           Text="{Binding Code}" />
                                 <TextBlock Margin="12,0,0,0"
+                                           VerticalAlignment="Center"
                                            Style="{DynamicResource Text.Caption}"
                                            Text="{Binding Details}" />
                             </StackPanel>
@@ -40,6 +64,9 @@
             <WrapPanel>
                 <TextBox Width="140"
                          Margin="0,0,8,0"
+                         FontFamily="Consolas, Segoe UI"
+                         FontSize="16"
+                         TextAlignment="Center"
                          FlowDirection="LeftToRight"
                          Text="{Binding ImportCode, UpdateSourceTrigger=PropertyChanged}"
                          AutomationProperties.Name="{Binding ImportLabel}" />
@@ -48,7 +75,23 @@
                         Content="{Binding ImportText}" />
             </WrapPanel>
 
-            <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding Message}" />
+            <DockPanel Margin="0,8,0,0">
+                <DockPanel.Style>
+                    <Style TargetType="{x:Type DockPanel}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Message}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DockPanel.Style>
+                <Path Style="{StaticResource Style.Icon}"
+                      Margin="0,0,8,0"
+                      VerticalAlignment="Top"
+                      Data="{StaticResource Icon.Info}"
+                      TextElement.Foreground="{StaticResource Brush.Info}" />
+                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Message}" />
+            </DockPanel>
         </StackPanel>
     </Border>
 </UserControl>

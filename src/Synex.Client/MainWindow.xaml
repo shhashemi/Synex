@@ -163,15 +163,28 @@
                         </Grid>
                         <StackPanel DataContext="{Binding Ad}"
                                     Visibility="{Binding IsVisible, Converter={StaticResource Visible}}">
-                            <TextBlock Margin="0,0,0,4" Style="{StaticResource Text.Caption}" Text="{Binding Label}" />
+                            <!-- Ad slot: clearly labelled and visually quieter than the app. -->
+                            <Border Margin="0,0,0,6"
+                                    Padding="8,0"
+                                    HorizontalAlignment="Left"
+                                    BorderBrush="{StaticResource Brush.Border}"
+                                    BorderThickness="1"
+                                    CornerRadius="999">
+                                <TextBlock Style="{StaticResource Text.Caption}" Text="{Binding Label}" />
+                            </Border>
                             <Button Command="{Binding ClickCommand}"
                                     Style="{DynamicResource Style.SecondaryButton}"
-                                    Padding="4"
+                                    Padding="6"
+                                    BorderBrush="{StaticResource Brush.Border}"
                                     ToolTip="{Binding Title}"
                                     AutomationProperties.Name="{Binding Title}">
                                 <StackPanel>
                                     <Image Source="{Binding Image}" MaxWidth="200" MaxHeight="150" StretchDirection="DownOnly" />
-                                    <TextBlock MaxWidth="200" TextWrapping="Wrap" Text="{Binding Title}" />
+                                    <TextBlock MaxWidth="200"
+                                               Margin="0,4,0,0"
+                                               Style="{StaticResource Text.Caption}"
+                                               TextAlignment="Center"
+                                               Text="{Binding Title}" />
                                 </StackPanel>
                             </Button>
                         </StackPanel>
