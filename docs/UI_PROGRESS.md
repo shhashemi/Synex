@@ -14,7 +14,8 @@
 - [x] W8 — compression, cache headers, meta/OG, quality-pass checklist
 - [x] P1 — app shell: window layout, RTL sidebar nav, title/status areas
 - [x] P2 — control templates: buttons, inputs, toggle, checkbox, combo, scrollbar, tooltip
-- [ ] P3–P12
+- [x] P3 — list items, cards, dialog, toast, progress and skeleton styles
+- [ ] P4–P12
 - [ ] Z1
 
 ## Decisions
@@ -66,6 +67,11 @@
   swaps. Templates reset the app-wide TextBlock style so button text follows
   the button's foreground. `Style.ToggleSwitch` is defined but not applied yet
   (P11). ComboBox has no editable variant.
+- P3: dialog, toast, skeleton and interactive-card styles (new ones in
+  Themes/Surfaces.xaml) are not applied to any screen yet; later P steps use
+  them. DiffView's busy ProgressBar has a local style without `BasedOn`, so it
+  keeps the default Windows template: P9 should switch it over together with a
+  gated indeterminate animation (ours is static for now).
 
 ## Open VISUAL CHECK
 - App (U0.3): starts, darker surfaces, darker red button hover.
@@ -88,6 +94,9 @@
   text) and keyboard focus ring; text and password fields; checkboxes in the
   selection tree incl. the partial (dash) state; thin scrollbars; tooltips in
   RTL. The toggle switch and ComboBox are not used by any screen yet.
+- P3 (needs Windows): list rows on every screen (hover, selected fill with
+  accent bar on the right, keyboard focus outline), incl. the horizontal
+  category list in current settings.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -133,3 +142,4 @@
 - P1: Client/{MainWindow.xaml(.cs),ViewModels/ShellViewModel.cs,
   Themes/IconKeyConverter.cs} (no .NET/WPF SDK here; reviewed by hand)
 - P2: Client/Themes/Controls.xaml (XML checked only; no .NET SDK here)
+- P3: Client/Themes/{Controls,Surfaces,Theme}.xaml (no .NET SDK here)

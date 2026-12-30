@@ -10,6 +10,7 @@
         <ResourceDictionary Source="Icons.xaml" />
         <ResourceDictionary Source="Typography.xaml" />
         <ResourceDictionary Source="Controls.xaml" />
+        <ResourceDictionary Source="Surfaces.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
 </ResourceDictionary>
