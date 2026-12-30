@@ -12,7 +12,8 @@
 - [x] W6 — error page, empty-state and form components
 - [x] W7 — admin panel
 - [x] W8 — compression, cache headers, meta/OG, quality-pass checklist
-- [ ] P1–P12
+- [x] P1 — app shell: window layout, RTL sidebar nav, title/status areas
+- [ ] P2–P12
 - [ ] Z1
 
 ## Decisions
@@ -38,6 +39,28 @@
   versioned assets (css/js, linked with `asp-append-version="true"`) get a
   1-year immutable cache; everything else served from wwwroot (fonts, icons,
   robots.txt, sitemap.xml) gets 7 days, since those have no cache-busting key.
+- P1: the nav list gets its own explicit `Style.NavList`/`Style.NavListItem`
+  (local to MainWindow.xaml) instead of changing the implicit, app-wide
+  ListBox/ListBoxItem style in Themes/Controls.xaml — the generic list-item
+  look is P3's job, so this avoids touching every other list before then.
+- P1: the per-item selection indicator animates with a plain `Storyboard`
+  (opacity only, 80ms = `Motion.Duration.Instant`) instead of going through
+  `IMotionService`/`AnimationHelper` — docs/DESIGN.md allows colour/opacity
+  changes of ≤100ms even under reduced motion, so no gating is needed here.
+  `UpdateCard`'s drop shadow, which does need gating, reuses the existing
+  (already written, previously unused) `AnimationHelper.ApplyCardShadow`.
+- P1: nav icons are set via a new `NavigationItem.IconKey` string (e.g.
+  "Icon.Games") resolved in XAML by a small new `IconKeyConverter`, rather
+  than the view model reaching into WPF resources itself.
+- P1: no .NET/WPF runtime here (Linux sandbox) to actually run the app, so
+  this was reviewed by hand, incl. how `Grid` columns and `DockPanel.Dock`
+  mirror under the app's `FlowDirection="RightToLeft"` — the first real
+  visual check will be on Windows (see Open VISUAL CHECK).
+- P1: the gap between an icon and its label (and similar small two-part
+  rows) is a fixed-width Grid column, not a one-sided Margin — `Grid.Column`
+  order is confirmed (by the pre-existing root-Grid comment) to mirror under
+  RTL, but it's not clear that Margin's Left/Right do too, and a spacer
+  column looks the same either way.
 
 ## Open VISUAL CHECK
 - App (U0.3): starts, darker surfaces, darker red button hover.
@@ -48,6 +71,14 @@
   `cache-control: public,max-age=31536000,immutable`) and a page response
   (should show `content-encoding: br` or `gzip` with `Accept-Encoding`).
   `/robots.txt` and `/sitemap.xml` load as plain text/XML, not the 404 page.
+- P1 (needs Windows to check): window opens at 1120x680, does not shrink
+  below 860x560. Sidebar is on the right (RTL), with the app title on top,
+  the nav list with icons in the middle, and version text + the ad slot at
+  the bottom. Clicking a nav item moves the small accent bar to the right
+  edge of the clicked row and highlights it; keyboard (arrow keys/Tab) does
+  the same. A red dot appears next to the version text only when an update
+  banner would show. The update banner (when shown) now has a visible drop
+  shadow.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -90,3 +121,5 @@
 - W8: Server/{Program.cs,Infrastructure/StaticAssetCaching.cs},
   Pages/Shared/_SiteLayout.cshtml, wwwroot/{robots.txt,sitemap.xml}
   (no .NET SDK here to build/test; reviewed by hand, see Decisions)
+- P1: Client/{MainWindow.xaml(.cs),ViewModels/ShellViewModel.cs,
+  Themes/IconKeyConverter.cs} (no .NET/WPF SDK here; reviewed by hand)

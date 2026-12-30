@@ -6,8 +6,12 @@ using Synex.Core.Formatting;
 
 namespace Synex.Client.ViewModels;
 
-/// <summary>One entry in the shell's side navigation list.</summary>
-public sealed record NavigationItem(string Title, Type PageType)
+/// <summary>
+/// One entry in the shell's side navigation list. <paramref name="IconKey"/> is
+/// a key into Themes/Icons.xaml (e.g. "Icon.Games"), resolved in XAML by
+/// Themes.IconKeyConverter.
+/// </summary>
+public sealed record NavigationItem(string Title, Type PageType, string IconKey)
 {
     public override string ToString() => Title;
 }
@@ -35,12 +39,12 @@ public sealed class ShellViewModel : ObservableObject
         AppTitle = localization.GetString("AppTitle");
         Items = new[]
         {
-            new NavigationItem(localization.GetString("Nav.Home"), typeof(HomePageViewModel)),
-            new NavigationItem(localization.GetString("Nav.Current"), typeof(CurrentSettingsPageViewModel)),
-            new NavigationItem(localization.GetString("Nav.Profiles"), typeof(ProfileLibraryPageViewModel)),
-            new NavigationItem(localization.GetString("Nav.Backups"), typeof(BackupsPageViewModel)),
-            new NavigationItem(localization.GetString("Nav.Account"), typeof(AccountPageViewModel)),
-            new NavigationItem(localization.GetString("Nav.Settings"), typeof(SettingsPageViewModel)),
+            new NavigationItem(localization.GetString("Nav.Home"), typeof(HomePageViewModel), "Icon.Games"),
+            new NavigationItem(localization.GetString("Nav.Current"), typeof(CurrentSettingsPageViewModel), "Icon.CurrentSettings"),
+            new NavigationItem(localization.GetString("Nav.Profiles"), typeof(ProfileLibraryPageViewModel), "Icon.Profiles"),
+            new NavigationItem(localization.GetString("Nav.Backups"), typeof(BackupsPageViewModel), "Icon.Backups"),
+            new NavigationItem(localization.GetString("Nav.Account"), typeof(AccountPageViewModel), "Icon.Account"),
+            new NavigationItem(localization.GetString("Nav.Settings"), typeof(SettingsPageViewModel), "Icon.Settings"),
         };
 
         // Pages reached from another page are not in the list: highlight nothing,
