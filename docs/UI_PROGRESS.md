@@ -13,7 +13,8 @@
 - [x] W7 — admin panel
 - [x] W8 — compression, cache headers, meta/OG, quality-pass checklist
 - [x] P1 — app shell: window layout, RTL sidebar nav, title/status areas
-- [ ] P2–P12
+- [x] P2 — control templates: buttons, inputs, toggle, checkbox, combo, scrollbar, tooltip
+- [ ] P3–P12
 - [ ] Z1
 
 ## Decisions
@@ -61,6 +62,10 @@
   order is confirmed (by the pre-existing root-Grid comment) to mirror under
   RTL, but it's not clear that Margin's Left/Right do too, and a spacer
   column looks the same either way.
+- P2: all in Themes/Controls.xaml; state changes are instant colour/opacity
+  swaps. Templates reset the app-wide TextBlock style so button text follows
+  the button's foreground. `Style.ToggleSwitch` is defined but not applied yet
+  (P11). ComboBox has no editable variant.
 
 ## Open VISUAL CHECK
 - App (U0.3): starts, darker surfaces, darker red button hover.
@@ -79,6 +84,10 @@
   the same. A red dot appears next to the version text only when an update
   banner would show. The update banner (when shown) now has a visible drop
   shadow.
+- P2 (needs Windows): primary/secondary button hover, pressed, disabled (grey
+  text) and keyboard focus ring; text and password fields; checkboxes in the
+  selection tree incl. the partial (dash) state; thin scrollbars; tooltips in
+  RTL. The toggle switch and ComboBox are not used by any screen yet.
 
 ## W8 quality-pass checklist
 - [x] Performance: gzip/Brotli response compression (incl. `image/svg+xml`);
@@ -123,3 +132,4 @@
   (no .NET SDK here to build/test; reviewed by hand, see Decisions)
 - P1: Client/{MainWindow.xaml(.cs),ViewModels/ShellViewModel.cs,
   Themes/IconKeyConverter.cs} (no .NET/WPF SDK here; reviewed by hand)
+- P2: Client/Themes/Controls.xaml (XML checked only; no .NET SDK here)
