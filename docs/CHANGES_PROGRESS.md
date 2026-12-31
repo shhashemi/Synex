@@ -113,6 +113,11 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   button (`AccountNameCache.Clear()`); moved the page's single status line
   to the bottom of Settings so one `Message` property serves every card
   (was duplicated under the Paths card only). Next: R7.1.
+- R7.1: done. `ApplyFlow.RunMany` (separate backup per account, one
+  failure does not stop the rest), `TargetNotReady`/`MissingFiles` (files
+  are never created), private settings never written, backup folder names
+  no longer collide. Core apply tests pass locally (.NET 8); WPF client and
+  full suite not built. Next: R7.2.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -184,6 +189,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   with consent on, gets its Steam name filled in a moment after the
   picker loads, without freezing the UI; "پاک کردن نام‌های ذخیره‌شده"
   then that same account falls back to the id until the next lookup.
+- R7.1: VERIFY CI. Machine-specific settings are left to the user's
+  selection (all target accounts are on the same PC).
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -300,4 +307,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Localization/PersianLocalizationService.cs}.
 - R6.4d: Client/{Services/ServiceCollectionExtensions.cs,
   ViewModels/{HomePage,SettingsPage}ViewModel.cs,Views/SettingsView.xaml,
+  Localization/PersianLocalizationService.cs}.
+- R7.1: Core/Settings/Apply/{ApplyFlow,ApplyExecutor,InMemoryFileSystem}.cs,
+  ApplyFlowTests.cs; Client/{ViewModels/ApplyRunViewModel.cs,
   Localization/PersianLocalizationService.cs}.

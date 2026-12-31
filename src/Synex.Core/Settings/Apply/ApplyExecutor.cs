@@ -102,8 +102,17 @@ public sealed class ApplyExecutor(IFileSystem fileSystem, IClock clock)
             throw new ArgumentException($"No file path provided for: {string.Join(", ", missingPaths)}.", nameof(filePaths));
         }
 
-        var backupId = clock.UtcNow.ToString("yyyyMMdd_HHmmss_fff", CultureInfo.InvariantCulture);
+        var timestamp = clock.UtcNow.ToString("yyyyMMdd_HHmmss_fff", CultureInfo.InvariantCulture);
+        var backupId = timestamp;
         var backupDirectory = fileSystem.CombinePath(backupRootDirectory, backupId);
+
+        // Several accounts can be applied within one millisecond; never reuse a backup.
+        for (var n = 2; fileSystem.FileExists(fileSystem.CombinePath(backupDirectory, BackupManifestStorage.FileName)); n++)
+        {
+            backupId = $"{timestamp}_{n}";
+            backupDirectory = fileSystem.CombinePath(backupRootDirectory, backupId);
+        }
+
         fileSystem.CreateDirectory(backupDirectory);
 
         var manifestEntries = ImmutableArray.CreateBuilder<BackupManifestEntry>();

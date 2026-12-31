@@ -148,6 +148,9 @@ public sealed class ApplyRunViewModel : ObservableObject
             case ApplyOutcomeKind.NoChanges:
                 return _localization.GetString("Run.NoChanges");
 
+            case ApplyOutcomeKind.TargetNotReady:
+                return _localization.GetString("Run.TargetNotReady");
+
             default:
                 var execution = report.Execution!;
                 var failed = execution.Outcomes.Where(o => o.Status == FileApplyStatus.Failed).ToList();
