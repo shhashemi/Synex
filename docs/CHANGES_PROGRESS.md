@@ -66,7 +66,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R4.2: done (not compiled or tested). Supported-games cards (CS2, R6,
   "more soon") with art rendered only if the files exist; tilt and glow.
   The non-affiliation footer was already in the layout. Phase 4 done; PR
-  changes-v2 pending. Next: R5.1.
+  changes-v2 -> dev: #4; CI (Linux + Windows client) passed on it,
+  covering the earlier "not compiled" steps R3.2a-R4.2. Next: R5.1.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
