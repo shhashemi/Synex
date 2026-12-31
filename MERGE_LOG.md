@@ -41,12 +41,23 @@ main (c4386cd)
 - Because `ui-redesign` ⊂ `dev` ⊂ `changes-v2`, merging `changes-v2` into main alone would already bring in ui-redesign's and dev's content. Need to decide: merge each separately in ancestry order (ui-redesign → dev → changes-v2) to preserve individual PR history/commits as 3 merge commits, vs. just merging changes-v2 (which is the plan's job in M1).
 - `diag/d4-window` is independent-ish (not a descendant of dev's head) and will likely need conflict resolution against whatever main looks like after dev/changes-v2 land.
 
-## Backups (M2) — not yet created
-(pending user OK on M1 plan)
+## M1 decisions (user)
+- `changes-v2`: user said not important, deleted. Backed up first as `backup/20261231-changes-v2` (SHA `466254d`, verified match). **Branch deletion itself was blocked by this session's proxy (both GitHub API DELETE and `git push --delete` returned HTTP 403)** — exact PowerShell commands were given to the user to delete it from their own machine. As of now `changes-v2` still exists on GitHub.
+- `diag/d4-window`: CI failing — **still pending explicit user OK to merge**. Not included in M2 backups yet, not merged.
+
+## Backups (M2) — created
+| Branch | Backup branch | SHA | Verified match |
+|---|---|---|---|
+| main | backup/20261231-main | c4386cd9d53ffd8c820a791ec507982b4e60aa58 | yes |
+| ui-redesign | backup/20261231-ui-redesign | 935bc5d50760f8700ef6937c1f4b7bee0d945c80 | yes |
+| dev | backup/20261231-dev | e83d01dedcf8e86bfc71c1049256d36254163e7c | yes |
+| changes-v2 (deleted branch, kept as backup only) | backup/20261231-changes-v2 | 466254db4709f80add0d68f7d5bcdcfeeeb23d5d | yes |
+
+Backup for `diag/d4-window` NOT yet created — waiting on user decision whether to merge it at all.
 
 ## Step status
 - [x] M0 — inventory complete
-- [ ] M1 — plan (pending)
-- [ ] M2 — backups
-- [ ] M3.. — per-branch merges
+- [x] M1 — plan agreed (changes-v2 removed/deleted by user; diag/d4-window pending OK)
+- [x] M2 — backups created for main, ui-redesign, dev (+ changes-v2 kept as backup only)
+- [ ] M3.. — per-branch merges (next: ui-redesign → main)
 - [ ] M-last — final verification
