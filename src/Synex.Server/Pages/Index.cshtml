@@ -1,5 +1,15 @@
 @page
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
 @{
+    // Key matches the file names produced by tools/prepare-assets.
+    var games = new[]
+    {
+        (Key: "cs2", Name: "Counter-Strike 2", Via: "با استیم", Height: 310),
+        (Key: "r6", Name: "Rainbow Six Siege", Via: "با یوبی‌سافت کانکت", Height: 538),
+    };
+    // Art is committed separately (binary files); until then the card shows text only.
+    bool HasArt(string file) => Env.WebRootFileProvider.GetFileInfo("img/games/" + file).Exists;
+    string Art(string file) => Url.Content("~/img/games/" + file);
     Layout = "_SiteLayout";
     ViewData["Title"] = "تنظیمات بازی‌هات، همیشه دم دستت";
     ViewData["Description"] = "با Synex تنظیمات بازی‌هات رو ذخیره کن و هر وقت خواستی، روی هر حسابی برشون گردون. برنامه‌ی ویندوز برای مدیریت تنظیمات بازی.";
@@ -105,13 +115,56 @@
     <h2 class="section__title" id="games-title">بازی‌های پشتیبانی‌شده</h2>
     <p class="section__lead">فعلاً این دو تا بازی رو پشتیبانی می‌کنیم و بازی‌های بیشتری هم تو راهه.</p>
     <ul class="grid games">
-        <li class="game game--cs2">
-            <h3 class="ltr">Counter-Strike 2</h3>
-            <p>با استیم</p>
-        </li>
-        <li class="game game--r6">
-            <h3 class="ltr">Rainbow Six Siege</h3>
-            <p>با یوبی‌سافت کانکت</p>
+        @foreach (var game in games)
+        {
+            var banner = game.Key + "-banner-";
+            var name = game.Key + "-name";
+            <li class="game game--@(game.Key)">
+                <div class="game__card">
+                    @if (HasArt(banner + "960.jpg"))
+                    {
+                        <picture>
+                            <source type="image/webp" sizes="(min-width: 48rem) 24rem, 100vw"
+                                    srcset="@Art(banner + "480.webp") 480w, @Art(banner + "960.webp") 960w, @Art(banner + "1600.webp") 1600w" />
+                            <img class="game__banner" src="@Art(banner + "960.jpg")" sizes="(min-width: 48rem) 24rem, 100vw"
+                                 srcset="@Art(banner + "480.jpg") 480w, @Art(banner + "960.jpg") 960w, @Art(banner + "1600.jpg") 1600w"
+                                 width="960" height="@game.Height" loading="lazy" decoding="async"
+                                 alt="تصویر بازی @game.Name" />
+                        </picture>
+                    }
+                    <div class="game__caption">
+                        <h3 class="ltr">
+                            @if (HasArt(name + ".png"))
+                            {
+                                <img class="game__name" src="@Art(name + ".png")" srcset="@Art(name + ".png") 1x, @Art(name + "@2x.png") 2x"
+                                     width="320" height="72" loading="lazy" decoding="async" alt="@game.Name" />
+                            }
+                            else
+                            {
+                                @game.Name
+                            }
+                        </h3>
+                        <p>@game.Via</p>
+                    </div>
+                </div>
+            </li>
+        }
+        <li class="game game--soon">
+            <div class="game__card">
+                <svg class="game__art" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <g fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M160 24l66 38v76l-66 38-66-38V62z" opacity=".55" />
+                        <path d="M160 52l42 24v48l-42 24-42-24V76z" opacity=".35" />
+                        <circle cx="52" cy="54" r="22" opacity=".3" />
+                        <path d="M250 40h44v44h-44zM24 140l28-28 28 28-28 28z" opacity=".25" />
+                    </g>
+                    <path d="M160 80v40M140 100h40" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                </svg>
+                <div class="game__caption">
+                    <h3>بازی‌های بیشتر</h3>
+                    <p>به‌زودی</p>
+                </div>
+            </div>
         </li>
     </ul>
 </section>

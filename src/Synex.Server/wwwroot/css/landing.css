@@ -158,12 +158,12 @@
 
 .card h3 { margin-block: 0 var(--space-2); }
 
-.feature, .step, .game {
+.feature, .step, .game__card {
     transition: transform var(--duration-base) var(--ease-standard),
         border-color var(--duration-base) var(--ease-standard);
 }
 
-.feature:hover, .step:hover, .game:hover { border-color: var(--red-800); }
+.feature:hover, .step:hover { border-color: var(--red-800); }
 
 .feature__icon, .step__number {
     display: inline-grid;
@@ -178,17 +178,53 @@
 
 .step__number { border-radius: 50%; font-weight: 700; }
 
-.game {
-    padding: var(--space-6) var(--space-5);
+/* Game cards. The li is left to the scroll reveal; the inner card tilts.
+   VERIFY: accent colors against the real banners once they are committed. */
+.games { perspective: 60rem; }
+.game { --game-accent: 238 43 70; display: flex; }
+.game--cs2 { --game-accent: 240 160 48; }
+.game--r6 { --game-accent: 120 170 220; }
+
+.game__card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 15rem;
+    overflow: hidden;
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
+    background: radial-gradient(120% 100% at 50% 0, rgb(var(--game-accent) / .22), transparent 70%), var(--surface-2);
     text-align: center;
 }
 
-.game h3 { font-size: var(--text-h2); }
-.game p { margin: 0; color: var(--text-muted); }
-.game--cs2 { background: radial-gradient(120% 100% at 50% 0, rgb(238 43 70 / .18), transparent 70%), var(--surface-2); }
-.game--r6 { background: radial-gradient(120% 100% at 50% 100%, rgb(159 17 40 / .28), transparent 70%), var(--surface-2); }
+.game__card:hover {
+    border-color: rgb(var(--game-accent) / .7);
+    box-shadow: 0 0 32px rgb(var(--game-accent) / .3);
+}
+
+.game__banner, .game__art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+}
+
+.game__banner { object-fit: cover; }
+.game__art { color: var(--red-500); }
+
+/* Dark scrim keeps the name readable on any banner. */
+.game__caption {
+    padding: var(--space-7) var(--space-4) var(--space-4);
+    background: linear-gradient(transparent, rgb(8 8 10 / .82) 35%, rgb(8 8 10 / .94));
+}
+
+.game h3 { font-size: var(--text-h2); margin: 0 0 var(--space-1); }
+.game__name { display: block; width: min(100%, 16rem); height: 3.5rem; margin-inline: auto; object-fit: contain; }
+.game p { margin: 0; color: var(--text); font-size: var(--text-caption); }
 
 .share {
     padding-inline: var(--space-4);
@@ -279,7 +315,13 @@
         animation-delay: calc(400ms + var(--i) * 90ms);
     }
 
-    .feature:hover, .step:hover, .game:hover { transform: translateY(-4px); }
+    .feature:hover, .step:hover { transform: translateY(-4px); }
+
+    /* --tilt-x/y are set by motion.js on fine pointers. */
+    .game__card:hover { transform: translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+
+    .game__banner { transition: transform var(--duration-slow) var(--ease-standard); }
+    .game__card:hover .game__banner { transform: scale(1.05); }
 
     .faq__item[open] p { animation: hero-rise var(--duration-base) var(--ease-decelerate); }
 

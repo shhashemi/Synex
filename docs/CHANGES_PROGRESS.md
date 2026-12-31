@@ -63,6 +63,10 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   colloquial Persian (singular "to" voice), game-neutral hero and meta;
   the two games are named only in the supported-games section. Other
   pages keep the old tone. Next: R4.2.
+- R4.2: done (not compiled or tested). Supported-games cards (CS2, R6,
+  "more soon") with art rendered only if the files exist; tilt and glow.
+  The non-affiliation footer was already in the layout. Phase 4 done; PR
+  changes-v2 pending. Next: R5.1.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -111,7 +115,13 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 
 - R4.1: VERIFY build/tests; review the hero headline and sub-headline.
 
+- R4.2: VERIFY build; accent colors (CS2 amber, R6 steel blue) were picked
+  without the banners; `img/games/*` is not committed yet.
+
 ## VISUAL CHECK
+- R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
+  over banners; crop looks right; three cards line up on desktop and stack
+  on mobile; hover tilt/glow; no tilt with reduced motion.
 - R4.1 (`dotnet run --project src/Synex.Server`, open `/`): headline fits
   on mobile; "Synex" and punctuation order correct; hero names no game;
   games section shows the "more soon" line.
@@ -164,3 +174,4 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R3.3: Server/Pages/{Index,Privacy,Terms}.cshtml, wwwroot/css/landing.css,
   docs/SPEC.md, tests/Synex.Tests/NoPlanUiTests.cs.
 - R4.1: Server/Pages/Index.cshtml, Pages/Shared/_SiteLayout.cshtml.
+- R4.2: Server/Pages/Index.cshtml, wwwroot/css/landing.css, js/motion.js.
