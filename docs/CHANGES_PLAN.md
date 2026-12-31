@@ -64,7 +64,8 @@ Phase 2 - Window
 R2.1 | R8: caption buttons on the right with LTR chrome and RTL content
 Phase 3 - Remove Free/Pro
 R3.1 | R4 server: remove plan/entitlement logic, plan-based limits, Pro endpoints and admin plan pages; ads for all; tests
-R3.2 | R4 client: remove Free/Pro UI, upgrade prompts, plan messages; ad slot always shown; tests
+R3.2a | R4 client: remove Free/Pro UI, upgrade prompts, plan messages and account limit; ad slot always shown; tests
+R3.2b | R4 client cleanup: delete unused PlanService, AccountSlots (+ its tests), PlanContracts; fix plan wording in ProfileShareService comment
 R3.3 | R4 website/docs: remove Free vs Pro section and pricing text; update privacy/terms and docs/SPEC.md; list optional DB cleanup
 Phase 4 - Website content
 R4.1 | R2: landing page copy rewrite (+ meta/OG), show me the hero lines

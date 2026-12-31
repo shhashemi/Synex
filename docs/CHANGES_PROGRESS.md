@@ -48,6 +48,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   `Users.PlanId/PlanExpiresAtUtc` columns are left in place (unused by
   server logic) — see optional cleanup below. Build + 312 tests pass.
   Next: R3.2 (client Free/Pro removal).
+- R3.2a: done (not compiled or tested: no NuGet access). Removed plan
+  text, upgrade card, account limit and their strings; new
+  NoPlanUiTests. Next: R3.2b (split: over ~8 files).
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -91,8 +94,11 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R2.1: VERIFY on a real Windows machine (CI runs on Linux and cannot
   show chrome): caption buttons top-right, title left, content RTL,
   Light appearance, snap layouts on maximize, Alt+Space menu.
+- R3.2a: VERIFY build and tests (Windows client included).
 
 ## VISUAL CHECK
+- R3.2a: Account page signed in shows only status and sign-out; any
+  number of game accounts can be selected; ads still show.
 - R1.1 (already checked, screenshots in chat): masked icon at 16/512px
   on light+dark; OG image; CS2/R6 game icons; an R6 banner+scrim+
   wordmark mock-up (pipeline sanity check only — real card CSS is R4.2).
@@ -131,3 +137,6 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   src/Synex.Core/Online/AdFeed.cs; tests/Synex.Tests/Online/AdFeedTests.cs,
   Server/{AdminDataTests,AdsServiceTests,ProfilesServiceTests,
   ShareCodeServiceTests}.cs; removed Server/EntitlementsTests.cs.
+- R3.2a: Synex.Client/{ViewModels/{Home,Account}PageViewModel.cs,
+  Views/AccountView.xaml, Localization/PersianLocalizationService.cs,
+  Services/ServiceCollectionExtensions.cs}; tests/Synex.Tests/NoPlanUiTests.cs.

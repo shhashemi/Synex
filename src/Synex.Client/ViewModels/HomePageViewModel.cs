@@ -5,7 +5,6 @@ using Synex.Client.Localization;
 using Synex.Client.Navigation;
 using Synex.Client.Services;
 using Synex.Core.Detection;
-using Synex.Core.Online;
 
 namespace Synex.Client.ViewModels;
 
@@ -37,8 +36,6 @@ public sealed class HomePageViewModel : PageViewModel
     private bool _scanned;
     private readonly IUserSettingsStore _store;
     private bool _showWelcome;
-    private readonly PlanService _plans;
-    private readonly AccountSlots _slots;
 
     public HomePageViewModel(
         ILocalizationService localization,
@@ -47,12 +44,8 @@ public sealed class HomePageViewModel : PageViewModel
         SelectionContext selection,
         ILogger<HomePageViewModel> logger,
         PathOverrides overrides,
-        IUserSettingsStore store,
-        PlanService plans,
-        AccountSlots slots)
+        IUserSettingsStore store)
     {
-        _plans = plans;
-        _slots = slots;
         // Other folders mean other accounts: drop the choice and scan again.
         overrides.Changed += (_, _) =>
         {
@@ -129,13 +122,12 @@ public sealed class HomePageViewModel : PageViewModel
                 return;
             }
 
-            // Nothing is selected until the plan allows this account.
             _selection.Current = null;
 
             // An account without settings files cannot be worked on.
             if (value is { HasSettings: true })
             {
-                _ = UseAccountAsync(value);
+                UseAccount(value);
             }
             else if (value is not null)
             {
@@ -150,42 +142,17 @@ public sealed class HomePageViewModel : PageViewModel
         {
             RefreshCommand.Execute(null);
         }
-        else if (SelectedAccount is { HasSettings: true } account)
-        {
-            // The plan may have changed since the account was picked.
-            _ = UseAccountAsync(account);
-        }
     }
 
-    private async Task UseAccountAsync(AccountItem item)
+    private void UseAccount(AccountItem item)
     {
-        try
+        if (SelectedGame is not { } game)
         {
-            var plan = await _plans.GetAsync();
-
-            // The choice may have changed while the server answered.
-            if (!ReferenceEquals(SelectedAccount, item) || SelectedGame is not { } game)
-            {
-                return;
-            }
-
-            if (plan is not null
-                && !_slots.TryUse(game.Scan.Definition.GameId, item.Id, plan.MaxGameAccounts))
-            {
-                _selection.Current = null;
-                Message = string.Format(_localization.GetString("Picker.AccountLimit"), plan.MaxGameAccounts);
-                return;
-            }
-
-            _selection.Current = new GameSelection(game.Scan.Definition, item.Account);
-            Message = _localization.GetString("Picker.Selected");
+            return;
         }
-        catch (Exception ex)
-        {
-            // Only the type: messages may contain paths with account ids.
-            _logger.LogError("Selecting an account failed: {Error}.", ex.GetType().Name);
-            Message = _localization.GetString("Picker.Failed");
-        }
+
+        _selection.Current = new GameSelection(game.Scan.Definition, item.Account);
+        Message = _localization.GetString("Picker.Selected");
     }
 
     // The store handles unreadable files itself and returns the defaults.

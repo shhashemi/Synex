@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
 using Synex.Client.Services;
-using Synex.Core.Formatting;
 using Synex.Core.Online;
 
 namespace Synex.Client.ViewModels;
@@ -22,18 +21,9 @@ public sealed class AccountPageViewModel : PageViewModel
     private bool _isBusy;
     private bool _isWaitingForBrowser;
 
-    private readonly PlanService _plans;
-    private readonly IJalaliDateService _dates;
-    private string _planText = string.Empty;
-    private bool _showUpgrade;
-
     public AccountPageViewModel(
-        ILocalizationService localization, SynexApiClient api, GoogleSignInFlow google, PlanService plans,
-        IJalaliDateService dates)
+        ILocalizationService localization, SynexApiClient api, GoogleSignInFlow google)
     {
-        _plans = plans;
-        _dates = dates;
-        UpgradeCommand = new RelayCommand(OpenWebsite);
         _localization = localization;
         _api = api;
         _google = google;
@@ -74,25 +64,6 @@ public sealed class AccountPageViewModel : PageViewModel
 
     public string CancelText => _localization.GetString("Account.Cancel");
 
-    public IRelayCommand UpgradeCommand { get; }
-
-    public string UpgradeText => _localization.GetString("Plan.Upgrade");
-
-    public string UpgradeHint => _localization.GetString("Plan.UpgradeHint");
-
-    /// <summary>Plan name, usage and limits; empty until the server answers.</summary>
-    public string PlanText
-    {
-        get => _planText;
-        private set => SetProperty(ref _planText, value);
-    }
-
-    public bool ShowUpgrade
-    {
-        get => _showUpgrade;
-        private set => SetProperty(ref _showUpgrade, value);
-    }
-
     public IAsyncRelayCommand GoogleCommand { get; }
 
     public IRelayCommand CancelGoogleCommand { get; }
@@ -130,7 +101,6 @@ public sealed class AccountPageViewModel : PageViewModel
         {
             SetProperty(ref _isSignedIn, value);
             OnStepChanged();
-            _ = LoadPlanAsync();
         }
     }
 
@@ -167,59 +137,6 @@ public sealed class AccountPageViewModel : PageViewModel
     {
         IsSignedIn = await _api.IsSignedInAsync();
         Message = string.Empty;
-    }
-
-    private async Task LoadPlanAsync()
-    {
-        PlanText = string.Empty;
-        ShowUpgrade = false;
-        if (!IsSignedIn)
-        {
-            return;
-        }
-
-        try
-        {
-            var plan = await _plans.GetAsync(refresh: true);
-            if (!IsSignedIn)
-            {
-                return;
-            }
-
-            if (plan is null)
-            {
-                PlanText = _localization.GetString("Plan.Unavailable");
-                return;
-            }
-
-            PlanText = string.Format(
-                _localization.GetString("Plan.Summary"),
-                plan.Plan, plan.ProfileCount, plan.MaxProfiles, plan.MaxGameAccounts);
-            if (plan.ExpiresAtUtc is { } expires)
-            {
-                PlanText += "\n" + string.Format(
-                    _localization.GetString("Plan.Expires"), _dates.FormatLongDate(expires));
-            }
-
-            // Only the free plan shows ads.
-            ShowUpgrade = plan.ShowsAds;
-        }
-        catch (Exception)
-        {
-            PlanText = _localization.GetString("Plan.Unavailable");
-        }
-    }
-
-    private void OpenWebsite()
-    {
-        try
-        {
-            OpenBrowser(ServerAddress.Resolve(BuildSettings.ServerUrl));
-        }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
-        {
-            Message = _localization.GetString("Plan.OpenFailed");
-        }
     }
 
     private async Task RunAsync(Func<Task> action)

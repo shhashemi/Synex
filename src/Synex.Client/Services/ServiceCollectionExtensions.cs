@@ -98,12 +98,6 @@ public static class ServiceCollectionExtensions
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "ads"),
             TimeProvider.System));
         services.AddSingleton<AdSlotViewModel>();
-        services.AddSingleton(provider => new PlanService(
-            provider.GetRequiredService<SynexApiClient>(), TimeProvider.System));
-        services.AddSingleton(_ => new AccountSlots(
-            Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "account-slots.json"),
-            TimeProvider.System));
 
         services.AddSingleton(_ => new GoogleSignInFlow(
             new HttpClient { Timeout = TimeSpan.FromSeconds(30) },
