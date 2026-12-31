@@ -59,6 +59,11 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   SPEC updated; website guard test. Phase 3 done; PR changes-v2 -> dev
   to open. Next: R4.1.
 
+- R4.1: done (not compiled or tested: no dotnet here). Landing copy in
+  colloquial Persian (singular "to" voice), game-neutral hero and meta;
+  the two games are named only in the supported-games section. Other
+  pages keep the old tone. Next: R4.2.
+
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
 - ZIP had no notes file; all 7 filenames were unambiguous — nothing to
@@ -104,7 +109,12 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R3.2a: VERIFY build and tests (Windows client included).
 - R3.3: VERIFY CI; review the new privacy/terms wording.
 
+- R4.1: VERIFY build/tests; review the hero headline and sub-headline.
+
 ## VISUAL CHECK
+- R4.1 (`dotnet run --project src/Synex.Server`, open `/`): headline fits
+  on mobile; "Synex" and punctuation order correct; hero names no game;
+  games section shows the "more soon" line.
 - R3.2a: Account page signed in shows only status and sign-out; any
   number of game accounts can be selected; ads still show.
 - R1.1 (already checked, screenshots in chat): masked icon at 16/512px
@@ -153,3 +163,4 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   in Core/Profiles/ProfileShareService.cs.
 - R3.3: Server/Pages/{Index,Privacy,Terms}.cshtml, wwwroot/css/landing.css,
   docs/SPEC.md, tests/Synex.Tests/NoPlanUiTests.cs.
+- R4.1: Server/Pages/Index.cshtml, Pages/Shared/_SiteLayout.cshtml.

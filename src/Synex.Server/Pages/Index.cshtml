@@ -1,7 +1,8 @@
 @page
 @{
     Layout = "_SiteLayout";
-    ViewData["Title"] = "تنظیمات بازی، همیشه همراه شما";
+    ViewData["Title"] = "تنظیمات بازی‌هات، همیشه دم دستت";
+    ViewData["Description"] = "با Synex تنظیمات بازی‌هات رو ذخیره کن و هر وقت خواستی، روی هر حسابی برشون گردون. برنامه‌ی ویندوز برای مدیریت تنظیمات بازی.";
 }
 
 @section Styles {
@@ -15,9 +16,9 @@
         <span class="hero__orb hero__orb--b"></span>
     </div>
 
-    <p class="hero__eyebrow">برنامه‌ی ویندوز برای Counter-Strike 2 و Rainbow Six Siege</p>
-    <h1 id="hero-title">تنظیمات بازی‌تان را <span class="hero__accent">یک بار</span> بچینید</h1>
-    <p class="hero__lead"><bdi lang="en">Synex</bdi> تنظیمات Counter-Strike 2 و Rainbow Six Siege را ذخیره می‌کند و روی حساب دیگر برمی‌گرداند.</p>
+    <p class="hero__eyebrow">مدیر تنظیمات بازی برای ویندوز</p>
+    <h1 id="hero-title">تنظیمات بازی رو <span class="hero__accent">یه بار</span> بچین</h1>
+    <p class="hero__lead"><bdi lang="en">Synex</bdi> تنظیمات بازی‌هات رو نگه می‌داره. حساب عوض کردی؟ با چند تا کلیک برشون گردون.</p>
 
     <div class="hero__actions">
         <a class="button button--lg button--shine" asp-page="/Download">
@@ -27,7 +28,7 @@
             دانلود برای ویندوز
         </a>
         <a class="button button--lg button--ghost" asp-page="/Tutorial">
-            آموزش استفاده
+            ببین چطور کار می‌کنه
             <svg class="button__arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 12H5M11 6l-6 6 6 6" />
             </svg>
@@ -35,112 +36,113 @@
     </div>
 
     <ul class="hero__points">
-        <li>فقط فایل‌های تنظیمات</li>
-        <li>پشتیبان پیش از هر تغییر</li>
-        <li>بدون اینترنت هم کار می‌کند</li>
+        <li>فقط با فایل‌های تنظیمات کار داره</li>
+        <li>قبل هر تغییر بک‌آپ می‌گیره</li>
+        <li>بدون اینترنت هم کار می‌کنه</li>
     </ul>
 
     <partial name="_HeroArt" />
 </section>
 
 <section class="section" aria-labelledby="features-title">
-    <h2 class="section__title" id="features-title">هر آنچه برای تنظیماتتان لازم است</h2>
+    <h2 class="section__title" id="features-title">هرچی برای تنظیماتت لازم داری</h2>
     <div class="grid">
         <article class="card feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z" /></svg></span>
-            <h3>ببینید و ذخیره کنید</h3>
-            <p>تنظیمات فعلی را دسته‌بندی‌شده و با توضیح فارسی ببینید و با نام دلخواه ذخیره کنید.</p>
+            <h3>ببین و ذخیره کن</h3>
+            <p>تنظیماتت رو مرتب و دسته‌بندی‌شده، با توضیح فارسی ببین و با هر اسمی خواستی ذخیره کن.</p>
         </article>
         <article class="card feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" /></svg></span>
-            <h3>فقط آنچه می‌خواهید</h3>
-            <p>همه‌ی تنظیمات، یک دسته مثل کلیدها، یا تک‌تک موارد را اعمال کنید و پیش از آن تغییرات را ببینید.</p>
+            <h3>فقط همونی که می‌خوای</h3>
+            <p>همه‌چی، فقط یه دسته مثل کلیدها، یا دونه‌دونه؛ خودت انتخاب کن. قبلش هم می‌بینی چی عوض می‌شه.</p>
         </article>
         <article class="card feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5M12 8v4l3 2" /></svg></span>
-            <h3>با پشتیبان</h3>
-            <p>پیش از هر تغییر پشتیبان گرفته می‌شود و می‌توانید به حالت قبل برگردید.</p>
+            <h3>خیالت راحت</h3>
+            <p>قبل هر تغییر بک‌آپ گرفته می‌شه. خوشت نیومد؟ برگرد به حالت قبل.</p>
         </article>
         <article class="card feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z" /></svg></span>
             <h3>فقط فایل‌ها</h3>
-            <p><bdi lang="en">Synex</bdi> فقط فایل‌های تنظیمات را می‌خواند و می‌نویسد. تزریق کد، خواندن حافظه و نمایش روی بازی ندارد.</p>
+            <p><bdi lang="en">Synex</bdi> فقط فایل‌های تنظیمات رو می‌خونه و می‌نویسه. نه کدی تزریق می‌کنه، نه حافظه می‌خونه، نه چیزی روی بازی نشون می‌ده.</p>
         </article>
         <article class="card feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v11H3zM8 20h8M12 16v4" /></svg></span>
-            <h3>مناسب گیم‌نت</h3>
-            <p>ذخیره و اعمال تنظیمات بدون اینترنت هم کار می‌کند.</p>
+            <h3>به درد گیم‌نت می‌خوره</h3>
+            <p>ذخیره و اعمال تنظیمات بدون اینترنت هم انجام می‌شه.</p>
         </article>
         <article class="card feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.500 1.500A3.300 3.300 0 0 0 7 18z" /></svg></span>
-            <h3>همراه حساب شما</h3>
-            <p>با ورود به حساب، پروفایل‌ها همگام می‌شوند و می‌توانید آن‌ها را با کد اشتراک بفرستید.</p>
+            <h3>همه‌جا همراهت</h3>
+            <p>وارد حسابت شو تا پروفایل‌هات همگام بشن. با کد اشتراک هم می‌تونی بفرستی‌شون.</p>
         </article>
     </div>
 </section>
 
 <section class="section" aria-labelledby="steps-title">
-    <h2 class="section__title" id="steps-title">چطور کار می‌کند</h2>
+    <h2 class="section__title" id="steps-title">چطوری کار می‌کنه؟</h2>
     <ol class="grid steps">
         <li class="card step">
             <span class="step__number" aria-hidden="true">۱</span>
-            <h3>ذخیره کنید</h3>
-            <p>بازی و حساب خود را انتخاب کنید و تنظیمات فعلی را در یک پروفایل نگه دارید.</p>
+            <h3>ذخیره کن</h3>
+            <p>بازی و حسابت رو انتخاب کن و تنظیمات الانت رو توی یه پروفایل نگه دار.</p>
         </li>
         <li class="card step">
             <span class="step__number" aria-hidden="true">۲</span>
-            <h3>انتخاب و مقایسه کنید</h3>
-            <p>پروفایل و حساب مقصد را برگزینید، موارد دلخواه را تیک بزنید و پیش‌نمایش تغییرات را ببینید.</p>
+            <h3>انتخاب کن و مقایسه کن</h3>
+            <p>پروفایل و حساب مقصد رو انتخاب کن، هرچی خواستی تیک بزن و تغییرات رو از قبل ببین.</p>
         </li>
         <li class="card step">
             <span class="step__number" aria-hidden="true">۳</span>
-            <h3>اعمال کنید</h3>
-            <p>بازی و لانچر را ببندید و تأیید کنید. پیش از نوشتن، پشتیبان گرفته می‌شود.</p>
+            <h3>اعمال کن</h3>
+            <p>بازی و لانچر رو ببند و تأیید کن. قبل از نوشتن، بک‌آپ گرفته می‌شه.</p>
         </li>
     </ol>
 </section>
 
 <section class="section" aria-labelledby="games-title">
     <h2 class="section__title" id="games-title">بازی‌های پشتیبانی‌شده</h2>
+    <p class="section__lead">فعلاً این دو تا بازی رو پشتیبانی می‌کنیم و بازی‌های بیشتری هم تو راهه.</p>
     <ul class="grid games">
         <li class="game game--cs2">
             <h3 class="ltr">Counter-Strike 2</h3>
-            <p>از طریق استیم</p>
+            <p>با استیم</p>
         </li>
         <li class="game game--r6">
             <h3 class="ltr">Rainbow Six Siege</h3>
-            <p>از طریق یوبی‌سافت کانکت</p>
+            <p>با یوبی‌سافت کانکت</p>
         </li>
     </ul>
 </section>
 
 <section class="section share" aria-labelledby="share-title">
-    <h2 class="section__title" id="share-title">اشتراک با یک کد ۶ رقمی</h2>
-    <p class="section__lead">برای یک پروفایل کد بسازید و به دوستتان بدهید. او کد را وارد می‌کند و همان تنظیمات را می‌گیرد.</p>
+    <h2 class="section__title" id="share-title">با یه کد ۶ رقمی بفرستش</h2>
+    <p class="section__lead">برای پروفایلت کد بساز و بده به رفیقت. کد رو که بزنه، همون تنظیمات رو می‌گیره.</p>
     <p class="share__code ltr"><span class="visually-hidden">نمونه‌ی کد: 482915</span><span class="share__digits" aria-hidden="true"><span style="--i:0">4</span><span style="--i:1">8</span><span style="--i:2">2</span><span style="--i:3">9</span><span style="--i:4">1</span><span style="--i:5">5</span></span></p>
-    <p class="caption muted">کد نمونه است. شناسه‌های شخصی پیش از بارگذاری حذف می‌شوند، کد تاریخ انقضا دارد و می‌توانید آن را باطل کنید.</p>
+    <p class="caption muted">این کد نمونه‌ست. شناسه‌های شخصی قبل از آپلود پاک می‌شن، کد تاریخ انقضا داره و هر وقت خواستی می‌تونی باطلش کنی.</p>
 </section>
 
 <section class="section faq" aria-labelledby="faq-title">
-    <h2 class="section__title" id="faq-title">پرسش‌های پرتکرار</h2>
+    <h2 class="section__title" id="faq-title">سؤال‌های پرتکرار</h2>
         <details class="faq__item">
-            <summary><bdi lang="en">Synex</bdi> با بازی چه کار می‌کند؟</summary>
-            <p>فقط فایل‌های تنظیمات را می‌خواند و می‌نویسد. کدی به بازی تزریق نمی‌کند، حافظه‌ی آن را نمی‌خواند و چیزی روی آن نمایش نمی‌دهد.</p>
+            <summary><bdi lang="en">Synex</bdi> با بازی چی‌کار می‌کنه؟</summary>
+            <p>فقط فایل‌های تنظیمات رو می‌خونه و می‌نویسه. کدی به بازی تزریق نمی‌کنه، حافظه‌ش رو نمی‌خونه و چیزی هم روش نشون نمی‌ده.</p>
         </details>
         <details class="faq__item">
-            <summary>بدون اینترنت کار می‌کند؟</summary>
-            <p>ذخیره و اعمال تنظیمات روی همان رایانه بله. همگام‌سازی و کد اشتراک به اینترنت و ورود به حساب نیاز دارند.</p>
+            <summary>بدون اینترنت کار می‌کنه؟</summary>
+            <p>ذخیره و اعمال تنظیمات روی همون کامپیوتر، آره. برای همگام‌سازی و کد اشتراک، اینترنت و ورود به حساب لازمه.</p>
         </details>
         <details class="faq__item">
-            <summary>اگر از نتیجه راضی نبودم؟</summary>
-            <p>بازی و لانچر را ببندید و در «پشتیبان‌ها» دکمه‌ی «بازیابی» را بزنید.</p>
+            <summary>اگه از نتیجه خوشم نیومد چی؟</summary>
+            <p>بازی و لانچر رو ببند و توی «پشتیبان‌ها» دکمه‌ی «بازیابی» رو بزن.</p>
         </details>
         <details class="faq__item">
-            <summary>چرا تنظیمات به حالت قبل برگشت؟</summary>
-            <p>ممکن است همگام‌سازی ابری استیم یا یوبی‌سافت فایل‌ها را بازنویسی کرده باشد. آن را برای بازی موقتاً خاموش کنید و دوباره اعمال کنید.</p>
+            <summary>چرا تنظیماتم برگشت به حالت قبل؟</summary>
+            <p>شاید همگام‌سازی ابری استیم یا یوبی‌سافت فایل‌ها رو بازنویسی کرده. برای اون بازی موقتاً خاموشش کن و دوباره اعمال کن.</p>
         </details>
         <details class="faq__item">
-            <summary>روی کدام ویندوز اجرا می‌شود؟</summary>
+            <summary>روی کدوم ویندوز اجرا می‌شه؟</summary>
             <p>ویندوز ۱۰ و ۱۱.</p>
         </details>
 </section>
