@@ -30,6 +30,8 @@ public static class MotionBehaviors
     /// <summary>Connects the behaviors to the app's motion service; until then nothing animates.</summary>
     public static void Use(IMotionService motion) => _motion = motion;
 
+    internal static IMotionService? Motion => _motion;
+
     private static bool CanAnimate(DependencyObject element) =>
         _motion is { AnimationsEnabled: true }
         && Window.GetWindow(element) is { IsActive: true, WindowState: not WindowState.Minimized };

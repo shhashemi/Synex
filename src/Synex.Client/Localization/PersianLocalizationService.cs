@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Windows;
+using Synex.Shared;
 
 namespace Synex.Client.Localization;
 
@@ -14,7 +15,7 @@ public sealed class PersianLocalizationService : ILocalizationService
 
     private static readonly Dictionary<string, string> Strings = new(StringComparer.Ordinal)
     {
-        ["AppTitle"] = "سینکس",
+        ["AppTitle"] = Brand.Name,
         ["Update.Header"] = "به‌روزرسانی",
         ["Update.Version"] = "نسخه‌ی فعلی: {0}",
         ["Update.Check"] = "بررسی به‌روزرسانی",
@@ -27,7 +28,7 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Update.Ready"] = "دانلود شد. برای نصب، برنامه دوباره راه‌اندازی می‌شود.",
         ["Update.NotInstalled"] = "به‌روزرسانی خودکار فقط در نسخه‌ی نصب‌شده کار می‌کند.",
         ["Update.Failed"] = "به‌روزرسانی انجام نشد. اتصال اینترنت را بررسی کنید.",
-        ["Update.Banner"] = "نسخه‌ی تازه‌ی سینکس منتشر شده است.",
+        ["Update.Banner"] = $"نسخه‌ی تازه‌ی {Brand.InText} منتشر شده است.",
         ["Update.Required"] = "این نسخه قدیمی است. برای استفاده از امکانات آنلاین، برنامه را به‌روز کنید.",
         ["Update.Open"] = "مشاهده",
         ["Picker.AccountLimit"] = "طرح شما برای هر بازی تا {0} حساب دارد. حسابی که ۳۰ روز استفاده نشود جایش آزاد می‌شود. برای ظرفیت بیشتر صفحه‌ی «حساب» را ببینید.",
@@ -39,9 +40,9 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Plan.OpenFailed"] = "وب‌سایت باز نشد.",
         ["Ad.Label"] = "تبلیغ",
         ["Loading"] = "در حال بارگذاری...",
-        ["Error.Title"] = "خطای سینکس",
+        ["Error.Title"] = $"خطای {Brand.InText}",
         ["Error.Message"] = "خطای پیش‌بینی‌نشده‌ای رخ داد. جزئیات در این فایل ثبت شد:",
-        ["Welcome.Title"] = "به سینکس خوش آمدید",
+        ["Welcome.Title"] = $"به {Brand.InText} خوش آمدید",
         ["Welcome.Steps"] = "۱. بازی و حساب را انتخاب کنید.\n"
             + "۲. در «تنظیمات بازی» تنظیمات فعلی را ببینید و به‌صورت پروفایل ذخیره کنید.\n"
             + "۳. در «پروفایل‌ها» یک پروفایل را روی حساب انتخاب‌شده اعمال کنید. پیش از آن بازی و لانچر را ببندید.\n"

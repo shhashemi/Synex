@@ -8,7 +8,7 @@
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
-    <StackPanel Margin="24">
+    <StackPanel Margin="24" FlowDirection="RightToLeft">
         <TextBlock Margin="0,0,0,16"
                    Style="{StaticResource Text.Heading2}"
                    Text="{Binding Title}" />

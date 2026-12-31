@@ -40,7 +40,7 @@
 .hero__orb--a {
     inset-block-start: 0;
     inset-inline-start: 0;
-    background: radial-gradient(closest-side, rgb(238 43 70 / .28), transparent);
+    background: radial-gradient(closest-side, rgb(255 10 22 / .28), transparent);
 }
 
 .hero__orb--b {
@@ -172,7 +172,7 @@
     height: 44px;
     margin-block-end: var(--space-4);
     border-radius: var(--radius-md);
-    background: rgb(224 32 58 / .14);
+    background: rgb(227 0 15 / .14);
     color: var(--red-300);
 }
 
@@ -187,7 +187,7 @@
 
 .game h3 { font-size: var(--text-h2); }
 .game p { margin: 0; color: var(--text-muted); }
-.game--cs2 { background: radial-gradient(120% 100% at 50% 0, rgb(238 43 70 / .18), transparent 70%), var(--surface-2); }
+.game--cs2 { background: radial-gradient(120% 100% at 50% 0, rgb(255 10 22 / .18), transparent 70%), var(--surface-2); }
 .game--r6 { background: radial-gradient(120% 100% at 50% 100%, rgb(159 17 40 / .28), transparent 70%), var(--surface-2); }
 
 .share {
@@ -221,7 +221,7 @@
 .share__digits span:nth-child(4) { margin-inline-start: var(--space-2); }
 
 .plan ul { margin: 0; }
-.plan--pro { border-color: var(--red-600); background: linear-gradient(160deg, rgb(224 32 58 / .16), transparent 55%), var(--surface-2); }
+.plan--pro { border-color: var(--red-600); background: linear-gradient(160deg, rgb(227 0 15 / .16), transparent 55%), var(--surface-2); }
 .plan--pro h3 { color: var(--red-300); }
 
 .faq__item {

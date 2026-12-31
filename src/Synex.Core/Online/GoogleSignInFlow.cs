@@ -3,6 +3,7 @@ using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Synex.Shared;
 
 namespace Synex.Core.Online;
 
@@ -187,8 +188,8 @@ public sealed class GoogleSignInFlow(
         Stream stream, bool ours, bool succeeded, CancellationToken cancellationToken)
     {
         var text = succeeded
-            ? "ورود انجام شد. به برنامه‌ی سینکس برگردید."
-            : "ورود انجام نشد. به برنامه‌ی سینکس برگردید.";
+            ? $"ورود انجام شد. به برنامه‌ی {Brand.InText} برگردید."
+            : $"ورود انجام نشد. به برنامه‌ی {Brand.InText} برگردید.";
         var body = Encoding.UTF8.GetBytes(
             $"<!doctype html><html lang=\"fa\" dir=\"rtl\"><meta charset=\"utf-8\"><p>{text}</p></html>");
         var status = ours ? "200 OK" : "404 Not Found";

@@ -3,28 +3,28 @@
     color-scheme: dark;
 
     /* Red scale (brand is 600) */
-    --red-50: #fff0f2;
-    --red-100: #ffdce0;
-    --red-200: #ffb8c0;
-    --red-300: #ff8a98;
-    --red-400: #f8586d;
-    --red-500: #ee2b46;
-    --red-600: #e0203a;
-    --red-700: #c4162f;
-    --red-800: #9f1128;
-    --red-900: #6b1222;
-    --red-950: #3d0610;
+    --red-50: #fff0f0;
+    --red-100: #ffdcdd;
+    --red-200: #ffb8ba;
+    --red-300: #ff8f94;
+    --red-400: #ff555c;
+    --red-500: #ff0a16;
+    --red-600: #e3000f;
+    --red-700: #c2000d;
+    --red-800: #9c000a;
+    --red-900: #6b0a10;
+    --red-950: #3d0306;
 
     /* Surfaces, lines and text */
-    --bg: #0b0b0e;
-    --surface-1: #121217;
-    --surface-2: #18181f;
-    --surface-3: #202029;
-    --border: #2c2c37;
-    --border-strong: #6e6e7a;
+    --bg: #0b0809;
+    --surface-1: #120e0f;
+    --surface-2: #191415;
+    --surface-3: #221b1d;
+    --border: #302729;
+    --border-strong: #776d70;
     --text: #f4f4f6;
     --text-muted: #a2a2ae;
-    --text-disabled: #6e6e7a;
+    --text-disabled: #776d70;
 
     /* Semantic */
     --accent: var(--red-600);
@@ -38,9 +38,9 @@
     --info: #5ab4ff;
 
     /* Effects */
-    --gradient-accent: linear-gradient(135deg, var(--red-500), var(--red-700));
-    --gradient-ambient: radial-gradient(60rem 32rem at 50% -8rem, rgb(224 32 58 / .16), transparent 70%);
-    --glow: 0 0 32px rgb(238 43 70 / .35);
+    --gradient-accent: linear-gradient(135deg, var(--red-600), var(--red-800));
+    --gradient-ambient: radial-gradient(60rem 32rem at 50% -8rem, rgb(227 0 15 / .16), transparent 70%);
+    --glow: 0 0 32px rgb(255 10 22 / .35);
 
     /* Typography: fluid from 360px to 1920px */
     --font: "Vazirmatn", "Vazir", "Segoe UI", Tahoma, sans-serif;
