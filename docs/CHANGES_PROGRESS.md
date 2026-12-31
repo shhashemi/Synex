@@ -27,6 +27,16 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   `tests/Synex.Tests/BrandNameTests.cs` (fails if the Persian
   transliteration returns in src/scripts/data). Build + tests pass.
   Phase 1 done; PR changes-v2 -> dev still to open. Next: R2.1.
+- R2.1: done. Removed the Window-wide RTL setter from App.xaml and
+  App.xaml.cs comment; RTL now starts on each window's content root
+  (MainWindow Grid, SaveProfileDialog StackPanel). Keeps the native
+  title bar LTR (icon + title left, caption buttons right, snap layouts,
+  drag/resize/Alt+Space untouched). Tooltips, MessageBoxes (RtlReading)
+  and controls keep their own RTL. New test
+  tests/Synex.Tests/WindowFlowDirectionTests.cs asserts every window
+  has no Window FlowDirection and its content is RightToLeft, and the
+  shared Window style has no FlowDirection setter. Build + 319 tests
+  pass. Next: R3.1 (R4 server Free/Pro removal).
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -59,6 +69,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   clients show them as a small box; see the subject/body in a real
   mailbox before release. VERIFY Velopack update from an old
   Persian-titled install does not duplicate the Start-menu shortcut.
+- R2.1: VERIFY on a real Windows machine (CI runs on Linux and cannot
+  show chrome): caption buttons top-right, title left, content RTL,
+  Light appearance, snap layouts on maximize, Alt+Space menu.
 
 ## VISUAL CHECK
 - R1.1 (already checked, screenshots in chat): masked icon at 16/512px
@@ -67,6 +80,13 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - When you extract `synex-assets-ready.zip`: open `favicon.ico` and
   `synex.ico` in an icon viewer for all embedded sizes, and glance at
   `img/games/*-banner-960.jpg` for JPG re-encode artifacts.
+- R2.1 (run `dotnet run --project src/Synex.Client`): (1) caption
+  buttons top-right, app icon + "Synex" title left; (2) sidebar still
+  on the right and RTL, main content RTL; (3) drag, double-click
+  maximize, resize borders, Alt+Space, Win+arrow all work; (4) snap
+  layouts panel on hover over maximize; (5) Light appearance toggles
+  and chrome stays unchanged; (6) Save-profile dialog is RTL with LTR
+  caption buttons.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -81,3 +101,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Pages/Shared/{_SiteLayout,_AdminLayout}.cshtml; Synex.Client/Localization/
   PersianLocalizationService.cs; Synex.Core/Online/GoogleSignInFlow.cs;
   Synex.Server/Auth/OtpService.cs; scripts/build-release.ps1.
+- R2.1: src/Synex.Client/{App.xaml,App.xaml.cs,MainWindow.xaml},
+  Views/SaveProfileDialog.xaml; tests/Synex.Tests/WindowFlowDirectionTests.cs (new).

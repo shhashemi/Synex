@@ -11,10 +11,11 @@
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Applies to every window (implicit style, no x:Key): the
-                 whole app reads right-to-left and uses the theme's
-                 background/text colors and font. -->
+                 theme's background/text colors and font. FlowDirection is
+                 deliberately not set here: a right-to-left Window mirrors the
+                 native title bar and moves the caption buttons to the left.
+                 Each window sets RightToLeft on its content root instead. -->
             <Style TargetType="{x:Type Window}">
-                <Setter Property="FlowDirection" Value="RightToLeft" />
                 <!-- Crisp 1px borders at 125/150% scaling. -->
                 <Setter Property="UseLayoutRounding" Value="True" />
                 <Setter Property="Background" Value="{StaticResource Brush.Background}" />

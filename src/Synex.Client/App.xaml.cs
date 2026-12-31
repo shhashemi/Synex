@@ -121,9 +121,9 @@ public partial class App : Application
         Thread.CurrentThread.CurrentCulture = culture;
         Thread.CurrentThread.CurrentUICulture = culture;
 
-        // New windows/controls pick up the right-to-left flow and the
-        // matching culture for number/date formatting from this; see the
-        // Window style in App.xaml for FlowDirection itself.
+        // New windows/controls pick up the matching culture for number/date
+        // formatting from this. Right-to-left flow is set on each window's
+        // content root (see the Window style in App.xaml).
         FrameworkElement.LanguageProperty.OverrideMetadata(
             typeof(FrameworkElement),
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(culture.IetfLanguageTag)));
