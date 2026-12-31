@@ -76,7 +76,8 @@ R5.1b | R3 app: game icons in the current settings, apply and backups views
 Phase 6 - Accounts
 R6.1a | R6: account identity model (ID, display name, secondary ID), SteamID64 conversion, tests; game picker shows name over dimmer ID
 R6.1b | R6: name over dimmer ID in the apply target and backups
-R6.2 | R6: Steam name resolution (local first, online fallback), cache, tests with sample data
+R6.2a | R6: Steam names from local files (loginusers.vdf), shown in the app, tests with sample data
+R6.2b | R6: online Steam profile fallback (off until the R6.4 consent allows it), cache, retry, rate limit, tests
 R6.3 | R6: Ubisoft name resolution (study osint.ly, then implement per the rules), cache, tests
 R6.4 | R6: consent prompt, settings toggle, clear cache, local nickname editing, privacy policy update
 Phase 7 - Apply to any account

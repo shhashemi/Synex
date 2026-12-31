@@ -76,6 +76,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   used by the game picker. No names yet (R6.2/R6.3). Next: R6.1b.
 - R6.1b: done. Apply target and backup rows show the name with a dimmer
   ID under it (ID alone until R6.2/R6.3). Next: R6.2.
+- R6.2a: done (split from R6.2). `Core/Accounts/SteamAccountNames` reads
+  local persona names; shown in picker, apply target and backups. Next: R6.2b.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -131,6 +133,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R5.1a: VERIFY icons are crisp at 125-200% scaling.
 - R4.2 BUG (not fixed yet): `Index.cshtml` asks for `*-banner-1600.*`, but
   R6 ships `-1248`, so some screens would get a missing R6 banner.
+- R6.2a: VERIFY the `config/loginusers.vdf` layout on a real Steam install.
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -164,6 +167,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   under it; no empty gap between them.
 - R6.1b (same command): apply target line and backup rows look as before
   (ID only), with no extra empty line.
+- R6.2a (same command): CS2 accounts that signed in on this PC show the Steam
+  name over the folder ID; others show the ID alone.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -208,3 +213,6 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   (new); Synex.Client/{ViewModels/HomePageViewModel.cs,Views/GamePickerView.xaml}.
 - R6.1b: Synex.Client/{Views/{Apply,Backups}View.xaml,
   ViewModels/{Apply,Backups}PageViewModel.cs}.
+- R6.2a: Synex.Core/Accounts/{SteamAccountNames (new),AccountIdentity}.cs;
+  Synex.Client/{Services/ServiceCollectionExtensions.cs,ViewModels/{Home,Apply,
+  Backups}PageViewModel.cs}; SteamAccountNamesTests.cs (new).

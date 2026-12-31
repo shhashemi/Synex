@@ -24,6 +24,7 @@ public sealed class BackupsPageViewModel : PageViewModel
     private readonly IJalaliDateService _dates;
     private readonly IConfirmDialog _confirm;
     private readonly ILogger<BackupsPageViewModel> _logger;
+    private readonly SteamAccountNames _steamNames;
     private IReadOnlyList<BackupRow> _rows = [];
     private BackupRow? _selected;
     private string _message = string.Empty;
@@ -35,7 +36,8 @@ public sealed class BackupsPageViewModel : PageViewModel
         BuiltInDefinitions definitions,
         IJalaliDateService dates,
         IConfirmDialog confirm,
-        ILogger<BackupsPageViewModel> logger)
+        ILogger<BackupsPageViewModel> logger,
+        SteamAccountNames steamNames)
     {
         _localization = localization;
         _library = library;
@@ -43,6 +45,7 @@ public sealed class BackupsPageViewModel : PageViewModel
         _dates = dates;
         _confirm = confirm;
         _logger = logger;
+        _steamNames = steamNames;
         RestoreCommand = new AsyncRelayCommand(RestoreAsync, () => Selected is not null && !_busy);
     }
 
@@ -86,7 +89,8 @@ public sealed class BackupsPageViewModel : PageViewModel
     {
         try
         {
-            Rows = _library.List(_definitions.All).Select(ToRow).ToList();
+            var names = _steamNames.Read();
+            Rows = _library.List(_definitions.All).Select(backup => ToRow(backup, names)).ToList();
             if (Rows.Count == 0)
             {
                 Message = _localization.GetString("Backups.Empty");
@@ -101,10 +105,9 @@ public sealed class BackupsPageViewModel : PageViewModel
         Selected = null;
     }
 
-    private BackupRow ToRow(BackupInfo backup)
+    private BackupRow ToRow(BackupInfo backup, IReadOnlyDictionary<string, string> names)
     {
-        // Names are not resolved yet, so the id is the title.
-        var account = new AccountIdentity(backup.AccountId, null, null);
+        var account = AccountIdentity.From(backup.Definition.AccountSource.Kind, backup.AccountId, names);
 
         return new BackupRow(
             backup,

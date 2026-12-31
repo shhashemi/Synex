@@ -21,6 +21,7 @@ public sealed class ApplyPageViewModel : PageViewModel
     private string _message = string.Empty;
     private string? _gameId;
     private string? _targetId;
+    private readonly SteamAccountNames _steamNames;
 
     public ApplyPageViewModel(
         ILocalizationService localization,
@@ -28,13 +29,15 @@ public sealed class ApplyPageViewModel : PageViewModel
         SelectionContext selection,
         BuiltInDefinitions definitions,
         INavigationService navigation,
-        ILogger<ApplyPageViewModel> logger)
+        ILogger<ApplyPageViewModel> logger,
+        SteamAccountNames steamNames)
     {
         _localization = localization;
         _session = session;
         _selection = selection;
         _definitions = definitions;
         _logger = logger;
+        _steamNames = steamNames;
         Tree = new SelectionTreeViewModel(localization);
         Tree.SelectionChanged += (_, _) => OnSelectionChanged();
         BackCommand = new RelayCommand(navigation.NavigateTo<ProfileLibraryPageViewModel>);
@@ -113,7 +116,8 @@ public sealed class ApplyPageViewModel : PageViewModel
 
             GameId = definition.GameId;
 
-            var account = AccountIdentity.From(current.Account);
+            var account = AccountIdentity.From(
+                current.Account.Kind, current.Account.AccountId, _steamNames.Read());
             TargetId = account.Subtitle;
 
             // U+200E keeps the Latin account id in order inside the RTL text.

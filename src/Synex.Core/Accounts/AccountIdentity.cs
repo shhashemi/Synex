@@ -22,6 +22,17 @@ public sealed record AccountIdentity(string AccountId, string? DisplayName, stri
     /// <summary>The dimmer line under it: the id, or null if the title already is the id.</summary>
     public string? Subtitle => DisplayName is null ? null : AccountId;
 
+    /// <summary>Identity with the name from <paramref name="steamNames"/> (by SteamID64), if any.</summary>
+    public static AccountIdentity From(
+        KnownRootKind kind, string accountId, IReadOnlyDictionary<string, string> steamNames)
+    {
+        ArgumentNullException.ThrowIfNull(steamNames);
+
+        var account = new GameAccount(kind, accountId, string.Empty);
+        var steamId = From(account).SecondaryId;
+        return From(account, steamId is null ? null : steamNames.GetValueOrDefault(steamId));
+    }
+
     public static AccountIdentity From(GameAccount account, string? displayName = null)
     {
         ArgumentNullException.ThrowIfNull(account);

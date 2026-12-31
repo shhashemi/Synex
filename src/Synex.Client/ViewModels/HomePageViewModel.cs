@@ -31,6 +31,8 @@ public sealed class HomePageViewModel : PageViewModel
     private readonly ILocalizationService _localization;
     private readonly BuiltInDefinitions _definitions;
     private readonly GameScanner _scanner;
+    private readonly SteamAccountNames _steamNames;
+    private IReadOnlyDictionary<string, string> _names = new Dictionary<string, string>();
     private readonly SelectionContext _selection;
     private readonly ILogger<HomePageViewModel> _logger;
     private GameItem? _selectedGame;
@@ -44,6 +46,7 @@ public sealed class HomePageViewModel : PageViewModel
         ILocalizationService localization,
         BuiltInDefinitions definitions,
         GameScanner scanner,
+        SteamAccountNames steamNames,
         SelectionContext selection,
         ILogger<HomePageViewModel> logger,
         PathOverrides overrides,
@@ -59,6 +62,7 @@ public sealed class HomePageViewModel : PageViewModel
         _localization = localization;
         _definitions = definitions;
         _scanner = scanner;
+        _steamNames = steamNames;
         _selection = selection;
         _logger = logger;
         _store = store;
@@ -186,7 +190,9 @@ public sealed class HomePageViewModel : PageViewModel
         try
         {
             // Registry and disk access stay off the UI thread.
-            var results = await Task.Run(() => _definitions.All.Select(_scanner.Scan).ToList());
+            var (results, names) = await Task.Run(
+                () => (_definitions.All.Select(_scanner.Scan).ToList(), _steamNames.Read()));
+            _names = names;
 
             SelectedGame = null;
             Games.Clear();
@@ -226,7 +232,7 @@ public sealed class HomePageViewModel : PageViewModel
         {
             Accounts.Add(new AccountItem(
                 item.Account,
-                AccountIdentity.From(item.Account),
+                AccountIdentity.From(item.Account.Kind, item.Account.AccountId, _names),
                 _localization.GetString(item.HasSettings ? "Picker.HasSettings" : "Picker.NoSettings"),
                 item.HasSettings));
         }
