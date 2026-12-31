@@ -81,6 +81,12 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.2b: done. `SteamProfileNames` (consent gate, timeout, retry, spacing)
   and `AccountNameCache` (7 days found, 1 day missing) + tests. Not wired
   into the app until R6.4, so nothing is sent yet. Next: R6.3.
+- R6.3: studied, not implemented; waiting for the user's decision.
+  osint.ly has no captcha, but its documented programmatic access is
+  `api.osint.ly` with an API key and paid credits; scripting the free web
+  form would bypass that. Options: (A) official API behind a server proxy,
+  (B) local nicknames only (R6.4), (C) B plus a button that opens the
+  lookup page for the user. Recommended: C.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
