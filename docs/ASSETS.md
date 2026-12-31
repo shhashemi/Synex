@@ -62,3 +62,7 @@ from this ZIP.
 Processing pipeline (crop/resize/format conversion/favicon+ico packing)
 is built in R1.1 (`tools/prepare-assets`); this step only inventories the
 inputs and fixes their destinations.
+
+Status (R8.1a): icon, game icon and card images are committed. The R6
+banner source is 1248 px wide, so its largest file is `r6-banner-1248.*`,
+not `-1600`.

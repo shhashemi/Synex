@@ -121,6 +121,10 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R7.2: done (not compiled or tested). Preview screen can tick more
   accounts; confirmation lists names and IDs; per-account results. Restore
   is already per account (one backup each). Next: R8.1.
+- R8.1a: done (split from R8.1). Docs updated. The lookup consent prompt,
+  toggle and privacy page named only Ubisoft, but the same consent also
+  sends Steam IDs; all three now say so. R7 passed CI (Linux + Windows).
+  Next: R8.1b.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -195,6 +199,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R7.1: VERIFY CI. Machine-specific settings are left to the user's
   selection (all target accounts are on the same PC).
 - R7.2: VERIFY build (Windows client).
+- R8.1a: VERIFY the new consent and privacy wording.
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -251,6 +256,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R7.2 (`dotnet run --project src/Synex.Client`, preview screen): other
   accounts are listed with checkboxes; confirmation shows names and IDs;
   one result and one backup per account.
+- R8.1a (app Settings and the "دیدن نام" prompt; `/privacy` on the
+  server): longer text wraps and is not cut off.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -320,3 +327,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Localization/PersianLocalizationService.cs}.
 - R7.2: Client/{ViewModels/ApplyRunViewModel.cs,Views/DiffView.xaml,
   Localization/PersianLocalizationService.cs}.
+- R8.1a: docs/{SPEC,DESIGN,ASSETS,CHANGES_PLAN}.md, Privacy.cshtml,
+  PersianLocalizationService.cs.

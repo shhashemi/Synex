@@ -88,4 +88,5 @@ Phase 7 - Apply to any account
 R7.1 | R7 core: apply to a chosen target account (multi-target), per-target backup/restore, missing-file and account-bound-value handling, tests
 R7.2 | R7 UI: target account picker, confirmation, per-account results, restore per account
 Phase 8 - Finish
-R8.1 | Docs and QA: update SPEC/DESIGN/ASSETS/privacy docs, a manual QA checklist covering all changes, release notes, bump the app version for an update release, final PR
+R8.1a | Docs: update SPEC/DESIGN/ASSETS/privacy; fix the lookup consent wording to include Steam
+R8.1b | Manual QA checklist, release notes, app version bump, final PR
