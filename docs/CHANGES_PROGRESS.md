@@ -12,7 +12,8 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R1.3b: done. Phase 1 complete, PR to `main` opened.
 - R2.1: done (caption buttons).
 - R2.2: done (behavior and tests; not applied to any view yet).
-- Next: R2.3 (apply through shared styles).
+- R2.3: done. Phase 2 complete (same PR #3, still open).
+- Next: R3.1 (server: remove Free/Pro).
 
 ## Decisions
 - R8: native title bar kept (no custom chrome), so drag, resize, Alt+Space and
@@ -27,6 +28,7 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R6 banner stops at 1248 px (source width).
 
 ## VERIFY
+- R2.3: large lists stay smooth and idle CPU is ~0 (needs a real machine).
 - R2.2: touchpad detection (delta not a multiple of 120) on a real touchpad.
 - R2.1: buttons on the right on a real Windows machine (CI cannot show it).
 - R1.3: Velopack packTitle is now "Synex"; check that updating an existing
@@ -34,6 +36,8 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R1.2-R1.3: not built locally (no .NET); CI runs on the PR.
 
 ## VISUAL CHECK
+- R2.3: wheel, PageUp/Down, track click, thumb drag, nested end hand-off,
+  Light appearance toggled live.
 - R2.1: buttons top-right, icon and title left, sidebar still right, save
   dialog RTL, dropdowns and tooltips RTL, snap layouts on maximize.
 - R1.1: icon checked on light/dark at 16-1024 px; user to check the 16 px
@@ -54,3 +58,4 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
   WindowFlowDirectionTests.cs.
 - R2.2: SmoothScrollMath.cs, SmoothScroll.cs, MotionBehaviors.cs,
   SmoothScrollMathTests.cs.
+- R2.3: Controls.xaml, MainWindow.xaml, SmoothScrollStyleTests.cs.
