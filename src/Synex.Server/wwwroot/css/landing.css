@@ -158,12 +158,12 @@
 
 .card h3 { margin-block: 0 var(--space-2); }
 
-.feature, .step, .game, .plan {
+.feature, .step, .game {
     transition: transform var(--duration-base) var(--ease-standard),
         border-color var(--duration-base) var(--ease-standard);
 }
 
-.feature:hover, .step:hover, .game:hover, .plan:hover { border-color: var(--red-800); }
+.feature:hover, .step:hover, .game:hover { border-color: var(--red-800); }
 
 .feature__icon, .step__number {
     display: inline-grid;
@@ -220,9 +220,6 @@
 
 .share__digits span:nth-child(4) { margin-inline-start: var(--space-2); }
 
-.plan ul { margin: 0; }
-.plan--pro { border-color: var(--red-600); background: linear-gradient(160deg, rgb(224 32 58 / .16), transparent 55%), var(--surface-2); }
-.plan--pro h3 { color: var(--red-300); }
 
 .faq__item {
     max-width: 46rem;
@@ -282,7 +279,7 @@
         animation-delay: calc(400ms + var(--i) * 90ms);
     }
 
-    .feature:hover, .step:hover, .game:hover, .plan:hover { transform: translateY(-4px); }
+    .feature:hover, .step:hover, .game:hover { transform: translateY(-4px); }
 
     .faq__item[open] p { animation: hero-rise var(--duration-base) var(--ease-decelerate); }
 

@@ -6,7 +6,7 @@ Synex is a public Windows desktop app plus a backend that lets gamers save, view
 - First games: Counter-Strike 2 and Rainbow Six Siege. Adding a game later (Dota 2, Rust, maybe Valorant) means adding a "game definition", not rewriting code.
 - Branding: name Synex, red theme (icon: red rounded square, white S, cloud, sync arrows). Persian UI, right-to-left, bundled open-license Persian font. Dates in the Jalali calendar by default.
 - Appearance: polished modern red UI with tasteful animations, plus a "Light appearance" (ظاهر سبک) setting that disables blur, shadows, and animations for weak PCs. Respect the Windows reduced-motion setting.
-- Revenue: in-app ads served from my backend, plus Free/Pro plans (Pro = no ads, more profiles/accounts). Per-seat/per-cafe license is a future extension point (design for it, do not build it).
+- Revenue: in-app ads served from my backend, shown to all accounts. There are no Free/Pro plans. Per-seat/per-cafe license is a future extension point (design for it, do not build it).
 
 ## Core features
 
@@ -19,7 +19,7 @@ Synex is a public Windows desktop app plus a backend that lets gamers save, view
 7. Cloud sync of profiles per account.
 8. Sharing via a 6-digit numeric code; another user enters it to import. Rate limiting and lockout against brute force, collision-free generation, optional expiry, owner revocation, stripping of personal identifiers (Steam ID, Ubisoft ID, paths, account names) before upload.
 9. Auto-update with delta packages (never re-download the whole app), via Velopack unless you justify better; channels stable/beta; minimum-supported-version check from the server.
-10. Ads: a slot inside Synex's own window only (NEVER overlay or inject into games), served by my backend, with impression/click tracking, caching, graceful offline behavior, hidden for Pro users. Simple admin panel manages ads and plans.
+10. Ads: a slot inside Synex's own window only (NEVER overlay or inject into games), served by my backend, with impression/click tracking, caching, graceful offline behavior, shown to every user. Profiles per account have a fixed anti-abuse cap (100). Simple admin panel manages ads.
 11. Public Persian website: landing, download, privacy policy, terms, short tutorial.
 12. Anti-cheat safety: file operations only. No injection, no memory reading, no hooks, no in-game overlay.
 

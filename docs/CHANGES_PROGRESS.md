@@ -54,6 +54,10 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R3.2b: done (not compiled or tested). Deleted PlanService,
   AccountSlots (+ tests) and PlanContracts. Old `account-slots.json`
   files on users' PCs are left alone. Next: R3.3.
+- R3.3: done (not compiled or tested). Removed the website Free/Pro
+  section and styles; privacy/terms say ads are shown to everyone;
+  SPEC updated; website guard test. Phase 3 done; PR changes-v2 -> dev
+  to open. Next: R4.1.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -98,6 +102,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   show chrome): caption buttons top-right, title left, content RTL,
   Light appearance, snap layouts on maximize, Alt+Space menu.
 - R3.2a: VERIFY build and tests (Windows client included).
+- R3.3: VERIFY CI; review the new privacy/terms wording.
 
 ## VISUAL CHECK
 - R3.2a: Account page signed in shows only status and sign-out; any
@@ -146,3 +151,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R3.2b: removed Core/Online/{PlanService,AccountSlots}.cs,
   Shared/Plans/PlanContracts.cs, tests/.../AccountSlotsTests.cs; comment
   in Core/Profiles/ProfileShareService.cs.
+- R3.3: Server/Pages/{Index,Privacy,Terms}.cshtml, wwwroot/css/landing.css,
+  docs/SPEC.md, tests/Synex.Tests/NoPlanUiTests.cs.
