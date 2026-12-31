@@ -90,6 +90,10 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.3: r6.tracker.network also ruled out: Tracker Network's terms forbid
   scraping and it offers no R6 API. Option C could open its profile page
   (`/r6siege/profile/ubi/<id>/overview`) in the user's browser.
+- R6.3: decided (user said continue): no automatic R6 name lookup; a button
+  opens the tracker.network page and the user saves a nickname.
+- R6.4a: done (split from R6.4). Local nicknames, edited and shown in the
+  game picker. Next: R6.4b.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -148,6 +152,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.2a: VERIFY the `config/loginusers.vdf` layout on a real Steam install.
 - R6.2b: VERIFY the `?xml=1` answers against the live site (not fetched
   here) and that Steam terms allow this use.
+- R6.4a: VERIFY the extra button in the account row on a real Windows
+  machine (click does not break selection).
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -183,6 +189,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   (ID only), with no extra empty line.
 - R6.2a (same command): CS2 accounts that signed in on this PC show the Steam
   name over the folder ID; others show the ID alone.
+- R6.4a (same command): the nickname button on each account row opens the
+  dialog; the name shows over the ID; an empty name removes it; the row stays
+  selected; rows fit at the minimum window width.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -232,3 +241,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Backups}PageViewModel.cs}; SteamAccountNamesTests.cs (new).
 - R6.2b: Synex.Core/Accounts/{AccountNameCache,SteamProfileNames}.cs,
   SteamProfileNamesTests.cs (new).
+- R6.4a: Core/Accounts/AccountNicknames.cs, AccountNicknamesTests.cs (new);
+  Client/{Services/{ServiceCollectionExtensions,IProfileNameDialog}.cs,
+  ViewModels/{HomePage,SaveProfile}ViewModel.cs, Views/GamePickerView.xaml,
+  Localization/PersianLocalizationService.cs}.

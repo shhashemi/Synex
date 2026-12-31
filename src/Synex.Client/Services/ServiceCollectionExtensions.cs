@@ -42,6 +42,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IGameInstallLocator, GameInstallLocator>();
         services.AddSingleton<GameScanner>();
         services.AddSingleton<SteamAccountNames>();
+        services.AddSingleton(new AccountNicknames(Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "accounts")));
         services.AddSingleton(provider => new DefinitionUpdater(
             Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "definitions"),

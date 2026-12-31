@@ -13,6 +13,9 @@ public interface IProfileNameDialog
 
     /// <summary>Like <see cref="Ask"/>, worded for renaming an existing profile.</summary>
     string? AskNewName(string currentName);
+
+    /// <summary>Asks for an account nickname; empty removes it, null means cancelled.</summary>
+    string? AskNickname(string currentNickname);
 }
 
 /// <summary>Shows <see cref="SaveProfileDialog"/> modally over the main window.</summary>
@@ -22,6 +25,9 @@ public sealed class ProfileNameDialog(ILocalizationService localization) : IProf
 
     public string? AskNewName(string currentName) =>
         Show(new SaveProfileViewModel(localization, currentName, isRename: true));
+
+    public string? AskNickname(string currentNickname) =>
+        Show(new SaveProfileViewModel(localization, currentNickname, isRename: true, isNickname: true));
 
     private static string? Show(SaveProfileViewModel model)
     {

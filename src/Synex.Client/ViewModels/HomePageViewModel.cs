@@ -32,6 +32,8 @@ public sealed class HomePageViewModel : PageViewModel
     private readonly BuiltInDefinitions _definitions;
     private readonly GameScanner _scanner;
     private readonly SteamAccountNames _steamNames;
+    private readonly AccountNicknames _nicknames;
+    private readonly IProfileNameDialog _nameDialog;
     private IReadOnlyDictionary<string, string> _names = new Dictionary<string, string>();
     private readonly SelectionContext _selection;
     private readonly ILogger<HomePageViewModel> _logger;
@@ -47,6 +49,8 @@ public sealed class HomePageViewModel : PageViewModel
         BuiltInDefinitions definitions,
         GameScanner scanner,
         SteamAccountNames steamNames,
+        AccountNicknames nicknames,
+        IProfileNameDialog nameDialog,
         SelectionContext selection,
         ILogger<HomePageViewModel> logger,
         PathOverrides overrides,
@@ -63,6 +67,9 @@ public sealed class HomePageViewModel : PageViewModel
         _definitions = definitions;
         _scanner = scanner;
         _steamNames = steamNames;
+        _nicknames = nicknames;
+        _nameDialog = nameDialog;
+        NicknameCommand = new RelayCommand<AccountItem>(EditNickname);
         _selection = selection;
         _logger = logger;
         _store = store;
@@ -80,6 +87,10 @@ public sealed class HomePageViewModel : PageViewModel
     public string RefreshText => _localization.GetString("Picker.Refresh");
 
     public IAsyncRelayCommand RefreshCommand { get; }
+
+    public string NicknameText => _localization.GetString("Picker.Nickname");
+
+    public IRelayCommand<AccountItem> NicknameCommand { get; }
 
     public string WelcomeTitle => _localization.GetString("Welcome.Title");
 
@@ -148,6 +159,50 @@ public sealed class HomePageViewModel : PageViewModel
         if (!_scanned)
         {
             RefreshCommand.Execute(null);
+        }
+    }
+
+    // The user's nickname wins over the name Steam knows.
+    private AccountIdentity Identify(GameAccount account)
+    {
+        var identity = AccountIdentity.From(account.Kind, account.AccountId, _names);
+        var nickname = _nicknames.Get(account.Kind, account.AccountId);
+        return nickname is null ? identity : identity with { DisplayName = nickname };
+    }
+
+    private void EditNickname(AccountItem? item)
+    {
+        if (item is null)
+        {
+            return;
+        }
+
+        var current = _nicknames.Get(item.Account.Kind, item.Account.AccountId) ?? string.Empty;
+        var nickname = _nameDialog.AskNickname(current);
+        if (nickname is null || nickname == current)
+        {
+            return;
+        }
+
+        if (!_nicknames.Set(item.Account.Kind, item.Account.AccountId, nickname))
+        {
+            Message = _localization.GetString("Picker.NicknameFailed");
+            return;
+        }
+
+        var index = Accounts.IndexOf(item);
+        if (index < 0)
+        {
+            return;
+        }
+
+        var wasSelected = SelectedAccount == item;
+        var updated = item with { Identity = Identify(item.Account) };
+        Accounts[index] = updated;
+
+        if (wasSelected)
+        {
+            SelectedAccount = updated;
         }
     }
 
@@ -232,7 +287,7 @@ public sealed class HomePageViewModel : PageViewModel
         {
             Accounts.Add(new AccountItem(
                 item.Account,
-                AccountIdentity.From(item.Account.Kind, item.Account.AccountId, _names),
+                Identify(item.Account),
                 _localization.GetString(item.HasSettings ? "Picker.HasSettings" : "Picker.NoSettings"),
                 item.HasSettings));
         }

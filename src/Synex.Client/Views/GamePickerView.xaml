@@ -192,6 +192,7 @@
                                             <ColumnDefinition Width="12" />
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <Border Style="{StaticResource Picker.Badge}" CornerRadius="999">
                                             <Path Style="{StaticResource Style.Icon}"
@@ -221,8 +222,15 @@
                                             </TextBlock>
                                             <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
                                         </StackPanel>
+                                        <Button Grid.Column="3"
+                                                Margin="8,0"
+                                                VerticalAlignment="Center"
+                                                Style="{DynamicResource Style.SecondaryButton}"
+                                                Command="{Binding DataContext.NicknameCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                CommandParameter="{Binding}"
+                                                Content="{Binding DataContext.NicknameText, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                                         <!-- Shape differs too, so the state is not colour only. -->
-                                        <Path Grid.Column="3" VerticalAlignment="Center">
+                                        <Path Grid.Column="4" VerticalAlignment="Center">
                                             <Path.Style>
                                                 <Style TargetType="{x:Type Path}" BasedOn="{StaticResource Style.Icon}">
                                                     <Setter Property="Data" Value="{StaticResource Icon.Warning}" />
