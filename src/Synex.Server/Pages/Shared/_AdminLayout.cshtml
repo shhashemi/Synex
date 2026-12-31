@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>@ViewData["Title"] — مدیریت سینکس</title>
+    <title>@ViewData["Title"] — مدیریت Synex</title>
     <link rel="icon" href="~/favicon.ico" sizes="any" asp-append-version="true" />
     <link rel="icon" type="image/png" sizes="32x32" href="~/img/synex-32.png" asp-append-version="true" />
     <link rel="apple-touch-icon" sizes="180x180" href="~/img/synex-apple-touch.png" asp-append-version="true" />
@@ -22,7 +22,7 @@
     <a class="skip-link" href="#content">رفتن به محتوای اصلی</a>
     <header class="admin-header">
         <div class="container admin-header__inner">
-            <a class="brand" asp-page="/Admin/Index"><img class="logo" src="~/img/synex-32.png" srcset="/img/synex-192.png 2x" alt="" width="32" height="32" /> مدیریت سینکس</a>
+            <a class="brand" asp-page="/Admin/Index"><img class="logo" src="~/img/synex-32.png" srcset="/img/synex-192.png 2x" alt="" width="32" height="32" /> مدیریت <bdi lang="en">Synex</bdi></a>
             @* Only admin pages other than the login page are behind the cookie. *@
             @if (User.Identity?.AuthenticationType == Synex.Server.Admin.AdminAuth.Scheme)
             {

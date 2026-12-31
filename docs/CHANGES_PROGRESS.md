@@ -8,7 +8,8 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
   handed to the user to extract and commit.
 - R1.2a: done (icon wired). Assets committed by the user (0b3c4b5).
 - R1.2b: done (tokens match the logo: pure red, warm near-black).
-- Next: R1.3 (Latin "Synex").
+- R1.3a: done (website and admin).
+- Next: R1.3b (server texts, app, installer, check), then the Phase 1 PR.
 
 ## Decisions
 - R1.2 split into a/b (file cap). WPF window and taskbar use the exe icon and
@@ -35,3 +36,4 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R1.2a: _SiteLayout.cshtml, _AdminLayout.cshtml, README.md, docs/CHANGES_PLAN.md.
 - R1.2b: tokens.css, Colors.xaml, _HeroArt.cshtml, landing.css, pages.css,
   admin.css, docs/DESIGN.md.
+- R1.3a: Index, Download, Terms, Tutorial, _SiteLayout, _AdminLayout (.cshtml).
