@@ -18,7 +18,15 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   header icon, and a new `--gradient-brand-glow` / `Brush.BrandGlow` token
   pair (black-core/red-edge, matching the logo) added alongside — not
   replacing — the existing flat accent gradient, for R4/R5 to use.
-- Next: R1.3 (R5: Latin "Synex" everywhere + transliteration check).
+- R1.3: done. Latin "Synex" everywhere users see it: website/admin
+  pages and layout titles/meta (`<bdi lang="en">Synex</bdi>` inside
+  Persian text), app strings (`Brand.Name` for AppTitle; `Brand.InText`
+  = LTR embedding U+202A…U+202C inside Persian sentences, for WPF),
+  Google sign-in reply page, sign-in email, Velopack `--packTitle`.
+  New `src/Synex.Shared/Brand.cs` and guard test
+  `tests/Synex.Tests/BrandNameTests.cs` (fails if the Persian
+  transliteration returns in src/scripts/data). Build + tests pass.
+  Phase 1 done; PR changes-v2 -> dev still to open. Next: R2.1.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -46,6 +54,11 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R1.2: `img/og-image.png` doesn't exist yet (still pending the user's
   `synex-assets-ready.zip` extract/commit) — OG/Twitter preview 404s
   until then; not a code bug.
+- R1.3: VERIFY the sign-in email OTP now carries invisible bidi
+  embedding characters around "Synex" in subject and body — some mail
+  clients show them as a small box; see the subject/body in a real
+  mailbox before release. VERIFY Velopack update from an old
+  Persian-titled install does not duplicate the Start-menu shortcut.
 
 ## VISUAL CHECK
 - R1.1 (already checked, screenshots in chat): masked icon at 16/512px
@@ -63,3 +76,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R1.2: src/Synex.Client/MainWindow.xaml, Synex.Client.csproj,
   Themes/Colors.xaml; src/Synex.Server/Pages/Shared/_SiteLayout.cshtml,
   wwwroot/css/tokens.css; README.md.
+- R1.3: src/Synex.Shared/Brand.cs (new), tests/Synex.Tests/BrandNameTests.cs
+  (new); src/Synex.Server/Pages/{Index,Download,Terms,Tutorial}.cshtml,
+  Pages/Shared/{_SiteLayout,_AdminLayout}.cshtml; Synex.Client/Localization/
+  PersianLocalizationService.cs; Synex.Core/Online/GoogleSignInFlow.cs;
+  Synex.Server/Auth/OtpService.cs; scripts/build-release.ps1.
