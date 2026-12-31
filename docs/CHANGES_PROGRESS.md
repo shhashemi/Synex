@@ -78,6 +78,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   ID under it (ID alone until R6.2/R6.3). Next: R6.2.
 - R6.2a: done (split from R6.2). `Core/Accounts/SteamAccountNames` reads
   local persona names; shown in picker, apply target and backups. Next: R6.2b.
+- R6.2b: done. `SteamProfileNames` (consent gate, timeout, retry, spacing)
+  and `AccountNameCache` (7 days found, 1 day missing) + tests. Not wired
+  into the app until R6.4, so nothing is sent yet. Next: R6.3.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -134,6 +137,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R4.2 BUG (not fixed yet): `Index.cshtml` asks for `*-banner-1600.*`, but
   R6 ships `-1248`, so some screens would get a missing R6 banner.
 - R6.2a: VERIFY the `config/loginusers.vdf` layout on a real Steam install.
+- R6.2b: VERIFY the `?xml=1` answers against the live site (not fetched
+  here) and that Steam terms allow this use.
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -216,3 +221,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.2a: Synex.Core/Accounts/{SteamAccountNames (new),AccountIdentity}.cs;
   Synex.Client/{Services/ServiceCollectionExtensions.cs,ViewModels/{Home,Apply,
   Backups}PageViewModel.cs}; SteamAccountNamesTests.cs (new).
+- R6.2b: Synex.Core/Accounts/{AccountNameCache,SteamProfileNames}.cs,
+  SteamProfileNamesTests.cs (new).

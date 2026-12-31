@@ -79,7 +79,7 @@ R6.1b | R6: name over dimmer ID in the apply target and backups
 R6.2a | R6: Steam names from local files (loginusers.vdf), shown in the app, tests with sample data
 R6.2b | R6: online Steam profile fallback (off until the R6.4 consent allows it), cache, retry, rate limit, tests
 R6.3 | R6: Ubisoft name resolution (study osint.ly, then implement per the rules), cache, tests
-R6.4 | R6: consent prompt, settings toggle, clear cache, local nickname editing, privacy policy update
+R6.4 | R6: consent prompt, settings toggle, clear cache, local nickname editing, privacy policy update; register the online lookups and fill names in the app in the background
 Phase 7 - Apply to any account
 R7.1 | R7 core: apply to a chosen target account (multi-target), per-target backup/restore, missing-file and account-bound-value handling, tests
 R7.2 | R7 UI: target account picker, confirmation, per-account results, restore per account
