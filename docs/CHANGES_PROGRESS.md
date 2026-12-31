@@ -87,6 +87,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   form would bypass that. Options: (A) official API behind a server proxy,
   (B) local nicknames only (R6.4), (C) B plus a button that opens the
   lookup page for the user. Recommended: C.
+- R6.3: r6.tracker.network also ruled out: Tracker Network's terms forbid
+  scraping and it offers no R6 API. Option C could open its profile page
+  (`/r6siege/profile/ubi/<id>/overview`) in the user's browser.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
