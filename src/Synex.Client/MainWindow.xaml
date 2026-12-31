@@ -5,6 +5,7 @@
         xmlns:themes="clr-namespace:Synex.Client.Themes"
         Style="{DynamicResource {x:Type Window}}"
         Title="{Binding AppTitle}"
+        Icon="pack://application:,,,/Assets/synex.ico"
         Width="1120"
         Height="680"
         MinWidth="860"

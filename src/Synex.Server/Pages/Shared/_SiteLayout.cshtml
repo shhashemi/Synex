@@ -5,7 +5,11 @@
     var pageDescription = ViewData["Description"] as string
         ?? "سینکس: ذخیره و اعمال تنظیمات Counter-Strike 2 و Rainbow Six Siege روی ویندوز.";
     var canonicalUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}";
-    var ogImageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/img/synex-512.png";
+    // R1: dedicated 1200x630 OG/Twitter card (icon + "Synex" wordmark on a
+    // dark background). Ships as a binary asset outside the GitHub tools'
+    // text-only commits (see docs/ASSETS.md); until it lands, this 404s
+    // gracefully rather than breaking the page.
+    var ogImageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/img/og-image.png";
 }
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">

@@ -9,7 +9,16 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R1.1: done. `tools/prepare-assets/prepare_assets.py` built and run
   against the real source ZIP; `synex-assets-ready.zip` (39 files,
   repo-relative paths) sent to the user to extract and commit.
-- Next: R1.2 (wire the icon into the app/site + align design tokens).
+- R1.2: done. Icon/token wiring that doesn't depend on the new binaries
+  landing first (existing `synex.ico`/`favicon.ico`/`synex-32/192/512.png`
+  paths were already correct from before changes-v2, so they're untouched):
+  WPF window/taskbar icon (`MainWindow.xaml` `Icon=`, wired as a csproj
+  `Resource` so the pack URI resolves), OG/Twitter image pointed at the new
+  `img/og-image.png` (404s gracefully until that binary lands), README
+  header icon, and a new `--gradient-brand-glow` / `Brush.BrandGlow` token
+  pair (black-core/red-edge, matching the logo) added alongside — not
+  replacing — the existing flat accent gradient, for R4/R5 to use.
+- Next: R1.3 (R5: Latin "Synex" everywhere + transliteration check).
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -34,6 +43,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - CS2Banner.png / R6Banner.png are official game key art (Valve/
   Ubisoft), not Synex IP; R3's "not affiliated" footer must ship
   together with the cards that use them (R4.2).
+- R1.2: `img/og-image.png` doesn't exist yet (still pending the user's
+  `synex-assets-ready.zip` extract/commit) — OG/Twitter preview 404s
+  until then; not a code bug.
 
 ## VISUAL CHECK
 - R1.1 (already checked, screenshots in chat): masked icon at 16/512px
@@ -48,3 +60,6 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   docs/ASSETS.md (appended).
 - R1.1: tools/prepare-assets/{prepare_assets.py,requirements.txt,
   README.md} (new). No app/website code changed yet (R1.2/R1.3).
+- R1.2: src/Synex.Client/MainWindow.xaml, Synex.Client.csproj,
+  Themes/Colors.xaml; src/Synex.Server/Pages/Shared/_SiteLayout.cshtml,
+  wwwroot/css/tokens.css; README.md.

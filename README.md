@@ -1,3 +1,5 @@
+<img src="docs/assets/synex-icon-128.png" alt="" width="64" height="64" align="right" />
+
 # Synex
 
 Synex یک اپلیکیشن دسکتاپ ویندوزی به‌همراه یک بک‌اند است که به گیمرها اجازه

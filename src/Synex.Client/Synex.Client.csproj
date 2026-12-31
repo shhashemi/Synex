@@ -12,6 +12,14 @@
     <ApplicationIcon>Assets\synex.ico</ApplicationIcon>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- ApplicationIcon above only sets the .exe's file icon (Explorer,
+         Alt+Tab). MainWindow.xaml's Icon="pack://application:,,,/..." needs
+         the same file built as a WPF Resource to show it in the window
+         title bar and taskbar too. -->
+    <Resource Include="Assets\synex.ico" />
+  </ItemGroup>
+
   <!-- Set by scripts/build-release.ps1; read by Services/BuildSettings.cs. -->
   <ItemGroup>
     <AssemblyMetadata Include="SYNEX_SERVER_URL" Value="$(SynexServerUrl)" Condition="'$(SynexServerUrl)' != ''" />

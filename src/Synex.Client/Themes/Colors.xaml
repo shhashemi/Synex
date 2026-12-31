@@ -71,4 +71,11 @@
     <!-- Translucent red for selected rows and soft highlights. -->
     <SolidColorBrush x:Key="Brush.PrimarySubtle" Color="#29E0203A" po:Freeze="True" />
 
+    <!-- R1: the logo's own motif (near-black core, vivid red edge glow).
+         For brand-mark contexts, not a replacement for Brush.AccentGradient. -->
+    <RadialGradientBrush x:Key="Brush.BrandGlow" po:Freeze="True">
+        <GradientStop Offset="0" Color="{StaticResource Color.Background}" />
+        <GradientStop Offset="1" Color="{StaticResource Color.Primary}" />
+    </RadialGradientBrush>
+
 </ResourceDictionary>
