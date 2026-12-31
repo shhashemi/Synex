@@ -51,6 +51,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R3.2a: done (not compiled or tested: no NuGet access). Removed plan
   text, upgrade card, account limit and their strings; new
   NoPlanUiTests. Next: R3.2b (split: over ~8 files).
+- R3.2b: done (not compiled or tested). Deleted PlanService,
+  AccountSlots (+ tests) and PlanContracts. Old `account-slots.json`
+  files on users' PCs are left alone. Next: R3.3.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -140,3 +143,6 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R3.2a: Synex.Client/{ViewModels/{Home,Account}PageViewModel.cs,
   Views/AccountView.xaml, Localization/PersianLocalizationService.cs,
   Services/ServiceCollectionExtensions.cs}; tests/Synex.Tests/NoPlanUiTests.cs.
+- R3.2b: removed Core/Online/{PlanService,AccountSlots}.cs,
+  Shared/Plans/PlanContracts.cs, tests/.../AccountSlotsTests.cs; comment
+  in Core/Profiles/ProfileShareService.cs.

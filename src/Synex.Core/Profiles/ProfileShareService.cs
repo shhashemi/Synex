@@ -9,7 +9,7 @@ namespace Synex.Core.Profiles;
 /// The client side of share codes (F5): creates, lists and revokes codes for a
 /// local profile, and imports the profile behind someone's code.
 /// Failures come back as <see cref="ApiError"/>. <see cref="ApiError.InvalidRequest"/>
-/// usually means the plan's profile limit was reached.
+/// usually means the account's profile cap was reached.
 /// </summary>
 public sealed class ProfileShareService(
     ProfileRepository repository,
