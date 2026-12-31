@@ -201,11 +201,24 @@
                                                   TextElement.Foreground="{StaticResource Brush.TextSecondary}" />
                                         </Border>
                                         <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                                            <!-- Ids are Latin text; keep their order inside the RTL layout. -->
+                                            <!-- Names and ids are mostly Latin; keep their order inside the RTL layout. -->
                                             <TextBlock FlowDirection="LeftToRight"
                                                        HorizontalAlignment="Left"
                                                        FontWeight="Medium"
-                                                       Text="{Binding Id, Mode=OneWay}" />
+                                                       Text="{Binding Identity.Title, Mode=OneWay}" />
+                                            <TextBlock FlowDirection="LeftToRight"
+                                                       HorizontalAlignment="Left"
+                                                       Text="{Binding Identity.Subtitle, Mode=OneWay}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Caption}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Identity.Subtitle, Mode=OneWay}" Value="{x:Null}">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
                                             <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
                                         </StackPanel>
                                         <!-- Shape differs too, so the state is not colour only. -->

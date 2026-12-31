@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
 using Synex.Client.Services;
+using Synex.Core.Accounts;
 using Synex.Core.Detection;
 
 namespace Synex.Client.ViewModels;
@@ -15,11 +16,13 @@ public sealed record GameItem(GameScanResult Scan, string Name, string Status)
     public override string ToString() => $"{Name} {Status}";
 }
 
-/// <summary>One account row in the picker. <paramref name="Id"/> is personal data: never log it.</summary>
-public sealed record AccountItem(GameAccount Account, string Id, string Status, bool HasSettings)
+/// <summary>One account row in the picker. The identity is personal data: never log it.</summary>
+public sealed record AccountItem(GameAccount Account, AccountIdentity Identity, string Status, bool HasSettings)
 {
+    public string Id => Identity.AccountId;
+
     // Screen readers announce list rows through ToString; keeps paths out of it.
-    public override string ToString() => $"{Id} {Status}";
+    public override string ToString() => $"{Identity.Title} {Identity.Subtitle} {Status}";
 }
 
 /// <summary>Start page: pick a game, then one of its accounts.</summary>
@@ -223,7 +226,7 @@ public sealed class HomePageViewModel : PageViewModel
         {
             Accounts.Add(new AccountItem(
                 item.Account,
-                item.Account.AccountId,
+                AccountIdentity.From(item.Account),
                 _localization.GetString(item.HasSettings ? "Picker.HasSettings" : "Picker.NoSettings"),
                 item.HasSettings));
         }

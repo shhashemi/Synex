@@ -72,6 +72,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   (vector fallback) in the game picker and profile library. Next: R5.1b.
 - R5.1b: done. Icons in the current settings, apply and backups views.
   Phase 5 done (same PR #4). Next: R6.1.
+- R6.1a: done (split from R6.1). `Core/Accounts/AccountIdentity` + tests;
+  used by the game picker. No names yet (R6.2/R6.3). Next: R6.1b.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -95,6 +97,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   drop table `Plans`, columns `Users.PlanId` (+ FK) and
   `Users.PlanExpiresAtUtc`. Server code no longer reads them; they stay
   only so existing Postgres/SQLite databases keep working.
+- R6 "profile origin": profiles do not store their source account, and they
+  can be uploaded and shared, so no account ID is added to them.
 
 ## VERIFY
 - CS2Banner.png / R6Banner.png are official game key art (Valve/
@@ -154,6 +158,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R5.1b (same command): game icon beside the current settings title and the
   apply target line, and on each backup row; no icon on current settings
   before an account is chosen.
+- R6.1a (same command): account rows still show the ID alone with status
+  under it; no empty gap between them.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -194,3 +200,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   tests/Synex.Tests/GameIconTests.cs (new); docs/CHANGES_PLAN.md.
 - R5.1b: Synex.Client/{Views/{Apply,CurrentSettings,Backups}View.xaml,
   ViewModels/{Apply,CurrentSettings}PageViewModel.cs}; GameIconTests.cs.
+- R6.1a: Synex.Core/Accounts/AccountIdentity.cs, AccountIdentityTests.cs
+  (new); Synex.Client/{ViewModels/HomePageViewModel.cs,Views/GamePickerView.xaml}.
