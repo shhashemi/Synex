@@ -68,6 +68,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   The non-affiliation footer was already in the layout. Phase 4 done; PR
   changes-v2 -> dev: #4; CI (Linux + Windows client) passed on it,
   covering the earlier "not compiled" steps R3.2a-R4.2. Next: R5.1.
+- R5.1a: done (split from R5.1). `Themes/GameIcon` shows the game icon
+  (vector fallback) in the game picker and profile library. Next: R5.1b.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -118,6 +120,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 
 - R4.2: VERIFY build; accent colors (CS2 amber, R6 steel blue) were picked
   without the banners; `img/games/*` is not committed yet.
+- R5.1a: VERIFY icons are crisp at 125-200% scaling.
+- R4.2 BUG (not fixed yet): `Index.cshtml` asks for `*-banner-1600.*`, but
+  R6 ships `-1248`, so some screens would get a missing R6 banner.
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -141,6 +146,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   layouts panel on hover over maximize; (5) Light appearance toggles
   and chrome stays unchanged; (6) Save-profile dialog is RTL with LTR
   caption buttons.
+- R5.1a (run `dotnet run --project src/Synex.Client`): both games show their
+  own icon in the picker; saved profiles show their game icon; icons are not
+  mirrored; Light appearance looks fine.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -176,3 +184,6 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   docs/SPEC.md, tests/Synex.Tests/NoPlanUiTests.cs.
 - R4.1: Server/Pages/Index.cshtml, Pages/Shared/_SiteLayout.cshtml.
 - R4.2: Server/Pages/Index.cshtml, wwwroot/css/landing.css, js/motion.js.
+- R5.1a: Synex.Client/{Themes/GameIcon.cs (new), Synex.Client.csproj,
+  Views/GamePickerView.xaml, Views/ProfileLibraryView.xaml};
+  tests/Synex.Tests/GameIconTests.cs (new); docs/CHANGES_PLAN.md.

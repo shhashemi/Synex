@@ -18,6 +18,8 @@
          the same file built as a WPF Resource to show it in the window
          title bar and taskbar too. -->
     <Resource Include="Assets\synex.ico" />
+    <!-- Loaded by Themes.GameIcon; a game without one shows a vector glyph. -->
+    <Resource Include="Assets\Games\*.png" />
   </ItemGroup>
 
   <!-- Set by scripts/build-release.ps1; read by Services/BuildSettings.cs. -->

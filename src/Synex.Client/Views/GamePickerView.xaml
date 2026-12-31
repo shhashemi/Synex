@@ -1,6 +1,7 @@
 <UserControl x:Class="Synex.Client.Views.GamePickerView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="clr-namespace:Synex.Client.Themes">
     <!-- DynamicResource for styles: the theme lives in Application resources. -->
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
@@ -124,11 +125,7 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <Border Style="{StaticResource Picker.Badge}">
-                                        <Path Style="{StaticResource Style.Icon}"
-                                              HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"
-                                              Data="{StaticResource Icon.Games}"
-                                              TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                                        <themes:GameIcon GameId="{Binding Scan.Definition.GameId, Mode=OneWay}" />
                                     </Border>
                                     <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                         <TextBlock FontWeight="Medium" Text="{Binding Name}" />

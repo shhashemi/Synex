@@ -71,7 +71,8 @@ Phase 4 - Website content
 R4.1 | R2: landing page copy rewrite (+ meta/OG), show me the hero lines
 R4.2 | R3 website: supported-games cards (CS2, R6 with banners and name images, more soon), hover micro-interactions, non-affiliation footer
 Phase 5 - App game visuals
-R5.1 | R3 app: game icons from the ZIP next to games across the app, with vector fallback
+R5.1a | R3 app: game icon control with vector fallback; game picker and profile library
+R5.1b | R3 app: game icons in the current settings, apply and backups views
 Phase 6 - Accounts
 R6.1 | R6: account identity model (ID, display name, secondary ID), SteamID64 conversion, UI showing name over dimmer ID everywhere, tests
 R6.2 | R6: Steam name resolution (local first, online fallback), cache, tests with sample data
