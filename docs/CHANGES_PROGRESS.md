@@ -9,7 +9,8 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R1.2a: done (icon wired). Assets committed by the user (0b3c4b5).
 - R1.2b: done (tokens match the logo: pure red, warm near-black).
 - R1.3a: done (website and admin).
-- Next: R1.3b (server texts, app, installer, check), then the Phase 1 PR.
+- R1.3b: done. Phase 1 complete, PR to `main` opened.
+- Next: R2.1 (caption buttons).
 
 ## Decisions
 - R1.2 split into a/b (file cap). WPF window and taskbar use the exe icon and
@@ -22,7 +23,9 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R6 banner stops at 1248 px (source width).
 
 ## VERIFY
-- (none yet)
+- R1.3: Velopack packTitle is now "Synex"; check that updating an existing
+  install does not leave a second, old-named shortcut (build-release.ps1).
+- R1.2-R1.3: not built locally (no .NET); CI runs on the PR.
 
 ## VISUAL CHECK
 - R1.1: icon checked on light/dark at 16-1024 px; user to check the 16 px
@@ -37,3 +40,5 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R1.2b: tokens.css, Colors.xaml, _HeroArt.cshtml, landing.css, pages.css,
   admin.css, docs/DESIGN.md.
 - R1.3a: Index, Download, Terms, Tutorial, _SiteLayout, _AdminLayout (.cshtml).
+- R1.3b: Brand.cs, BrandNameTests.cs, OtpService, GoogleSignInFlow,
+  PersianLocalizationService, build-release.ps1.

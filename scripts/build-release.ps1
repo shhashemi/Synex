@@ -91,12 +91,13 @@ $pack = @(
     '--packVersion', $Version,
     '--packDir', $publishDir,
     '--mainExe', 'Synex.exe',
-    '--packTitle', 'سینکس',
+    '--packTitle', 'Synex',
     '--packAuthors', 'Synex',
     '--runtime', 'win-x64',
     '--channel', $Channel,
     '--outputDir', $releaseDir)
 
+# VERIFY: after the title change an update may rename or duplicate the old shortcut.
 $icon = Join-Path $root 'src\Synex.Client\Assets\synex.ico'
 if (Test-Path $icon) { $pack += @('--icon', $icon) }
 if ($SignParams) { $pack += @('--signParams', $SignParams) }
