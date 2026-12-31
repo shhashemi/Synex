@@ -7,7 +7,8 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R1.1: done. Tool in `tools/prepare-assets`; `synex-assets-ready.zip` (43 files)
   handed to the user to extract and commit.
 - R1.2a: done (icon wired). Assets committed by the user (0b3c4b5).
-- Next: R1.2b (design tokens).
+- R1.2b: done (tokens match the logo: pure red, warm near-black).
+- Next: R1.3 (Latin "Synex").
 
 ## Decisions
 - R1.2 split into a/b (file cap). WPF window and taskbar use the exe icon and
@@ -25,9 +26,12 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 ## VISUAL CHECK
 - R1.1: icon checked on light/dark at 16-1024 px; user to check the 16 px
   `synex.ico` frame on a real taskbar (after R1.2).
+- R1.2b: buttons, links, sidebar, hero art in web and app (also Light appearance).
 - R1.2a: browser tab, header logo, admin header, taskbar, exe and Setup icon.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md, docs/CHANGES_PROGRESS.md, docs/ASSETS.md.
 - R1.1: tools/prepare-assets/{prepare_assets.py,requirements.txt,README.md}.
 - R1.2a: _SiteLayout.cshtml, _AdminLayout.cshtml, README.md, docs/CHANGES_PLAN.md.
+- R1.2b: tokens.css, Colors.xaml, _HeroArt.cshtml, landing.css, pages.css,
+  admin.css, docs/DESIGN.md.

@@ -34,19 +34,19 @@ Red (brand is 600):
 
 | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| #FFF0F2 | #FFDCE0 | #FFB8C0 | #FF8A98 | #F8586D | #EE2B46 | #E0203A | #C4162F | #9F1128 | #6B1222 | #3D0610 |
+| #FFF0F0 | #FFDCDD | #FFB8BA | #FF8F94 | #FF555C | #FF0A16 | #E3000F | #C2000D | #9C000A | #6B0A10 | #3D0306 |
 
 Neutrals:
 
 | Token | Hex | Use |
 |---|---|---|
-| bg | #0B0B0E | page / window |
-| surface-1 | #121217 | sidebar, header |
-| surface-2 | #18181F | cards, inputs |
-| surface-3 | #202029 | hover, popups |
-| border | #2C2C37 | dividers, card edges (decorative) |
-| border-strong | #6E6E7A | input and control edges |
-| text-disabled | #6E6E7A | disabled only |
+| bg | #0B0809 | page / window |
+| surface-1 | #120E0F | sidebar, header |
+| surface-2 | #191415 | cards, inputs |
+| surface-3 | #221B1D | hover, popups |
+| border | #302729 | dividers, card edges (decorative) |
+| border-strong | #776D70 | input and control edges |
+| text-disabled | #776D70 | disabled only |
 | text-muted | #A2A2AE | secondary text |
 | text | #F4F4F6 | primary text |
 
@@ -54,13 +54,13 @@ Semantic: success #3DDC84, warning #F2B33D, danger #FF7A59, info #5AB4FF.
 Danger is orange-red to differ from brand red; always add an icon or text.
 
 Contrast rules:
-- White on red-600 is 4.7:1: primary buttons. Hover is red-700 (6.0:1) plus
+- White on red-600 is 4.9:1: primary buttons. Hover is red-700 (6.4:1) plus
   glow, pressed is red-800.
-- red-600 as text on bg is only 4.15:1. Links and red text use red-300.
+- red-600 as text on bg is only 4.1:1. Links and red text use red-300.
 - border-strong is at least 3:1 on every surface.
 
-Effects: accent gradient 135deg red-500 → red-700 (decorative; no small text
-on red-500). Glow `0 0 32px rgba(238,43,70,.35)`. Ambient: faint red radial
+Effects: accent gradient 135deg red-600 → red-800 (white text allowed; no small text
+on red-500). Glow `0 0 32px rgba(255,10,22,.35)`. Motif (from the logo): black-to-red glow. Ambient: faint red radial
 gradient on bg.
 
 ## Typography
