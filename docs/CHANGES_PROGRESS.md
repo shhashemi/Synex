@@ -10,9 +10,12 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R1.2b: done (tokens match the logo: pure red, warm near-black).
 - R1.3a: done (website and admin).
 - R1.3b: done. Phase 1 complete, PR to `main` opened.
-- Next: R2.1 (caption buttons).
+- R2.1: done (caption buttons).
+- Next: R2.2 (smooth scroll behavior).
 
 ## Decisions
+- R8: native title bar kept (no custom chrome), so drag, resize, Alt+Space and
+  snap layouts are untouched; only FlowDirection moved off the Window.
 - R1.2 split into a/b (file cap). WPF window and taskbar use the exe icon and
   `vpk pack --icon` already points at `synex.ico`, so no app code changed.
 - `main` checked: contains all of `dev` and `ui-redesign`.
@@ -23,11 +26,14 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R6 banner stops at 1248 px (source width).
 
 ## VERIFY
+- R2.1: buttons on the right on a real Windows machine (CI cannot show it).
 - R1.3: Velopack packTitle is now "Synex"; check that updating an existing
   install does not leave a second, old-named shortcut (build-release.ps1).
 - R1.2-R1.3: not built locally (no .NET); CI runs on the PR.
 
 ## VISUAL CHECK
+- R2.1: buttons top-right, icon and title left, sidebar still right, save
+  dialog RTL, dropdowns and tooltips RTL, snap layouts on maximize.
 - R1.1: icon checked on light/dark at 16-1024 px; user to check the 16 px
   `synex.ico` frame on a real taskbar (after R1.2).
 - R1.2b: buttons, links, sidebar, hero art in web and app (also Light appearance).
@@ -42,3 +48,5 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R1.3a: Index, Download, Terms, Tutorial, _SiteLayout, _AdminLayout (.cshtml).
 - R1.3b: Brand.cs, BrandNameTests.cs, OtpService, GoogleSignInFlow,
   PersianLocalizationService, build-release.ps1.
+- R2.1: App.xaml, App.xaml.cs, MainWindow.xaml, SaveProfileDialog.xaml,
+  WindowFlowDirectionTests.cs.

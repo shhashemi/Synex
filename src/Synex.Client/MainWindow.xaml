@@ -121,7 +121,8 @@
         </Style>
     </Window.Resources>
 
-    <Grid>
+    <!-- RTL starts here, not on the Window: the title bar stays LTR. -->
+    <Grid FlowDirection="RightToLeft">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="248" />
             <ColumnDefinition Width="*" />
