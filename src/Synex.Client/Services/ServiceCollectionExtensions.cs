@@ -44,6 +44,18 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<SteamAccountNames>();
         services.AddSingleton(new AccountNicknames(Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "accounts")));
+        services.AddSingleton(new AccountNameCache(
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "accounts"),
+            TimeProvider.System));
+        services.AddSingleton(provider => new SteamProfileNames(
+            new HttpClient(),
+            provider.GetRequiredService<AccountNameCache>(),
+            // A blocking read of a small local file, always off the UI thread (see
+            // HomePageViewModel.FillOnlineNamesAsync): cheap enough not to cache separately,
+            // and it must see a consent withdrawn mid-session, not one read at startup.
+            () => provider.GetRequiredService<IUserSettingsStore>()
+                .LoadAsync().GetAwaiter().GetResult().AccountLookupAllowed,
+            TimeProvider.System));
         services.AddSingleton(provider => new DefinitionUpdater(
             Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "definitions"),

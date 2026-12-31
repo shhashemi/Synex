@@ -4,6 +4,7 @@ using Synex.Client.Localization;
 using Synex.Client.Motion;
 using Synex.Client.Navigation;
 using Synex.Client.Services;
+using Synex.Core.Accounts;
 using Synex.Core.Detection;
 
 namespace Synex.Client.ViewModels;
@@ -14,6 +15,7 @@ public sealed class SettingsPageViewModel : PageViewModel
     private readonly ILocalizationService _localization;
     private readonly IMotionService _motion;
     private readonly IUserSettingsStore _store;
+    private readonly AccountNameCache _nameCache;
     private readonly PathOverrides _overrides;
     private readonly ILogger<SettingsPageViewModel> _logger;
     private string _steamPath = string.Empty;
@@ -25,6 +27,7 @@ public sealed class SettingsPageViewModel : PageViewModel
         ILocalizationService localization,
         IMotionService motion,
         IUserSettingsStore store,
+        AccountNameCache nameCache,
         PathOverrides overrides,
         ILogger<SettingsPageViewModel> logger,
         UpdateViewModel update)
@@ -33,11 +36,13 @@ public sealed class SettingsPageViewModel : PageViewModel
         _localization = localization;
         _motion = motion;
         _store = store;
+        _nameCache = nameCache;
         _overrides = overrides;
         _logger = logger;
         SavePathsCommand = new AsyncRelayCommand(SavePathsAsync);
         BrowseSteamCommand = new RelayCommand(() => SteamPath = Browse() ?? SteamPath);
         BrowseR6Command = new RelayCommand(() => R6Path = Browse() ?? R6Path);
+        ClearCacheCommand = new RelayCommand(ClearCache);
     }
 
     public override string Title => _localization.GetString("Nav.Settings");
@@ -69,6 +74,10 @@ public sealed class SettingsPageViewModel : PageViewModel
     public string AccountLookupText => _localization.GetString("Settings.AccountLookup");
 
     public string AccountLookupNote => _localization.GetString("Settings.AccountLookupNote");
+
+    public string ClearCacheText => _localization.GetString("Settings.ClearCache");
+
+    public IRelayCommand ClearCacheCommand { get; }
 
     public UpdateViewModel Update { get; }
 
@@ -164,6 +173,12 @@ public sealed class SettingsPageViewModel : PageViewModel
         }
 
         OnPropertyChanged(nameof(AccountLookupAllowed));
+    }
+
+    private void ClearCache()
+    {
+        _nameCache.Clear();
+        Message = _localization.GetString("Settings.CacheCleared");
     }
 
     private async Task SavePathsAsync()

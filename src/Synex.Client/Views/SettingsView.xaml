@@ -118,17 +118,6 @@
                     </DockPanel>
 
                     <Button HorizontalAlignment="Left" Command="{Binding SavePathsCommand}" Content="{Binding SaveText}" />
-                    <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Text="{Binding Message}">
-                        <TextBlock.Style>
-                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Message}" Value="">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
                 </StackPanel>
             </Border>
 
@@ -166,7 +155,8 @@
                                    Style="{DynamicResource Text.Heading3}"
                                    Text="{Binding PrivacyHeader}" />
                     </StackPanel>
-                    <CheckBox Style="{DynamicResource Style.ToggleSwitch}"
+                    <CheckBox Margin="0,0,0,12"
+                              Style="{DynamicResource Style.ToggleSwitch}"
                               IsChecked="{Binding AccountLookupAllowed}"
                               AutomationProperties.Name="{Binding AccountLookupText}">
                         <StackPanel>
@@ -174,8 +164,24 @@
                             <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding AccountLookupNote}" />
                         </StackPanel>
                     </CheckBox>
+                    <Button HorizontalAlignment="Left"
+                            Style="{DynamicResource Style.SecondaryButton}"
+                            Command="{Binding ClearCacheCommand}"
+                            Content="{Binding ClearCacheText}" />
                 </StackPanel>
             </Border>
+
+            <TextBlock Margin="0,0,0,12" TextWrapping="Wrap" Text="{Binding Message}">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Message}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

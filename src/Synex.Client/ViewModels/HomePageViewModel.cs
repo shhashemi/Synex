@@ -36,6 +36,7 @@ public sealed class HomePageViewModel : PageViewModel
     private readonly BuiltInDefinitions _definitions;
     private readonly GameScanner _scanner;
     private readonly SteamAccountNames _steamNames;
+    private readonly SteamProfileNames _profileNames;
     private readonly AccountNicknames _nicknames;
     private readonly IProfileNameDialog _nameDialog;
     private readonly IConfirmDialog _confirm;
@@ -54,6 +55,7 @@ public sealed class HomePageViewModel : PageViewModel
         BuiltInDefinitions definitions,
         GameScanner scanner,
         SteamAccountNames steamNames,
+        SteamProfileNames profileNames,
         AccountNicknames nicknames,
         IProfileNameDialog nameDialog,
         SelectionContext selection,
@@ -73,6 +75,7 @@ public sealed class HomePageViewModel : PageViewModel
         _definitions = definitions;
         _scanner = scanner;
         _steamNames = steamNames;
+        _profileNames = profileNames;
         _nicknames = nicknames;
         _nameDialog = nameDialog;
         NicknameCommand = new RelayCommand<AccountItem>(EditNickname);
@@ -332,5 +335,66 @@ public sealed class HomePageViewModel : PageViewModel
         }
 
         Message = _localization.GetString(Accounts.Count == 0 ? "Picker.NoAccounts" : "Picker.ChooseAccount");
+        _ = FillOnlineNamesAsync(SelectedGame);
+    }
+
+    // Local names are already shown; this only fills in the gaps (Steam accounts
+    // that never signed in on this PC) with an online lookup, one at a time, and
+    // only updates a row if the user is still looking at the same game.
+    private async Task FillOnlineNamesAsync(GameItem? game)
+    {
+        if (game is null)
+        {
+            return;
+        }
+
+        var gameId = game.Scan.Definition.GameId;
+        foreach (var item in game.Scan.Accounts)
+        {
+            if (AccountIdentity.From(item.Account).SecondaryId is not { } steamId64 || _names.ContainsKey(steamId64))
+            {
+                continue;
+            }
+
+            string? name;
+            try
+            {
+                // GetAsync blocks briefly on disk/network, so it never starts on the UI thread.
+                name = await Task.Run(() => _profileNames.GetAsync(steamId64));
+            }
+            catch (Exception ex)
+            {
+                // Only the type: the message could carry the id.
+                _logger.LogWarning("Online name lookup failed: {Error}.", ex.GetType().Name);
+                continue;
+            }
+
+            if (name is null || SelectedGame?.Scan.Definition.GameId != gameId)
+            {
+                // Consent withdrawn, unknown account, offline, or the user moved on.
+                continue;
+            }
+
+            _names = new Dictionary<string, string>(_names) { [steamId64] = name };
+
+            var index = Accounts.ToList().FindIndex(a =>
+                a.Account.Kind == item.Account.Kind && a.Account.AccountId == item.Account.AccountId);
+            if (index < 0)
+            {
+                continue;
+            }
+
+            var wasSelected = SelectedAccount == Accounts[index];
+            var updated = Accounts[index] with
+            {
+                Identity = _nicknames.Identify(item.Account.Kind, item.Account.AccountId, _names),
+            };
+            Accounts[index] = updated;
+
+            if (wasSelected)
+            {
+                SelectedAccount = updated;
+            }
+        }
     }
 }

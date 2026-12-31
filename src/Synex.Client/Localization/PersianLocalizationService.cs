@@ -180,6 +180,8 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Settings.Privacy"] = "حریم خصوصی",
         ["Settings.AccountLookup"] = "دیدن نام حساب‌های Rainbow Six روی سایت‌های دیگر",
         ["Settings.AccountLookupNote"] = "روشن یعنی وقتی دکمه‌ی «دیدن نام» را می‌زنید، شناسه‌ی یوبی‌سافت برای r6.tracker.network فرستاده می‌شود. هر وقت بخواهید می‌توانید خاموشش کنید.",
+        ["Settings.ClearCache"] = "پاک کردن نام‌های ذخیره‌شده",
+        ["Settings.CacheCleared"] = "نام‌های ذخیره‌شده پاک شدند؛ دفعه‌ی بعد دوباره جست‌وجو می‌شوند.",
     };
 
     public CultureInfo CurrentCulture => Culture;

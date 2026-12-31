@@ -103,6 +103,16 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   (so "دیدن نام" won't ask again), turning it off withdraws it (so the next
   click re-asks). No extra confirm on the toggle itself — flipping it is
   the explicit choice. Next: R6.4d.
+- R6.4d: done (not compiled or tested). `SteamProfileNames`/`AccountNameCache`
+  registered in DI (consent read live via a blocking `LoadAsync()`, always
+  off the UI thread — see comment at the registration). `HomePageViewModel`
+  fills in CS2 names the local Steam files didn't know, one account at a
+  time in the background, only patching a row if the user hasn't switched
+  games meanwhile; nickname still wins over it (`AccountNicknames.Identify`
+  unchanged). Settings' Privacy card gets a "پاک کردن نام‌های ذخیره‌شده"
+  button (`AccountNameCache.Clear()`); moved the page's single status line
+  to the bottom of Settings so one `Message` property serves every card
+  (was duplicated under the Paths card only). Next: R7.1.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -169,6 +179,11 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.4c2: VERIFY on a real Windows machine: the toggle's start state
   matches what the one-time prompt saved; turning it off then clicking
   "دیدن نام" asks for consent again instead of opening right away.
+- R6.4d: VERIFY on a real Windows machine with the R6.2b `?xml=1` lookup
+  against the live site: a CS2 account that never signed in on this PC,
+  with consent on, gets its Steam name filled in a moment after the
+  picker loads, without freezing the UI; "پاک کردن نام‌های ذخیره‌شده"
+  then that same account falls back to the id until the next lookup.
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -216,6 +231,12 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   toggle; off by default on a fresh profile; turning it on then opening
   "دیدن نام" on an R6 account does not ask again; turning it back off and
   clicking "دیدن نام" asks again.
+- R6.4d (same command): with consent on, a CS2 account not signed in
+  locally shows its id first, then the Steam name a moment later without
+  any freeze; the "پاک کردن نام‌های ذخیره‌شده" button and its confirmation
+  message sit under the privacy toggle, and the page's single status line
+  (paths saved, cache cleared, etc.) now shows at the bottom of the whole
+  page instead of only under the Paths card.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -276,4 +297,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Views/GamePickerView.xaml,Localization/PersianLocalizationService.cs};
   Server/Pages/Privacy.cshtml.
 - R6.4c2: Client/{ViewModels/SettingsPageViewModel.cs,Views/SettingsView.xaml,
+  Localization/PersianLocalizationService.cs}.
+- R6.4d: Client/{Services/ServiceCollectionExtensions.cs,
+  ViewModels/{HomePage,SettingsPage}ViewModel.cs,Views/SettingsView.xaml,
   Localization/PersianLocalizationService.cs}.
