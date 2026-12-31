@@ -177,6 +177,9 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Settings.SaveFailed"] = "تنظیمات ذخیره نشد.",
         ["Settings.Language"] = "زبان",
         ["Settings.LanguageNote"] = "فارسی (زبان‌های دیگر بعداً اضافه می‌شوند)",
+        ["Settings.Privacy"] = "حریم خصوصی",
+        ["Settings.AccountLookup"] = "دیدن نام حساب‌های Rainbow Six روی سایت‌های دیگر",
+        ["Settings.AccountLookupNote"] = "روشن یعنی وقتی دکمه‌ی «دیدن نام» را می‌زنید، شناسه‌ی یوبی‌سافت برای r6.tracker.network فرستاده می‌شود. هر وقت بخواهید می‌توانید خاموشش کنید.",
     };
 
     public CultureInfo CurrentCulture => Culture;

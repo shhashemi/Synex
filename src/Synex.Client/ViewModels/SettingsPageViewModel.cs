@@ -19,6 +19,7 @@ public sealed class SettingsPageViewModel : PageViewModel
     private string _steamPath = string.Empty;
     private string _r6Path = string.Empty;
     private string _message = string.Empty;
+    private bool _accountLookupAllowed;
 
     public SettingsPageViewModel(
         ILocalizationService localization,
@@ -63,6 +64,12 @@ public sealed class SettingsPageViewModel : PageViewModel
 
     public string LanguageNote => _localization.GetString("Settings.LanguageNote");
 
+    public string PrivacyHeader => _localization.GetString("Settings.Privacy");
+
+    public string AccountLookupText => _localization.GetString("Settings.AccountLookup");
+
+    public string AccountLookupNote => _localization.GetString("Settings.AccountLookupNote");
+
     public UpdateViewModel Update { get; }
 
     public IAsyncRelayCommand SavePathsCommand { get; }
@@ -90,6 +97,13 @@ public sealed class SettingsPageViewModel : PageViewModel
         set => SetProperty(ref _r6Path, value);
     }
 
+    /// <summary>Giving or withdrawing consent for R6 name lookups (see R6.4c1). Off by default.</summary>
+    public bool AccountLookupAllowed
+    {
+        get => _accountLookupAllowed;
+        set => _ = SetAccountLookupAllowedAsync(value);
+    }
+
     public string Message
     {
         get => _message;
@@ -101,6 +115,7 @@ public sealed class SettingsPageViewModel : PageViewModel
         SteamPath = _overrides.SteamPath ?? string.Empty;
         R6Path = _overrides.R6DocumentsPath ?? string.Empty;
         Message = string.Empty;
+        _ = LoadAccountLookupAllowedAsync();
     }
 
     private static string? Browse()
@@ -122,6 +137,33 @@ public sealed class SettingsPageViewModel : PageViewModel
         }
 
         OnPropertyChanged(nameof(LightAppearance));
+    }
+
+    private async Task LoadAccountLookupAllowedAsync()
+    {
+        var settings = await _store.LoadAsync();
+        _accountLookupAllowed = settings.AccountLookupAllowed;
+        OnPropertyChanged(nameof(AccountLookupAllowed));
+    }
+
+    // Flipping the toggle is itself the user's explicit choice: on turns consent
+    // on directly (no extra confirm, unlike the one-time prompt in R6.4c1), off
+    // withdraws it; later lookups re-ask once it's off again.
+    private async Task SetAccountLookupAllowedAsync(bool allowed)
+    {
+        try
+        {
+            var settings = await _store.LoadAsync();
+            await _store.SaveAsync(settings with { AccountLookupAllowed = allowed });
+            _accountLookupAllowed = allowed;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("Saving the account lookup consent failed: {Error}.", ex.GetType().Name);
+            Message = _localization.GetString("Settings.SaveFailed");
+        }
+
+        OnPropertyChanged(nameof(AccountLookupAllowed));
     }
 
     private async Task SavePathsAsync()

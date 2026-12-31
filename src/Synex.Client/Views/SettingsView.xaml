@@ -132,7 +132,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Style="{DynamicResource Style.Card}">
+            <Border Style="{DynamicResource Style.Card}" Margin="0,0,0,12">
                 <StackPanel>
                     <StackPanel Margin="0,0,0,12" Orientation="Horizontal">
                         <Border Style="{StaticResource Settings.Badge}">
@@ -148,6 +148,32 @@
                                    Text="{Binding LanguageHeader}" />
                     </StackPanel>
                     <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding LanguageNote}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{DynamicResource Style.Card}">
+                <StackPanel>
+                    <StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+                        <Border Style="{StaticResource Settings.Badge}">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Data="{StaticResource Icon.Shield}"
+                                  TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
+                        </Border>
+                        <TextBlock Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Style="{DynamicResource Text.Heading3}"
+                                   Text="{Binding PrivacyHeader}" />
+                    </StackPanel>
+                    <CheckBox Style="{DynamicResource Style.ToggleSwitch}"
+                              IsChecked="{Binding AccountLookupAllowed}"
+                              AutomationProperties.Name="{Binding AccountLookupText}">
+                        <StackPanel>
+                            <TextBlock FontWeight="Medium" Text="{Binding AccountLookupText}" />
+                            <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding AccountLookupNote}" />
+                        </StackPanel>
+                    </CheckBox>
                 </StackPanel>
             </Border>
         </StackPanel>

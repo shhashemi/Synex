@@ -97,6 +97,12 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.4b: done. Nicknames also in the apply target and backups. Next: R6.4c.
 - R6.4c1: done (split from R6.4c). R6 rows have a button that, after a
   one-time consent, opens the tracker.network profile. Next: R6.4c2.
+- R6.4c2: done (not compiled or tested: no dotnet here). Settings page has
+  a new "حریم خصوصی" card with a toggle for the R6 lookup consent: turning
+  it on sets the same `AccountLookupAllowed` flag the one-time prompt uses
+  (so "دیدن نام" won't ask again), turning it off withdraws it (so the next
+  click re-asks). No extra confirm on the toggle itself — flipping it is
+  the explicit choice. Next: R6.4d.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -160,6 +166,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.4c1: VERIFY the profile address opens the right player on a real
   account, and that R6 folder names are Ubisoft IDs in GUID form (else the
   button stays hidden).
+- R6.4c2: VERIFY on a real Windows machine: the toggle's start state
+  matches what the one-time prompt saved; turning it off then clicking
+  "دیدن نام" asks for consent again instead of opening right away.
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -203,6 +212,10 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.4c1 (same command; `/privacy` on the server): R6 accounts show the
   button, CS2 accounts do not; "No" opens nothing; "Yes" opens the profile
   and is not asked again.
+- R6.4c2 (same command, Settings page): a new "حریم خصوصی" card with one
+  toggle; off by default on a fresh profile; turning it on then opening
+  "دیدن نام" on an R6 account does not ask again; turning it back off and
+  clicking "دیدن نام" asks again.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -262,3 +275,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   (new); Client/{Services/IUserSettingsStore.cs,ViewModels/HomePageViewModel.cs,
   Views/GamePickerView.xaml,Localization/PersianLocalizationService.cs};
   Server/Pages/Privacy.cshtml.
+- R6.4c2: Client/{ViewModels/SettingsPageViewModel.cs,Views/SettingsView.xaml,
+  Localization/PersianLocalizationService.cs}.
