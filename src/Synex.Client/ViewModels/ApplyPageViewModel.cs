@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
 using Synex.Client.Services;
+using Synex.Core.Accounts;
 using Synex.Core.Profiles;
 
 namespace Synex.Client.ViewModels;
@@ -19,6 +20,7 @@ public sealed class ApplyPageViewModel : PageViewModel
     private string _target = string.Empty;
     private string _message = string.Empty;
     private string? _gameId;
+    private string? _targetId;
 
     public ApplyPageViewModel(
         ILocalizationService localization,
@@ -66,6 +68,13 @@ public sealed class ApplyPageViewModel : PageViewModel
         private set => SetProperty(ref _target, value);
     }
 
+    /// <summary>Id of the target account if <see cref="Target"/> shows its name, else null.</summary>
+    public string? TargetId
+    {
+        get => _targetId;
+        private set => SetProperty(ref _targetId, value);
+    }
+
     /// <summary>Game of the target account, for its icon.</summary>
     public string? GameId
     {
@@ -84,6 +93,7 @@ public sealed class ApplyPageViewModel : PageViewModel
         var profile = _session.Profile;
         Heading = profile?.Name ?? string.Empty;
         Target = string.Empty;
+        TargetId = null;
 
         try
         {
@@ -103,11 +113,14 @@ public sealed class ApplyPageViewModel : PageViewModel
 
             GameId = definition.GameId;
 
+            var account = AccountIdentity.From(current.Account);
+            TargetId = account.Subtitle;
+
             // U+200E keeps the Latin account id in order inside the RTL text.
             Target = string.Format(
                 _localization.GetString("Apply.Target"),
                 definition.DisplayName,
-                "\u200E" + current.Account.AccountId);
+                "\u200E" + account.Title);
 
             // Coming back from the preview keeps the ticks; a new session has no entries yet.
             var keepTicks = _session.Entries.Count > 0;

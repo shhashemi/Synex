@@ -82,6 +82,19 @@
                                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                     <TextBlock FontWeight="Medium" Text="{Binding Name, Mode=OneWay}" />
                                     <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Details, Mode=OneWay}" />
+                                    <TextBlock FlowDirection="LeftToRight"
+                                               HorizontalAlignment="Left"
+                                               Text="{Binding Account.Subtitle, Mode=OneWay}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Caption}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Account.Subtitle, Mode=OneWay}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </StackPanel>
                             </Grid>
                         </DataTemplate>

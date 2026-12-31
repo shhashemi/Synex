@@ -30,6 +30,21 @@
                                      GameId="{Binding GameId}" />
                     <TextBlock VerticalAlignment="Center" Style="{DynamicResource Text.Caption}" Text="{Binding Target}" />
                 </DockPanel>
+                <!-- The account id, shown only under a known account name. -->
+                <TextBlock Margin="32,0,0,0"
+                           FlowDirection="LeftToRight"
+                           HorizontalAlignment="Left"
+                           Text="{Binding TargetId, Mode=OneWay}">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Caption}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding TargetId, Mode=OneWay}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
             </StackPanel>
         </DockPanel>
 

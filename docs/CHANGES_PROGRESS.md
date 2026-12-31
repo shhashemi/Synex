@@ -74,6 +74,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Phase 5 done (same PR #4). Next: R6.1.
 - R6.1a: done (split from R6.1). `Core/Accounts/AccountIdentity` + tests;
   used by the game picker. No names yet (R6.2/R6.3). Next: R6.1b.
+- R6.1b: done. Apply target and backup rows show the name with a dimmer
+  ID under it (ID alone until R6.2/R6.3). Next: R6.2.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -160,6 +162,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   before an account is chosen.
 - R6.1a (same command): account rows still show the ID alone with status
   under it; no empty gap between them.
+- R6.1b (same command): apply target line and backup rows look as before
+  (ID only), with no extra empty line.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -202,3 +206,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   ViewModels/{Apply,CurrentSettings}PageViewModel.cs}; GameIconTests.cs.
 - R6.1a: Synex.Core/Accounts/AccountIdentity.cs, AccountIdentityTests.cs
   (new); Synex.Client/{ViewModels/HomePageViewModel.cs,Views/GamePickerView.xaml}.
+- R6.1b: Synex.Client/{Views/{Apply,Backups}View.xaml,
+  ViewModels/{Apply,Backups}PageViewModel.cs}.

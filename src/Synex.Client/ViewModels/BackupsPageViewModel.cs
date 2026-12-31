@@ -3,15 +3,16 @@ using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
 using Synex.Client.Services;
+using Synex.Core.Accounts;
 using Synex.Core.Formatting;
 using Synex.Core.Settings.Apply;
 
 namespace Synex.Client.ViewModels;
 
 /// <summary>One row of the backup list.</summary>
-public sealed record BackupRow(BackupInfo Backup, string Name, string Details)
+public sealed record BackupRow(BackupInfo Backup, AccountIdentity Account, string Name, string Details)
 {
-    public override string ToString() => $"{Name} {Details}";
+    public override string ToString() => $"{Name} {Details} {Account.Subtitle}";
 }
 
 /// <summary>Lists the backups made before each change and restores one.</summary>
@@ -100,14 +101,21 @@ public sealed class BackupsPageViewModel : PageViewModel
         Selected = null;
     }
 
-    private BackupRow ToRow(BackupInfo backup) => new(
-        backup,
-        $"{backup.Definition.DisplayName} · {_dates.FormatDateTime(backup.CreatedAtUtc)}",
-        // U+200E keeps the Latin account id in order inside the RTL text.
-        string.Format(
-            _localization.GetString("Backups.Details"),
-            "\u200E" + backup.AccountId,
-            backup.Manifest.Entries.Length));
+    private BackupRow ToRow(BackupInfo backup)
+    {
+        // Names are not resolved yet, so the id is the title.
+        var account = new AccountIdentity(backup.AccountId, null, null);
+
+        return new BackupRow(
+            backup,
+            account,
+            $"{backup.Definition.DisplayName} · {_dates.FormatDateTime(backup.CreatedAtUtc)}",
+            // U+200E keeps the Latin account id in order inside the RTL text.
+            string.Format(
+                _localization.GetString("Backups.Details"),
+                "\u200E" + account.Title,
+                backup.Manifest.Entries.Length));
+    }
 
     private async Task RestoreAsync()
     {
