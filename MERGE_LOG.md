@@ -68,7 +68,16 @@ Backup for `diag/d4-window` NOT yet created — waiting on user decision whether
   - Files added: 343 (all creates — main was an empty-repo-state baseline).
 - Result: clean, nothing lost.
 
-### dev → main — pending (next step)
+### dev → main — DONE
+- Fresh backup taken first: `backup/20261231-main-post-ui-redesign` = 687b24b (verified).
+- PR #1 (dev → main), mergeable_state=clean, CI green.
+- The only commit dev had beyond main was dev's own "Merge branch 'ui-redesign' into dev" — identical tree to main after step 1, so 0 file changes.
+- Merged via `gh api PUT .../pulls/1/merge` with merge_method=merge (merge commit).
+- Merge commit: `0448aaecb83851b64e1e382a8e1640845e228b69`
+- CONTENT CHECK:
+  - `git merge-base --is-ancestor origin/dev origin/main` → YES, fully contained.
+  - Files removed vs backup/20261231-main-post-ui-redesign: none. Files changed: 0.
+- Result: clean, nothing lost.
 
 ### changes-v2 — deleted per user request (see M1 decisions), backed up only.
 ### diag/d4-window — skipped (CI failing), user chose option B. Not merged, not backed up yet.
@@ -78,5 +87,5 @@ Backup for `diag/d4-window` NOT yet created — waiting on user decision whether
 - [x] M1 — plan agreed (changes-v2 removed/deleted by user; diag/d4-window skipped per user)
 - [x] M2 — backups created for main, ui-redesign, dev (+ changes-v2 kept as backup only)
 - [x] M3a — ui-redesign → main merged (687b24b), content check passed
-- [ ] M3b — dev → main (next)
-- [ ] M-last — final verification
+- [x] M3b — dev → main merged (0448aae), content check passed
+- [ ] M-last — final verification (covers only ui-redesign + dev, since diag/d4-window and changes-v2 were excluded by user decision)
