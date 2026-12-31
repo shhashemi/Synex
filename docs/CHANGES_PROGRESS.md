@@ -37,6 +37,17 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   has no Window FlowDirection and its content is RightToLeft, and the
   shared Window style has no FlowDirection setter. Build + 319 tests
   pass. Next: R3.1 (R4 server Free/Pro removal).
+- R3.1: done. Removed `Server/Plans/Entitlements.cs` (+ `GET /api/entitlements`),
+  the `plan` JWT claim, `Admin/Plans` page + nav link, Pro-users stat,
+  the per-user plan form in Admin/Users, and `SetUserPlanAsync`/
+  `SetPlanLimitsAsync`. Ads are unconditional: `AdsService.ListAsync()`
+  no longer takes a user and `GET /api/ads` ignores tokens. Profile cap
+  is now fixed `ProfilesService.MaxProfilesPerAccount = 100` (anti-abuse,
+  no upgrade prompt). Client `AdFeed` no longer calls entitlements, so
+  the client keeps compiling before R3.2. DB `Plans` table and
+  `Users.PlanId/PlanExpiresAtUtc` columns are left in place (unused by
+  server logic) — see optional cleanup below. Build + 312 tests pass.
+  Next: R3.2 (client Free/Pro removal).
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -56,6 +67,10 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   canvas per size, not stretched.
 - Game-name wordmarks: source PNG = sharp `@2x`; `1x` is a half-size
   downscale (no higher-res source exists).
+- R3.1 optional DB cleanup (do NOT drop yet; awaiting user decision):
+  drop table `Plans`, columns `Users.PlanId` (+ FK) and
+  `Users.PlanExpiresAtUtc`. Server code no longer reads them; they stay
+  only so existing Postgres/SQLite databases keep working.
 
 ## VERIFY
 - CS2Banner.png / R6Banner.png are official game key art (Valve/
@@ -69,6 +84,10 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   clients show them as a small box; see the subject/body in a real
   mailbox before release. VERIFY Velopack update from an old
   Persian-titled install does not duplicate the Start-menu shortcut.
+- R3.1: VERIFY on a real Postgres DB that existing rows still load (model
+  keeps `Plan`/`PlanId` mapping) and that `GET /api/ads` returns ads to
+  signed-in users; `GET /api/entitlements` should now 404 (old clients
+  degrade to "no plan", which R3.2 removes entirely).
 - R2.1: VERIFY on a real Windows machine (CI runs on Linux and cannot
   show chrome): caption buttons top-right, title left, content RTL,
   Light appearance, snap layouts on maximize, Alt+Space menu.
@@ -103,3 +122,12 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Synex.Server/Auth/OtpService.cs; scripts/build-release.ps1.
 - R2.1: src/Synex.Client/{App.xaml,App.xaml.cs,MainWindow.xaml},
   Views/SaveProfileDialog.xaml; tests/Synex.Tests/WindowFlowDirectionTests.cs (new).
+- R3.1: src/Synex.Server/{Program.cs,Ads/AdsApi.cs,Ads/AdsService.cs,
+  Auth/TokenService.cs,Admin/AdminData.cs,Pages/Admin/Index.cshtml(.cs),
+  Pages/Admin/Users.cshtml(.cs),Pages/Shared/_AdminLayout.cshtml,
+  Profiles/ProfilesApi.cs,Profiles/ProfilesService.cs,
+  Profiles/ShareCodeApi.cs,Profiles/ShareCodeService.cs}; removed
+  Server/Plans/Entitlements.cs, Pages/Admin/Plans.cshtml(.cs);
+  src/Synex.Core/Online/AdFeed.cs; tests/Synex.Tests/Online/AdFeedTests.cs,
+  Server/{AdminDataTests,AdsServiceTests,ProfilesServiceTests,
+  ShareCodeServiceTests}.cs; removed Server/EntitlementsTests.cs.

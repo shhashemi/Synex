@@ -7,7 +7,7 @@ namespace Synex.Server.Pages.Admin;
 
 public sealed class IndexModel(AdminData data) : PageModel
 {
-    public AdminStats Stats { get; private set; } = new(0, 0, 0, 0, 0, 0);
+    public AdminStats Stats { get; private set; } = new(0, 0, 0, 0, 0);
 
     public async Task OnGetAsync(CancellationToken cancellationToken) =>
         Stats = await data.GetStatsAsync(cancellationToken);

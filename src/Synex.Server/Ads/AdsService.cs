@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Synex.Server.Data;
-using Synex.Server.Plans;
 using Synex.Shared.Ads;
 
 namespace Synex.Server.Ads;
@@ -14,15 +13,9 @@ public sealed class AdsService(SynexDbContext db, TimeProvider time)
         && uri.Scheme == Uri.UriSchemeHttps
         && uri.UserInfo.Length == 0;
 
-    /// <summary>The running ads; none for a signed-in user whose plan hides them.</summary>
-    public async Task<IReadOnlyList<AdResponse>> ListAsync(Guid? userId, CancellationToken cancellationToken = default)
+    /// <summary>The running ads, shown to every account.</summary>
+    public async Task<IReadOnlyList<AdResponse>> ListAsync(CancellationToken cancellationToken = default)
     {
-        if (userId is { } id
-            && await db.GetEffectivePlanAsync(id, time.GetUtcNow(), cancellationToken) is { Plan.ShowsAds: false })
-        {
-            return [];
-        }
-
         var ads = await Running()
             .OrderBy(a => a.Title)
             .Select(a => new AdResponse(a.Id, a.Title, a.ImageUrl, a.TargetUrl))

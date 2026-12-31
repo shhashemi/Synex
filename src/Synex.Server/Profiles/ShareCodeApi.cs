@@ -62,7 +62,7 @@ public static class ShareCodeApi
                     ShareCodeResult.Ok => Results.Ok(profile),
                     ShareCodeResult.LimitReached => Results.Problem(
                         title: "Profile limit reached",
-                        detail: "This plan allows no more saved profiles.",
+                        detail: $"An account can keep at most {ProfilesService.MaxProfilesPerAccount} saved profiles.",
                         statusCode: StatusCodes.Status403Forbidden),
                     _ => Results.NotFound(),
                 };

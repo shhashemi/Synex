@@ -82,11 +82,9 @@ public sealed class ProfilesServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task CreateAsync_StopsAtThePlanLimit()
+    public async Task CreateAsync_StopsAtTheAccountCap()
     {
-        var limit = await _context.Plans.Where(p => p.Id == Plan.FreeId).Select(p => p.MaxProfiles).SingleAsync();
-
-        for (var i = 0; i < limit; i++)
+        for (var i = 0; i < ProfilesService.MaxProfilesPerAccount; i++)
         {
             var (result, _) = await _service.CreateAsync(_user.Id, "cs2", $"profile {i}", ValidContent());
             Assert.Equal(ProfileWriteResult.Ok, result);

@@ -41,25 +41,9 @@ public sealed class AdminDataTests : IDisposable
     }
 
     [Fact]
-    public async Task SetUserPlan_GrantsProAndRefusesPastDays()
+    public async Task GetStats_CountsUsersAndProfilesWithoutAnyPlan()
     {
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
-
-        Assert.False(await _data.SetUserPlanAsync(_user.Id, Plan.ProId, today.AddDays(-2)));
-        Assert.False(await _data.SetUserPlanAsync(_user.Id, 99, null));
-        Assert.True(await _data.SetUserPlanAsync(_user.Id, Plan.ProId, today.AddDays(30)));
-
         var stats = await _data.GetStatsAsync();
-        Assert.Equal((2, 1, 1), (stats.Users, stats.ProUsers, stats.Profiles));
-    }
-
-    [Fact]
-    public async Task SetPlanLimits_SavesOnlySensibleValues()
-    {
-        Assert.False(await _data.SetPlanLimitsAsync(Plan.FreeId, -1, 2, true));
-        Assert.True(await _data.SetPlanLimitsAsync(Plan.FreeId, 7, 3, false));
-
-        var plan = await _context.Plans.AsNoTracking().SingleAsync(p => p.Id == Plan.FreeId);
-        Assert.Equal((7, 3, false), (plan.MaxProfiles, plan.MaxGameAccounts, plan.ShowsAds));
+        Assert.Equal((2, 1), (stats.Users, stats.Profiles));
     }
 }

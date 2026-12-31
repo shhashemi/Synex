@@ -2,7 +2,6 @@ using System.Net;
 using System.Net.Http.Json;
 using Synex.Core.Online;
 using Synex.Shared.Ads;
-using Synex.Shared.Plans;
 using Xunit;
 
 namespace Synex.Tests.Online;
@@ -36,15 +35,11 @@ public sealed class AdFeedTests : IDisposable
     }
 
     [Fact]
-    public async Task PlanWithoutAds_HidesThem_AlsoOffline()
+    public async Task SignedIn_GetsTheSameAdsAsSignedOut()
     {
         _tokens.Current = new AuthTokens("access", "refresh");
-        _server.ShowsAds = false;
 
-        Assert.Empty(await Feed().LoadAsync());
-
-        _server.Offline = true;
-        Assert.Empty(await Feed().LoadAsync());
+        Assert.Single(await Feed().LoadAsync());
     }
 
     [Fact]
@@ -80,8 +75,6 @@ public sealed class AdFeedTests : IDisposable
     {
         public bool Offline { get; set; }
 
-        public bool ShowsAds { get; set; } = true;
-
         public int ImageSize { get; set; } = 10;
 
         protected override Task<HttpResponseMessage> SendAsync(
@@ -94,7 +87,6 @@ public sealed class AdFeedTests : IDisposable
 
             HttpContent content = request.RequestUri!.AbsolutePath switch
             {
-                "/api/entitlements" => JsonContent.Create(new EntitlementsResponse("Pro", 100, 10, ShowsAds, 0, null)),
                 "/api/ads" => JsonContent.Create(new[]
                 {
                     new AdResponse(Guid.NewGuid(), "Good", "https://img.test/a.png", "https://shop.test/"),

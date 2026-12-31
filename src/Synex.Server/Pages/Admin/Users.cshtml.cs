@@ -27,14 +27,4 @@ public sealed class UsersModel(AdminData data) : PageModel
         Number = Math.Max(Number, 1);
         (Rows, HasMore) = await data.FindUsersAsync(Search, Number, cancellationToken);
     }
-
-    public async Task<IActionResult> OnPostPlanAsync(
-        Guid userId, int planId, DateOnly? lastDay, CancellationToken cancellationToken)
-    {
-        // A date the binder could not read must not become "no end".
-        var saved = ModelState.IsValid && await data.SetUserPlanAsync(userId, planId, lastDay, cancellationToken);
-        Message = saved ? "پلن ذخیره شد." : "پلن ذخیره نشد؛ تاریخ پایان باید در آینده باشد.";
-
-        return RedirectToPage(new { q = Search, n = Number });
-    }
 }

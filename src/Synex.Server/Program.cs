@@ -6,7 +6,6 @@ using Synex.Server.Data;
 using Synex.Server.Definitions;
 using Synex.Server.Errors;
 using Synex.Server.Infrastructure;
-using Synex.Server.Plans;
 using Synex.Server.Profiles;
 using Synex.Server.Updates;
 
@@ -72,7 +71,6 @@ app.MapTokenAuth();
 app.MapProfilesApi();
 app.MapShareCodeApi();
 app.MapDefinitionsApi();
-app.MapEntitlements();
 app.MapAdsApi();
 app.MapUpdatesApi();
 app.MapRazorPages();

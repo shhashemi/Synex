@@ -37,22 +37,20 @@ public sealed class AdsServiceTests : IDisposable
         await AddAsync(NewAd("over", a => a.EndsAtUtc = now));
         await AddAsync(NewAd("plain http", a => a.TargetUrl = "http://example.com"));
 
-        var ads = await _service.ListAsync(null);
+        var ads = await _service.ListAsync();
 
         Assert.Equal("running", Assert.Single(ads).Title);
     }
 
     [Fact]
-    public async Task List_IsEmptyForPro()
+    public async Task List_ShowsTheSameAdsToEveryAccount()
     {
         await AddAsync(NewAd("running"));
-        var free = new User { Email = "free@example.com" };
-        var pro = new User { Email = "pro@example.com", PlanId = Plan.ProId };
-        _context.Users.AddRange(free, pro);
+        var user = new User { Email = "any@example.com" };
+        _context.Users.Add(user);
         await _context.SaveChangesAsync();
 
-        Assert.Single(await _service.ListAsync(free.Id));
-        Assert.Empty(await _service.ListAsync(pro.Id));
+        Assert.Single(await _service.ListAsync());
     }
 
     [Fact]

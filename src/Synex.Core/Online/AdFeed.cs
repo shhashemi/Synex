@@ -2,14 +2,13 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Synex.Shared.Ads;
-using Synex.Shared.Plans;
 
 namespace Synex.Core.Online;
 
 /// <summary>
-/// The ads for Synex's own window: what to show (nothing for a plan without
-/// ads), a small offline cache of the list and images, and event tracking.
-/// Every failure results in fewer ads, never in an error.
+/// The ads for Synex's own window, a small offline cache of the list and
+/// images, and event tracking. Every failure results in fewer ads, never in
+/// an error. Ads are shown for every account.
 /// </summary>
 public sealed class AdFeed(
     SynexApiClient api, HttpClient images, string cacheDirectory, TimeProvider time)
@@ -19,8 +18,7 @@ public sealed class AdFeed(
     /// <summary>Cached ads older than this are not shown; they may have ended.</summary>
     private static readonly TimeSpan CacheLifetime = TimeSpan.FromDays(7);
 
-    private sealed record Cache(
-        bool AdFree, DateTimeOffset? AdFreeUntilUtc, DateTimeOffset FetchedAtUtc, List<AdResponse>? Ads);
+    private sealed record Cache(DateTimeOffset FetchedAtUtc, List<AdResponse>? Ads);
 
     private string StatePath => Path.Combine(cacheDirectory, "ads.json");
 
@@ -33,32 +31,6 @@ public sealed class AdFeed(
     {
         var cache = ReadCache();
         var now = time.GetUtcNow();
-        var adFree = false;
-        DateTimeOffset? adFreeUntil = null;
-
-        if (await api.IsSignedInAsync(cancellationToken))
-        {
-            // The plan is asked first: this authorized call renews an expired
-            // token, while the public ad list would treat it as signed out.
-            var plan = await api.GetAsync<EntitlementsResponse>("api/entitlements", cancellationToken);
-            if (plan.Value is { } entitlements)
-            {
-                adFree = !entitlements.ShowsAds;
-                adFreeUntil = entitlements.ExpiresAtUtc;
-            }
-            else if (plan.Error != ApiError.Unauthorized && cache is not null)
-            {
-                // Offline: the last known plan still applies.
-                adFree = cache.AdFree && (cache.AdFreeUntilUtc is not { } until || until > now);
-                adFreeUntil = cache.AdFreeUntilUtc;
-            }
-        }
-
-        if (adFree)
-        {
-            WriteCache(new Cache(true, adFreeUntil, now, []));
-            return [];
-        }
 
         var signedIn = await api.IsSignedInAsync(cancellationToken);
         var response = signedIn
@@ -68,7 +40,7 @@ public sealed class AdFeed(
         if (response.Value is { } fresh)
         {
             var ads = Safe(fresh);
-            WriteCache(new Cache(false, null, now, ads));
+            WriteCache(new Cache(now, ads));
             PruneImages(ads);
             return ads;
         }

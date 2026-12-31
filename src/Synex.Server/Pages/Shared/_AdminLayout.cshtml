@@ -27,7 +27,6 @@
                 <nav class="admin-nav" aria-label="منوی مدیریت">
                     <a asp-page="/Admin/Index" aria-current="@(currentPage == "/Admin/Index" ? "page" : null)">خانه</a>
                     <a asp-page="/Admin/Users" aria-current="@(currentPage == "/Admin/Users" ? "page" : null)">کاربران</a>
-                    <a asp-page="/Admin/Plans" aria-current="@(currentPage == "/Admin/Plans" ? "page" : null)">پلن‌ها</a>
                     <a asp-page="/Admin/Ads/Index" aria-current="@(currentPage.StartsWith("/Admin/Ads", StringComparison.Ordinal) ? "page" : null)">تبلیغات</a>
                 </nav>
                 <form class="admin-header__logout" method="post" asp-page="/Admin/Index" asp-page-handler="Logout">

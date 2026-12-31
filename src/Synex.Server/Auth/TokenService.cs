@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -84,7 +83,6 @@ public sealed class TokenService(SynexDbContext db, JwtOptions options, Symmetri
         {
             new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
             new Claim(JwtRegisteredClaimNames.Email, user.Email),
-            new Claim("plan", user.PlanId.ToString(CultureInfo.InvariantCulture)),
             new Claim("admin", user.IsAdmin ? "1" : "0"),
         };
 
