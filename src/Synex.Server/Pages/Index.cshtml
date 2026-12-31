@@ -119,15 +119,17 @@
         {
             var banner = game.Key + "-banner-";
             var name = game.Key + "-name";
+            // The R6 source art is narrower, so its largest file is 1248 px.
+            var large = HasArt(banner + "1600.jpg") ? "1600" : "1248";
             <li class="game game--@(game.Key)">
                 <div class="game__card">
                     @if (HasArt(banner + "960.jpg"))
                     {
                         <picture>
                             <source type="image/webp" sizes="(min-width: 48rem) 24rem, 100vw"
-                                    srcset="@Art(banner + "480.webp") 480w, @Art(banner + "960.webp") 960w, @Art(banner + "1600.webp") 1600w" />
+                                    srcset="@Art(banner + "480.webp") 480w, @Art(banner + "960.webp") 960w, @Art(banner + large + ".webp") @(large)w" />
                             <img class="game__banner" src="@Art(banner + "960.jpg")" sizes="(min-width: 48rem) 24rem, 100vw"
-                                 srcset="@Art(banner + "480.jpg") 480w, @Art(banner + "960.jpg") 960w, @Art(banner + "1600.jpg") 1600w"
+                                 srcset="@Art(banner + "480.jpg") 480w, @Art(banner + "960.jpg") 960w, @Art(banner + large + ".jpg") @(large)w"
                                  width="960" height="@game.Height" loading="lazy" decoding="async"
                                  alt="تصویر بازی @game.Name" />
                         </picture>

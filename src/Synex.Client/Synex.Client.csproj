@@ -7,7 +7,7 @@
     <RootNamespace>Synex.Client</RootNamespace>
     <AssemblyName>Synex</AssemblyName>
     <!-- Releases override this with -p:Version=x.y.z. -->
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <StartupObject>Synex.Client.Program</StartupObject>
     <ApplicationIcon>Assets\synex.ico</ApplicationIcon>
   </PropertyGroup>

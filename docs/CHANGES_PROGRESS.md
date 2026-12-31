@@ -125,6 +125,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   toggle and privacy page named only Ubisoft, but the same consent also
   sends Steam IDs; all three now say so. R7 passed CI (Linux + Windows).
   Next: R8.1b.
+- R8.1b: done. QA checklist, release notes, version 0.2.0, R4.2 banner
+  bug fixed. Final PR is #4. No steps left in the plan.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -200,6 +202,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   selection (all target accounts are on the same PC).
 - R7.2: VERIFY build (Windows client).
 - R8.1a: VERIFY the new consent and privacy wording.
+- R8.1b: run docs/QA_CHANGES_V2.md before merging and releasing.
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -329,3 +332,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Localization/PersianLocalizationService.cs}.
 - R8.1a: docs/{SPEC,DESIGN,ASSETS,CHANGES_PLAN}.md, Privacy.cshtml,
   PersianLocalizationService.cs.
+- R8.1b: docs/{QA_CHANGES_V2,RELEASE_NOTES_0.2.0}.md (new),
+  Synex.Client.csproj, Pages/Index.cshtml.
