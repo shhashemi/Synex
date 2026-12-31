@@ -1,4 +1,3 @@
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -49,7 +48,7 @@ public sealed class GameIcon : Decorator
             RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
             return image;
         }
-        catch (IOException)
+        catch (System.IO.IOException)
         {
             // No resource for this game.
             return null;
