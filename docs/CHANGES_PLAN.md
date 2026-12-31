@@ -62,7 +62,8 @@ Phase 0 - Setup
 R0.1 | Check main is up to date with finished work; create branch changes-v2; commit docs/CHANGES_PLAN.md (sections 2-4) and docs/CHANGES_PROGRESS.md; open the assets ZIP, write the manifest and target paths in docs/ASSETS.md; ask about unclear files; no code changes
 Phase 1 - Assets and brand
 R1.1 | Asset pipeline: a repeatable preparation tool in tools/prepare-assets (script or small .NET console; permissive licenses only, e.g. SkiaSharp/MIT or ImageMagick with documented install) that produces: icon PNGs (1024/512/256/180/32/16) with the black margin removed, favicon.ico, multi-size app synex.ico, OG image, game icons (16/24/32/48/64), banners (WebP + JPG at ~480/960/1600 px wide, kept small), trimmed game-name images (1x/2x). Run it yourself if you have a sandbox and give me synex-assets-ready.zip with the final repo-relative folder structure; otherwise tell me how to run it. Commit the tool and docs
-R1.2 | R1: wire the icon into app (exe/window/taskbar/installer) and website (favicon, header, OG, admin, README) with fallbacks; align design tokens (website CSS and WPF resources) with the logo
+R1.2a | R1: wire the icon into app (exe/window/taskbar/installer) and website (favicon, header, OG, admin, README) with fallbacks
+R1.2b | R1: align design tokens (website CSS, hero art, WPF resources, docs/DESIGN.md) with the logo
 R1.3 | R5: Latin "Synex" everywhere in website, server texts, and app, with bidi isolation helpers and the transliteration check
 Phase 2 - Window and scrolling
 R2.1 | R8: caption buttons on the right with LTR chrome and RTL content
