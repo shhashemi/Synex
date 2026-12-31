@@ -70,6 +70,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   covering the earlier "not compiled" steps R3.2a-R4.2. Next: R5.1.
 - R5.1a: done (split from R5.1). `Themes/GameIcon` shows the game icon
   (vector fallback) in the game picker and profile library. Next: R5.1b.
+- R5.1b: done. Icons in the current settings, apply and backups views.
+  Phase 5 done (same PR #4). Next: R6.1.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -149,6 +151,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R5.1a (run `dotnet run --project src/Synex.Client`): both games show their
   own icon in the picker; saved profiles show their game icon; icons are not
   mirrored; Light appearance looks fine.
+- R5.1b (same command): game icon beside the current settings title and the
+  apply target line, and on each backup row; no icon on current settings
+  before an account is chosen.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -187,3 +192,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R5.1a: Synex.Client/{Themes/GameIcon.cs (new), Synex.Client.csproj,
   Views/GamePickerView.xaml, Views/ProfileLibraryView.xaml};
   tests/Synex.Tests/GameIconTests.cs (new); docs/CHANGES_PLAN.md.
+- R5.1b: Synex.Client/{Views/{Apply,CurrentSettings,Backups}View.xaml,
+  ViewModels/{Apply,CurrentSettings}PageViewModel.cs}; GameIconTests.cs.

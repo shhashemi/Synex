@@ -36,6 +36,20 @@ public class GameIconTests
             resource => resource.Attribute("Include")?.Value == @"Assets\Games\*.png");
     }
 
+    [Theory]
+    [InlineData("GamePickerView")]
+    [InlineData("ProfileLibraryView")]
+    [InlineData("ApplyView")]
+    [InlineData("CurrentSettingsView")]
+    [InlineData("BackupsView")]
+    public void Views_that_name_a_game_show_its_icon(string view)
+    {
+        var xaml = XDocument.Load(
+            Path.Combine(RepositoryRoot(), "src", "Synex.Client", "Views", view + ".xaml"));
+
+        Assert.Contains(xaml.Descendants(), element => element.Name.LocalName == "GameIcon");
+    }
+
     private static string RepositoryRoot()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);

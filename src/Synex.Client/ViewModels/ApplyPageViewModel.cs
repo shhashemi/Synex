@@ -18,6 +18,7 @@ public sealed class ApplyPageViewModel : PageViewModel
     private string _heading = string.Empty;
     private string _target = string.Empty;
     private string _message = string.Empty;
+    private string? _gameId;
 
     public ApplyPageViewModel(
         ILocalizationService localization,
@@ -65,6 +66,13 @@ public sealed class ApplyPageViewModel : PageViewModel
         private set => SetProperty(ref _target, value);
     }
 
+    /// <summary>Game of the target account, for its icon.</summary>
+    public string? GameId
+    {
+        get => _gameId;
+        private set => SetProperty(ref _gameId, value);
+    }
+
     public string Message
     {
         get => _message;
@@ -92,6 +100,8 @@ public sealed class ApplyPageViewModel : PageViewModel
                 Clear("Apply.NeedAccount");
                 return;
             }
+
+            GameId = definition.GameId;
 
             // U+200E keeps the Latin account id in order inside the RTL text.
             Target = string.Format(

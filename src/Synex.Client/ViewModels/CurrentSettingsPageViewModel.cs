@@ -39,6 +39,7 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
     private string _message = string.Empty;
     private string _warning = string.Empty;
     private string _heading = string.Empty;
+    private string? _gameId;
     private readonly ProfileRepository _profiles;
     private readonly IFileSystem _fileSystem;
     private readonly IProfileNameDialog _nameDialog;
@@ -132,6 +133,13 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
         private set => SetProperty(ref _heading, value);
     }
 
+    /// <summary>Id of that game, for its icon.</summary>
+    public string? GameId
+    {
+        get => _gameId;
+        private set => SetProperty(ref _gameId, value);
+    }
+
     /// <summary>Loading, empty or result-count text.</summary>
     public string Message
     {
@@ -166,6 +174,7 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
         }
 
         Heading = selection.Definition.DisplayName;
+        GameId = selection.Definition.GameId;
         Message = _localization.GetString("Loading");
 
         try
