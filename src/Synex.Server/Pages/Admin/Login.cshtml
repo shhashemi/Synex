@@ -1,0 +1,35 @@
+@page
+@model LoginModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "ورود";
+}
+
+<div class="admin-card admin-card--narrow">
+<h1>ورود مدیر</h1>
+
+@if (Model.Error is not null)
+{
+    <p class="error" role="alert">@Model.Error</p>
+}
+
+@if (!Model.CodeSent)
+{
+    <form method="post" asp-page-handler="Send">
+        <label for="Email">ایمیل</label>
+        <input type="email" id="Email" name="Email" required maxlength="254" />
+        <button type="submit">ارسال کد</button>
+    </form>
+}
+else
+{
+    <p>اگر این نشانی مدیر باشد، کد ورود برایش فرستاده شد.</p>
+    <form method="post" asp-page-handler="Verify">
+        <input type="hidden" name="Email" value="@Model.Email" />
+        <label for="Code">کد ۶ رقمی</label>
+        <input type="text" id="Code" name="Code" required maxlength="6" inputmode="numeric" autocomplete="one-time-code" dir="ltr" />
+        <button type="submit">ورود</button>
+    </form>
+    <p><a asp-page="/Admin/Login">شروع دوباره</a></p>
+}
+</div>

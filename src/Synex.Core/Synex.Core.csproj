@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Pure .NET only: no Windows-specific APIs, no WPF, no registry access.
+         Windows-specific implementations live in Synex.Client instead. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Synex.Shared holds the plain game-definition DTOs (JSON schema);
+         Synex.Core adds the loader, validator and strongly-typed wrapping
+         on top. Shared must never reference Core back. -->
+    <ProjectReference Include="..\Synex.Shared\Synex.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

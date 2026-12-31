@@ -1,0 +1,9 @@
+"config"
+{
+	"convars"
+	{
+		"fps_max"		"400"
+		"snd_musicvolume$2"		"0"
+		"volume"		"0.5"
+	}
+}

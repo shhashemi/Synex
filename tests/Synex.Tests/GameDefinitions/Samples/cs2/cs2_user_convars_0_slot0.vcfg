@@ -1,0 +1,10 @@
+"config"
+{
+	"convars"
+	{
+		"sensitivity"		"1.25"
+		"zoom_sensitivity_ratio"		"1"
+		"cl_crosshairsize"		"2"
+		"name"		"SamplePlayer"
+	}
+}

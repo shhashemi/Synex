@@ -1,0 +1,23 @@
+{
+  "definitionVersion": 1,
+  "gameId": "r6",
+  "displayName": "رینبو سیکس سیج",
+  "launchersToClose": [
+    { "processName": "RainbowSix.exe", "displayName": "رینبو سیکس سیج" },
+    { "processName": "upc.exe", "displayName": "یوبی‌سافت کانکت" }
+  ],
+  "accountSource": { "kind": "UbisoftR6Documents" },
+  "files": [
+    {
+      "documentKind": "r6.game_settings",
+      "storageType": "Ini",
+      "allowedRoot": "UbisoftR6Documents",
+      "relativePath": "GameSettings.ini",
+      "privateSettings": [
+        "AUDIO.AudioInputVoiceChatDevice",
+        "AUDIO.AudioOutputVoiceChatDevice",
+        "AUDIO.AudioOutputDevice"
+      ]
+    }
+  ]
+}

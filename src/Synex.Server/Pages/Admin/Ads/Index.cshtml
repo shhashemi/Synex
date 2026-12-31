@@ -1,0 +1,43 @@
+@page
+@model IndexModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "تبلیغات";
+}
+
+<h1>تبلیغات</h1>
+<p><a class="button" asp-page="Edit">افزودن تبلیغ</a></p>
+
+@if (Model.Rows.Count == 0)
+{
+    <div class="empty-state admin-card">
+        <p>هنوز تبلیغی ساخته نشده است.</p>
+    </div>
+}
+else
+{
+    <table class="data-table">
+        <thead>
+            <tr><th>عنوان</th><th>وضعیت</th><th>بازه</th><th>نمایش</th><th>کلیک</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td data-label="عنوان"><a asp-page="Edit" asp-route-id="@row.Id">@row.Title</a></td>
+                    <td data-label="وضعیت"><span class="badge">@row.Status</span></td>
+                    <td data-label="بازه">@row.Period</td>
+                    <td data-label="نمایش">@row.Impressions</td>
+                    <td data-label="کلیک">@row.Clicks</td>
+                    <td>
+                        <form method="post" asp-page-handler="Toggle">
+                            <input type="hidden" name="id" value="@row.Id" />
+                            <input type="hidden" name="active" value="@(row.IsActive ? "false" : "true")" />
+                            <button class="btn-quiet" type="submit">@(row.IsActive ? "خاموش کن" : "روشن کن")</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,11 @@
+"config"
+{
+	"bindings"
+	{
+		"w"		"+forward"
+		"MOUSE1"		"+attack"
+		"SHIFT"		"+sprint"
+		","		"buymenu"
+		"."		"buymenu"
+	}
+}

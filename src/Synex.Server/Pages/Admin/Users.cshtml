@@ -1,0 +1,70 @@
+@page
+@using System.Globalization
+@using Synex.Server.Data
+@model UsersModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "کاربران";
+}
+
+<h1>کاربران</h1>
+
+@if (Model.Message is not null)
+{
+    <p class="alert" role="status">@Model.Message</p>
+}
+
+<form class="toolbar" method="get" role="search">
+    <input type="text" name="q" aria-label="بخشی از ایمیل" value="@Model.Search" placeholder="بخشی از ایمیل" dir="ltr" />
+    <button type="submit">جستجو</button>
+</form>
+
+@if (Model.Rows.Count == 0)
+{
+    <div class="empty-state admin-card">
+        <p>کاربری پیدا نشد.</p>
+    </div>
+}
+else
+{
+<table class="data-table">
+    <thead>
+        <tr><th>ایمیل</th><th>عضویت</th><th>پروفایل</th><th>پلن و آخرین روز (میلادی، UTC)</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model.Rows)
+        {
+            var lastDay = row.PlanExpiresAtUtc?.UtcDateTime.AddDays(-1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            <tr>
+                <td data-label="ایمیل"><span class="ltr">@row.Email</span></td>
+                <td data-label="عضویت">@UsersModel.Dates.FormatShortDate(row.CreatedAtUtc)</td>
+                <td data-label="پروفایل">@row.Profiles</td>
+                <td data-label="پلن و آخرین روز">
+                    <form class="inline-form" method="post" asp-page-handler="Plan">
+                        <input type="hidden" name="userId" value="@row.Id" />
+                        <input type="hidden" name="q" value="@Model.Search" />
+                        <input type="hidden" name="n" value="@Model.Number" />
+                        <select name="planId" aria-label="پلن">
+                            <option value="@Plan.FreeId" selected="@(row.PlanId == Plan.FreeId)">Free</option>
+                            <option value="@Plan.ProId" selected="@(row.PlanId == Plan.ProId)">Pro</option>
+                        </select>
+                        <input type="date" aria-label="آخرین روز" name="lastDay" value="@lastDay" />
+                        <button type="submit">ذخیره</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+}
+
+<p class="pager">
+    @if (Model.Number > 1)
+    {
+        <a asp-page="Users" asp-route-q="@Model.Search" asp-route-n="@(Model.Number - 1)">قبلی</a>
+    }
+    @if (Model.HasMore)
+    {
+        <a asp-page="Users" asp-route-q="@Model.Search" asp-route-n="@(Model.Number + 1)">بعدی</a>
+    }
+</p>

@@ -1,0 +1,36 @@
+@page
+@model IndexModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "خانه";
+}
+
+<h1>پنل مدیریت</h1>
+<p>وارد شده با: <span dir="ltr">@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</span></p>
+
+<dl class="stats">
+    <div class="stat">
+        <dt>کاربران</dt>
+        <dd>@Model.Stats.Users</dd>
+    </div>
+    <div class="stat">
+        <dt>کاربران Pro</dt>
+        <dd>@Model.Stats.ProUsers</dd>
+    </div>
+    <div class="stat">
+        <dt>پروفایل‌های ذخیره‌شده</dt>
+        <dd>@Model.Stats.Profiles</dd>
+    </div>
+    <div class="stat">
+        <dt>کدهای اشتراک فعال</dt>
+        <dd>@Model.Stats.ActiveShareCodes</dd>
+    </div>
+    <div class="stat">
+        <dt>نمایش تبلیغات</dt>
+        <dd>@Model.Stats.Impressions</dd>
+    </div>
+    <div class="stat">
+        <dt>کلیک تبلیغات</dt>
+        <dd>@Model.Stats.Clicks</dd>
+    </div>
+</dl>

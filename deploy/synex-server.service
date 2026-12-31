@@ -1,0 +1,39 @@
+# systemd alternative to the Docker setup: runs the published server
+# directly on the host (e.g. a VPS where Docker is not wanted).
+# Install: copy the publish output to /opt/synex, fill in /opt/synex/synex.env
+# from deploy/synex.env.example, then:
+#   sudo cp deploy/synex-server.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now synex-server
+# nginx still terminates HTTPS (deploy/nginx.conf, proxy_pass to 127.0.0.1:5080).
+
+[Unit]
+Description=Synex server (ASP.NET Core)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=notify
+WorkingDirectory=/opt/synex
+ExecStart=/usr/bin/dotnet /opt/synex/Synex.Server.dll
+Restart=on-failure
+RestartSec=5
+User=synex
+Group=synex
+EnvironmentFile=/opt/synex/synex.env
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5080
+Environment=ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
+Environment=Database__Provider=Postgres
+Environment=Updates__Directory=/var/lib/synex/updates
+Environment=Definitions__Directory=/var/lib/synex/definitions
+
+# Hardening: only what the process actually needs.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/synex/updates
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

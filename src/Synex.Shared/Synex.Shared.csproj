@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- DTOs and the game-definition schema shared between Synex.Client and
+         Synex.Server. Must stay platform-neutral. -->
+  </PropertyGroup>
+
+</Project>

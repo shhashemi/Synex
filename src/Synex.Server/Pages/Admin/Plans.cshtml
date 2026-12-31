@@ -1,0 +1,29 @@
+@page
+@model PlansModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "پلن‌ها";
+}
+
+<h1>پلن‌ها</h1>
+
+@if (Model.Message is not null)
+{
+    <p class="alert" role="status">@Model.Message</p>
+}
+
+<div class="grid">
+@foreach (var plan in Model.Plans)
+{
+    <section class="admin-card">
+    <h2>@plan.Name</h2>
+    <form method="post" asp-page-handler="Save">
+        <input type="hidden" name="id" value="@plan.Id" />
+        <label>حداکثر پروفایل <input type="number" name="maxProfiles" value="@plan.MaxProfiles" min="0" max="10000" required /></label>
+        <label>حداکثر حساب بازی <input type="number" name="maxGameAccounts" value="@plan.MaxGameAccounts" min="1" max="1000" required /></label>
+        <label><input type="checkbox" name="showsAds" value="true" checked="@plan.ShowsAds" /> نمایش تبلیغ</label>
+        <button type="submit">ذخیره</button>
+    </form>
+    </section>
+}
+</div>

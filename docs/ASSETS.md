@@ -1,0 +1,32 @@
+# Synex — Binary assets
+
+Most binary assets now ship in the repo (added directly with `git`, not
+through the text-only GitHub tools used for the rest of this project).
+Only the signing key below still needs a manual, per-deployment step.
+
+| Asset | Path | Notes |
+|---|---|---|
+| App icon | `src/Synex.Client/Assets/synex.ico` | Multi-resolution (16–256px), transparent rounded-square corners. Wired into `Synex.Client.csproj`'s `ApplicationIcon`. |
+| App icon, PNG variants | `docs/assets/synex-icon-*.png` (16 to 1024px) | For the website, docs and any store listing. |
+| Website favicon / PWA icons | `src/Synex.Server/wwwroot/favicon.ico`, `wwwroot/img/synex-{32,192,512}.png`, `wwwroot/img/synex-apple-touch.png` | Referenced from `_SiteLayout.cshtml`/`_AdminLayout.cshtml` `<head>`. |
+| Persian font (Vazir, OFL-compatible) | `src/Synex.Client/Assets/Fonts/Vazir-{Regular,Medium,Bold}.ttf` | Loaded by `Themes/FontLoader.cs` (D2); falls back to a Windows font if a build is missing them. License: `src/Synex.Client/Assets/Fonts/LICENSE.txt`. |
+| Persian font, web (woff2) | `src/Synex.Server/wwwroot/fonts/Vazir-{Regular,Medium,Bold}.woff2` | `@font-face`'d from `wwwroot/css/site.css` and the admin layout. License: `wwwroot/fonts/LICENSE.txt`. |
+
+The font is "Vazir" by Saber Rastikerdar (public-domain changes over
+Bitstream Vera / Apache-2.0 Roboto glyphs) — free to redistribute and
+modify as long as the license file travels with it, which both copies
+above do. If this font is ever swapped for another family, update the
+family name in `FontLoader.cs`, `Typography.xaml`'s comment, `site.css`
+and `_AdminLayout.cshtml` together — WPF and the browser both match font
+files to a family name, not a file name, so a mismatch silently falls back
+to the default font instead of erroring.
+
+## Definition-signing public key (text, not secret)
+
+Path: `data/keys/definitions.public.pem`. Create the pair once with
+`definitions keygen` (see docs/PROGRESS.md, F6), copy only the **public** file
+there, commit it and rebuild the client. Never commit the private key. Without
+this file the client uses only its bundled definitions.
+
+Nothing else is expected to be binary for the lifetime of this plan —
+game definitions, catalogs, and profiles are all JSON/text by design.

@@ -1,0 +1,25 @@
+<Application x:Class="Synex.Client.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- No StartupUri: App.xaml.cs resolves MainWindow through DI and shows
+         it itself, once the service container is built. -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Theme.xaml" />
+                <ResourceDictionary Source="Views/PageTemplates.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Applies to every window (implicit style, no x:Key): the
+                 whole app reads right-to-left and uses the theme's
+                 background/text colors and font. -->
+            <Style TargetType="{x:Type Window}">
+                <Setter Property="FlowDirection" Value="RightToLeft" />
+                <!-- Crisp 1px borders at 125/150% scaling. -->
+                <Setter Property="UseLayoutRounding" Value="True" />
+                <Setter Property="Background" Value="{StaticResource Brush.Background}" />
+                <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

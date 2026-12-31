@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Synex.Client</RootNamespace>
+    <AssemblyName>Synex</AssemblyName>
+    <!-- Releases override this with -p:Version=x.y.z. -->
+    <Version>0.1.0</Version>
+    <StartupObject>Synex.Client.Program</StartupObject>
+    <ApplicationIcon>Assets\synex.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- Set by scripts/build-release.ps1; read by Services/BuildSettings.cs. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="SYNEX_SERVER_URL" Value="$(SynexServerUrl)" Condition="'$(SynexServerUrl)' != ''" />
+    <AssemblyMetadata Include="SYNEX_GOOGLE_CLIENT_ID" Value="$(SynexGoogleClientId)" Condition="'$(SynexGoogleClientId)' != ''" />
+    <AssemblyMetadata Include="SYNEX_GOOGLE_CLIENT_SECRET" Value="$(SynexGoogleClientSecret)" Condition="'$(SynexGoogleClientSecret)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Synex.Core\Synex.Core.csproj" />
+    <ProjectReference Include="..\Synex.Shared\Synex.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Embeds the bundled Persian font (Vazir, Regular/Medium/Bold; see
+         Assets/Fonts/LICENSE.txt) as WPF resources. Themes.FontLoader
+         checks for Vazir-Regular.ttf at runtime and falls back to a
+         Windows font if it's ever missing from a build. -->
+    <Resource Include="Assets\Fonts\*.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\data\definitions\*.json" LogicalName="Definitions.%(Filename).json" />
+    <EmbeddedResource Include="..\..\data\catalog\*.json" LogicalName="Catalog.%(Filename).json" />
+    <EmbeddedResource Include="..\..\data\keys\definitions.public.pem" LogicalName="Keys.definitions.public.pem" Condition="Exists('..\..\data\keys\definitions.public.pem')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- DI + logging composition root (App.xaml.cs) and MVVM base classes
+         (ViewModelBase etc., used starting from step D4). -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

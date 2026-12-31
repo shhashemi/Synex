@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <!-- Diagnostic console tool (step C1): scans likely CS2/R6 locations
+         and prints a redacted structure report. Not Windows-only at the
+         project-file level, even though the real scan logic is only
+         meaningful when run on a Windows machine with the games installed. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Synex.Core\Synex.Core.csproj" />
+    <ProjectReference Include="..\Synex.Shared\Synex.Shared.csproj" />
+  </ItemGroup>
+
+</Project>
