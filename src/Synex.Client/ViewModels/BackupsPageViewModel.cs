@@ -25,6 +25,7 @@ public sealed class BackupsPageViewModel : PageViewModel
     private readonly IConfirmDialog _confirm;
     private readonly ILogger<BackupsPageViewModel> _logger;
     private readonly SteamAccountNames _steamNames;
+    private readonly AccountNicknames _nicknames;
     private IReadOnlyList<BackupRow> _rows = [];
     private BackupRow? _selected;
     private string _message = string.Empty;
@@ -37,7 +38,8 @@ public sealed class BackupsPageViewModel : PageViewModel
         IJalaliDateService dates,
         IConfirmDialog confirm,
         ILogger<BackupsPageViewModel> logger,
-        SteamAccountNames steamNames)
+        SteamAccountNames steamNames,
+        AccountNicknames nicknames)
     {
         _localization = localization;
         _library = library;
@@ -46,6 +48,7 @@ public sealed class BackupsPageViewModel : PageViewModel
         _confirm = confirm;
         _logger = logger;
         _steamNames = steamNames;
+        _nicknames = nicknames;
         RestoreCommand = new AsyncRelayCommand(RestoreAsync, () => Selected is not null && !_busy);
     }
 
@@ -107,7 +110,7 @@ public sealed class BackupsPageViewModel : PageViewModel
 
     private BackupRow ToRow(BackupInfo backup, IReadOnlyDictionary<string, string> names)
     {
-        var account = AccountIdentity.From(backup.Definition.AccountSource.Kind, backup.AccountId, names);
+        var account = _nicknames.Identify(backup.Definition.AccountSource.Kind, backup.AccountId, names);
 
         return new BackupRow(
             backup,

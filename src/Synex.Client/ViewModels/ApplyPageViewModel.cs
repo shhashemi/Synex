@@ -22,6 +22,7 @@ public sealed class ApplyPageViewModel : PageViewModel
     private string? _gameId;
     private string? _targetId;
     private readonly SteamAccountNames _steamNames;
+    private readonly AccountNicknames _nicknames;
 
     public ApplyPageViewModel(
         ILocalizationService localization,
@@ -30,7 +31,8 @@ public sealed class ApplyPageViewModel : PageViewModel
         BuiltInDefinitions definitions,
         INavigationService navigation,
         ILogger<ApplyPageViewModel> logger,
-        SteamAccountNames steamNames)
+        SteamAccountNames steamNames,
+        AccountNicknames nicknames)
     {
         _localization = localization;
         _session = session;
@@ -38,6 +40,7 @@ public sealed class ApplyPageViewModel : PageViewModel
         _definitions = definitions;
         _logger = logger;
         _steamNames = steamNames;
+        _nicknames = nicknames;
         Tree = new SelectionTreeViewModel(localization);
         Tree.SelectionChanged += (_, _) => OnSelectionChanged();
         BackCommand = new RelayCommand(navigation.NavigateTo<ProfileLibraryPageViewModel>);
@@ -116,7 +119,7 @@ public sealed class ApplyPageViewModel : PageViewModel
 
             GameId = definition.GameId;
 
-            var account = AccountIdentity.From(
+            var account = _nicknames.Identify(
                 current.Account.Kind, current.Account.AccountId, _steamNames.Read());
             TargetId = account.Subtitle;
 

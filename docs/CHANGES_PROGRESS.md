@@ -94,6 +94,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   opens the tracker.network page and the user saves a nickname.
 - R6.4a: done (split from R6.4). Local nicknames, edited and shown in the
   game picker. Next: R6.4b.
+- R6.4b: done. Nicknames also in the apply target and backups. Next: R6.4c.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -192,6 +193,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.4a (same command): the nickname button on each account row opens the
   dialog; the name shows over the ID; an empty name removes it; the row stays
   selected; rows fit at the minimum window width.
+- R6.4b (same command): after naming an account, the apply target and its
+  backups show that name over the ID.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -245,3 +248,5 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Client/{Services/{ServiceCollectionExtensions,IProfileNameDialog}.cs,
   ViewModels/{HomePage,SaveProfile}ViewModel.cs, Views/GamePickerView.xaml,
   Localization/PersianLocalizationService.cs}.
+- R6.4b: Core/Accounts/AccountNicknames.cs, AccountNicknamesTests.cs;
+  Client/ViewModels/{Home,Apply,Backups}PageViewModel.cs.

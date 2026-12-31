@@ -162,14 +162,6 @@ public sealed class HomePageViewModel : PageViewModel
         }
     }
 
-    // The user's nickname wins over the name Steam knows.
-    private AccountIdentity Identify(GameAccount account)
-    {
-        var identity = AccountIdentity.From(account.Kind, account.AccountId, _names);
-        var nickname = _nicknames.Get(account.Kind, account.AccountId);
-        return nickname is null ? identity : identity with { DisplayName = nickname };
-    }
-
     private void EditNickname(AccountItem? item)
     {
         if (item is null)
@@ -197,7 +189,10 @@ public sealed class HomePageViewModel : PageViewModel
         }
 
         var wasSelected = SelectedAccount == item;
-        var updated = item with { Identity = Identify(item.Account) };
+        var updated = item with
+        {
+            Identity = _nicknames.Identify(item.Account.Kind, item.Account.AccountId, _names),
+        };
         Accounts[index] = updated;
 
         if (wasSelected)
@@ -287,7 +282,7 @@ public sealed class HomePageViewModel : PageViewModel
         {
             Accounts.Add(new AccountItem(
                 item.Account,
-                Identify(item.Account),
+                _nicknames.Identify(item.Account.Kind, item.Account.AccountId, _names),
                 _localization.GetString(item.HasSettings ? "Picker.HasSettings" : "Picker.NoSettings"),
                 item.HasSettings));
         }

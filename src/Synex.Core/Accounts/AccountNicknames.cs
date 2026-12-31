@@ -28,6 +28,18 @@ public sealed class AccountNicknames(string directory)
         }
     }
 
+    /// <summary>
+    /// How to show an account: the user's nickname, else the name Steam knows
+    /// (<paramref name="steamNames"/>, by SteamID64), else the id.
+    /// </summary>
+    public AccountIdentity Identify(
+        KnownRootKind kind, string accountId, IReadOnlyDictionary<string, string> steamNames)
+    {
+        var identity = AccountIdentity.From(kind, accountId, steamNames);
+        var nickname = Get(kind, accountId);
+        return nickname is null ? identity : identity with { DisplayName = nickname };
+    }
+
     /// <summary>Stores the nickname, or removes it if it is blank. False if it could not be saved.</summary>
     public bool Set(KnownRootKind kind, string accountId, string? nickname)
     {

@@ -43,6 +43,22 @@ public sealed class AccountNicknamesTests : IDisposable
     }
 
     [Fact]
+    public void Nickname_wins_over_the_steam_name()
+    {
+        const KnownRootKind steam = KnownRootKind.SteamUserData;
+        var steamNames = new Dictionary<string, string> { ["76561198083722517"] = "Persona" };
+        var names = new AccountNicknames(_directory);
+
+        Assert.Equal("Persona", names.Identify(steam, "123456789", steamNames).Title);
+
+        names.Set(steam, "123456789", "Main");
+
+        var identity = names.Identify(steam, "123456789", steamNames);
+        Assert.Equal("Main", identity.Title);
+        Assert.Equal("123456789", identity.Subtitle);
+    }
+
+    [Fact]
     public void Damaged_file_reads_as_empty_and_is_replaced_on_save()
     {
         Directory.CreateDirectory(_directory);
