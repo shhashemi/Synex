@@ -11,7 +11,8 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R1.3a: done (website and admin).
 - R1.3b: done. Phase 1 complete, PR to `main` opened.
 - R2.1: done (caption buttons).
-- Next: R2.2 (smooth scroll behavior).
+- R2.2: done (behavior and tests; not applied to any view yet).
+- Next: R2.3 (apply through shared styles).
 
 ## Decisions
 - R8: native title bar kept (no custom chrome), so drag, resize, Alt+Space and
@@ -26,6 +27,7 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
 - R6 banner stops at 1248 px (source width).
 
 ## VERIFY
+- R2.2: touchpad detection (delta not a multiple of 120) on a real touchpad.
 - R2.1: buttons on the right on a real Windows machine (CI cannot show it).
 - R1.3: Velopack packTitle is now "Synex"; check that updating an existing
   install does not leave a second, old-named shortcut (build-release.ps1).
@@ -50,3 +52,5 @@ Branch: `changes-v3` (from `main` @ 0448aae). Phase PRs target `main`.
   PersianLocalizationService, build-release.ps1.
 - R2.1: App.xaml, App.xaml.cs, MainWindow.xaml, SaveProfileDialog.xaml,
   WindowFlowDirectionTests.cs.
+- R2.2: SmoothScrollMath.cs, SmoothScroll.cs, MotionBehaviors.cs,
+  SmoothScrollMathTests.cs.
