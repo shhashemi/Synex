@@ -118,6 +118,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   are never created), private settings never written, backup folder names
   no longer collide. Core apply tests pass locally (.NET 8); WPF client and
   full suite not built. Next: R7.2.
+- R7.2: done (not compiled or tested). Preview screen can tick more
+  accounts; confirmation lists names and IDs; per-account results. Restore
+  is already per account (one backup each). Next: R8.1.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -191,6 +194,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   then that same account falls back to the id until the next lookup.
 - R7.1: VERIFY CI. Machine-specific settings are left to the user's
   selection (all target accounts are on the same PC).
+- R7.2: VERIFY build (Windows client).
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -244,6 +248,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   message sit under the privacy toggle, and the page's single status line
   (paths saved, cache cleared, etc.) now shows at the bottom of the whole
   page instead of only under the Paths card.
+- R7.2 (`dotnet run --project src/Synex.Client`, preview screen): other
+  accounts are listed with checkboxes; confirmation shows names and IDs;
+  one result and one backup per account.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -310,4 +317,6 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Localization/PersianLocalizationService.cs}.
 - R7.1: Core/Settings/Apply/{ApplyFlow,ApplyExecutor,InMemoryFileSystem}.cs,
   ApplyFlowTests.cs; Client/{ViewModels/ApplyRunViewModel.cs,
+  Localization/PersianLocalizationService.cs}.
+- R7.2: Client/{ViewModels/ApplyRunViewModel.cs,Views/DiffView.xaml,
   Localization/PersianLocalizationService.cs}.
