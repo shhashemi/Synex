@@ -95,6 +95,8 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
 - R6.4a: done (split from R6.4). Local nicknames, edited and shown in the
   game picker. Next: R6.4b.
 - R6.4b: done. Nicknames also in the apply target and backups. Next: R6.4c.
+- R6.4c1: done (split from R6.4c). R6 rows have a button that, after a
+  one-time consent, opens the tracker.network profile. Next: R6.4c2.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
@@ -155,6 +157,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   here) and that Steam terms allow this use.
 - R6.4a: VERIFY the extra button in the account row on a real Windows
   machine (click does not break selection).
+- R6.4c1: VERIFY the profile address opens the right player on a real
+  account, and that R6 folder names are Ubisoft IDs in GUID form (else the
+  button stays hidden).
 
 ## VISUAL CHECK
 - R4.2 (`dotnet run --project src/Synex.Server`, open `/`): names readable
@@ -195,6 +200,9 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   selected; rows fit at the minimum window width.
 - R6.4b (same command): after naming an account, the apply target and its
   backups show that name over the ID.
+- R6.4c1 (same command; `/privacy` on the server): R6 accounts show the
+  button, CS2 accounts do not; "No" opens nothing; "Yes" opens the profile
+  and is not asked again.
 
 ## Files touched
 - R0.1: docs/CHANGES_PLAN.md (new), docs/CHANGES_PROGRESS.md (new),
@@ -250,3 +258,7 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Localization/PersianLocalizationService.cs}.
 - R6.4b: Core/Accounts/AccountNicknames.cs, AccountNicknamesTests.cs;
   Client/ViewModels/{Home,Apply,Backups}PageViewModel.cs.
+- R6.4c1: Core/Accounts/AccountLookupPage.cs, AccountLookupPageTests.cs
+  (new); Client/{Services/IUserSettingsStore.cs,ViewModels/HomePageViewModel.cs,
+  Views/GamePickerView.xaml,Localization/PersianLocalizationService.cs};
+  Server/Pages/Privacy.cshtml.

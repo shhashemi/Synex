@@ -11,12 +11,14 @@ namespace Synex.Client.Services;
 /// service and the step E9 settings screen.
 /// </param>
 /// <param name="WelcomeDismissed">The first-run guide was closed by the user.</param>
+/// <param name="AccountLookupAllowed">The user agreed that account ids may be sent to other sites to find names.</param>
 public sealed record UserSettings(
     string Culture = "fa-IR",
     bool LightAppearanceEnabled = false,
     string? SteamPathOverride = null,
     string? R6DocumentsOverride = null,
-    bool WelcomeDismissed = false);
+    bool WelcomeDismissed = false,
+    bool AccountLookupAllowed = false);
 
 /// <summary>Loads and saves <see cref="UserSettings"/> between app runs.</summary>
 public interface IUserSettingsStore

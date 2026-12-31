@@ -193,6 +193,7 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <Border Style="{StaticResource Picker.Badge}" CornerRadius="999">
                                             <Path Style="{StaticResource Style.Icon}"
@@ -223,6 +224,14 @@
                                             <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
                                         </StackPanel>
                                         <Button Grid.Column="3"
+                                                Margin="8,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Style="{DynamicResource Style.SecondaryButton}"
+                                                Visibility="{Binding CanLookUp, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                                Command="{Binding DataContext.LookUpCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                CommandParameter="{Binding}"
+                                                Content="{Binding DataContext.LookUpText, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+                                        <Button Grid.Column="4"
                                                 Margin="8,0"
                                                 VerticalAlignment="Center"
                                                 Style="{DynamicResource Style.SecondaryButton}"
@@ -230,7 +239,7 @@
                                                 CommandParameter="{Binding}"
                                                 Content="{Binding DataContext.NicknameText, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                                         <!-- Shape differs too, so the state is not colour only. -->
-                                        <Path Grid.Column="4" VerticalAlignment="Center">
+                                        <Path Grid.Column="5" VerticalAlignment="Center">
                                             <Path.Style>
                                                 <Style TargetType="{x:Type Path}" BasedOn="{StaticResource Style.Icon}">
                                                     <Setter Property="Data" Value="{StaticResource Icon.Warning}" />

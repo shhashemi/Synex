@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
@@ -21,6 +22,9 @@ public sealed record AccountItem(GameAccount Account, AccountIdentity Identity, 
 {
     public string Id => Identity.AccountId;
 
+    /// <summary>Whether there is a web page to look the name up on.</summary>
+    public bool CanLookUp => AccountLookupPage.For(Account) is not null;
+
     // Screen readers announce list rows through ToString; keeps paths out of it.
     public override string ToString() => $"{Identity.Title} {Identity.Subtitle} {Status}";
 }
@@ -34,6 +38,7 @@ public sealed class HomePageViewModel : PageViewModel
     private readonly SteamAccountNames _steamNames;
     private readonly AccountNicknames _nicknames;
     private readonly IProfileNameDialog _nameDialog;
+    private readonly IConfirmDialog _confirm;
     private IReadOnlyDictionary<string, string> _names = new Dictionary<string, string>();
     private readonly SelectionContext _selection;
     private readonly ILogger<HomePageViewModel> _logger;
@@ -53,6 +58,7 @@ public sealed class HomePageViewModel : PageViewModel
         IProfileNameDialog nameDialog,
         SelectionContext selection,
         ILogger<HomePageViewModel> logger,
+        IConfirmDialog confirm,
         PathOverrides overrides,
         IUserSettingsStore store)
     {
@@ -72,6 +78,8 @@ public sealed class HomePageViewModel : PageViewModel
         NicknameCommand = new RelayCommand<AccountItem>(EditNickname);
         _selection = selection;
         _logger = logger;
+        _confirm = confirm;
+        LookUpCommand = new AsyncRelayCommand<AccountItem>(LookUpAsync);
         _store = store;
         RefreshCommand = new AsyncRelayCommand(RefreshAsync);
         DismissWelcomeCommand = new AsyncRelayCommand(DismissWelcomeAsync);
@@ -91,6 +99,10 @@ public sealed class HomePageViewModel : PageViewModel
     public string NicknameText => _localization.GetString("Picker.Nickname");
 
     public IRelayCommand<AccountItem> NicknameCommand { get; }
+
+    public string LookUpText => _localization.GetString("Picker.LookUp");
+
+    public IAsyncRelayCommand<AccountItem> LookUpCommand { get; }
 
     public string WelcomeTitle => _localization.GetString("Welcome.Title");
 
@@ -198,6 +210,38 @@ public sealed class HomePageViewModel : PageViewModel
         if (wasSelected)
         {
             SelectedAccount = updated;
+        }
+    }
+
+    // Opening the page sends the id to that site, so the user agrees first (once).
+    private async Task LookUpAsync(AccountItem? item)
+    {
+        if (item is null || AccountLookupPage.For(item.Account) is not { } page)
+        {
+            return;
+        }
+
+        try
+        {
+            var settings = await _store.LoadAsync();
+            if (!settings.AccountLookupAllowed)
+            {
+                if (!_confirm.Confirm(LookUpText, _localization.GetString("Picker.LookUpConsent")))
+                {
+                    return;
+                }
+
+                await _store.SaveAsync(settings with { AccountLookupAllowed = true });
+            }
+
+            Process.Start(new ProcessStartInfo(page.AbsoluteUri) { UseShellExecute = true });
+            Message = _localization.GetString("Picker.LookUpOpened");
+        }
+        catch (Exception ex)
+        {
+            // Only the type: the message could contain the address with the id.
+            _logger.LogWarning("Opening the lookup page failed: {Error}.", ex.GetType().Name);
+            Message = _localization.GetString("Picker.LookUpFailed");
         }
     }
 

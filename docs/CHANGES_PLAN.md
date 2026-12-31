@@ -81,7 +81,8 @@ R6.2b | R6: online Steam profile fallback (off until the R6.4 consent allows it)
 R6.3 | R6: Ubisoft name resolution (study osint.ly, then implement per the rules), cache, tests
 R6.4a | R6: local account nicknames, edited and shown in the game picker, tests
 R6.4b | R6: show nicknames in the apply target and backups
-R6.4c | R6: consent prompt, settings toggle, R6 button that opens the tracker.network profile in the browser, privacy policy update
+R6.4c1 | R6: consent prompt, R6 button that opens the tracker.network profile in the browser, privacy policy update
+R6.4c2 | R6: settings toggle to withdraw or give the lookup consent
 R6.4d | R6: register the Steam online lookup, fill names in the background, clear cache
 Phase 7 - Apply to any account
 R7.1 | R7 core: apply to a chosen target account (multi-target), per-target backup/restore, missing-file and account-bound-value handling, tests
