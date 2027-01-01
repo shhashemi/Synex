@@ -12,7 +12,25 @@
     string Art(string file) => Url.Content("~/img/games/" + file);
     Layout = "_SiteLayout";
     ViewData["Title"] = "تنظیمات بازی‌هات، همیشه دم دستت";
+    // The hero banner is binary art as well; the hero is text only until it exists.
+    var heroWidths = new[] { 480, 960, 1280, 1672 };
+    const string heroSizes = "(min-width: 75rem) 72rem, 100vw";
+    var hasHero = heroWidths.All(w =>
+        Env.WebRootFileProvider.GetFileInfo($"img/hero/hero-banner-{w}.webp").Exists
+        && Env.WebRootFileProvider.GetFileInfo($"img/hero/hero-banner-{w}.jpg").Exists);
+    string HeroSet(string ext) => string.Join(", ", heroWidths.Select(w => Url.Content($"~/img/hero/hero-banner-{w}.{ext}") + $" {w}w"));
+    if (Env.WebRootFileProvider.GetFileInfo("img/hero/hero-og.jpg").Exists)
+    {
+        ViewData["OgImage"] = "/img/hero/hero-og.jpg";
+    }
     ViewData["Description"] = "با Synex تنظیمات بازی‌هات رو ذخیره کن و هر وقت خواستی، روی هر حسابی برشون گردون. برنامه‌ی ویندوز برای مدیریت تنظیمات بازی.";
+}
+
+@section Head {
+    @if (hasHero)
+    {
+        <link rel="preload" as="image" type="image/webp" imagesrcset="@HeroSet("webp")" imagesizes="@heroSizes" fetchpriority="high" />
+    }
 }
 
 @section Styles {
@@ -20,11 +38,15 @@
 }
 
 <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__bg" aria-hidden="true">
-        <span class="hero__grid"></span>
-        <span class="hero__orb hero__orb--a"></span>
-        <span class="hero__orb hero__orb--b"></span>
-    </div>
+    @if (hasHero)
+    {
+        <picture class="hero__banner">
+            <source type="image/webp" srcset="@HeroSet("webp")" sizes="@heroSizes" />
+            <img src="@Url.Content("~/img/hero/hero-banner-960.jpg")" srcset="@HeroSet("jpg")" sizes="@heroSizes"
+                 width="1672" height="941" fetchpriority="high" decoding="async"
+                 alt="پنل تنظیمات Synex با همگام‌سازی ابری، در کنار شخصیت‌های بازی" />
+        </picture>
+    }
 
     <div class="hero__text">
         <p class="hero__eyebrow">مدیر تنظیمات بازی برای ویندوز</p>
@@ -49,8 +71,6 @@
             <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-transfer" /></svg><span>با کد اشتراک بفرستش</span></li>
         </ul>
     </div>
-
-    <partial name="_HeroArt" />
 
     <a class="hero__more" href="#features">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg>

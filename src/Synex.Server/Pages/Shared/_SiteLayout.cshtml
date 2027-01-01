@@ -9,7 +9,7 @@
     // dark background). Ships as a binary asset outside the GitHub tools'
     // text-only commits (see docs/ASSETS.md); until it lands, this 404s
     // gracefully rather than breaking the page.
-    var ogImageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/img/og-image.png";
+    var ogImageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{ViewData["OgImage"] ?? "/img/og-image.png"}";
 }
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
     @await RenderSectionAsync("Styles", required: false)
     <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
     <script>document.documentElement.classList.add("js");</script>
