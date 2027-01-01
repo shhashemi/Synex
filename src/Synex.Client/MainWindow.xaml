@@ -51,8 +51,10 @@
                             <!-- Selection indicator: a short accent pill at the start edge.
                                  Opacity-only, <=100ms, so it needs no IMotionService gate
                                  (docs/DESIGN.md's reduced-motion exception covers it). -->
-                            <!-- Static red light behind the selected item; none in the flat variant. -->
+                            <!-- Red light behind the selected item; none in the flat variant.
+                                 It rises in on selection (gated by MotionBehaviors). -->
                             <Border x:Name="Halo"
+                                    motion:MotionBehaviors.Appear="True"
                                     Grid.Column="2"
                                     Margin="-10,-6"
                                     Background="{DynamicResource Brush.Glow.Accent}"
@@ -253,6 +255,7 @@
                            Text="{Binding Navigation.CurrentPage.Title}" />
             </DockPanel>
             <Border x:Name="UpdateCard"
+                    motion:MotionBehaviors.Appear="True"
                     DockPanel.Dock="Top"
                     Margin="0,0,0,12"
                     Style="{DynamicResource Style.Card}"
