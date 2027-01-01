@@ -15,7 +15,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.2a: done.
 - U2.2b: done.
 - U2.3a: done.
-- Next: U2.3b.
+- U2.3b: done.
+- Next: U2.4.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -43,20 +44,20 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.3a: `dotnet run --project src/Synex.Client` - game settings: banner behind
   the title (not mirrored, name readable), save and read again at the left, red
   selected pill, no banner without an account.
+- U2.3b (same command): row dividers and value chips, long values end in an
+  ellipsis with tooltip, green/amber boxes, centred empty state (no account, no
+  match), progress bar on read again.
 - App (same command): sidebar glow, dark title bar, home bento cards.
 
 ## Files touched
 - U0.1: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md, docs/UI_INVENTORY.md.
 - U0.2: docs/REFERENCE.md, docs/reference/ui-reference.png, docs/REDESIGN_PROGRESS.md.
 - U0.3: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md.
-- U1.1: wwwroot/css/{tokens,site}.css, Pages/Shared/_{Site,Admin}Layout.cshtml, docs/DESIGN.md, REDESIGN_PLAN.md.
-- U1.2: wwwroot/css/{components,site}.css, Pages/Shared/{_Icons,_SiteLayout}.cshtml, docs/DESIGN.md; removed synex-U0.1.patch.
-- U1.3: Client Themes/{Colors,Layout,Theme,Surfaces,Icons,Glass,Glass.Flat}.xaml, Themes/AppearanceResources.cs, App.xaml.cs, docs/DESIGN.md.
-- U1.4: Client Themes/{Controls,Glass,Glass.Flat}.xaml.
-- U1.5: Client Themes/{Controls,Surfaces}.xaml, Motion/MotionBehaviors.cs, docs/DESIGN.md.
+- Phase 1: wwwroot/css, Client Themes, Motion, docs/DESIGN.md (see git log).
 - U2.1: Client MainWindow.xaml(.cs), ViewModels/ShellViewModel.cs, Synex.Client.csproj, Assets/synex-logo.png.
 - U2.2a: Client Views/GamePickerView.xaml.
 - U2.2b: Client Views/GamePickerView.xaml(.cs), ViewModels/HomePageViewModel.cs,
   Localization/PersianLocalizationService.cs.
 - U2.3a: Client Views/CurrentSettingsView.xaml, Themes/GameBanner.cs,
   Synex.Client.csproj, ViewModels/CurrentSettingsPageViewModel.cs, GameIconTests.
+- U2.3b: Client Views/CurrentSettingsView.xaml.

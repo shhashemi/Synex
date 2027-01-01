@@ -3,12 +3,44 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:themes="clr-namespace:Synex.Client.Themes">
     <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
         <!-- Darkens the art behind the title (start) and the buttons (end). -->
         <LinearGradientBrush x:Key="Viewer.Scrim" StartPoint="0,0" EndPoint="1,0">
             <GradientStop Offset="0" Color="#F2111116" />
             <GradientStop Offset="0.55" Color="#66111116" />
             <GradientStop Offset="1" Color="#CC111116" />
         </LinearGradientBrush>
+
+        <!-- Setting row: hairline divider, soft fill on hover and selection. -->
+        <Style x:Key="Viewer.Row" TargetType="{x:Type ListBoxItem}">
+            <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                        <Border x:Name="Root"
+                                Padding="14,10"
+                                Background="Transparent"
+                                BorderBrush="{StaticResource Brush.Border}"
+                                BorderThickness="0,0,0,1">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.PrimarySubtle}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
     <DockPanel>
         <!-- Header band: game art, its name, then save and read again. -->
@@ -115,81 +147,89 @@
                  Style="{StaticResource Style.ChipList}"
                  DisplayMemberPath="Name" />
 
-        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-            <DockPanel.Style>
-                <Style TargetType="{x:Type DockPanel}">
+        <Border DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Border.Style>
+                <Style TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Alert.Success}">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding Status}" Value="">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </DockPanel.Style>
-            <Path Style="{StaticResource Style.Icon}"
-                  Margin="0,0,8,0"
-                  VerticalAlignment="Center"
-                  Data="{StaticResource Icon.Check}"
-                  TextElement.Foreground="{StaticResource Brush.Success}" />
-            <TextBlock VerticalAlignment="Center" Foreground="{StaticResource Brush.Success}" Text="{Binding Status}" />
-        </DockPanel>
+            </Border.Style>
+            <DockPanel>
+                <Path Style="{StaticResource Style.Icon}"
+                      Margin="0,0,10,0"
+                      VerticalAlignment="Center"
+                      Data="{StaticResource Icon.Check}"
+                      TextElement.Foreground="{StaticResource Brush.Success}" />
+                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Status}" />
+            </DockPanel>
+        </Border>
 
-        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-            <DockPanel.Style>
-                <Style TargetType="{x:Type DockPanel}">
+        <Border DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Border.Style>
+                <Style TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Alert.Warning}">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding Warning}" Value="">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </DockPanel.Style>
-            <Path Style="{StaticResource Style.Icon}"
-                  Margin="0,0,8,0"
-                  VerticalAlignment="Center"
-                  Data="{StaticResource Icon.Warning}"
-                  TextElement.Foreground="{StaticResource Brush.Warning}" />
-            <TextBlock VerticalAlignment="Center" Foreground="{StaticResource Brush.Warning}" Text="{Binding Warning}" />
-        </DockPanel>
+            </Border.Style>
+            <DockPanel>
+                <Path Style="{StaticResource Style.Icon}"
+                      Margin="0,0,10,0"
+                      VerticalAlignment="Center"
+                      Data="{StaticResource Icon.Warning}"
+                      TextElement.Foreground="{StaticResource Brush.Warning}" />
+                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Warning}" />
+            </DockPanel>
+        </Border>
 
-        <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" Text="{Binding Message}">
-            <TextBlock.Style>
-                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Caption}">
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding Message}" Value="">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
+        <!-- Also covers a re-read, when the old rows are still on screen. -->
+        <ProgressBar DockPanel.Dock="Top"
+                     Margin="0,0,0,8"
+                     IsIndeterminate="True"
+                     Visibility="{Binding RefreshCommand.IsRunning, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
 
         <Border Style="{DynamicResource Style.Card}" Padding="4">
             <Grid>
-                <!-- Empty placeholder; the line above explains why. -->
-                <Path Style="{StaticResource Style.Icon}"
-                      HorizontalAlignment="Center"
-                      VerticalAlignment="Center"
-                      Data="{StaticResource Icon.Search}"
-                      TextElement.Foreground="{StaticResource Brush.TextDisabled}">
-                    <Path.LayoutTransform>
-                        <ScaleTransform ScaleX="2" ScaleY="2" />
-                    </Path.LayoutTransform>
-                </Path>
+                <!-- Loading, no account, nothing found or failed. -->
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="{x:Type StackPanel}" BasedOn="{StaticResource Style.EmptyState}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Rows.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Path>
+                        <Path.Style>
+                            <Style TargetType="{x:Type Path}" BasedOn="{StaticResource Style.EmptyState.Icon}">
+                                <Setter Property="Data" Value="{StaticResource Icon.Search}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Heading}" Value="">
+                                        <Setter Property="Data" Value="{StaticResource Icon.Account}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Path.Style>
+                    </Path>
+                    <TextBlock Style="{DynamicResource Text.Caption}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Text="{Binding Message}" />
+                </StackPanel>
                 <!-- The default ListBox panel virtualizes, so large files stay responsive. -->
                 <ListBox AutomationProperties.Name="{Binding Title}"
                          ItemsSource="{Binding Rows}"
+                         ItemContainerStyle="{StaticResource Viewer.Row}"
                          HorizontalContentAlignment="Stretch"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                    <ListBox.Style>
-                        <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource {x:Type ListBox}}">
-                            <Style.Triggers>
-                                <!-- Opaque so it covers the placeholder. -->
-                                <Trigger Property="HasItems" Value="True">
-                                    <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ListBox.Style>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Grid>
@@ -199,7 +239,7 @@
                                     <ColumnDefinition Width="2*" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock FontWeight="Medium" Text="{Binding Name}" />
+                                    <TextBlock FontWeight="Medium" TextWrapping="Wrap" Text="{Binding Name}" />
                                     <!-- Keys and values are Latin text; keep their order inside the RTL layout. -->
                                     <TextBlock FlowDirection="LeftToRight"
                                                HorizontalAlignment="Right"
@@ -229,10 +269,14 @@
                                         Padding="10,4"
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
-                                        Background="{StaticResource Brush.SurfaceAlt}"
-                                        CornerRadius="6">
+                                        Background="{StaticResource Brush.Background}"
+                                        BorderBrush="{StaticResource Brush.Border}"
+                                        BorderThickness="1"
+                                        CornerRadius="8">
                                     <TextBlock FlowDirection="LeftToRight"
                                                FontFamily="Consolas, Segoe UI"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding Value, Mode=OneWay}"
                                                Text="{Binding Value, Mode=OneWay}" />
                                 </Border>
                             </Grid>
