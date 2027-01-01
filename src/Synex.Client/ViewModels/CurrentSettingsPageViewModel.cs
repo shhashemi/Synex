@@ -9,6 +9,7 @@ using Synex.Core.Settings;
 using Synex.Core.Settings.Apply;
 using Synex.Core.Settings.Catalog;
 using Synex.Core.Settings.Viewing;
+using Synex.Core.Updates;
 
 namespace Synex.Client.ViewModels;
 
@@ -43,6 +44,7 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
     private readonly ProfileRepository _profiles;
     private readonly IFileSystem _fileSystem;
     private readonly IProfileNameDialog _nameDialog;
+    private readonly ActivityTracker _activity;
     private readonly IJalaliDateService _dates;
     private GameSelection? _shown;
     private string _status = string.Empty;
@@ -56,8 +58,10 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
         ProfileRepository profiles,
         IFileSystem fileSystem,
         IProfileNameDialog nameDialog,
-        IJalaliDateService dates)
+        IJalaliDateService dates,
+        ActivityTracker activity)
     {
+        _activity = activity;
         _profiles = profiles;
         _fileSystem = fileSystem;
         _nameDialog = nameDialog;
@@ -224,6 +228,9 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
         {
             return;
         }
+
+        // An update must not restart the app before the profile is saved.
+        using var work = _activity.Begin();
 
         Status = string.Empty;
         var now = DateTimeOffset.UtcNow;

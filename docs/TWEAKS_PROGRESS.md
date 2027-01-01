@@ -60,4 +60,9 @@ Files: `Core/Updates/{IUpdateClient,ActivityTracker,AutoUpdater}.cs`, `tests/Upd
 Not wired yet: app behaviour unchanged. Apply-on-exit is invoked while exiting.
 VERIFY: not built; Velopack 1.2.161 API signatures to confirm in T3.2b.
 
-Next: **T3.2b** (client wiring).
+## T3.2b1 done: Velopack client and busy tracking
+Files: new `Services/VelopackUpdateClient.cs`, `ServiceCollectionExtensions.cs`, 3 view models,
+`AutoUpdater.cs` (exit installs even if a restart was pending). Update behaviour unchanged yet.
+VERIFY: not built, notably `UpdateManager.Channel` in 1.2.161; native folder dialog counts as modal.
+
+Next: **T3.2b2** (startup, timer, exit, minimum version, status UI).

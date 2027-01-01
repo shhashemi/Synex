@@ -48,6 +48,7 @@ T2.2 | App: T-A name image on the game-settings banner, and T-H rounded game ico
 T3.1a | App: T-F only the game must be closed (definitions, client, tests)
 T3.1b | T-F docs (ADDING-A-GAME, TEST-CHECKLIST), code comments, website help text (Index, Download, Tutorial)
 T3.2a | App: T-E logic in Synex.Core (IUpdateClient, ActivityTracker, AutoUpdater) with tests
-T3.2b | T-E client wiring: Velopack client, startup/timer/exit, minimum version, busy tracking
+T3.2b1 | T-E Velopack client, DI, busy tracking
+T3.2b2 | T-E startup/timer/exit, minimum version, status section
 T3.2c | T-E status-only settings section, remove banner/prompts, docs/UPDATING.fa.md
 T4.1 | Final QA: manual checklist for all items in docs/TEST-CHECKLIST.md, update README/docs as needed, open the PR tweaks-games-ui -> dev

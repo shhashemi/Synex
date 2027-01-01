@@ -109,7 +109,7 @@ public sealed class AutoUpdater
     /// <summary>Call while the app exits; installs a downloaded version afterwards.</summary>
     public void OnExit()
     {
-        if (!_ready || State == UpdateState.Restarting)
+        if (!_ready)
         {
             return;
         }
