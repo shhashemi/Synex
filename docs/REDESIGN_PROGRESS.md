@@ -22,7 +22,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.7: done.
 - U2.8: done.
 - U2.9: done.
-- Next: U2.10.
+- U2.10: done (phase 2 complete).
+- Next: U3.1.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -35,6 +36,10 @@ Branch `ui-v3`, from `dev` @ 194b347.
 
 - User decisions: themed confirm dialog (U2.10); account click opens game
   settings (R10, build in U2.2b); draft PR #5 for CI.
+- U2.10: confirm buttons read "تأیید" / "انصراف" (no generic yes/no key
+  existed); "No" stays the IsDefault+IsCancel button, same safe default as
+  the old MessageBox. Crash message (A25) and folder picker (A26) are
+  unchanged native dialogs, as planned.
 
 ## VERIFY
 - U2.3a: linked banner resources load at run time (CI only builds).
@@ -48,6 +53,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.4-U2.8 (same command): profiles, apply, preview, backups, share, account.
 - U2.9: app settings: update check/download/restart, light switch, browse/save
   paths, consent, clear cache, messages.
+- U2.10: trigger a confirm (e.g. delete a profile, revoke a share code) -
+  glass dialog with warning icon, RTL layout, Enter/Escape both cancel.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
@@ -59,3 +66,5 @@ Branch `ui-v3`, from `dev` @ 194b347.
   Themes/Controls.xaml (see git log).
 - U2.8: Client Views/AccountView.xaml.
 - U2.9: Client Views/SettingsView.xaml.
+- U2.10: Client Services/IConfirmDialog.cs, new Views/ConfirmDialog.xaml(.cs),
+  new ViewModels/ConfirmViewModel.cs, Localization/PersianLocalizationService.cs.

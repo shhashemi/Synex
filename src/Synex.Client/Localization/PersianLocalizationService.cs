@@ -70,6 +70,8 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Save.Cancel"] = "انصراف",
         ["Save.Done"] = "پروفایل ذخیره شد.",
         ["Save.Failed"] = "ذخیره‌ی پروفایل انجام نشد.",
+        ["Confirm.Yes"] = "تأیید",
+        ["Confirm.No"] = "انصراف",
         ["Nav.Profiles"] = "پروفایل‌ها",
         ["Library.Rename"] = "تغییر نام",
         ["Library.Delete"] = "حذف",

@@ -71,7 +71,7 @@ Screens (`Views/`)
 
 Dialogs
 - [ ] A23 Save/rename profile dialog. `Views/SaveProfileDialog.xaml`
-- [ ] A24 Confirm dialog (native MessageBox): apply, restore, delete, revoke, lookup consent. `Services/IConfirmDialog.cs`
+- [ ] A24 Confirm dialog (themed): apply, restore, delete, revoke, lookup consent. `Services/IConfirmDialog.cs`, `Views/ConfirmDialog.xaml(.cs)`, `ViewModels/ConfirmViewModel.cs`
 - [ ] A25 Crash message (native MessageBox). `Services/CrashReporter.cs`
 - [ ] A26 Folder picker (native Windows, not restylable)
 
