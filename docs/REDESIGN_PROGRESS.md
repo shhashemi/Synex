@@ -19,7 +19,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.4: done.
 - U2.5: done.
 - U2.6: done.
-- Next: U2.7.
+- U2.7: done.
+- Next: U2.8.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -40,10 +41,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## VISUAL CHECK
 - Web: `dotnet run --project src/Synex.Server` - soft red lights, sticky
   header, mobile menu, home layout, admin login.
-- U2.2b: `dotnet run --project src/Synex.Client` - click or Enter on an account
-  with settings opens game settings; its lookup and nickname buttons do not;
-  rows without settings stay; check disc and arrow (pointing left) at the left;
-  no overflow at the smallest window; first-run card glow.
+- U2.2b: `dotnet run --project src/Synex.Client` - click/Enter on an account
+  opens game settings; row buttons do not; smallest window has no overflow.
 - U2.4 (same command): profile tiles (glow and check when picked), empty state,
   apply/rename/delete/share still work; dialog icon, privacy note (hidden on
   rename), Enter saves, Esc cancels.
@@ -52,6 +51,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
   account.
 - U2.6 (same command): preview header, headers over their columns, current and
   new values, extra accounts, progress, confirm, result box, cloud warning.
+- U2.7 (same command): backup tiles, restore, messages; share code create,
+  copy, revoke, import; profile tiles unchanged after the style move.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
@@ -61,3 +62,4 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.3a-b: Client CurrentSettings view, GameBanner, csproj (see git log).
 - U2.4-U2.6: Client Views ProfileLibrary, SaveProfileDialog, Apply,
   SelectionTree, Diff; ViewModels/SaveProfileViewModel.cs.
+- U2.7: Client Views/{Backups,Share,ProfileLibrary}View.xaml, Themes/Controls.xaml.

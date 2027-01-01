@@ -6,6 +6,7 @@
          dictionaries, so Colors.xaml has to be merged here too. -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="Colors.xaml" />
+        <ResourceDictionary Source="Icons.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <!--
@@ -757,6 +758,57 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <!-- Selectable tile: its own glass surface; red edge, light and check when picked. -->
+    <Style x:Key="Style.SelectTile" TargetType="{x:Type ListBoxItem}">
+        <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Grid Margin="8,4">
+                        <Border x:Name="Halo"
+                                Margin="-8"
+                                Background="{DynamicResource Brush.Glow.Accent}"
+                                IsHitTestVisible="False"
+                                Visibility="Hidden" />
+                        <Border x:Name="Root"
+                                Padding="12"
+                                Background="{StaticResource Brush.Surface}"
+                                BorderBrush="{DynamicResource Brush.Glass.Edge}"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <DockPanel>
+                                <Path x:Name="Picked"
+                                      DockPanel.Dock="Right"
+                                      Margin="12,0,0,0"
+                                      VerticalAlignment="Center"
+                                      Style="{StaticResource Style.Icon}"
+                                      Data="{StaticResource Icon.Check}"
+                                      TextElement.Foreground="{StaticResource Brush.PrimaryLight}"
+                                      Visibility="Hidden" />
+                                <ContentPresenter />
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
+                            <Setter TargetName="Halo" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Picked" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
 </ResourceDictionary>

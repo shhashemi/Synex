@@ -3,58 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:views="clr-namespace:Synex.Client.Views"
              xmlns:themes="clr-namespace:Synex.Client.Themes">
-    <UserControl.Resources>
-        <!-- Profile tile: its own glass surface; red edge, light and check when picked. -->
-        <Style x:Key="Library.Tile" TargetType="{x:Type ListBoxItem}">
-            <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                        <Grid Margin="8,4">
-                            <Border x:Name="Halo"
-                                    Margin="-8"
-                                    Background="{DynamicResource Brush.Glow.Accent}"
-                                    IsHitTestVisible="False"
-                                    Visibility="Hidden" />
-                            <Border x:Name="Root"
-                                    Padding="12"
-                                    Background="{StaticResource Brush.Surface}"
-                                    BorderBrush="{DynamicResource Brush.Glass.Edge}"
-                                    BorderThickness="1"
-                                    CornerRadius="10">
-                                <DockPanel>
-                                    <Path x:Name="Picked"
-                                          DockPanel.Dock="Right"
-                                          Margin="12,0,0,0"
-                                          VerticalAlignment="Center"
-                                          Style="{StaticResource Style.Icon}"
-                                          Data="{StaticResource Icon.Check}"
-                                          TextElement.Foreground="{StaticResource Brush.PrimaryLight}"
-                                          Visibility="Hidden" />
-                                    <ContentPresenter />
-                                </DockPanel>
-                            </Border>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
-                            </Trigger>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
-                                <Setter TargetName="Halo" Property="Visibility" Value="Visible" />
-                                <Setter TargetName="Picked" Property="Visibility" Value="Visible" />
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </UserControl.Resources>
     <DockPanel IsEnabled="{Binding Share.IsIdle}">
         <!-- Actions on the selected profile; delete sits apart at the end. -->
         <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0" LastChildFill="False">
@@ -132,7 +80,7 @@
                 <ListBox AutomationProperties.Name="{Binding Title}"
                          ItemsSource="{Binding Rows}"
                          SelectedItem="{Binding Selected}"
-                         ItemContainerStyle="{StaticResource Library.Tile}"
+                         ItemContainerStyle="{StaticResource Style.SelectTile}"
                          HorizontalContentAlignment="Stretch"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                     <ListBox.ItemTemplate>
