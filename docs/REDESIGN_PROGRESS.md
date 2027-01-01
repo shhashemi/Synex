@@ -13,7 +13,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U1.5: done (phase 1 complete).
 - U2.1: done.
 - U2.2a: done.
-- Next: U2.2b.
+- U2.2b: done.
+- Next: U2.3a.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -33,6 +34,10 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## VISUAL CHECK
 - Web: `dotnet run --project src/Synex.Server` - soft red lights, sticky
   header, mobile menu, home layout, admin login.
+- U2.2b: `dotnet run --project src/Synex.Client` - click or Enter on an account
+  with settings opens game settings; its lookup and nickname buttons do not;
+  rows without settings stay; check disc and arrow (pointing left) at the left;
+  no overflow at the smallest window; first-run card glow.
 - App: `dotnet run --project src/Synex.Client` - sidebar glow, dark title bar;
   home: games card on the right, selected tile glows (not clipped), search
   again at the bottom left of the accounts card, progress while scanning,
@@ -49,3 +54,5 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U1.5: Client Themes/{Controls,Surfaces}.xaml, Motion/MotionBehaviors.cs, docs/DESIGN.md.
 - U2.1: Client MainWindow.xaml(.cs), ViewModels/ShellViewModel.cs, Synex.Client.csproj, Assets/synex-logo.png.
 - U2.2a: Client Views/GamePickerView.xaml.
+- U2.2b: Client Views/GamePickerView.xaml(.cs), ViewModels/HomePageViewModel.cs,
+  Localization/PersianLocalizationService.cs.

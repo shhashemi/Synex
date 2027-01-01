@@ -40,6 +40,7 @@ public sealed class HomePageViewModel : PageViewModel
     private readonly AccountNicknames _nicknames;
     private readonly IProfileNameDialog _nameDialog;
     private readonly IConfirmDialog _confirm;
+    private readonly INavigationService _navigation;
     private IReadOnlyDictionary<string, string> _names = new Dictionary<string, string>();
     private readonly SelectionContext _selection;
     private readonly ILogger<HomePageViewModel> _logger;
@@ -62,7 +63,8 @@ public sealed class HomePageViewModel : PageViewModel
         ILogger<HomePageViewModel> logger,
         IConfirmDialog confirm,
         PathOverrides overrides,
-        IUserSettingsStore store)
+        IUserSettingsStore store,
+        INavigationService navigation)
     {
         // Other folders mean other accounts: drop the choice and scan again.
         overrides.Changed += (_, _) =>
@@ -82,6 +84,8 @@ public sealed class HomePageViewModel : PageViewModel
         _selection = selection;
         _logger = logger;
         _confirm = confirm;
+        _navigation = navigation;
+        OpenAccountCommand = new RelayCommand<AccountItem>(OpenAccount);
         LookUpCommand = new AsyncRelayCommand<AccountItem>(LookUpAsync);
         _store = store;
         RefreshCommand = new AsyncRelayCommand(RefreshAsync);
@@ -98,6 +102,9 @@ public sealed class HomePageViewModel : PageViewModel
     public string RefreshText => _localization.GetString("Picker.Refresh");
 
     public IAsyncRelayCommand RefreshCommand { get; }
+
+    /// <summary>A click or Enter on an account row: opens its game settings.</summary>
+    public IRelayCommand<AccountItem> OpenAccountCommand { get; }
 
     public string NicknameText => _localization.GetString("Picker.Nickname");
 
@@ -175,6 +182,24 @@ public sealed class HomePageViewModel : PageViewModel
         {
             RefreshCommand.Execute(null);
         }
+    }
+
+    // Separate from the selection setter: the selection also changes on a rescan,
+    // a nickname edit or a name lookup, and those must not leave this page.
+    private void OpenAccount(AccountItem? item)
+    {
+        if (item is not { HasSettings: true })
+        {
+            return;
+        }
+
+        SelectedAccount = item;
+        if (_selection.Current is null)
+        {
+            UseAccount(item);
+        }
+
+        _navigation.NavigateTo<CurrentSettingsPageViewModel>();
     }
 
     private void EditNickname(AccountItem? item)
