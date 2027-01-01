@@ -127,6 +127,11 @@ docs/CHANGES_PLAN.md). Phase PRs target `dev`.
   Next: R8.1b.
 - R8.1b: done. QA checklist, release notes, version 0.2.0, R4.2 banner
   bug fixed. Final PR is #4. No steps left in the plan.
+- R9 (smooth scrolling): ported from changes-v3 (4f94c04, 8514eba) onto dev
+  (not compiled or tested). VERIFY: CI; large lists stay smooth with idle CPU
+  ~0; touchpad detection on a real touchpad. VISUAL CHECK (`dotnet run
+  --project src/Synex.Client`): wheel, PageUp/Down, track click, thumb drag,
+  nested list hand-off, Light appearance toggled live.
 
 ## Decisions
 - PR target is `dev`, not `main` (no `main` branch exists; confirmed).
