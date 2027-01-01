@@ -67,7 +67,8 @@
                                     Margin="0,3"
                                     CornerRadius="{StaticResource Radius.Pill}"
                                     Background="{StaticResource Brush.Primary}"
-                                    Opacity="0" />
+                                    motion:MotionBehaviors.Appear="True"
+                                    Visibility="Hidden" />
 
                             <Border x:Name="Root"
                                     Grid.Column="2"
@@ -104,26 +105,7 @@
                                 <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
                                 <Setter TargetName="Halo" Property="Visibility" Value="Visible" />
                                 <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
-                                <Trigger.EnterActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Indicator"
-                                                             Storyboard.TargetProperty="Opacity"
-                                                             To="1"
-                                                             Duration="{StaticResource Motion.Duration.Instant}" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.EnterActions>
-                                <Trigger.ExitActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Indicator"
-                                                             Storyboard.TargetProperty="Opacity"
-                                                             To="0"
-                                                             Duration="{StaticResource Motion.Duration.Instant}" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.ExitActions>
+                                <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />

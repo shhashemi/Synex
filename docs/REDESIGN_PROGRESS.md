@@ -5,7 +5,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## Status
 - Phases 0-3: done (U0.1-U3.10). PR #5 (not merged yet) also carries phase 4.
 - U4.1-U4.3: done. Phase 4 complete.
-- U5.1: done (website audit, W01-W22). Next: U5.2.
+- U5.1: done (website audit, W01-W22).
+- U5.2: done (static app audit, A01-A30, marked `[~]`). Next: U5.3.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -35,7 +36,13 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U5.1: delivered as a git patch (ZIP upload). One fix: focus ring on date
   inputs.
 
+- U5.2: delivered as a git patch (ZIP upload). One fix: the sidebar indicator
+  fade now uses `MotionBehaviors.Appear`, so Light appearance and reduced
+  motion turn it off.
+
 ## VERIFY
+- U5.2: static checks only (XML, resource and text keys, view-model members,
+  button names). Not built or run; mark A items `[x]` after the visual check.
 - U5.1: checked on static copies of the pages with sample data in Chromium
   (360/768/1280, menu, FAQ, no-JS, keyboard focus), not a running server;
   hover and full motion were not reviewed visually. No dotnet build or CI run.
@@ -72,6 +79,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
   setting key sits under its name (right side).
 
 ## Files touched
+- U5.2: MainWindow.xaml, UI_INVENTORY.md.
 - U5.1: components.css, UI_INVENTORY.md.
 - U3.1-U3.7: server Pages, site/landing/pages CSS, site.js,
   GoogleSignInFlow.cs (see git log).

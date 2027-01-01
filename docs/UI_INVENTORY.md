@@ -1,6 +1,7 @@
 # UI inventory
 
 Mark `[x]` only after the item is redesigned and checked on its own.
+`[~]`: redesigned and checked statically, visual check on Windows pending.
 Paths: W = `src/Synex.Server`, A = `src/Synex.Client`.
 
 ## Stack
@@ -44,39 +45,39 @@ Brand assets used as is: `wwwroot/img`, `favicon.ico`, `fonts`.
 
 ## Desktop app (A)
 Shell (`MainWindow.xaml`)
-- [ ] A01 Window, native caption buttons (right), LTR chrome / RTL content
-- [ ] A02 Sidebar: brand, 6 nav items, active indicator
-- [ ] A03 Sidebar status: version, update dot and tooltip
-- [ ] A04 Ad slot: hidden / shown
-- [ ] A05 Page header (title, date), update banner, page transition. `Views/PageTemplates.xaml`
+- [~] A01 Window, native caption buttons (right), LTR chrome / RTL content
+- [~] A02 Sidebar: brand, 6 nav items, active indicator
+- [~] A03 Sidebar status: version, update dot and tooltip
+- [~] A04 Ad slot: hidden / shown
+- [~] A05 Page header (title, date), update banner, page transition. `Views/PageTemplates.xaml`
 
 Screens (`Views/`)
-- [ ] A06 Home: games list, installed status, accounts list, refresh, status line, empty. `GamePickerView`
-- [ ] A07 Home: first-run welcome card
-- [ ] A08 Home: account row name/ID, status, "has settings" mark, name lookup, nickname editing
-- [ ] A09 Game settings: header, refresh, save profile, search, category pills. `CurrentSettingsView`
-- [ ] A10 Game settings: rows, notes; no account, empty, status, warning, message
-- [ ] A11 Profile library: list, apply, rename, delete, empty, message. `ProfileLibraryView`
-- [ ] A12 Share by code: create, copy, revoke, import, code list, no selection, message. `ShareView`
-- [ ] A13 Apply: target account, preview, back, message. `ApplyView`
-- [ ] A14 Selection tree: tri-state checks, expand, counts, notes, select all. `SelectionTreeView`
-- [ ] A15 Diff preview: summary, current/new values, warnings, empty. `DiffView`
-- [ ] A16 Apply run: extra accounts, progress, cloud warning, results
-- [ ] A17 Backups: list, restore, empty, message. `BackupsView`
-- [ ] A18 Account: signed out, Google, waiting/cancel, message. `AccountView`
-- [ ] A19 Account: email step, code step, resend, signed in
-- [ ] A20 Settings: updates (check, download, restart, message). `SettingsView`
-- [ ] A21 Settings: appearance (Light), language
-- [ ] A22 Settings: game paths (browse, save), privacy (lookup consent, clear cache)
+- [~] A06 Home: games list, installed status, accounts list, refresh, status line, empty. `GamePickerView`
+- [~] A07 Home: first-run welcome card
+- [~] A08 Home: account row name/ID, status, "has settings" mark, name lookup, nickname editing
+- [~] A09 Game settings: header, refresh, save profile, search, category pills. `CurrentSettingsView`
+- [~] A10 Game settings: rows, notes; no account, empty, status, warning, message
+- [~] A11 Profile library: list, apply, rename, delete, empty, message. `ProfileLibraryView`
+- [~] A12 Share by code: create, copy, revoke, import, code list, no selection, message. `ShareView`
+- [~] A13 Apply: target account, preview, back, message. `ApplyView`
+- [~] A14 Selection tree: tri-state checks, expand, counts, notes, select all. `SelectionTreeView`
+- [~] A15 Diff preview: summary, current/new values, warnings, empty. `DiffView`
+- [~] A16 Apply run: extra accounts, progress, cloud warning, results
+- [~] A17 Backups: list, restore, empty, message. `BackupsView`
+- [~] A18 Account: signed out, Google, waiting/cancel, message. `AccountView`
+- [~] A19 Account: email step, code step, resend, signed in
+- [~] A20 Settings: updates (check, download, restart, message). `SettingsView`
+- [~] A21 Settings: appearance (Light), language
+- [~] A22 Settings: game paths (browse, save), privacy (lookup consent, clear cache)
 
 Dialogs
-- [ ] A23 Save/rename profile dialog. `Views/SaveProfileDialog.xaml`
-- [ ] A24 Confirm dialog (themed): apply, restore, delete, revoke, lookup consent. `Services/IConfirmDialog.cs`, `Views/ConfirmDialog.xaml(.cs)`, `ViewModels/ConfirmViewModel.cs`
-- [ ] A25 Crash message (native MessageBox). `Services/CrashReporter.cs`
-- [ ] A26 Folder picker (native Windows, not restylable)
+- [~] A23 Save/rename profile dialog. `Views/SaveProfileDialog.xaml`
+- [~] A24 Confirm dialog (themed): apply, restore, delete, revoke, lookup consent. `Services/IConfirmDialog.cs`, `Views/ConfirmDialog.xaml(.cs)`, `ViewModels/ConfirmViewModel.cs`
+- [~] A25 Crash message (native MessageBox). `Services/CrashReporter.cs`
+- [~] A26 Folder picker (native Windows, not restylable)
 
 Shared (`Themes/`)
-- [ ] A27 Colors, typography, layout, surfaces. `Colors|Typography|Layout|Surfaces|Theme.xaml`
-- [ ] A28 Controls: buttons, inputs, checkboxes, lists, scrollbars, tooltips, progress. `Controls.xaml`
-- [ ] A29 Icons and game icons. `Icons.xaml`, `GameIcon.cs`, `IconKeyConverter.cs`
-- [ ] A30 Motion and smooth scrolling; Light appearance. `Motion.xaml`, `Motion/`
+- [~] A27 Colors, typography, layout, surfaces. `Colors|Typography|Layout|Surfaces|Theme.xaml`
+- [~] A28 Controls: buttons, inputs, checkboxes, lists, scrollbars, tooltips, progress. `Controls.xaml`
+- [~] A29 Icons and game icons. `Icons.xaml`, `GameIcon.cs`, `IconKeyConverter.cs`
+- [~] A30 Motion and smooth scrolling; Light appearance. `Motion.xaml`, `Motion/`
