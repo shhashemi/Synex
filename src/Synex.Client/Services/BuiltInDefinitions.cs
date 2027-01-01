@@ -22,7 +22,7 @@ public sealed class BuiltInDefinitions
     public BuiltInDefinitions(DefinitionUpdater updater)
     {
         _updater = updater;
-        _all = new(() => _updater.Resolve(_bundled.Value));
+        _all = new(() => KeepBundledNamesAndProcesses(_updater.Resolve(_bundled.Value), _bundled.Value));
     }
 
     public IReadOnlyList<GameDefinition> All => _all.Value;
@@ -55,6 +55,24 @@ public sealed class BuiltInDefinitions
 
         using var reader = new StreamReader(stream);
         return SettingsCatalogLoader.Load(reader.ReadToEnd());
+    }
+
+    // For bundled games the names and the processes to close come from this build, so an
+    // older download cannot bring back Persian names or ask to close a launcher.
+    private static IReadOnlyList<GameDefinition> KeepBundledNamesAndProcesses(
+        IReadOnlyList<GameDefinition> resolved, IReadOnlyList<GameDefinition> bundled)
+    {
+        foreach (var definition in resolved)
+        {
+            var own = bundled.FirstOrDefault(b => b.GameId == definition.GameId);
+            if (own is not null)
+            {
+                definition.DisplayName = own.DisplayName;
+                definition.LaunchersToClose = own.LaunchersToClose;
+            }
+        }
+
+        return resolved;
     }
 
     private static IReadOnlyList<GameDefinition> Load()

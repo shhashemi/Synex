@@ -1,49 +1,50 @@
 using System.Windows;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
+using Synex.Client.Services;
+using Synex.Core.Formatting;
 using Synex.Core.Online;
-using Synex.Shared.Updates;
-using Velopack;
+using Synex.Core.Updates;
 
 namespace Synex.Client.ViewModels;
 
 /// <summary>
-/// Checks, downloads and installs updates with Velopack, and tells the shell
-/// when to show the update banner. Restarting is always the user's own click.
+/// Runs the automatic updates (at startup, on a timer and when the server
+/// requires one) and shows their status. Nothing here asks the user anything.
 /// </summary>
 public sealed class UpdateViewModel : ObservableObject
 {
     private readonly ILocalizationService _localization;
+    private readonly IJalaliDateService _dates;
     private readonly MinimumVersionHandler _gate;
-    private readonly ILogger<UpdateViewModel> _logger;
-    private readonly Lazy<UpdateManager> _manager;
-    private UpdateInfo? _available;
-    private bool _downloaded;
-    private string _message = string.Empty;
+    private readonly AutoUpdater _updater;
+    private readonly VelopackUpdateClient _client;
+    private readonly DispatcherTimer _timer = new();
 
     public UpdateViewModel(
         ILocalizationService localization,
+        IJalaliDateService dates,
         MinimumVersionHandler gate,
-        Uri serverAddress,
-        ILogger<UpdateViewModel> logger)
+        AutoUpdater updater,
+        VelopackUpdateClient client)
     {
         _localization = localization;
+        _dates = dates;
         _gate = gate;
-        _logger = logger;
-        _manager = new(() => new UpdateManager(new Uri(serverAddress, UpdateRoutes.Feed.TrimStart('/')).AbsoluteUri));
-        CheckCommand = new AsyncRelayCommand(CheckAsync);
-        DownloadCommand = new AsyncRelayCommand(DownloadAsync, () => _available is not null && !_downloaded);
-        RestartCommand = new RelayCommand(Restart, () => _downloaded);
+        _updater = updater;
+        _client = client;
+        CheckCommand = new AsyncRelayCommand(() => RunAsync(UpdateTrigger.Manual));
+        _timer.Tick += (_, _) => _ = RunAsync(UpdateTrigger.Periodic);
 
+        updater.Changed += (_, _) => Refresh();
         gate.Changed += (_, _) => Application.Current?.Dispatcher.BeginInvoke(() =>
         {
-            OnPropertyChanged(nameof(ShowBanner));
-            OnPropertyChanged(nameof(BannerText));
+            Refresh();
             if (gate.UpdateRequired)
             {
-                _ = CheckCommand.ExecuteAsync(null);
+                _ = RunAsync(UpdateTrigger.Required);
             }
         });
     }
@@ -56,110 +57,56 @@ public sealed class UpdateViewModel : ObservableObject
 
     public string CheckText => Text("Update.Check");
 
-    public string DownloadText => Text("Update.Download");
+    public string ChannelText => string.Format(
+        Text("Update.Channel"),
+        _updater.State == UpdateState.NotInstalled ? "—" : _client.CurrentChannel ?? "—");
 
-    public string RestartText => Text("Update.Restart");
+    public string LastCheckText => string.Format(
+        Text("Update.LastCheck"),
+        _updater.LastCheck is { } time ? _dates.FormatDateTime(time) : Text("Update.Never"));
 
     public IAsyncRelayCommand CheckCommand { get; }
 
-    public IAsyncRelayCommand DownloadCommand { get; }
-
-    public IRelayCommand RestartCommand { get; }
-
-    public string Message
+    /// <summary>What the updater is doing; empty before the first check.</summary>
+    public string Message => _updater.State switch
     {
-        get => _message;
-        private set => SetProperty(ref _message, value);
-    }
+        UpdateState.Idle => string.Empty,
+        var state => Text($"Update.State.{state}"),
+    };
 
-    public bool ShowBanner => _gate.UpdateRequired || _available is not null;
+    public bool IsWorking => _updater.State is UpdateState.Checking or UpdateState.Downloading;
 
-    public string BannerText => Text(_gate.UpdateRequired ? "Update.Required" : "Update.Banner");
+    /// <summary>A notice only: a download or restart is under way, or this version is too old.</summary>
+    public bool ShowBanner => _gate.UpdateRequired
+        || _updater.State is UpdateState.Downloading or UpdateState.Restarting;
 
-    private async Task CheckAsync()
+    public string BannerText => _gate.UpdateRequired ? Text("Update.Required") : Message;
+
+    /// <summary>The startup check; also starts the timer. Call on the UI thread.</summary>
+    public Task StartAsync() => RunAsync(UpdateTrigger.Startup);
+
+    private async Task RunAsync(UpdateTrigger trigger)
     {
-        try
-        {
-            var manager = _manager.Value;
+        _timer.Stop();
 
-            // A build run from source or a plain folder cannot update itself.
-            if (!manager.IsInstalled)
-            {
-                Message = Text("Update.NotInstalled");
-                return;
-            }
+        // Never throws for a failed update: the updater logs it and shortens the delay.
+        await _updater.RunAsync(trigger);
 
-            if (_downloaded)
-            {
-                return;
-            }
-
-            Message = Text("Update.Checking");
-            _available = await manager.CheckForUpdatesAsync();
-            Message = _available is null
-                ? Text("Update.UpToDate")
-                : string.Format(Text("Update.Available"), _available.TargetFullRelease.Version);
-        }
-        catch (Exception ex)
-        {
-            Fail("Checking", ex);
-        }
-
-        Refresh();
-    }
-
-    private async Task DownloadAsync()
-    {
-        if (_available is not { } update)
-        {
-            return;
-        }
-
-        try
-        {
-            Message = Text("Update.Downloading");
-            await _manager.Value.DownloadUpdatesAsync(update);
-            _downloaded = true;
-            Message = Text("Update.Ready");
-        }
-        catch (Exception ex)
-        {
-            Fail("Downloading", ex);
-        }
-
-        Refresh();
-    }
-
-    private void Restart()
-    {
-        if (_available is not { } update)
-        {
-            return;
-        }
-
-        try
-        {
-            _manager.Value.ApplyUpdatesAndRestart(update.TargetFullRelease);
-        }
-        catch (Exception ex)
-        {
-            Fail("Installing", ex);
-        }
+        // Restarted, so that overlapping runs leave one pending tick.
+        _timer.Stop();
+        _timer.Interval = _updater.NextDelay;
+        _timer.Start();
     }
 
     private void Refresh()
     {
-        DownloadCommand.NotifyCanExecuteChanged();
-        RestartCommand.NotifyCanExecuteChanged();
+        OnPropertyChanged(nameof(ChannelText));
+        OnPropertyChanged(nameof(LastCheckText));
+        OnPropertyChanged(nameof(Message));
+        OnPropertyChanged(nameof(IsWorking));
         OnPropertyChanged(nameof(ShowBanner));
+        OnPropertyChanged(nameof(BannerText));
     }
 
     private string Text(string key) => _localization.GetString(key);
-
-    private void Fail(string action, Exception ex)
-    {
-        // Only the type: messages may contain local paths.
-        _logger.LogWarning("{Action} an update failed: {Error}.", action, ex.GetType().Name);
-        Message = Text("Update.Failed");
-    }
 }

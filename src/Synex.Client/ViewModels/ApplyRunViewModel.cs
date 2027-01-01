@@ -9,6 +9,8 @@ using Synex.Core.Accounts;
 using Synex.Core.Detection;
 using Synex.Core.Settings.Apply;
 using Synex.Shared.GameDefinitions;
+using Synex.Shared;
+using Synex.Core.Updates;
 
 namespace Synex.Client.ViewModels;
 
@@ -41,6 +43,7 @@ public sealed class ApplyRunViewModel : ObservableObject
     private readonly ILocalizationService _localization;
     private readonly ApplySession _session;
     private readonly ApplyFlow _flow;
+    private readonly ActivityTracker _activity;
     private readonly IConfirmDialog _confirm;
     private readonly ILogger<ApplyRunViewModel> _logger;
     private readonly GameScanner _scanner;
@@ -59,8 +62,10 @@ public sealed class ApplyRunViewModel : ObservableObject
         ILogger<ApplyRunViewModel> logger,
         GameScanner scanner,
         SteamAccountNames steamNames,
-        AccountNicknames nicknames)
+        AccountNicknames nicknames,
+        ActivityTracker activity)
     {
+        _activity = activity;
         _scanner = scanner;
         _steamNames = steamNames;
         _nicknames = nicknames;
@@ -188,6 +193,9 @@ public sealed class ApplyRunViewModel : ObservableObject
             return;
         }
 
+        // An update must not restart the app before this run ends.
+        using var work = _activity.Begin();
+
         // Fixed now: the user can navigate while the run is in progress.
         var entries = _session.Entries;
         var selection = _session.Selection;
@@ -289,5 +297,5 @@ public sealed class ApplyRunViewModel : ObservableObject
 
     private string Blocked(IReadOnlyList<LauncherProcess> running) => string.Format(
         _localization.GetString("Run.Blocked"),
-        string.Join("، ", running.Select(p => p.DisplayName ?? p.ProcessName)));
+        string.Join("، ", running.Select(p => GameName.InText(p.DisplayName ?? p.ProcessName)).Distinct()));
 }

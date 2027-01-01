@@ -76,7 +76,7 @@ public sealed class RestoreResult(ImmutableArray<FileRestoreOutcome> outcomes)
 /// <remarks>
 /// Deliberately keeps going after one file fails — files are independent,
 /// so one bad write should not block the rest from applying. Whether the
-/// game/launcher is actually closed is checked by the apply flow (step
+/// game is actually closed is checked by the apply flow (step
 /// E7) before this executor ever runs; this class only deals with the
 /// file operations themselves.
 /// </remarks>

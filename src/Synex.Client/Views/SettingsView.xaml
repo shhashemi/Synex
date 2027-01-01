@@ -32,6 +32,8 @@
                                    Text="{Binding HeaderText}" />
                     </StackPanel>
                     <TextBlock Margin="0,0,0,12" Style="{DynamicResource Text.Caption}" TextWrapping="Wrap" Text="{Binding VersionText}" />
+                    <TextBlock Margin="0,-8,0,4" Style="{DynamicResource Text.Caption}" TextWrapping="Wrap" Text="{Binding ChannelText}" />
+                    <TextBlock Margin="0,0,0,12" Style="{DynamicResource Text.Caption}" TextWrapping="Wrap" Text="{Binding LastCheckText}" />
                     <WrapPanel>
                         <Button Margin="0,0,8,0"
                                 Style="{DynamicResource Style.SecondaryButton}"
@@ -47,27 +49,10 @@
                                            Text="{Binding CheckText}" />
                             </StackPanel>
                         </Button>
-                        <Button Margin="0,0,8,0"
-                                Command="{Binding DownloadCommand}"
-                                AutomationProperties.Name="{Binding DownloadText}">
-                            <StackPanel Orientation="Horizontal">
-                                <Path Style="{StaticResource Style.Icon}"
-                                      Data="{StaticResource Icon.Download}"
-                                      TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                                <Border Width="8" />
-                                <TextBlock VerticalAlignment="Center"
-                                           Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                           Text="{Binding DownloadText}" />
-                            </StackPanel>
-                        </Button>
-                        <Button Command="{Binding RestartCommand}" Content="{Binding RestartText}" />
                     </WrapPanel>
                     <ProgressBar Margin="0,12,0,0"
                                  IsIndeterminate="True"
-                                 Visibility="{Binding CheckCommand.IsRunning, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
-                    <ProgressBar Margin="0,12,0,0"
-                                 IsIndeterminate="True"
-                                 Visibility="{Binding DownloadCommand.IsRunning, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                 Visibility="{Binding IsWorking, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
                     <Border Margin="0,12,0,0">
                         <Border.Style>
                             <Style TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Alert}">

@@ -161,26 +161,9 @@
                         BorderBrush="{StaticResource Brush.Border}"
                         BorderThickness="0,1,0,0">
                     <StackPanel>
-                        <!-- A Grid (fixed spacer column), not a DockPanel: see the comment
-                             on the nav item template about one-sided Margin under RTL. -->
-                        <Grid Margin="0,0,0,8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="8" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0"
-                                       Style="{StaticResource Text.Caption}"
-                                       VerticalAlignment="Center"
-                                       Text="{Binding Update.VersionText}" />
-                            <Ellipse Grid.Column="2"
-                                     Width="8"
-                                     Height="8"
-                                     VerticalAlignment="Center"
-                                     Fill="{StaticResource Brush.Primary}"
-                                     Visibility="{Binding Update.ShowBanner, Converter={StaticResource Visible}}"
-                                     ToolTip="{Binding Update.BannerText}" />
-                        </Grid>
+                        <TextBlock Margin="0,0,0,8"
+                                   Style="{StaticResource Text.Caption}"
+                                   Text="{Binding Update.VersionText}" />
                         <StackPanel DataContext="{Binding Ad}"
                                     Visibility="{Binding IsVisible, Converter={StaticResource Visible}}">
                             <!-- Ad slot: clearly labelled and visually quieter than the app. -->
@@ -243,14 +226,7 @@
                     Style="{DynamicResource Style.Card}"
                     BorderBrush="{DynamicResource Brush.Glass.EdgeAccent}"
                     Visibility="{Binding Update.ShowBanner, Converter={StaticResource Visible}}">
-                <DockPanel>
-                    <Button DockPanel.Dock="Right"
-                            Margin="12,0,0,0"
-                            Style="{DynamicResource Style.SecondaryButton}"
-                            Command="{Binding OpenUpdateCommand}"
-                            Content="{Binding OpenUpdateText}" />
-                    <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Update.BannerText}" />
-                </DockPanel>
+                <TextBlock TextWrapping="Wrap" Text="{Binding Update.BannerText}" />
             </Border>
             <ContentControl x:Name="PageHost"
                             motion:MotionBehaviors.PageKey="{Binding Navigation.CurrentPage}"

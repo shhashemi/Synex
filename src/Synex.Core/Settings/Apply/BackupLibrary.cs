@@ -15,7 +15,7 @@ public sealed record BackupInfo(
 
 public enum RestoreOutcomeKind
 {
-    /// <summary>A game or launcher is running; nothing was touched.</summary>
+    /// <summary>The game is running; nothing was touched.</summary>
     Blocked,
 
     Restored,

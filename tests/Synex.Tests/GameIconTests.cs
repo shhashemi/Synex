@@ -53,6 +53,23 @@ public class GameIconTests
         }
     }
 
+    [Fact]
+    public void Client_project_links_the_name_image_for_every_defined_game()
+    {
+        var client = Path.Combine(RepositoryRoot(), "src", "Synex.Client");
+        var resources = XDocument.Load(Path.Combine(client, "Synex.Client.csproj")).Descendants("Resource").ToList();
+
+        foreach (var file in Directory.GetFiles(Path.Combine(RepositoryRoot(), "data", "definitions"), "*.json"))
+        {
+            using var json = JsonDocument.Parse(File.ReadAllText(file));
+            var id = json.RootElement.GetProperty("gameId").GetString();
+
+            var link = Assert.Single(resources, r => r.Attribute("Link")?.Value == $@"Assets\Names\{id}.png");
+            var source = link.Attribute("Include")!.Value.Replace('\\', Path.DirectorySeparatorChar);
+            Assert.True(File.Exists(Path.Combine(client, source)), $"Missing name image for game '{id}'.");
+        }
+    }
+
     [Theory]
     [InlineData("GamePickerView")]
     [InlineData("ProfileLibraryView")]

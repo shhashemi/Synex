@@ -6,6 +6,8 @@ using Synex.Client.Services;
 using Synex.Core.Accounts;
 using Synex.Core.Formatting;
 using Synex.Core.Settings.Apply;
+using Synex.Shared;
+using Synex.Core.Updates;
 
 namespace Synex.Client.ViewModels;
 
@@ -20,6 +22,7 @@ public sealed class BackupsPageViewModel : PageViewModel
 {
     private readonly ILocalizationService _localization;
     private readonly BackupLibrary _library;
+    private readonly ActivityTracker _activity;
     private readonly BuiltInDefinitions _definitions;
     private readonly IJalaliDateService _dates;
     private readonly IConfirmDialog _confirm;
@@ -39,8 +42,10 @@ public sealed class BackupsPageViewModel : PageViewModel
         IConfirmDialog confirm,
         ILogger<BackupsPageViewModel> logger,
         SteamAccountNames steamNames,
-        AccountNicknames nicknames)
+        AccountNicknames nicknames,
+        ActivityTracker activity)
     {
+        _activity = activity;
         _localization = localization;
         _library = library;
         _definitions = definitions;
@@ -115,7 +120,7 @@ public sealed class BackupsPageViewModel : PageViewModel
         return new BackupRow(
             backup,
             account,
-            $"{backup.Definition.DisplayName} · {_dates.FormatDateTime(backup.CreatedAtUtc)}",
+            $"{GameName.InText(backup.Definition.DisplayName)} · {_dates.FormatDateTime(backup.CreatedAtUtc)}",
             // U+200E keeps the Latin account id in order inside the RTL text.
             string.Format(
                 _localization.GetString("Backups.Details"),
@@ -125,6 +130,9 @@ public sealed class BackupsPageViewModel : PageViewModel
 
     private async Task RestoreAsync()
     {
+        // An update must not restart the app before the restore ends.
+        using var work = _activity.Begin();
+
         if (Selected is not { } row
             || !_confirm.Confirm(RestoreText, string.Format(_localization.GetString("Backups.Confirm"), row.Name)))
         {
@@ -143,7 +151,7 @@ public sealed class BackupsPageViewModel : PageViewModel
             {
                 Message = string.Format(
                     _localization.GetString("Run.Blocked"),
-                    string.Join("، ", report.Running.Select(p => p.DisplayName ?? p.ProcessName)));
+                    string.Join("، ", report.Running.Select(p => GameName.InText(p.DisplayName ?? p.ProcessName)).Distinct()));
                 return;
             }
 

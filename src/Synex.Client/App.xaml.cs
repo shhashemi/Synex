@@ -10,6 +10,7 @@ using Synex.Client.Services;
 using Synex.Client.Themes;
 using Synex.Client.ViewModels;
 using Synex.Core.Online;
+using Synex.Core.Updates;
 
 namespace Synex.Client;
 
@@ -54,6 +55,9 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _logger?.LogInformation("Application exit with code {ExitCode}.", e.ApplicationExitCode);
+
+        // A downloaded update is installed once the process has ended.
+        _services?.GetService<AutoUpdater>()?.OnExit();
         base.OnExit(e);
     }
 
@@ -97,7 +101,7 @@ public partial class App : Application
 
         // In the background: startup never waits for the server.
         _ = Task.Run(() => UpdateDefinitionsAsync(logger));
-        _ = _services.GetRequiredService<UpdateViewModel>().CheckCommand.ExecuteAsync(null);
+        _ = _services.GetRequiredService<UpdateViewModel>().StartAsync();
     }
 
     private async Task UpdateDefinitionsAsync(ILogger logger)

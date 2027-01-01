@@ -1,10 +1,12 @@
 {
   "definitionVersion": 1,
   "gameId": "r6",
-  "displayName": "رینبو سیکس سیج",
+  "displayName": "Rainbow Six Siege",
   "launchersToClose": [
-    { "processName": "RainbowSix.exe", "displayName": "رینبو سیکس سیج" },
-    { "processName": "upc.exe", "displayName": "یوبی‌سافت کانکت" }
+    { "processName": "RainbowSix.exe", "displayName": "Rainbow Six Siege" },
+    { "processName": "RainbowSix_BE.exe", "displayName": "Rainbow Six Siege" },
+    { "processName": "RainbowSix_Vulkan.exe", "displayName": "Rainbow Six Siege" },
+    { "processName": "RainbowSix_DX11.exe", "displayName": "Rainbow Six Siege" }
   ],
   "accountSource": { "kind": "UbisoftR6Documents" },
   "files": [

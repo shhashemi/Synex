@@ -20,7 +20,8 @@ public class Cs2DefinitionTests
         Assert.Equal(
             ["cs2.user_keys", "cs2.user_convars", "cs2.machine_convars", "cs2.video"],
             definition.Files.Select(file => file.DocumentKind));
-        Assert.Contains("steam.exe", definition.LaunchersToClose.Select(launcher => launcher.ProcessName));
+        // Only the game has to be closed, never Steam.
+        Assert.Equal(["cs2.exe"], definition.LaunchersToClose.Select(launcher => launcher.ProcessName));
     }
 
     [Fact]

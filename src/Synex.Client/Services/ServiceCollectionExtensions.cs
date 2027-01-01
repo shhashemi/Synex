@@ -14,6 +14,7 @@ using Synex.Core.GameDefinitions;
 using Synex.Core.Online;
 using Synex.Core.Profiles;
 using Synex.Core.Settings.Apply;
+using Synex.Core.Updates;
 using Synex.Shared.Updates;
 
 namespace Synex.Client.Services;
@@ -97,6 +98,18 @@ public static class ServiceCollectionExtensions
                 AllowAutoRedirect = false,
                 PooledConnectionLifetime = TimeSpan.FromMinutes(5),
             },
+        });
+        services.AddSingleton<ActivityTracker>();
+        services.AddSingleton<VelopackUpdateClient>();
+        services.AddSingleton(provider =>
+        {
+            var logger = provider.GetRequiredService<ILogger<AutoUpdater>>();
+            return new AutoUpdater(
+                provider.GetRequiredService<VelopackUpdateClient>(),
+                provider.GetRequiredService<ActivityTracker>(),
+                TimeProvider.System,
+                // Only the type: messages may contain local paths.
+                ex => logger.LogWarning("Update failed: {Error}.", ex.GetType().Name));
         });
         services.AddSingleton<UpdateViewModel>();
         services.AddSingleton(provider => new SynexApiClient(

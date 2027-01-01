@@ -3,7 +3,7 @@ namespace Synex.Shared.GameDefinitions;
 /// <summary>
 /// The versioned, JSON-serializable description of one supported game:
 /// where its settings files live, how its account folders are found,
-/// which launcher processes must be closed before a safe apply, and which
+/// which game processes must be closed before a safe apply, and which
 /// files to parse. Adding a game later means adding one of these, not
 /// changing code (see docs/SPEC.md).
 /// </summary>
@@ -30,10 +30,10 @@ public sealed class GameDefinition
     /// </summary>
     public required string GameId { get; set; }
 
-    /// <summary>Persian display name shown in the UI.</summary>
+    /// <summary>English game name shown in the UI.</summary>
     public required string DisplayName { get; set; }
 
-    /// <summary>Launcher/game processes that must be closed before a safe apply.</summary>
+    /// <summary>The game's own processes, which must be closed before a safe apply. Launchers are not listed.</summary>
     public List<LauncherProcess> LaunchersToClose { get; set; } = [];
 
     /// <summary>How per-user accounts for this game are discovered on disk.</summary>
@@ -46,10 +46,10 @@ public sealed class GameDefinition
 /// <summary>A process that must not be running during a safe apply.</summary>
 public sealed class LauncherProcess
 {
-    /// <summary>Executable name as it appears in the process list (e.g. <c>"steam.exe"</c>).</summary>
+    /// <summary>Executable name as it appears in the process list (e.g. <c>"cs2.exe"</c>).</summary>
     public required string ProcessName { get; set; }
 
-    /// <summary>Persian label for UI messaging (e.g. <c>"استیم"</c>). Falls back to <see cref="ProcessName"/> if omitted.</summary>
+    /// <summary>English name for UI messaging (e.g. <c>"Counter-Strike 2"</c>). Falls back to <see cref="ProcessName"/> if omitted.</summary>
     public string? DisplayName { get; set; }
 }
 

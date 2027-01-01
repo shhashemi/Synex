@@ -13,49 +13,22 @@
     position: relative;
     isolation: isolate;
     display: grid;
-    gap: var(--space-7);
-    padding-block: var(--space-6);
+    gap: var(--space-6);
+    padding-block: var(--space-4) var(--space-6);
     text-align: center;
 }
 
-.hero__bg {
-    position: absolute;
-    inset: calc(-1 * var(--space-6)) 0 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
-    mask-image: radial-gradient(closest-side, #000 40%, transparent);
-}
+/* Shown whole at every width (no crop), so no per-breakpoint focal point is needed.
+   The mask only fades the edges into the page. */
+.hero__banner { display: block; }
 
-.hero__grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgb(244 244 246 / .06) 1px, transparent 1px),
-        linear-gradient(90deg, rgb(244 244 246 / .06) 1px, transparent 1px);
-    background-size: 48px 48px;
-    background-position: center top;
-}
-
-/* Soft light from gradients only; no blur filter. */
-.hero__orb {
-    position: absolute;
-    width: min(34rem, 80%);
-    aspect-ratio: 1;
-    border-radius: 50%;
-}
-
-.hero__orb--a {
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    background: radial-gradient(closest-side, rgb(238 43 70 / .28), transparent);
-}
-
-.hero__orb--b {
-    inset-block-end: 0;
-    inset-inline-end: 0;
-    background: radial-gradient(closest-side, rgb(159 17 40 / .38), transparent);
+.hero__banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent);
+    mask-image: linear-gradient(to bottom, #000 92%, transparent);
 }
 
 .hero__eyebrow {
@@ -116,16 +89,7 @@
     .hero__points { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* Two columns: text at the start (right), art at the end (left). */
 @media (min-width: 60rem) {
-    .hero {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: center;
-        text-align: start;
-    }
-
-    .hero h1, .hero .hero__lead { margin-inline: 0; }
-    .hero__actions { justify-content: flex-start; }
     .hero__more { display: block; }
 }
 
@@ -170,47 +134,6 @@
 .button--shine:hover::after {
     transform: translateX(-110%);
     transition: transform var(--duration-slower) var(--ease-standard);
-}
-
-/* ---------- Hero art ---------- */
-
-.art {
-    position: relative;
-    display: grid;
-    width: 100%;
-    max-width: 36rem;
-    margin-inline: auto;
-}
-
-/* Red light behind the panels. */
-.art::before {
-    content: "";
-    position: absolute;
-    inset: -12% 0;
-    z-index: -1;
-    background: radial-gradient(closest-side, rgb(255 41 73 / .34), transparent);
-}
-
-.art__panel {
-    position: relative;
-    aspect-ratio: 2 / 1;
-    overflow: hidden;
-    background: var(--gradient-brand-glow);
-    clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
-}
-
-.art__panel--r6 { margin-block-start: var(--space-3); }
-.art__panel picture, .art__panel img { display: block; width: 100%; height: 100%; }
-.art__panel img { object-fit: cover; }
-
-/* Dark scrim with a red edge of light. */
-.art__panel::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(to top, rgb(9 9 13 / .75), transparent 55%),
-        linear-gradient(100deg, rgb(229 29 59 / .35), transparent 35%);
 }
 
 /* ---------- Sections ---------- */
@@ -280,6 +203,17 @@
         justify-self: center;
         width: calc(50% - var(--space-4) / 2);
     }
+
+    /* VERIFY: tablet focal point for the CS2 card; tweak alongside the
+       default above once the real art is in. */
+    .game--cs2 { --focus-x: 90%; --focus-y: 46%; --focus-zoom: 1.1; }
+}
+
+/* Desktop: narrower per-card columns, so the same relative crop can want a
+   touch more zoom to keep both characters comfortably inside the frame.
+   VERIFY against the real banner. */
+@media (min-width: 60rem) {
+    .game--cs2 { --focus-x: 86%; --focus-y: 46%; --focus-zoom: 1.15; }
 }
 
 /* A line joins the steps once they sit in one row. */
@@ -318,26 +252,85 @@
     box-shadow: 0 0 32px rgb(var(--game-accent) / .3);
 }
 
-/* The art keeps one shape; its box clips the hover zoom. */
-.game__card picture, .game__art {
+/* The frame keeps one shape and clips both the hover zoom and the name band.
+   --focus-x/--focus-y/--focus-zoom are the per-game, per-breakpoint focal
+   point: they pan (and, if needed, zoom) the art so its subject stays
+   centred in the 4:3 box instead of being cropped by object-fit: cover. */
+.game__frame {
+    position: relative;
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
     overflow: hidden;
 }
 
-.game__banner { display: block; width: 100%; height: 100%; object-fit: cover; }
-.game--cs2 .game__banner { object-position: 75% 50%; }
+.game__frame picture { display: block; width: 100%; height: 100%; }
+
+.game__banner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus-x, 50%) var(--focus-y, 50%);
+    transform: scale(var(--focus-zoom, 1));
+    transform-origin: var(--focus-x, 50%) var(--focus-y, 50%);
+}
+
+/* CS2's two operators sit toward the right of the source photo, so the
+   default centred crop cuts them off. Pan the focal point right and zoom in
+   just enough that no blank edge ever shows.
+   VERIFY: these are best-guess values against the real banner; nudge
+   --focus-x (horizontal, higher = further right), --focus-y (vertical) or
+   --focus-zoom per breakpoint below if the two characters still look
+   off-centre or clipped once you can see the rendered cards. */
+.game--cs2 { --focus-x: 88%; --focus-y: 46%; --focus-zoom: 1.12; }
 
 .game__art {
     color: var(--red-500);
     background: radial-gradient(closest-side, rgb(229 29 59 / .22), transparent);
 }
 
-.game__caption { margin-block-start: auto; padding: var(--space-4); }
+/* Name band: a dark, blurred strip pinned to the bottom of the frame so the
+   typography image reads clearly without covering the art above it. */
+.game__nameband {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    background: linear-gradient(to top, rgb(8 8 10 / .88), rgb(8 8 10 / .5) 65%, transparent);
+}
 
-.game h3 { font-size: var(--text-h2); margin: 0 0 var(--space-1); }
-.game__name { display: block; width: min(100%, 16rem); height: 3.5rem; margin-inline: auto; object-fit: contain; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .game__nameband {
+        backdrop-filter: blur(8px) saturate(1.1);
+        -webkit-backdrop-filter: blur(8px) saturate(1.1);
+        background: linear-gradient(to top, rgb(8 8 10 / .74), rgb(8 8 10 / .3) 70%, transparent);
+    }
+}
+
+/* No blur available, or the user asked for less transparency: fall back to
+   a solid-enough gradient that still keeps the name legible. */
+@media (prefers-reduced-transparency: reduce) {
+    .game__nameband {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: linear-gradient(to top, rgb(6 6 8 / .96), rgb(6 6 8 / .9) 65%, transparent);
+    }
+}
+
+.game__caption { margin-block-start: auto; padding: var(--space-3) var(--space-4) 0; }
+
+.game h3 {
+    margin: 0;
+    font-size: var(--text-h2);
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 1px 3px rgb(0 0 0 / .65);
+}
+.game__name { display: block; width: min(100%, 14rem); height: 3rem; margin-inline: auto; object-fit: contain; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .65)); }
 .game p { margin: 0; color: var(--text); font-size: var(--text-caption); }
 
 /* Share-code banner. */
@@ -433,12 +426,9 @@
 /* ---------- Motion (only when the user allows it) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-    .hero__text, .art__panel {
+    .hero__text {
         animation: hero-rise var(--duration-slower) var(--ease-decelerate) both;
     }
-
-    .art__panel--cs2 { animation-delay: calc(var(--stagger) * 2); }
-    .art__panel--r6 { animation-delay: calc(var(--stagger) * 4); }
 
     .feature:hover, .step:hover { transform: translateY(-4px); }
 
@@ -446,7 +436,9 @@
     .game__card:hover { transform: translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
 
     .game__banner { transition: transform var(--duration-slow) var(--ease-standard); }
-    .game__card:hover .game__banner { transform: scale(1.05); }
+    /* Same transform-origin as the base rule, so the hover zoom stays on
+       the focal point instead of re-shifting the framing. */
+    .game__card:hover .game__banner { transform: scale(calc(var(--focus-zoom, 1) * 1.05)); }
 
     .faq__item[open] p { animation: hero-rise var(--duration-base) var(--ease-decelerate); }
 }
