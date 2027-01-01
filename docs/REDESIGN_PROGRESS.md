@@ -3,9 +3,8 @@
 Branch `ui-v3`, from `dev` @ 194b347.
 
 ## Status
-- Phases 0, 1 and 2: done (U0.1-U2.10).
-- U3.1-U3.9: done.
-- Next: U3.10.
+- Phases 0-3: done (U0.1-U3.10). PR #5 ready for review.
+- Next: U4.1 (after PR #5 is merged, open a new draft PR).
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -48,11 +47,14 @@ Branch `ui-v3`, from `dev` @ 194b347.
   admin header, login and dashboard.
 - U3.9: users search/empty/paging, ad status badges and toggle, ad form
   (new, edit, delete, errors), phone width.
+- U3.10: scroll reveals, header progress line, page transitions; nothing
+  hidden with JS off or reduced motion.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
 - U3.1-U3.7: server Pages, site/landing/pages CSS, site.js,
   GoogleSignInFlow.cs (see git log).
 - U3.9: Admin/Users, Admin/Ads/{Index,Edit}, admin.css.
+- U3.10: motion.css, motion.js.
 - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models
   and services (see git log).
