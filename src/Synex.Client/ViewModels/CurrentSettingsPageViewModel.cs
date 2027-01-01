@@ -168,6 +168,7 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
         if (selection is null)
         {
             Heading = string.Empty;
+            GameId = null;
             Show([]);
             Message = _localization.GetString("Viewer.NoSelection");
             return;

@@ -14,7 +14,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.1: done.
 - U2.2a: done.
 - U2.2b: done.
-- Next: U2.3a.
+- U2.3a: done.
+- Next: U2.3b.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -29,6 +30,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
   settings (R10, build in U2.2b); draft PR #5 for CI.
 
 ## VERIFY
+- U2.3a: linked banner resources load at run time (CI only builds).
 - REFERENCE.md "Conflicts" other than 6 and 7: proposals await the user's OK.
 
 ## VISUAL CHECK
@@ -38,10 +40,10 @@ Branch `ui-v3`, from `dev` @ 194b347.
   with settings opens game settings; its lookup and nickname buttons do not;
   rows without settings stay; check disc and arrow (pointing left) at the left;
   no overflow at the smallest window; first-run card glow.
-- App: `dotnet run --project src/Synex.Client` - sidebar glow, dark title bar;
-  home: games card on the right, selected tile glows (not clipped), search
-  again at the bottom left of the accounts card, progress while scanning,
-  faded icon only when there are no accounts.
+- U2.3a: `dotnet run --project src/Synex.Client` - game settings: banner behind
+  the title (not mirrored, name readable), save and read again at the left, red
+  selected pill, no banner without an account.
+- App (same command): sidebar glow, dark title bar, home bento cards.
 
 ## Files touched
 - U0.1: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md, docs/UI_INVENTORY.md.
@@ -56,3 +58,5 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.2a: Client Views/GamePickerView.xaml.
 - U2.2b: Client Views/GamePickerView.xaml(.cs), ViewModels/HomePageViewModel.cs,
   Localization/PersianLocalizationService.cs.
+- U2.3a: Client Views/CurrentSettingsView.xaml, Themes/GameBanner.cs,
+  Synex.Client.csproj, ViewModels/CurrentSettingsPageViewModel.cs, GameIconTests.

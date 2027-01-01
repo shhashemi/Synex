@@ -3,84 +3,84 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:themes="clr-namespace:Synex.Client.Themes">
     <UserControl.Resources>
-        <!-- Category filter as a pill. -->
-        <Style x:Key="Viewer.Chip" TargetType="{x:Type ListBoxItem}">
-            <Setter Property="Margin" Value="0,0,8,8" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                        <Border x:Name="Root"
-                                Padding="14,4"
-                                Background="{StaticResource Brush.Surface}"
-                                BorderBrush="{StaticResource Brush.Border}"
-                                BorderThickness="1"
-                                CornerRadius="999">
-                            <ContentPresenter />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
-                            </Trigger>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.Primary}" />
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.Primary}" />
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        <!-- Darkens the art behind the title (start) and the buttons (end). -->
+        <LinearGradientBrush x:Key="Viewer.Scrim" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Offset="0" Color="#F2111116" />
+            <GradientStop Offset="0.55" Color="#66111116" />
+            <GradientStop Offset="1" Color="#CC111116" />
+        </LinearGradientBrush>
     </UserControl.Resources>
     <DockPanel>
-        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-            <Button DockPanel.Dock="Right"
-                    Style="{DynamicResource Style.SecondaryButton}"
-                    Command="{Binding RefreshCommand}"
-                    AutomationProperties.Name="{Binding RefreshText}">
-                <StackPanel Orientation="Horizontal">
-                    <Path Style="{StaticResource Style.Icon}"
-                          Data="{StaticResource Icon.Refresh}"
-                          TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                    <Border Width="8" />
-                    <TextBlock VerticalAlignment="Center"
-                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                               Text="{Binding RefreshText}" />
-                </StackPanel>
-            </Button>
-            <Button DockPanel.Dock="Right"
-                    Margin="0,0,8,0"
-                    Command="{Binding SaveProfileCommand}"
-                    Content="{Binding SaveProfileText}" />
-            <themes:GameIcon DockPanel.Dock="Left"
-                             Margin="0,0,8,0"
-                             VerticalAlignment="Center"
-                             GameId="{Binding GameId}">
-                <themes:GameIcon.Style>
-                    <Style TargetType="{x:Type themes:GameIcon}">
-                        <Style.Triggers>
-                            <!-- No account chosen, so no game to show. -->
-                            <DataTrigger Binding="{Binding Heading}" Value="">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </themes:GameIcon.Style>
-            </themes:GameIcon>
-            <TextBlock VerticalAlignment="Center"
-                       Style="{DynamicResource Text.Heading2}"
-                       Text="{Binding Heading}" />
-        </DockPanel>
+        <!-- Header band: game art, its name, then save and read again. -->
+        <Border DockPanel.Dock="Top"
+                Margin="0,0,0,12"
+                BorderBrush="{DynamicResource Brush.Glass.Edge}"
+                BorderThickness="1"
+                CornerRadius="12">
+            <Grid MinHeight="112">
+                <themes:GameBanner CornerRadius="11" GameId="{Binding GameId}">
+                    <themes:GameBanner.Style>
+                        <Style TargetType="{x:Type themes:GameBanner}">
+                            <Style.Triggers>
+                                <!-- No account chosen, so no game to show. -->
+                                <DataTrigger Binding="{Binding Heading}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </themes:GameBanner.Style>
+                </themes:GameBanner>
+                <Border Background="{StaticResource Viewer.Scrim}" CornerRadius="11" />
+                <DockPanel Margin="20,16">
+                    <Button DockPanel.Dock="Right"
+                            Style="{DynamicResource Style.SecondaryButton}"
+                            Command="{Binding RefreshCommand}"
+                            AutomationProperties.Name="{Binding RefreshText}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  Data="{StaticResource Icon.Refresh}"
+                                  TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <Border Width="8" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                       Text="{Binding RefreshText}" />
+                        </StackPanel>
+                    </Button>
+                    <Button DockPanel.Dock="Right"
+                            Margin="0,0,8,0"
+                            Command="{Binding SaveProfileCommand}"
+                            Content="{Binding SaveProfileText}" />
+                    <themes:GameIcon DockPanel.Dock="Left"
+                                     Width="44"
+                                     Height="44"
+                                     Margin="0,0,12,0"
+                                     VerticalAlignment="Center"
+                                     GameId="{Binding GameId}">
+                        <themes:GameIcon.Style>
+                            <Style TargetType="{x:Type themes:GameIcon}">
+                                <Style.Triggers>
+                                    <!-- No account chosen, so no game to show. -->
+                                    <DataTrigger Binding="{Binding Heading}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </themes:GameIcon.Style>
+                    </themes:GameIcon>
+                    <TextBlock Margin="0,0,12,0"
+                               VerticalAlignment="Center"
+                               Style="{DynamicResource Text.Heading1}"
+                               TextTrimming="CharacterEllipsis"
+                               Text="{Binding Heading}" />
+                </DockPanel>
+            </Grid>
+        </Border>
 
         <!-- Search field; the label doubles as the placeholder. -->
         <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
             <TextBox x:Name="SearchBox"
                      Padding="40,6,10,6"
-                     MinHeight="40"
+                     MinHeight="44"
                      Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}"
                      AutomationProperties.Name="{Binding SearchLabel}" />
             <Path Style="{StaticResource Style.Icon}"
@@ -112,15 +112,8 @@
                  AutomationProperties.Name="{Binding Heading}"
                  ItemsSource="{Binding Categories}"
                  SelectedItem="{Binding SelectedCategory}"
-                 ItemContainerStyle="{StaticResource Viewer.Chip}"
-                 DisplayMemberPath="Name"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-            <ListBox.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <WrapPanel />
-                </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
-        </ListBox>
+                 Style="{StaticResource Style.ChipList}"
+                 DisplayMemberPath="Name" />
 
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
             <DockPanel.Style>
