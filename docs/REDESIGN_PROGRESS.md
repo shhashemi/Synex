@@ -91,3 +91,10 @@ Branch `ui-v3`, from `dev` @ 194b347.
   CurrentSettingsView, Client csproj, app.manifest.
 - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models
   and services (see git log).
+
+## Home hero: split layout (on dev)
+- Text right, banner left; one column below 56rem. Logos are cut from the banner
+  (`img/hero/logo-*.png`) and the painted ones are cropped off.
+- Feature highlights moved under the hero; the eyebrow line was removed.
+- Valorant and Rust logos are shown on owner request; neither is supported yet.
+- VERIFY: checked on a static render, not the running server.

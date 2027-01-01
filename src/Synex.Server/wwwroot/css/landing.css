@@ -2,57 +2,140 @@
 
 /* ---------- Hero ---------- */
 
-/* The hero and wide sections break out of the page's text column. */
-.hero, .section--wide {
+/* Home only: the page colour of the hero art, and no sideways scroll from the
+   full-bleed hero (clip keeps the header sticky). */
+:root { --bg: #08080b; --header-height: calc(4rem + 1px); }
+body { overflow-x: clip; }
+
+/* The wide sections break out of the page's text column. */
+.section--wide {
     --wide: min(var(--width-wide), 100vw - 2 * var(--gutter));
     width: var(--wide);
     margin-inline: calc((100% - var(--wide)) / 2);
 }
 
+/* Full-bleed. One column on phones; text beside the art from 56rem. */
 .hero {
     position: relative;
     isolation: isolate;
     display: grid;
-    gap: var(--space-6);
-    padding-block: var(--space-4) var(--space-6);
-    text-align: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    margin-block-start: calc(-1 * var(--space-6));
+    padding-block: var(--space-6) var(--space-5);
+    background:
+        radial-gradient(60% 55% at 22% 45%, rgb(229 29 59 / .24), transparent 72%),
+        radial-gradient(45% 35% at 0% 100%, rgb(229 29 59 / .22), transparent 70%),
+        radial-gradient(40% 30% at 100% 100%, rgb(229 29 59 / .10), transparent 70%);
 }
 
-/* Shown whole at every width (no crop), so no per-breakpoint focal point is needed.
-   The mask only fades the edges into the page. */
-.hero__banner { display: block; }
+.hero__text { padding-inline: var(--gutter); text-align: center; }
 
-.hero__banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-lg);
-    -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent);
-    mask-image: linear-gradient(to bottom, #000 92%, transparent);
-}
+.hero h1 { margin-block-end: var(--space-4); font-size: var(--text-display); line-height: 1.35; }
+.hero__line { display: block; }
+.hero__accent { color: var(--red-500); }
 
-.hero__eyebrow {
-    display: inline-block;
-    padding: var(--space-1) var(--space-4);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--surface-2);
-    font-size: var(--text-caption);
-}
-
-.hero h1 { max-width: 14ch; margin-inline: auto; }
-
-.hero__accent { color: var(--red-400); }
-
-.hero .hero__lead { max-width: 44ch; margin-inline: auto; }
+.hero .hero__lead { max-width: 40ch; margin: 0 auto; text-wrap: balance; }
 
 .hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
     justify-content: center;
-    margin-block: var(--space-6);
+    margin-block-start: var(--space-6);
 }
+
+/* Cropped at the bottom only, which drops the logos painted into the art:
+   they are shown again, evenly sized, in .hero__games. */
+.hero__banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1672 / 750;
+    object-fit: cover;
+    object-position: top;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 92%, transparent),
+        linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 92%, transparent),
+        linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent);
+    mask-composite: intersect;
+}
+
+.hero__games {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) 0;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    list-style: none;
+}
+
+.hero__games li { display: grid; place-items: center; min-height: 3rem; margin: 0; }
+.hero__games li:nth-child(even) { border-inline-start: 1px solid var(--border); }
+
+/* Heights differ so the four marks carry the same visual weight. */
+.hero__logo { --logo: clamp(1.75rem, min(3.2vw, 5.4svh), 3.5rem); width: auto; height: var(--logo); }
+.hero__logo--cs2 { height: calc(var(--logo) * 1.12); }
+.hero__logo--valorant { height: calc(var(--logo) * 1.4); }
+.hero__logo--rust { height: calc(var(--logo) * .92); }
+
+@media (max-width: 55.99rem) {
+    .hero__logo { --logo: clamp(1.5rem, 8vw, 2.75rem); }
+}
+
+.hero__more {
+    display: none;
+    justify-self: center;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--glass-border-accent);
+    border-radius: 50%;
+    color: var(--text);
+}
+
+.hero__more .icon { width: 22px; height: 22px; margin: 0; transform: rotate(-90deg); }
+
+@media (min-width: 40rem) {
+    .hero__games { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 62rem; }
+    .hero__games li + li { border-inline-start: 1px solid var(--border); }
+}
+
+/* RTL grid: the first column (text) is on the right, the art on the left. */
+@media (min-width: 56rem) {
+    .hero {
+        grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+        grid-template-rows: 1fr auto auto;
+        gap: clamp(.75rem, 2svh, 1.5rem) 0;
+        min-height: calc(100vh - var(--header-height));
+        min-height: calc(100svh - var(--header-height));
+        padding-block: clamp(.5rem, 2svh, 1.5rem);
+    }
+
+    .hero__text {
+        align-self: center;
+        padding-inline: max(var(--gutter), (100vw - 90rem) / 2) var(--space-4);
+    }
+
+    .hero h1 { font-size: clamp(2.25rem, min(4.6vw, 9svh), 5.5rem); }
+    .hero .hero__lead { font-size: clamp(1rem, min(1.2vw, 2.3svh), 1.35rem); }
+    .hero__actions { margin-block-start: clamp(1rem, 3.5svh, 2.5rem); }
+
+    .hero__banner { align-self: center; }
+
+    .hero__games, .hero__more { grid-column: 1 / -1; }
+    .hero__more { display: grid; }
+
+    .hero--text-only .hero__text { grid-column: 1 / -1; }
+}
+
+/* ---------- Feature highlights, under the hero ---------- */
+
+.hero-points { padding-block-start: var(--space-6); }
 
 .hero__points {
     display: grid;
@@ -63,6 +146,7 @@
     list-style: none;
     color: var(--text-muted);
     font-size: var(--text-caption);
+    text-align: center;
 }
 
 .hero__points li {
@@ -75,22 +159,8 @@
 
 .hero__points .icon { width: 28px; height: 28px; color: var(--red-500); }
 
-.hero__more .icon { width: 24px; height: 24px; transform: rotate(-90deg); }
-
-.hero__more {
-    display: none;
-    justify-self: center;
-    grid-column: 1 / -1;
-    padding: var(--space-2);
-    color: var(--text-muted);
-}
-
 @media (min-width: 36rem) {
     .hero__points { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-@media (min-width: 60rem) {
-    .hero__more { display: block; }
 }
 
 /* ---------- CTA buttons ---------- */

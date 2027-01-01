@@ -14,10 +14,18 @@
     ViewData["Title"] = "تنظیمات بازی‌هات، همیشه دم دستت";
     // The hero banner is binary art as well; the hero is text only until it exists.
     var heroWidths = new[] { 480, 960, 1280, 1672 };
-    const string heroSizes = "(min-width: 75rem) 72rem, 100vw";
+    const string heroSizes = "(min-width: 56rem) 58vw, 100vw";
     var hasHero = heroWidths.All(w =>
         Env.WebRootFileProvider.GetFileInfo($"img/hero/hero-banner-{w}.webp").Exists
         && Env.WebRootFileProvider.GetFileInfo($"img/hero/hero-banner-{w}.jpg").Exists);
+    // Wordmarks cut from the banner art; the row below replaces the ones baked into it.
+    var heroLogos = new[]
+    {
+        (Key: "r6", Name: "Rainbow Six Siege", Width: 264, Height: 81),
+        (Key: "cs2", Name: "Counter-Strike 2", Width: 258, Height: 71),
+        (Key: "valorant", Name: "Valorant", Width: 163, Height: 90),
+        (Key: "rust", Name: "Rust", Width: 227, Height: 59),
+    };
     string HeroSet(string ext) => string.Join(", ", heroWidths.Select(w => Url.Content($"~/img/hero/hero-banner-{w}.{ext}") + $" {w}w"));
     if (Env.WebRootFileProvider.GetFileInfo("img/hero/hero-og.jpg").Exists)
     {
@@ -37,20 +45,12 @@
     <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
 }
 
-<section class="hero" aria-labelledby="hero-title">
-    @if (hasHero)
-    {
-        <picture class="hero__banner">
-            <source type="image/webp" srcset="@HeroSet("webp")" sizes="@heroSizes" />
-            <img src="@Url.Content("~/img/hero/hero-banner-960.jpg")" srcset="@HeroSet("jpg")" sizes="@heroSizes"
-                 width="1672" height="941" fetchpriority="high" decoding="async"
-                 alt="پنل تنظیمات Synex با همگام‌سازی ابری، در کنار شخصیت‌های بازی" />
-        </picture>
-    }
-
+<section class="hero@(hasHero ? "" : " hero--text-only")" aria-labelledby="hero-title">
     <div class="hero__text">
-        <p class="hero__eyebrow">مدیر تنظیمات بازی برای ویندوز</p>
-        <h1 id="hero-title">تنظیمات بازی رو <span class="hero__accent">یه بار</span> بچین</h1>
+        <h1 id="hero-title">
+            <span class="hero__line">تنظیمات بازی</span>
+            <span class="hero__line">رو <span class="hero__accent">یه بار</span> بچین</span>
+        </h1>
         <p class="hero__lead"><bdi lang="en">Synex</bdi> تنظیمات بازی‌هات رو نگه می‌داره. حساب عوض کردی؟ با چند تا کلیک برشون گردون.</p>
 
         <div class="hero__actions">
@@ -63,20 +63,41 @@
                 ببین چطور کار می‌کنه
             </a>
         </div>
-
-        <ul class="hero__points">
-            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield" /></svg><span>فقط با فایل‌های تنظیمات کار داره</span></li>
-            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restore" /></svg><span>قبل هر تغییر بک‌آپ می‌گیره</span></li>
-            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt" /></svg><span>بدون اینترنت هم کار می‌کنه</span></li>
-            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-transfer" /></svg><span>با کد اشتراک بفرستش</span></li>
-        </ul>
     </div>
+
+    @if (hasHero)
+    {
+        <div class="hero__banner">
+        <picture>
+            <source type="image/webp" srcset="@HeroSet("webp")" sizes="@heroSizes" />
+            <img src="@Url.Content("~/img/hero/hero-banner-960.jpg")" srcset="@HeroSet("jpg")" sizes="@heroSizes"
+                 width="1672" height="941" fetchpriority="high" decoding="async"
+                 alt="پنل تنظیمات Synex با همگام‌سازی ابری، در کنار شخصیت‌های بازی" />
+        </picture>
+        </div>
+    }
+
+    <ul class="hero__games" dir="ltr" aria-label="بازی‌ها">
+        @foreach (var logo in heroLogos)
+        {
+            <li><img class="hero__logo hero__logo--@logo.Key" src="~/img/hero/logo-@(logo.Key).png" asp-append-version="true" width="@logo.Width" height="@logo.Height" alt="@logo.Name" /></li>
+        }
+    </ul>
 
     <a class="hero__more" href="#features">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg>
         <span class="visually-hidden">امکانات</span>
     </a>
 </section>
+
+<div class="section--wide hero-points">
+    <ul class="hero__points">
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield" /></svg><span>فقط با فایل‌های تنظیمات کار داره</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restore" /></svg><span>قبل هر تغییر بک‌آپ می‌گیره</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt" /></svg><span>بدون اینترنت هم کار می‌کنه</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-transfer" /></svg><span>با کد اشتراک بفرستش</span></li>
+    </ul>
+</div>
 
 <section class="section section--wide" id="features" aria-labelledby="features-title">
     <h2 class="section__title" id="features-title">هرچی برای تنظیماتت لازم داری</h2>
