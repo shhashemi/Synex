@@ -30,6 +30,12 @@
         <GradientStop Offset="1" Color="#17FFFFFF" />
     </LinearGradientBrush>
 
+    <!-- Top highlight for solid controls such as buttons. -->
+    <LinearGradientBrush x:Key="Brush.Glass.Highlight" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Offset="0" Color="#3DFFFFFF" />
+        <GradientStop Offset="0.4" Color="#00FFFFFF" />
+    </LinearGradientBrush>
+
     <!-- Selected and key interactive elements only. -->
     <SolidColorBrush x:Key="Brush.Glass.EdgeAccent" Color="#73E51D3B" po:Freeze="True" />
 

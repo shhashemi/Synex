@@ -20,8 +20,8 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Rectangle Margin="-3"
-                               RadiusX="8"
-                               RadiusY="8"
+                               RadiusX="10"
+                               RadiusY="10"
                                Stroke="{StaticResource Brush.PrimaryLight}"
                                StrokeThickness="2" />
                 </ControlTemplate>
@@ -46,11 +46,18 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <!-- Static red light behind the button; transparent in the flat variant. -->
+                        <Border x:Name="Halo"
+                                Margin="-10"
+                                Background="{DynamicResource Brush.Glow.Accent}"
+                                IsHitTestVisible="False"
+                                Visibility="Hidden" />
                     <Border x:Name="Root"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
+                            CornerRadius="8">
                         <ContentPresenter HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="{TemplateBinding Padding}">
@@ -60,8 +67,16 @@
                             </ContentPresenter.Resources>
                         </ContentPresenter>
                     </Border>
+                        <!-- Inner top highlight. -->
+                        <Border x:Name="Highlight"
+                                BorderBrush="{DynamicResource Brush.Glass.Highlight}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                IsHitTestVisible="False" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Halo" Property="Visibility" Value="Visible" />
                             <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.PrimaryHover}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
@@ -70,6 +85,7 @@
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
                             <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+                            <Setter TargetName="Highlight" Property="Visibility" Value="Hidden" />
                             <Setter Property="Foreground" Value="{StaticResource Brush.TextDisabled}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -78,19 +94,26 @@
         </Setter>
     </Style>
 
-    <!-- Secondary button: outlined, next to a primary one. -->
+    <!-- Secondary button: outlined glass, next to a primary one. -->
     <Style x:Key="Style.SecondaryButton" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Fill}" />
         <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
         <Setter Property="BorderBrush" Value="{StaticResource Brush.BorderStrong}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <!-- Static red light behind the button; transparent in the flat variant. -->
+                        <Border x:Name="Halo"
+                                Margin="-10"
+                                Background="{DynamicResource Brush.Glow.Accent}"
+                                IsHitTestVisible="False"
+                                Visibility="Hidden" />
                     <Border x:Name="Root"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
+                            CornerRadius="8">
                         <ContentPresenter HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="{TemplateBinding Padding}">
@@ -100,8 +123,16 @@
                             </ContentPresenter.Resources>
                         </ContentPresenter>
                     </Border>
+                        <!-- Inner top highlight. -->
+                        <Border x:Name="Highlight"
+                                BorderBrush="{DynamicResource Brush.Glass.Highlight}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                IsHitTestVisible="False" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Halo" Property="Visibility" Value="Visible" />
                             <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
                             <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
                         </Trigger>
@@ -139,7 +170,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
+                            CornerRadius="8">
                         <ScrollViewer x:Name="PART_ContentHost"
                                       Margin="{TemplateBinding Padding}"
                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
@@ -181,7 +212,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
+                            CornerRadius="8">
                         <ScrollViewer x:Name="PART_ContentHost"
                                       Margin="{TemplateBinding Padding}"
                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
@@ -230,7 +261,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="1"
-                                CornerRadius="4">
+                                CornerRadius="5">
                             <Grid FlowDirection="LeftToRight">
                                 <Path x:Name="CheckMark"
                                       Data="M3,8 L6.5,11.5 L13,4.5"
@@ -303,6 +334,14 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
+                        <Border x:Name="Halo"
+                                Width="56"
+                                Height="38"
+                                Margin="-8"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource Brush.Glow.Accent}"
+                                IsHitTestVisible="False"
+                                Visibility="Hidden" />
                         <Border x:Name="Track"
                                 Width="40"
                                 Height="22"
@@ -340,6 +379,7 @@
                             <Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource Brush.Primary}" />
                             <Setter TargetName="Thumb" Property="Fill" Value="{StaticResource Brush.OnPrimary}" />
                             <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right" />
+                            <Setter TargetName="Halo" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.45" />
@@ -381,7 +421,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="1"
-                                CornerRadius="6"
+                                CornerRadius="8"
                                 IsHitTestVisible="False">
                             <DockPanel Margin="{TemplateBinding Padding}">
                                 <Path DockPanel.Dock="Right"
@@ -412,10 +452,10 @@
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                     Margin="0,4,0,0"
                                     Padding="4"
-                                    Background="{StaticResource Brush.SurfaceAlt}"
-                                    BorderBrush="{StaticResource Brush.Border}"
+                                    Background="{DynamicResource Brush.Glass.Raised}"
+                                    BorderBrush="{DynamicResource Brush.Glass.Edge}"
                                     BorderThickness="1"
-                                    CornerRadius="10">
+                                    CornerRadius="12">
                                 <ScrollViewer>
                                     <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
                                 </ScrollViewer>
@@ -446,7 +486,7 @@
                 <ControlTemplate TargetType="{x:Type ComboBoxItem}">
                     <Border x:Name="Root"
                             Background="Transparent"
-                            CornerRadius="6"
+                            CornerRadius="8"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter />
                     </Border>
@@ -483,13 +523,15 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
-                    <Border x:Name="Root" Background="{StaticResource Brush.BorderStrong}" CornerRadius="3" />
+                    <Border x:Name="Root" Background="{StaticResource Brush.BorderStrong}" CornerRadius="3" Opacity="0.65" />
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.TextSecondary}" />
+                            <Setter TargetName="Root" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsDragging" Value="True">
                             <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.PrimaryLight}" />
+                            <Setter TargetName="Root" Property="Opacity" Value="1" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -545,9 +587,9 @@
     </Style>
 
     <Style TargetType="{x:Type ToolTip}">
-        <Setter Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Raised}" />
         <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Glass.Edge}" />
         <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FlowDirection" Value="RightToLeft" />
@@ -559,7 +601,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="1"
-                            CornerRadius="6"
+                            CornerRadius="8"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter>
                             <ContentPresenter.Resources>

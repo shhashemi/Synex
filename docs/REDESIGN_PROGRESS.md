@@ -9,7 +9,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U1.1: done.
 - U1.2: done.
 - U1.3: done.
-- Next: U1.4.
+- U1.4: done.
+- Next: U1.5.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -29,8 +30,9 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## VISUAL CHECK
 - U1.1/U1.2: `dotnet run --project src/Synex.Server` - two soft red lights;
   translucent sticky header; mobile menu; home page layout; admin login.
-- U1.3 (Windows): `dotnet run --project src/Synex.Client` - app starts; new
-  dark palette; toggling Light appearance does not crash.
+- U1.3/U1.4 (Windows): `dotnet run --project src/Synex.Client` - new palette;
+  button hover light not clipped or boxy; inputs, checkbox (partial state),
+  toggle, combo list, tooltip, scrollbar; Light appearance removes the glow.
 
 ## Files touched
 - U0.1: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md, docs/UI_INVENTORY.md.
@@ -39,3 +41,4 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U1.1: wwwroot/css/{tokens,site}.css, Pages/Shared/_{Site,Admin}Layout.cshtml, docs/DESIGN.md, REDESIGN_PLAN.md.
 - U1.2: wwwroot/css/{components,site}.css, Pages/Shared/{_Icons,_SiteLayout}.cshtml, docs/DESIGN.md; removed synex-U0.1.patch.
 - U1.3: Client Themes/{Colors,Layout,Theme,Surfaces,Icons,Glass,Glass.Flat}.xaml, Themes/AppearanceResources.cs, App.xaml.cs, docs/DESIGN.md.
+- U1.4: Client Themes/{Controls,Glass,Glass.Flat}.xaml.
