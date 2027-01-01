@@ -18,7 +18,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.3b: done.
 - U2.4: done.
 - U2.5: done.
-- Next: U2.6.
+- U2.6: done.
+- Next: U2.7.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -43,20 +44,20 @@ Branch `ui-v3`, from `dev` @ 194b347.
   with settings opens game settings; its lookup and nickname buttons do not;
   rows without settings stay; check disc and arrow (pointing left) at the left;
   no overflow at the smallest window; first-run card glow.
-- U2.3 (same command): game settings banner, pills, rows, boxes, empty states.
 - U2.4 (same command): profile tiles (glow and check when picked), empty state,
   apply/rename/delete/share still work; dialog icon, privacy note (hidden on
   rename), Enter saves, Esc cancels.
 - U2.5 (same command): apply header and back; category bars, chevron points
   left when closed; tri-state ticks, select all, preview; empty state without an
   account.
-- App (same command): sidebar glow, dark title bar, home bento cards.
+- U2.6 (same command): preview header, headers over their columns, current and
+  new values, extra accounts, progress, confirm, result box, cloud warning.
+- Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
 - Phase 0: docs only.
 - Phase 1: wwwroot/css, Client Themes, Motion, docs/DESIGN.md (see git log).
 - U2.1-U2.2b: Client shell, home view and view model (see git log).
 - U2.3a-b: Client CurrentSettings view, GameBanner, csproj (see git log).
-- U2.4: Client Views/{ProfileLibraryView,SaveProfileDialog}.xaml,
-  ViewModels/SaveProfileViewModel.cs.
-- U2.5: Client Views/{ApplyView,SelectionTreeView}.xaml.
+- U2.4-U2.6: Client Views ProfileLibrary, SaveProfileDialog, Apply,
+  SelectionTree, Diff; ViewModels/SaveProfileViewModel.cs.
