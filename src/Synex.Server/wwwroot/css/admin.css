@@ -5,7 +5,13 @@
 
 /* ---------- Header ---------- */
 
-.admin-header { background: var(--surface-1); border-bottom: 1px solid var(--border); }
+.admin-header {
+    background: var(--glass-sheen), var(--surface-1);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-1);
+}
+
+.admin-header .logo { box-shadow: var(--glow-soft); }
 
 .admin-header__inner {
     display: flex;
@@ -33,7 +39,7 @@
 .admin-nav a[aria-current="page"] {
     color: var(--text);
     background: rgb(224 32 58 / .18);
-    box-shadow: inset 0 -2px 0 var(--red-500);
+    box-shadow: inset 0 -2px 0 var(--red-500), var(--glow-soft);
 }
 
 /* Phone: the tabs take their own row under the brand and logout. */
@@ -71,10 +77,17 @@
 
 .admin-card {
     padding: var(--space-5);
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
-    background: var(--surface-1);
+    background: var(--glass-sheen), var(--surface-1);
+    box-shadow: var(--glass-highlight), var(--shadow-1);
 }
+
+.admin-login { text-align: center; }
+.admin-login.glass { border-color: var(--glass-border-accent); border-radius: var(--radius-xl); }
+.admin-login__logo { display: block; margin: 0 auto var(--space-4); border-radius: var(--radius-lg); box-shadow: var(--glow); }
+.admin-login form, .admin-login .error { text-align: start; }
+.admin-login form button { width: 100%; }
 
 .admin-card--narrow { max-width: 26rem; margin: var(--space-6) auto; }
 .admin-card--form { max-width: 40rem; margin-block-end: var(--space-5); }
@@ -101,17 +114,33 @@
 .toolbar input { flex: 1 1 14rem; max-width: 24rem; }
 .pager { margin-block-start: var(--space-4); }
 
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-4); margin: 0; }
+/* Dashboard: bento of totals; the first two are wider. */
+.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); margin: 0; }
 
 .stat {
+    grid-column: span 2;
     padding: var(--space-5);
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
-    background: var(--surface-2);
+    background: var(--glass-sheen), var(--surface-2);
+    box-shadow: var(--glass-highlight), var(--shadow-1);
 }
 
-.stat dt { color: var(--text-muted); }
-.stat dd { margin: 0; font-size: var(--text-h1); font-weight: 700; }
+.stat:nth-child(-n+2) {
+    grid-column: span 3;
+    border-color: var(--glass-border-accent);
+    background:
+        radial-gradient(20rem 12rem at 100% 0, rgb(229 29 59 / .18), transparent 70%),
+        var(--glass-sheen), var(--surface-2);
+}
+
+.stat dt { display: flex; gap: var(--space-2); align-items: center; color: var(--text-muted); }
+.stat dt .icon { color: var(--red-300); }
+.stat dd { margin: var(--space-2) 0 0; font-size: var(--text-display); font-weight: 700; line-height: 1.2; }
+
+@media (max-width: 39.99rem) {
+    .stat, .stat:nth-child(-n+2) { grid-column: 1 / -1; }
+}
 
 .badge {
     display: inline-block;

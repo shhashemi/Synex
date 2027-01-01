@@ -11,7 +11,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U3.5: done.
 - U3.6: done.
 - U3.7: done.
-- Next: U3.8.
+- U3.8: done.
+- Next: U3.9.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -57,6 +58,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
   `Site:DownloadUrl`.
 - U3.6: privacy, terms, tutorial headers, icons, step line.
 - U3.7: `/error/404`, and the Google sign-in result page (success, refused).
+- U3.8: admin header, login (both steps, error) and dashboard cards.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
