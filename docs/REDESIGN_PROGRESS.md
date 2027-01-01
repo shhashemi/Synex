@@ -20,7 +20,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.5: done.
 - U2.6: done.
 - U2.7: done.
-- Next: U2.8.
+- U2.8: done.
+- Next: U2.9.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -53,6 +54,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
   new values, extra accounts, progress, confirm, result box, cloud warning.
 - U2.7 (same command): backup tiles, restore, messages; share code create,
   copy, revoke, import; profile tiles unchanged after the style move.
+- U2.8 (same command): account card; email, code, Google waiting/cancel, message,
+  signed in, sign out; Enter sends and verifies.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
@@ -60,6 +63,6 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - Phase 1: wwwroot/css, Client Themes, Motion, docs/DESIGN.md (see git log).
 - U2.1-U2.2b: Client shell, home view and view model (see git log).
 - U2.3a-b: Client CurrentSettings view, GameBanner, csproj (see git log).
-- U2.4-U2.6: Client Views ProfileLibrary, SaveProfileDialog, Apply,
-  SelectionTree, Diff; ViewModels/SaveProfileViewModel.cs.
-- U2.7: Client Views/{Backups,Share,ProfileLibrary}View.xaml, Themes/Controls.xaml.
+- U2.4-U2.7: Client Views (library, dialog, apply, tree, diff, backups, share),
+  Themes/Controls.xaml (see git log).
+- U2.8: Client Views/AccountView.xaml.
