@@ -270,6 +270,18 @@
 
 .steps > .step { position: relative; }
 
+/* Tablet: two columns, so the third step or game is not left beside a hole. */
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+    .grid.steps, .grid.games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    .games > li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - var(--space-4) / 2);
+    }
+}
+
 /* A line joins the steps once they sit in one row. */
 @media (min-width: 60rem) {
     .steps > .step:not(:last-child)::after {

@@ -4,8 +4,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 
 ## Status
 - Phases 0-3: done (U0.1-U3.10). PR #5 (not merged yet) also carries phase 4.
-- U4.1: done.
-- Next: U4.2.
+- U4.1, U4.2: done.
+- Next: U4.3.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -30,6 +30,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
   only the hero is wider than the text column.
 
 ## VERIFY
+- U4.2: checked on static renders of public pages at 360/768/1280/1920
+  (no overflow); no screen reader, real device or live server.
 - U4.1: dialog entrance plays on first open (built by CI only, not run).
 - U3.9: Razor not built locally (no SDK); CI on PR #5 covers it.
 - U3.3: wording of the new cards (accounts, detection, second computer).
@@ -53,6 +55,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
   hidden with JS off or reduced motion.
 - U4.1: sidebar glow on switching pages, confirm and save-name dialogs fade
   in, update banner entrance; none of it in Light appearance.
+- U4.2: tablet steps/games, footer links on a phone, Download nav button.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
@@ -61,5 +64,6 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U3.9: Admin/Users, Admin/Ads/{Index,Edit}, admin.css.
 - U3.10: motion.css, motion.js.
 - U4.1: MainWindow, ConfirmDialog, SaveProfileDialog XAML.
+- U4.2: site.css, landing.css.
 - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models
   and services (see git log).

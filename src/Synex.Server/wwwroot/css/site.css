@@ -219,7 +219,8 @@ section[id], .site-footer[id] { scroll-margin-top: 5rem; }
 }
 .site-nav .site-nav__cta:hover { background: var(--accent-hover); box-shadow: var(--glow); }
 .site-nav .site-nav__cta::after { display: none; }
-.site-nav .site-nav__cta[aria-current="page"] { box-shadow: var(--glow); }
+/* White stays on the current page too; the muted-nav rule would dim it. */
+.site-nav .site-nav__cta[aria-current="page"] { color: var(--on-accent); box-shadow: var(--glow); }
 
 .nav-toggle { display: none; }
 
@@ -294,6 +295,13 @@ section[id], .site-footer[id] { scroll-margin-top: 5rem; }
 @media (min-width: 48rem) {
     .site-footer__inner { grid-template-columns: 2fr 1fr 1fr; }
     .site-footer__contact { grid-column: 1 / -1; }
+}
+
+/* Touch screens: links that stand alone get a 44px target. */
+@media (pointer: coarse) {
+    .brand { min-height: 44px; }
+    .site-footer__links { gap: 0; }
+    .site-footer__links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* ---------- Components ---------- */
