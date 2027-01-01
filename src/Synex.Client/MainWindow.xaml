@@ -40,7 +40,7 @@
                              way the root Grid's columns are confirmed to (see its comment),
                              so a spacer column sidesteps the question - it looks the same
                              either way. -->
-                        <Grid>
+                        <Grid Background="Transparent">
                             <Grid.ColumnDefinitions>
                                 <!-- First column renders on the right: RTL flow (see Root Grid below). -->
                                 <ColumnDefinition Width="Auto" />
@@ -51,6 +51,14 @@
                             <!-- Selection indicator: a short accent pill at the start edge.
                                  Opacity-only, <=100ms, so it needs no IMotionService gate
                                  (docs/DESIGN.md's reduced-motion exception covers it). -->
+                            <!-- Static red light behind the selected item; none in the flat variant. -->
+                            <Border x:Name="Halo"
+                                    Grid.Column="2"
+                                    Margin="-10,-6"
+                                    Background="{DynamicResource Brush.Glow.Accent}"
+                                    IsHitTestVisible="False"
+                                    Visibility="Hidden" />
+
                             <Border x:Name="Indicator"
                                     Grid.Column="0"
                                     Width="3"
@@ -62,7 +70,7 @@
                             <Border x:Name="Root"
                                     Grid.Column="2"
                                     Padding="{TemplateBinding Padding}"
-                                    CornerRadius="{StaticResource Radius.Small}"
+                                    CornerRadius="{StaticResource Radius.Medium}"
                                     Background="Transparent"
                                     BorderBrush="Transparent"
                                     BorderThickness="1">
@@ -86,14 +94,13 @@
                             </Border>
                         </Grid>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
-                            </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.PrimarySubtle}" />
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
+                                <Setter TargetName="Halo" Property="Visibility" Value="Visible" />
                                 <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
@@ -116,6 +123,9 @@
                                     </BeginStoryboard>
                                 </Trigger.ExitActions>
                             </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
+                            </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -126,9 +136,12 @@
     <!-- RTL starts here, not on the Window: the title bar stays LTR. -->
     <Grid FlowDirection="RightToLeft">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="248" />
+            <ColumnDefinition Width="232" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
+
+        <!-- Soft red light behind the content. -->
+        <Border Grid.Column="1" Background="{DynamicResource Brush.Ambient}" IsHitTestVisible="False" />
 
         <!-- First column is on the right because of the RTL flow. -->
         <Border Grid.Column="0"
@@ -136,12 +149,26 @@
                 BorderBrush="{StaticResource Brush.Border}"
                 BorderThickness="0,0,1,0">
             <DockPanel>
-                <!-- Title area -->
+                <!-- Brand: logo over the wordmark. -->
                 <Border DockPanel.Dock="Top"
-                        Padding="{StaticResource Inset.5}"
+                        Padding="{StaticResource Inset.3}"
                         BorderBrush="{StaticResource Brush.Border}"
                         BorderThickness="0,0,0,1">
-                    <TextBlock Style="{StaticResource Text.Heading3}" Text="{Binding AppTitle}" />
+                    <StackPanel>
+                        <Grid HorizontalAlignment="Center" Width="64" Height="52">
+                            <Border Margin="-12,-8" Background="{DynamicResource Brush.Glow.Accent}" />
+                            <Image Source="pack://application:,,,/Assets/synex-logo.png"
+                                   Width="44"
+                                   Height="44"
+                                   FlowDirection="LeftToRight"
+                                   RenderOptions.BitmapScalingMode="HighQuality" />
+                        </Grid>
+                        <TextBlock HorizontalAlignment="Center"
+                                   FlowDirection="LeftToRight"
+                                   Style="{StaticResource Text.Heading3}"
+                                   FontWeight="Bold"
+                                   Text="{Binding AppTitle}" />
+                    </StackPanel>
                 </Border>
 
                 <!-- Status area: version, update availability and the ad slot. -->
@@ -202,6 +229,7 @@
 
                 <!-- Nav list fills what's left between the title and status areas. -->
                 <ListBox Margin="{StaticResource Inset.2}"
+                         Padding="4,0"
                          Style="{StaticResource Style.NavList}"
                          ItemContainerStyle="{StaticResource Style.NavListItem}"
                          AutomationProperties.Name="{Binding AppTitle}"
@@ -212,10 +240,15 @@
 
         <DockPanel Grid.Column="1" Margin="{StaticResource Inset.6}">
             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
-                <TextBlock DockPanel.Dock="Right"
-                           VerticalAlignment="Center"
-                           Style="{StaticResource Text.Caption}"
-                           Text="{Binding Today}" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Style="{StaticResource Style.Icon}"
+                          Data="{StaticResource Icon.Calendar}"
+                          TextElement.Foreground="{StaticResource Brush.TextSecondary}" />
+                    <Border Width="6" />
+                    <TextBlock VerticalAlignment="Center"
+                               Style="{StaticResource Text.Caption}"
+                               Text="{Binding Today}" />
+                </StackPanel>
                 <TextBlock Style="{StaticResource Text.Heading2}"
                            Text="{Binding Navigation.CurrentPage.Title}" />
             </DockPanel>
@@ -223,6 +256,7 @@
                     DockPanel.Dock="Top"
                     Margin="0,0,0,12"
                     Style="{DynamicResource Style.Card}"
+                    BorderBrush="{DynamicResource Brush.Glass.EdgeAccent}"
                     Visibility="{Binding Update.ShowBanner, Converter={StaticResource Visible}}">
                 <DockPanel>
                     <Button DockPanel.Dock="Right"
