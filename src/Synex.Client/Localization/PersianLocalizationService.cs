@@ -30,7 +30,6 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Update.State.Restarting"] = "در حال نصب و راه‌اندازی دوباره…",
         ["Update.State.Failed"] = "بررسی به‌روزرسانی انجام نشد؛ بعداً دوباره تلاش می‌شود.",
         ["Update.Required"] = "این نسخه قدیمی است و امکانات آنلاین تا نصب نسخه‌ی تازه در دسترس نیست. برنامه خودکار به‌روز می‌شود.",
-        ["Update.Open"] = "مشاهده",
         ["Ad.Label"] = "تبلیغ",
         ["Loading"] = "در حال بارگذاری...",
         ["Error.Title"] = $"خطای {Brand.InText}",

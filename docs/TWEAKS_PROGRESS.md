@@ -59,12 +59,17 @@ tutorial pages ask to close only the game.
 Core `AutoUpdater`/`ActivityTracker` (tests), `VelopackUpdateClient`, busy tracking. b2: startup,
 4h timer, apply on exit, minimum version, status card in settings (already status-only, so no
 download/restart buttons). Fixed: a required update now restarts after a retried check.
-Left for T3.2c: remove the banner's "مشاهده" button and sidebar dot as needed, unused
-`Update.Open`, docs/UPDATING.fa.md.
 VERIFY: not built or tested (NuGet blocked here, CI runs only on the PR); Velopack 1.2.161 API
 (`UpdateManager.Channel`, apply methods); native folder dialog counts as modal; a failing install
 must not loop at startup.
 VISUAL CHECK (`dotnet run --project src/Synex.Client`): settings card shows version, channel,
 last check, state; "check now" asks nothing; a dev run says updates need an installed copy; RTL.
 
-Next: **T3.2c**.
+## T3.2c done: no update prompts
+Files: `MainWindow.xaml` (no banner button, no sidebar dot), `ShellViewModel.cs`,
+`PersianLocalizationService.cs`, `docs/UPDATING.fa.md` (new section 9).
+VERIFY: not built.
+VISUAL CHECK: sidebar shows only the version; during a download or a required version the
+top card shows text only, no button; RTL.
+
+Next: **T4.1**.
