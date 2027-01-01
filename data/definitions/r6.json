@@ -1,9 +1,9 @@
 {
   "definitionVersion": 1,
   "gameId": "r6",
-  "displayName": "رینبو سیکس سیج",
+  "displayName": "Rainbow Six Siege",
   "launchersToClose": [
-    { "processName": "RainbowSix.exe", "displayName": "رینبو سیکس سیج" },
+    { "processName": "RainbowSix.exe", "displayName": "Rainbow Six Siege" },
     { "processName": "upc.exe", "displayName": "یوبی‌سافت کانکت" }
   ],
   "accountSource": { "kind": "UbisoftR6Documents" },

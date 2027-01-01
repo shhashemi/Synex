@@ -5,6 +5,7 @@ using Synex.Client.Navigation;
 using Synex.Client.Services;
 using Synex.Core.Formatting;
 using Synex.Core.Profiles;
+using Synex.Shared;
 
 namespace Synex.Client.ViewModels;
 
@@ -131,7 +132,7 @@ public sealed class ProfileLibraryPageViewModel : PageViewModel
     private ProfileRow ToRow(GameProfile profile)
     {
         var game = _definitions.All.FirstOrDefault(d => d.GameId == profile.GameId)?.DisplayName ?? profile.GameId;
-        return new ProfileRow(profile, profile.Name, $"{game} · {_dates.FormatDateTime(profile.UpdatedAtUtc)}");
+        return new ProfileRow(profile, profile.Name, $"{GameName.InText(game)} · {_dates.FormatDateTime(profile.UpdatedAtUtc)}");
     }
 
     private void Rename()

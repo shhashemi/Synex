@@ -5,6 +5,7 @@ using Synex.Client.Navigation;
 using Synex.Client.Services;
 using Synex.Core.Accounts;
 using Synex.Core.Profiles;
+using Synex.Shared;
 
 namespace Synex.Client.ViewModels;
 
@@ -126,7 +127,7 @@ public sealed class ApplyPageViewModel : PageViewModel
             // U+200E keeps the Latin account id in order inside the RTL text.
             Target = string.Format(
                 _localization.GetString("Apply.Target"),
-                definition.DisplayName,
+                GameName.InText(definition.DisplayName),
                 "\u200E" + account.Title);
 
             // Coming back from the preview keeps the ticks; a new session has no entries yet.

@@ -227,7 +227,9 @@ public sealed class CurrentSettingsPageViewModel : PageViewModel
 
         Status = string.Empty;
         var now = DateTimeOffset.UtcNow;
-        var name = _nameDialog.Ask($"{selection.Definition.DisplayName} {_dates.FormatShortDate(now)}");
+        var name = _nameDialog.Ask(
+            // U+200F stops the Persian date digits from joining the Latin name.
+            $"{selection.Definition.DisplayName}\u200F {_dates.FormatShortDate(now)}");
         if (name is null)
         {
             return;

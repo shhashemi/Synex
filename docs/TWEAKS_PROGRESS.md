@@ -23,4 +23,12 @@ Valorant and Rust, which are not supported.
 VISUAL CHECK: banner whole on mobile/desktop; four logos readable; headline and
 buttons visible; no layout jump.
 
-Next: **T2.1** (app: English game names + transliteration check).
+## T2.1 done: English game names (T-D)
+Files: `cs2.json`, `r6.json`, new `Shared/GameName.cs` (bidi), `BuiltInDefinitions.cs`
+(bundled names win over downloads), 4 view models, `tests/GameNameTests.cs`, ADDING-A-GAME.
+Slightly over 8 files; each edit is small. Names already saved by users in profile names stay.
+VERIFY: build and tests not run (no .NET here).
+VISUAL CHECK (`dotnet run --project src/Synex.Client`): picker, banner title, save
+dialog default name, apply target line, profile and backup rows, "close the game" message.
+
+Next: **T2.2** (app: name image on banner T-A, rounded game icons T-H).

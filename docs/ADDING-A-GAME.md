@@ -43,9 +43,9 @@ Shape (see `data/definitions/cs2.json` for a full example):
 {
   "definitionVersion": 1,
   "gameId": "valorant",
-  "displayName": "<Persian display name>",
+  "displayName": "<English game name>",
   "launchersToClose": [
-    { "processName": "game.exe", "displayName": "<Persian name>" }
+    { "processName": "game.exe", "displayName": "<English game name>" }
   ],
   "accountSource": { "kind": "SteamUserData" },
   "files": [

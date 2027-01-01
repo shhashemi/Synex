@@ -1,9 +1,9 @@
 {
   "definitionVersion": 1,
   "gameId": "cs2",
-  "displayName": "کانتر استرایک ۲",
+  "displayName": "Counter-Strike 2",
   "launchersToClose": [
-    { "processName": "cs2.exe", "displayName": "کانتر استرایک ۲" },
+    { "processName": "cs2.exe", "displayName": "Counter-Strike 2" },
     { "processName": "steam.exe", "displayName": "استیم" }
   ],
   "accountSource": { "kind": "SteamUserData" },

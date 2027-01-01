@@ -6,6 +6,7 @@ using Synex.Client.Services;
 using Synex.Core.Accounts;
 using Synex.Core.Formatting;
 using Synex.Core.Settings.Apply;
+using Synex.Shared;
 
 namespace Synex.Client.ViewModels;
 
@@ -115,7 +116,7 @@ public sealed class BackupsPageViewModel : PageViewModel
         return new BackupRow(
             backup,
             account,
-            $"{backup.Definition.DisplayName} · {_dates.FormatDateTime(backup.CreatedAtUtc)}",
+            $"{GameName.InText(backup.Definition.DisplayName)} · {_dates.FormatDateTime(backup.CreatedAtUtc)}",
             // U+200E keeps the Latin account id in order inside the RTL text.
             string.Format(
                 _localization.GetString("Backups.Details"),
@@ -143,7 +144,7 @@ public sealed class BackupsPageViewModel : PageViewModel
             {
                 Message = string.Format(
                     _localization.GetString("Run.Blocked"),
-                    string.Join("، ", report.Running.Select(p => p.DisplayName ?? p.ProcessName)));
+                    string.Join("، ", report.Running.Select(p => GameName.InText(p.DisplayName ?? p.ProcessName))));
                 return;
             }
 

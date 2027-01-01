@@ -9,6 +9,7 @@ using Synex.Core.Accounts;
 using Synex.Core.Detection;
 using Synex.Core.Settings.Apply;
 using Synex.Shared.GameDefinitions;
+using Synex.Shared;
 
 namespace Synex.Client.ViewModels;
 
@@ -289,5 +290,5 @@ public sealed class ApplyRunViewModel : ObservableObject
 
     private string Blocked(IReadOnlyList<LauncherProcess> running) => string.Format(
         _localization.GetString("Run.Blocked"),
-        string.Join("، ", running.Select(p => p.DisplayName ?? p.ProcessName)));
+        string.Join("، ", running.Select(p => GameName.InText(p.DisplayName ?? p.ProcessName))));
 }

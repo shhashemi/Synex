@@ -22,7 +22,7 @@ public sealed class BuiltInDefinitions
     public BuiltInDefinitions(DefinitionUpdater updater)
     {
         _updater = updater;
-        _all = new(() => _updater.Resolve(_bundled.Value));
+        _all = new(() => KeepBundledNames(_updater.Resolve(_bundled.Value), _bundled.Value));
     }
 
     public IReadOnlyList<GameDefinition> All => _all.Value;
@@ -55,6 +55,30 @@ public sealed class BuiltInDefinitions
 
         using var reader = new StreamReader(stream);
         return SettingsCatalogLoader.Load(reader.ReadToEnd());
+    }
+
+    // A downloaded definition published before the names became English must not bring the old ones back.
+    private static IReadOnlyList<GameDefinition> KeepBundledNames(
+        IReadOnlyList<GameDefinition> resolved, IReadOnlyList<GameDefinition> bundled)
+    {
+        foreach (var definition in resolved)
+        {
+            var own = bundled.FirstOrDefault(b => b.GameId == definition.GameId);
+            if (own is null)
+            {
+                continue;
+            }
+
+            definition.DisplayName = own.DisplayName;
+            foreach (var process in definition.LaunchersToClose)
+            {
+                process.DisplayName = own.LaunchersToClose
+                    .FirstOrDefault(p => string.Equals(p.ProcessName, process.ProcessName, StringComparison.OrdinalIgnoreCase))
+                    ?.DisplayName ?? process.DisplayName;
+            }
+        }
+
+        return resolved;
     }
 
     private static IReadOnlyList<GameDefinition> Load()
