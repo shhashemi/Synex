@@ -161,8 +161,6 @@
                         BorderBrush="{StaticResource Brush.Border}"
                         BorderThickness="0,1,0,0">
                     <StackPanel>
-                        <!-- A Grid (fixed spacer column), not a DockPanel: see the comment
-                             on the nav item template about one-sided Margin under RTL. -->
                         <TextBlock Margin="0,0,0,8"
                                    Style="{StaticResource Text.Caption}"
                                    Text="{Binding Update.VersionText}" />
