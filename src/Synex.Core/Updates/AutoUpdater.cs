@@ -160,7 +160,8 @@ public sealed class AutoUpdater
                 _ready = true;
             }
 
-            if (_restartWanted && !_activity.IsBusy)
+            // A required update stays required across retries by the timer.
+            if ((_restartWanted || _required) && !_activity.IsBusy)
             {
                 Restart();
             }

@@ -120,6 +120,19 @@ public sealed class AutoUpdaterTests
     }
 
     [Fact]
+    public async Task A_required_update_restarts_after_a_failed_check_is_retried()
+    {
+        _client.Fails = true;
+        var updater = Create();
+        await updater.RunAsync(UpdateTrigger.Required);
+        _client.Fails = false;
+
+        await updater.RunAsync(UpdateTrigger.Periodic);
+
+        Assert.Equal(1, _client.Restarts);
+    }
+
+    [Fact]
     public async Task A_server_that_does_not_answer_times_out()
     {
         _client.Hangs = true;

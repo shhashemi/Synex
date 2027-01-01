@@ -55,14 +55,16 @@ comments in `Synex.Core`.
 VISUAL CHECK (`dotnet run --project src/Synex.Server`): home step 3 and FAQ, download and
 tutorial pages ask to close only the game.
 
-## T3.2a done: update logic (T-E)
-Files: `Core/Updates/{IUpdateClient,ActivityTracker,AutoUpdater}.cs`, `tests/Updates/AutoUpdaterTests.cs`.
-Not wired yet: app behaviour unchanged. Apply-on-exit is invoked while exiting.
-VERIFY: not built; Velopack 1.2.161 API signatures to confirm in T3.2b.
+## T3.2a, b1, b2 done: automatic updates (T-E)
+Core `AutoUpdater`/`ActivityTracker` (tests), `VelopackUpdateClient`, busy tracking. b2: startup,
+4h timer, apply on exit, minimum version, status card in settings (already status-only, so no
+download/restart buttons). Fixed: a required update now restarts after a retried check.
+Left for T3.2c: remove the banner's "مشاهده" button and sidebar dot as needed, unused
+`Update.Open`, docs/UPDATING.fa.md.
+VERIFY: not built or tested (NuGet blocked here, CI runs only on the PR); Velopack 1.2.161 API
+(`UpdateManager.Channel`, apply methods); native folder dialog counts as modal; a failing install
+must not loop at startup.
+VISUAL CHECK (`dotnet run --project src/Synex.Client`): settings card shows version, channel,
+last check, state; "check now" asks nothing; a dev run says updates need an installed copy; RTL.
 
-## T3.2b1 done: Velopack client and busy tracking
-Files: new `Services/VelopackUpdateClient.cs`, `ServiceCollectionExtensions.cs`, 3 view models,
-`AutoUpdater.cs` (exit installs even if a restart was pending). Update behaviour unchanged yet.
-VERIFY: not built, notably `UpdateManager.Channel` in 1.2.161; native folder dialog counts as modal.
-
-Next: **T3.2b2** (startup, timer, exit, minimum version, status UI).
+Next: **T3.2c**.
