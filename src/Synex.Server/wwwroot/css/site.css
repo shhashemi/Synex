@@ -45,7 +45,10 @@ body {
     font-family: var(--font);
     font-size: var(--text-body);
     line-height: var(--leading-body);
-    background: var(--gradient-ambient) no-repeat, var(--bg);
+    /* Comma-separated gradients each need their own no-repeat. */
+    background-color: var(--bg);
+    background-image: var(--gradient-ambient);
+    background-repeat: no-repeat;
     color: var(--text);
     overflow-wrap: break-word;
 }
@@ -295,6 +298,44 @@ main:focus { outline: none; }
 
 .card h2 { margin-block: 0 var(--space-2); font-size: var(--text-h3); }
 .card p { margin-block-end: 0; color: var(--text-muted); }
+
+/* ---------- Liquid glass ---------- */
+
+/* Opaque by default, so text stays readable wherever blur is missing. */
+.glass {
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    background: var(--glass-sheen), var(--glass-bg-solid);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .glass {
+        background: var(--glass-sheen), var(--glass-bg);
+        -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+        backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+    }
+}
+
+/* Red edge and ambient light: key interactive elements only. */
+.glass--accent {
+    border-color: var(--glass-border-accent);
+    box-shadow: var(--glass-highlight), var(--glass-shadow), var(--glow-soft);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass {
+        background: var(--glass-bg-solid);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .glass--accent { box-shadow: var(--glass-shadow); }
+}
+
+@media (forced-colors: active) {
+    .glass { border-color: CanvasText; }
+}
 
 /* ---------- Utilities ---------- */
 

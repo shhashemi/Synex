@@ -10,7 +10,7 @@ LIMIT DISCIPLINE (most important):
 - Commit in logical groups (multi-file push when available). Never commit a half-written file. If you run low on room, finish the current commit cleanly, record what remains in docs/REDESIGN_PROGRESS.md, and tell me to write "ادامه".
 - If CI fails, fix it in the same run, at most 2 attempts; then ask me to paste the error.
 REPO AND SAFETY:
-- Work on a NEW branch "ui-v3" created from the branch "dev" in step U0.1 (never from main), and commit steps directly to it. Do not commit to dev or main directly. At the end of each phase open ONE Pull Request ui-v3 -> dev; I review and merge. I will merge dev into main myself later.
+- Work on a NEW branch "ui-v3" created from the branch "dev" in step U0.1 (never from main), and commit steps directly to it. Do not commit to dev or main directly. A draft Pull Request ui-v3 -> dev stays open so CI runs on every step (#5); at the end of each phase mark it ready, and I review and merge (open a new draft for the next phase). I will merge dev into main myself later.
 - Do not delete or force-overwrite files without telling me. No force-push. Never commit secrets.
 - The GitHub tools commit text files only. Binary assets reach the repo as a ZIP you prepare for me to extract and commit. Use existing assets already in the repo (icon, game icons, banners, name images, font) and do not alter official game artwork beyond resizing, format conversion, or a dark scrim. Code must work with fallbacks if an asset is missing.
 - Mark unverified assumptions with "VERIFY:" and list them in docs/REDESIGN_PROGRESS.md.
