@@ -12,7 +12,7 @@ namespace Synex.Client.Motion;
 
 /// <summary>
 /// Attached behaviors for page transitions, staggered list entrance, press
-/// feedback and the busy pulse. All of them do nothing when <see cref="IMotionService"/>
+/// feedback, hover lift, panel entrance and the busy pulse. All of them do nothing when <see cref="IMotionService"/>
 /// disallows animations (Light appearance, Windows "Show animations" off)
 /// or when the element's window is inactive or minimized. Only Opacity and
 /// RenderTransform are animated.
@@ -24,6 +24,7 @@ public static class MotionBehaviors
 {
     private const int MaxStaggeredItems = 8;
     private const double PressedScale = 0.97;
+    private const double HoverRise = 2;
 
     private static IMotionService? _motion;
 
@@ -222,6 +223,105 @@ public static class MotionBehaviors
         };
         scale.BeginAnimation(ScaleTransform.ScaleXProperty, animation);
         scale.BeginAnimation(ScaleTransform.ScaleYProperty, animation);
+    }
+
+    // ---- Hover lift ---------------------------------------------------------
+
+    /// <summary>Set on a clickable card: it rises slightly under the mouse.</summary>
+    public static readonly DependencyProperty HoverLiftProperty = DependencyProperty.RegisterAttached(
+        "HoverLift", typeof(bool), typeof(MotionBehaviors), new PropertyMetadata(false, OnHoverLiftChanged));
+
+    public static bool GetHoverLift(DependencyObject element) => (bool)element.GetValue(HoverLiftProperty);
+
+    public static void SetHoverLift(DependencyObject element, bool value) => element.SetValue(HoverLiftProperty, value);
+
+    private static void OnHoverLiftChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not FrameworkElement element)
+        {
+            return;
+        }
+
+        element.MouseEnter -= OnLift;
+        element.MouseLeave -= OnSettle;
+        if ((bool)e.NewValue)
+        {
+            element.MouseEnter += OnLift;
+            element.MouseLeave += OnSettle;
+        }
+    }
+
+    private static void OnLift(object sender, MouseEventArgs e)
+    {
+        var element = (FrameworkElement)sender;
+        if (!CanAnimate(element) || TransformOf<TranslateTransform>(element) is not { } offset)
+        {
+            return;
+        }
+
+        var duration = Token("Motion.Duration.Fast", new Duration(TimeSpan.FromMilliseconds(140)));
+        offset.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-HoverRise, duration));
+    }
+
+    private static void OnSettle(object sender, MouseEventArgs e)
+    {
+        var element = (FrameworkElement)sender;
+        if (element.RenderTransform is not TranslateTransform { IsFrozen: false, HasAnimatedProperties: true } offset)
+        {
+            return;
+        }
+
+        var duration = Token("Motion.Duration.Fast", new Duration(TimeSpan.FromMilliseconds(140)));
+        offset.BeginAnimation(
+            TranslateTransform.YProperty,
+            CanAnimate(element) ? new DoubleAnimation(0, duration) { FillBehavior = FillBehavior.Stop } : null);
+    }
+
+    // ---- Panel entrance -----------------------------------------------------
+
+    /// <summary>Set on a dialog panel or toast: it fades and rises in each time it becomes visible.</summary>
+    public static readonly DependencyProperty AppearProperty = DependencyProperty.RegisterAttached(
+        "Appear", typeof(bool), typeof(MotionBehaviors), new PropertyMetadata(false, OnAppearChanged));
+
+    public static bool GetAppear(DependencyObject element) => (bool)element.GetValue(AppearProperty);
+
+    public static void SetAppear(DependencyObject element, bool value) => element.SetValue(AppearProperty, value);
+
+    private static void OnAppearChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not FrameworkElement element)
+        {
+            return;
+        }
+
+        element.IsVisibleChanged -= OnAppearVisibleChanged;
+        if ((bool)e.NewValue)
+        {
+            element.IsVisibleChanged += OnAppearVisibleChanged;
+        }
+    }
+
+    // Deferred so the window exists and is active before the check.
+    private static void OnAppearVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        var element = (FrameworkElement)sender;
+        if ((bool)e.NewValue)
+        {
+            element.Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => PlayAppear(element)));
+        }
+    }
+
+    private static void PlayAppear(FrameworkElement element)
+    {
+        if (!CanAnimate(element))
+        {
+            return;
+        }
+
+        var duration = Token("Motion.Duration.Base", new Duration(TimeSpan.FromMilliseconds(220))).TimeSpan;
+        element.BeginAnimation(UIElement.OpacityProperty, Enter(0, 1, TimeSpan.Zero, duration));
+        TransformOf<TranslateTransform>(element)?.BeginAnimation(
+            TranslateTransform.YProperty, Enter(Token("Motion.TravelSmall", 8d), 0, TimeSpan.Zero, duration));
     }
 
     // ---- Busy pulse --------------------------------------------------------

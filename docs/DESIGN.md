@@ -13,7 +13,8 @@ these values. Visual language: [REFERENCE.md](REFERENCE.md).
   combo box, scrollbar, tooltip, lists, cards); `Themes/Surfaces.xaml`
   (dialog, toast, progress, skeleton).
 - App motion: `Motion/MotionBehaviors.cs` (page transition, list stagger,
-  press feedback, busy pulse), gated by `IMotionService` and window state.
+  press feedback, hover lift,
+  panel entrance, busy pulse), gated by `IMotionService` and window state.
   New animations go through it.
 - Font: the repo ships **Vazir**; "Vazirmatn" is first in the web stack if
   added later.
@@ -32,6 +33,10 @@ In `components.css` unless noted; used by later page steps.
 
 Tabs, modals and toasts are styles only; add behaviour with the first page
 that needs it.
+
+App style keys: `Style.Card`, `Style.CardInteractive`, `Style.ChipList`,
+`Style.Dialog`, `Style.Toast*`, `Style.Skeleton`, `Style.EmptyState(.Icon)`,
+`Style.Alert*`.
 
 ## Principles
 

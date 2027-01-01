@@ -6,6 +6,7 @@
          dictionaries, so Colors.xaml has to be merged here too. -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="Colors.xaml" />
+        <ResourceDictionary Source="Icons.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <!--
@@ -17,20 +18,22 @@
     <SolidColorBrush x:Key="Brush.Scrim" Color="#B309090D" />
 
     <Style x:Key="Style.Dialog" TargetType="{x:Type Border}">
-        <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Raised}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Glass.Edge}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="CornerRadius" Value="16" />
         <Setter Property="Padding" Value="24" />
+        <Setter Property="motion:MotionBehaviors.Appear" Value="True" />
     </Style>
 
     <!-- Toast: the variant colours the border; always add an icon or text,
          never rely on the colour alone. -->
     <Style x:Key="Style.Toast" TargetType="{x:Type Border}">
-        <Setter Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Raised}" />
         <Setter Property="BorderBrush" Value="{StaticResource Brush.BorderStrong}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="motion:MotionBehaviors.Appear" Value="True" />
         <Setter Property="Padding" Value="16,12" />
         <Setter Property="MaxWidth" Value="420" />
     </Style>
@@ -85,9 +88,48 @@
     <!-- Skeleton: placeholder block while content loads; set Width/Height. -->
     <Style x:Key="Style.Skeleton" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
-        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="CornerRadius" Value="8" />
         <Setter Property="Height" Value="14" />
         <Setter Property="Margin" Value="0,4" />
+    </Style>
+
+    <!-- Empty state: centred column of a large faded icon and a short text. -->
+    <Style x:Key="Style.EmptyState" TargetType="{x:Type StackPanel}">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="24,32" />
+        <Setter Property="MaxWidth" Value="360" />
+    </Style>
+
+    <Style x:Key="Style.EmptyState.Icon" TargetType="{x:Type Path}" BasedOn="{StaticResource Style.Icon}">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+        <Setter Property="Opacity" Value="0.6" />
+        <Setter Property="TextElement.Foreground" Value="{StaticResource Brush.TextSecondary}" />
+        <Setter Property="LayoutTransform">
+            <Setter.Value>
+                <ScaleTransform ScaleX="2" ScaleY="2" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Inline message box; variants colour the border. Add an icon or text. -->
+    <Style x:Key="Style.Alert" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16,12" />
+    </Style>
+
+    <Style x:Key="Style.Alert.Success" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Alert}">
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Success}" />
+    </Style>
+    <Style x:Key="Style.Alert.Warning" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Alert}">
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Warning}" />
+    </Style>
+    <Style x:Key="Style.Alert.Error" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Alert}">
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Error}" />
     </Style>
 
 </ResourceDictionary>

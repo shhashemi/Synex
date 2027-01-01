@@ -646,7 +646,7 @@
                                 Background="Transparent"
                                 BorderBrush="Transparent"
                                 BorderThickness="1"
-                                CornerRadius="6"
+                                CornerRadius="8"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter />
                         </Border>
@@ -664,6 +664,7 @@
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.PrimarySubtle}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
                             <Setter TargetName="Accent" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
@@ -678,24 +679,82 @@
         </Setter>
     </Style>
 
-    <!-- Card: an explicit style (not every Border is a card). Depth comes
-         from the surface step and border; the optional shadow is applied by
-         AnimationHelper.ApplyCardShadow when effects are enabled. -->
-    <Style x:Key="Style.Card" TargetType="{x:Type Border}">
+    <!-- Filter chips: a single-selection ListBox laid out as wrapping pills. -->
+    <Style x:Key="Style.Chip" TargetType="{x:Type ListBoxItem}">
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.TextSecondary}" />
         <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{DynamicResource Brush.Glass.Edge}"
+                            BorderThickness="1"
+                            CornerRadius="16"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <ContentPresenter.Resources>
+                                <!-- Lets generated text follow the control, not the app-wide TextBlock style. -->
+                                <Style TargetType="{x:Type TextBlock}"></Style>
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
+                            <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.Primary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource Brush.OnPrimary}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Style.ChipList" TargetType="{x:Type ListBox}" BasedOn="{StaticResource {x:Type ListBox}}">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource Style.Chip}" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Card: an explicit style (not every Border is a card). Glass without
+         blur; DynamicResource so the flat variant applies at runtime. -->
+    <Style x:Key="Style.Card" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Fill}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Glass.Edge}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="CornerRadius" Value="12" />
         <Setter Property="Padding" Value="16" />
     </Style>
 
     <!-- A card that can be clicked or picked. -->
     <Style x:Key="Style.CardInteractive" TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Card}">
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="motion:MotionBehaviors.HoverLift" Value="True" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
-                <Setter Property="BorderBrush" Value="{StaticResource Brush.BorderStrong}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
             </Trigger>
         </Style.Triggers>
     </Style>
