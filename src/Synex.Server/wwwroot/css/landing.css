@@ -261,7 +261,27 @@
     color: var(--red-300);
 }
 
-.step__number { border-radius: 50%; font-weight: 700; }
+.step__number {
+    border: 1px solid var(--glass-border-accent);
+    border-radius: 50%;
+    box-shadow: var(--glow-soft);
+    font-weight: 700;
+}
+
+.steps > .step { position: relative; }
+
+/* A line joins the steps once they sit in one row. */
+@media (min-width: 60rem) {
+    .steps > .step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        inset-block-start: calc(var(--space-5) + 22px);
+        inset-inline-start: 100%;
+        width: var(--space-4);
+        height: 2px;
+        background: var(--red-700);
+    }
+}
 
 /* Game cards. The li is left to the scroll reveal; the inner card tilts.
    VERIFY: accent colors against the real banners once they are committed. */
@@ -364,9 +384,10 @@
 .faq__item {
     max-width: 46rem;
     margin: 0 auto var(--space-3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--surface-2);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    background: var(--glass-sheen), var(--surface-2);
+    box-shadow: var(--glass-highlight), var(--shadow-1);
 }
 
 .faq__item summary {
@@ -393,7 +414,7 @@
     transition: transform var(--duration-base) var(--ease-standard);
 }
 
-.faq__item[open] { border-color: var(--red-800); }
+.faq__item[open] { border-color: var(--glass-border-accent); box-shadow: var(--glass-highlight), var(--glow-soft); }
 .faq__item[open] summary::after { transform: rotate(225deg); }
 .faq__item p { margin: 0; padding: 0 var(--space-5) var(--space-4); color: var(--text-muted); }
 

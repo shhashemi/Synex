@@ -10,7 +10,8 @@
 }
 
 <div class="doc">
-<header class="page-head page-head--center">
+<header class="page-head page-head--center download-head glass glass--accent">
+    <img class="download-head__logo" src="~/img/synex-192.png" alt="" width="96" height="96" />
     <h1>دانلود <bdi lang="en">Synex</bdi></h1>
 
     @if (Model.DownloadUrl is null)
@@ -20,10 +21,8 @@
     else
     {
         <p>
-            <a class="button" href="@Model.DownloadUrl">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-                </svg>
+            <a class="button download-head__button" href="@Model.DownloadUrl">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-windows" /></svg>
                 دانلود نصب‌کننده
             </a>
         </p>

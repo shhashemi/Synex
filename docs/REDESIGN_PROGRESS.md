@@ -8,7 +8,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U3.2: done.
 - U3.3: done.
 - U3.4: done.
-- Next: U3.5.
+- U3.5: done.
+- Next: U3.6.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -50,9 +51,12 @@ Branch `ui-v3`, from `dev` @ 194b347.
   down arrow goes to features.
 - U3.3: features bento at desktop, tablet and mobile widths.
 - U3.4: game cards (crop, hover tilt), share banner, digit roll.
+- U3.5: step connectors, FAQ open state, download page with and without
+  `Site:DownloadUrl`.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
+- U3.5: Index.cshtml, Download.cshtml, landing.css, pages.css.
 - U3.4: Index.cshtml, landing.css.
 - U3.3: Index.cshtml, landing.css.
 - U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
