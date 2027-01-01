@@ -45,6 +45,7 @@ T1.1 | Website cards: T-B and T-C
 T1.2 | Website hero: T-G (ask for the banner if missing; give me the ZIP of processed images)
 T2.1 | App: T-D English game names everywhere plus the transliteration check
 T2.2 | App: T-A name image on the game-settings banner, and T-H rounded game icons
-T3.1 | App: T-F only the game must be closed (core, client, tests, docs)
+T3.1a | App: T-F only the game must be closed (definitions, client, tests)
+T3.1b | T-F docs (ADDING-A-GAME, TEST-CHECKLIST), code comments, website help text (Index, Download, Tutorial)
 T3.2 | App: T-E automatic updates (client, interface, tests, docs/UPDATING.fa.md)
 T4.1 | Final QA: manual checklist for all items in docs/TEST-CHECKLIST.md, update README/docs as needed, open the PR tweaks-games-ui -> dev

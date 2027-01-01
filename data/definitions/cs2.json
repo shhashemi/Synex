@@ -3,8 +3,7 @@
   "gameId": "cs2",
   "displayName": "Counter-Strike 2",
   "launchersToClose": [
-    { "processName": "cs2.exe", "displayName": "Counter-Strike 2" },
-    { "processName": "steam.exe", "displayName": "استیم" }
+    { "processName": "cs2.exe", "displayName": "Counter-Strike 2" }
   ],
   "accountSource": { "kind": "SteamUserData" },
   "files": [

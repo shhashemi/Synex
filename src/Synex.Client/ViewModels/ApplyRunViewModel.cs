@@ -290,5 +290,5 @@ public sealed class ApplyRunViewModel : ObservableObject
 
     private string Blocked(IReadOnlyList<LauncherProcess> running) => string.Format(
         _localization.GetString("Run.Blocked"),
-        string.Join("، ", running.Select(p => GameName.InText(p.DisplayName ?? p.ProcessName))));
+        string.Join("، ", running.Select(p => GameName.InText(p.DisplayName ?? p.ProcessName)).Distinct())));
 }

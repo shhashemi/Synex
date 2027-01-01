@@ -22,7 +22,7 @@ public sealed class BuiltInDefinitions
     public BuiltInDefinitions(DefinitionUpdater updater)
     {
         _updater = updater;
-        _all = new(() => KeepBundledNames(_updater.Resolve(_bundled.Value), _bundled.Value));
+        _all = new(() => KeepBundledNamesAndProcesses(_updater.Resolve(_bundled.Value), _bundled.Value));
     }
 
     public IReadOnlyList<GameDefinition> All => _all.Value;
@@ -57,24 +57,18 @@ public sealed class BuiltInDefinitions
         return SettingsCatalogLoader.Load(reader.ReadToEnd());
     }
 
-    // A downloaded definition published before the names became English must not bring the old ones back.
-    private static IReadOnlyList<GameDefinition> KeepBundledNames(
+    // For bundled games the names and the processes to close come from this build, so an
+    // older download cannot bring back Persian names or ask to close a launcher.
+    private static IReadOnlyList<GameDefinition> KeepBundledNamesAndProcesses(
         IReadOnlyList<GameDefinition> resolved, IReadOnlyList<GameDefinition> bundled)
     {
         foreach (var definition in resolved)
         {
             var own = bundled.FirstOrDefault(b => b.GameId == definition.GameId);
-            if (own is null)
+            if (own is not null)
             {
-                continue;
-            }
-
-            definition.DisplayName = own.DisplayName;
-            foreach (var process in definition.LaunchersToClose)
-            {
-                process.DisplayName = own.LaunchersToClose
-                    .FirstOrDefault(p => string.Equals(p.ProcessName, process.ProcessName, StringComparison.OrdinalIgnoreCase))
-                    ?.DisplayName ?? process.DisplayName;
+                definition.DisplayName = own.DisplayName;
+                definition.LaunchersToClose = own.LaunchersToClose;
             }
         }
 

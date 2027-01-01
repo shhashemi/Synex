@@ -39,4 +39,13 @@ transparency, so rounding does not show on it.
 VISUAL CHECK: both wordmarks on the banner, sharp, right-aligned, shrink in a narrow window;
 no text duplicate; CS2 icon corners match frames; Light appearance same.
 
-Next: **T3.1** (app: only the game must be closed).
+## T3.1a done: only the game must be closed (T-F)
+Split from T3.1 (file cap). Files: `cs2.json`, `r6.json`, `BuiltInDefinitions.cs` (bundled
+process list wins over downloads), 2 view models, `PersianLocalizationService.cs`, 2 tests.
+Schema field `launchersToClose` kept; it now lists game executables only. Cloud warning stays.
+VERIFY: not built; R6 executable names (DX11 one is a guess); Steam/Ubisoft open with cloud
+sync on may overwrite applied settings.
+VISUAL CHECK: with Steam/Ubisoft Connect open and the game closed, apply and restore work;
+with the game running they show the "close the game" message, name listed once.
+
+Next: **T3.1b** (docs, comments, website help text).

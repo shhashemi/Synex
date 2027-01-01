@@ -20,7 +20,10 @@ public class R6DefinitionTests
         Assert.Equal(KnownRootKind.UbisoftR6Documents, definition.AccountSource.Kind);
         Assert.Equal(SettingsStorageType.Ini, file.StorageType);
         Assert.Equal("GameSettings.ini", file.RelativePath);
-        Assert.Contains("upc.exe", definition.LaunchersToClose.Select(launcher => launcher.ProcessName));
+        // Only the game has to be closed, never Ubisoft Connect.
+        Assert.Equal(
+            ["RainbowSix.exe", "RainbowSix_BE.exe", "RainbowSix_Vulkan.exe", "RainbowSix_DX11.exe"],
+            definition.LaunchersToClose.Select(launcher => launcher.ProcessName));
     }
 
     [Fact]
