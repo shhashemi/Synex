@@ -4,8 +4,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 
 ## Status
 - Phases 0-3: done (U0.1-U3.10). PR #5 (not merged yet) also carries phase 4.
-- U4.1, U4.2: done.
-- Next: U4.3.
+- U4.1-U4.3: done. Phase 4 complete.
+- Next: U5.1.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -29,7 +29,11 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U3.2: the app illustration in the hero is replaced by the CS2/R6 banners;
   only the hero is wider than the text column.
 
+- U4.3: removed the update card's drop shadow (large effect area, blurred
+  text); ad rotation pauses while minimized; per-monitor DPI manifest.
+
 ## VERIFY
+- U4.3: CI builds only; idle CPU/GPU, DPI and monitor moves not measured.
 - U4.2: checked on static renders of public pages at 360/768/1280/1920
   (no overflow); no screen reader, real device or live server.
 - U4.1: dialog entrance plays on first open (built by CI only, not run).
@@ -57,6 +61,9 @@ Branch `ui-v3`, from `dev` @ 194b347.
   in, update banner entrance; none of it in Light appearance.
 - U4.2: tablet steps/games, footer links on a phone, Download nav button.
 - Also: sidebar, home cards, game settings header and rows.
+- U4.3: idle CPU/GPU near 0% (also minimized); 100-200% scaling, moving
+  between monitors; at 200% the sidebar nav still reachable with an ad;
+  setting key sits under its name (right side).
 
 ## Files touched
 - U3.1-U3.7: server Pages, site/landing/pages CSS, site.js,
@@ -65,5 +72,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U3.10: motion.css, motion.js.
 - U4.1: MainWindow, ConfirmDialog, SaveProfileDialog XAML.
 - U4.2: site.css, landing.css.
+- U4.3: AdSlotViewModel, AnimationHelper, MainWindow.xaml.cs,
+  CurrentSettingsView, Client csproj, app.manifest.
 - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models
   and services (see git log).
