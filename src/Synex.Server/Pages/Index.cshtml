@@ -26,32 +26,36 @@
         <span class="hero__orb hero__orb--b"></span>
     </div>
 
-    <p class="hero__eyebrow">مدیر تنظیمات بازی برای ویندوز</p>
-    <h1 id="hero-title">تنظیمات بازی رو <span class="hero__accent">یه بار</span> بچین</h1>
-    <p class="hero__lead"><bdi lang="en">Synex</bdi> تنظیمات بازی‌هات رو نگه می‌داره. حساب عوض کردی؟ با چند تا کلیک برشون گردون.</p>
+    <div class="hero__text">
+        <p class="hero__eyebrow">مدیر تنظیمات بازی برای ویندوز</p>
+        <h1 id="hero-title">تنظیمات بازی رو <span class="hero__accent">یه بار</span> بچین</h1>
+        <p class="hero__lead"><bdi lang="en">Synex</bdi> تنظیمات بازی‌هات رو نگه می‌داره. حساب عوض کردی؟ با چند تا کلیک برشون گردون.</p>
 
-    <div class="hero__actions">
-        <a class="button button--lg button--shine" asp-page="/Download">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-            </svg>
-            دانلود برای ویندوز
-        </a>
-        <a class="button button--lg button--ghost" asp-page="/Tutorial">
-            ببین چطور کار می‌کنه
-            <svg class="button__arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 12H5M11 6l-6 6 6 6" />
-            </svg>
-        </a>
+        <div class="hero__actions">
+            <a class="button button--lg button--shine" asp-page="/Download">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-windows" /></svg>
+                دانلود برای ویندوز
+            </a>
+            <a class="button button--lg button--ghost" asp-page="/Tutorial">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play" /></svg>
+                ببین چطور کار می‌کنه
+            </a>
+        </div>
+
+        <ul class="hero__points">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield" /></svg><span>فقط با فایل‌های تنظیمات کار داره</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restore" /></svg><span>قبل هر تغییر بک‌آپ می‌گیره</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt" /></svg><span>بدون اینترنت هم کار می‌کنه</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-transfer" /></svg><span>با کد اشتراک بفرستش</span></li>
+        </ul>
     </div>
 
-    <ul class="hero__points">
-        <li>فقط با فایل‌های تنظیمات کار داره</li>
-        <li>قبل هر تغییر بک‌آپ می‌گیره</li>
-        <li>بدون اینترنت هم کار می‌کنه</li>
-    </ul>
-
     <partial name="_HeroArt" />
+
+    <a class="hero__more" href="#features">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg>
+        <span class="visually-hidden">امکانات</span>
+    </a>
 </section>
 
 <section class="section" id="features" aria-labelledby="features-title">

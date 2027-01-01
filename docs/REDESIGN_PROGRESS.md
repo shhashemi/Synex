@@ -5,7 +5,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## Status
 - Phases 0, 1 and 2: done (U0.1-U2.10).
 - U3.1: done.
-- Next: U3.2.
+- U3.2: done.
+- Next: U3.3.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -26,7 +27,11 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U3.1: delivered as a git patch. Nav collapses below 56rem; Support = #faq,
   About = footer. Wider landing content moves to U3.2.
 
+- U3.2: the app illustration in the hero is replaced by the CS2/R6 banners;
+  only the hero is wider than the text column.
+
 ## VERIFY
+- U3.2: Razor not built; banners were previewed in a static render.
 - U3.1: `dotnet build/test` not run; preview was a static render of the layout.
 - U2.3a: linked banner resources load at run time (CI only builds).
 - REFERENCE.md "Conflicts" other than 6 and 7: proposals await the user's OK.
@@ -43,9 +48,12 @@ Branch `ui-v3`, from `dev` @ 194b347.
   glass dialog with warning icon, RTL layout, Enter/Escape both cancel.
 - U3.1: nav underline follows scroll; menu closes after a link; footer
   columns; nav links from Download/Privacy pages reach the home sections.
+- U3.2: hero in two columns on desktop, stacked on mobile; banner crops;
+  down arrow goes to features.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
+- U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
 - U3.1: _SiteLayout.cshtml, Index.cshtml (section ids), site.css, site.js.
 - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models
   and services (see git log).
