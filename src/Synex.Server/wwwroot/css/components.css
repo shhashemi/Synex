@@ -1,4 +1,4 @@
-/* Shared states and form controls (public error page; admin from W7). */
+/* Shared components, states and form controls (public site, error page, admin). */
 
 /* ---------- Empty and error states ---------- */
 
@@ -87,3 +87,157 @@ input.input-validation-error { border-color: var(--danger); }
 .error::before, .alert--error::before { content: "!"; color: var(--danger); }
 .alert--success { border-color: var(--success); }
 .alert--success::before { content: "✓"; color: var(--success); }
+
+/* ---------- Icons (sprite: Pages/Shared/_Icons.cshtml) ---------- */
+
+.icon {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -.25em;
+}
+
+/* ---------- Button variants (base: site.css) ---------- */
+
+.button .icon { margin-inline-end: var(--space-2); }
+button.button { border: 0; cursor: pointer; }
+
+.button--secondary,
+button.button--secondary {
+    border: 1px solid var(--border-strong);
+    background: var(--glass-sheen), var(--glass-bg);
+    color: var(--text);
+}
+
+.button--secondary:hover {
+    border-color: var(--glass-border-accent);
+    background: var(--surface-3);
+    color: var(--text);
+    box-shadow: var(--glow-soft);
+}
+
+.button--secondary:active { background: var(--surface-2); }
+.button--sm { padding: var(--space-2) var(--space-4); font-size: var(--text-caption); }
+
+.button:disabled,
+.button[aria-disabled="true"] {
+    opacity: .5;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ---------- Bento grid (cards: .card or .glass) ---------- */
+
+.bento { display: grid; gap: var(--space-4); }
+.bento > * { min-width: 0; padding: var(--space-5); }
+
+@media (min-width: 40rem) {
+    .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .bento > * { grid-column: span 3; }
+    .bento > .bento__wide { grid-column: span 6; }
+}
+
+@media (min-width: 60rem) {
+    .bento > * { grid-column: span 2; }
+    .bento > .bento__half { grid-column: span 3; }
+    .bento > .bento__large { grid-column: span 4; }
+}
+
+/* ---------- Chips and tabs ---------- */
+
+.chips, .tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: var(--text-caption);
+    text-decoration: none;
+}
+
+button.chip, a.chip { min-height: 36px; cursor: pointer; }
+button.chip:hover, a.chip:hover { border-color: var(--glass-border-accent); color: var(--text); }
+
+.chip[aria-pressed="true"],
+.chip[aria-current="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.tabs { border-block-end: 1px solid var(--border); }
+
+.tab {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 0;
+    border-block-end: 2px solid transparent;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { border-block-end-color: var(--accent); color: var(--text); }
+
+/* ---------- Modal (native <dialog>) ---------- */
+
+.modal {
+    width: min(32rem, calc(100% - 2 * var(--gutter)));
+    padding: var(--space-6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    background: var(--glass-sheen), var(--surface-2);
+    color: var(--text);
+    box-shadow: var(--glass-highlight), var(--shadow-3);
+}
+
+.modal::backdrop { background: rgb(5 5 8 / .7); }
+
+/* ---------- Toasts ---------- */
+
+.toast-region {
+    position: fixed;
+    inset-block-end: var(--space-4);
+    inset-inline-end: var(--space-4);
+    z-index: 30;
+    display: grid;
+    gap: var(--space-2);
+    max-width: calc(100% - 2 * var(--space-4));
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    background: var(--surface-3);
+    box-shadow: var(--shadow-2);
+}
+
+.toast--success .icon { color: var(--success); }
+.toast--error { border-color: var(--danger); }
+.toast--error .icon { color: var(--danger); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .modal[open], .toast {
+        animation: pop-in var(--duration-base) var(--ease-decelerate);
+    }
+}
+
+@keyframes pop-in {
+    from { opacity: 0; transform: translateY(var(--travel-sm)); }
+}

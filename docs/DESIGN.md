@@ -19,6 +19,21 @@ the redesign palette; the app gets it in U1.3.
 - Font: the repo ships **Vazir**; "Vazirmatn" is first in the web stack if
   added later.
 
+## Web components
+
+In `components.css` unless noted; used by later page steps.
+
+- Buttons: `.button` (site.css), `--secondary`, `--sm`, disabled state.
+- Cards: `.card` (site.css), `.glass`, `.bento` with `__wide/__half/__large`.
+- Inputs, `.field`, alerts, empty state.
+- `.chip` (`aria-pressed` / `aria-current`), `.tabs` + `.tab` (`aria-selected`).
+- `<dialog class="modal">`, `.toast-region` + `.toast` (`--success`, `--error`).
+- Icons: `.icon` with the sprite `Pages/Shared/_Icons.cshtml`.
+- Nav: glass sticky header with a glowing active underline (site.css).
+
+Tabs, modals and toasts are styles only; add behaviour with the first page
+that needs it.
+
 ## Principles
 
 1. Dark only. There is no light colour scheme; "ظاهر سبک" means light effects.

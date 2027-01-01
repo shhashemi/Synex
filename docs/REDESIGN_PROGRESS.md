@@ -7,7 +7,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U0.2: done (docs/REFERENCE.md and reference image).
 - U0.3: done and approved.
 - U1.1: done.
-- Next: U1.2.
+- U1.2: done.
+- Next: U1.3.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -22,17 +23,16 @@ Branch `ui-v3`, from `dev` @ 194b347.
   settings (R10, build in U2.2b); draft PR #5 for CI.
 
 ## VERIFY
-- `synex-U0.1.patch` (repo root) is a leftover; delete after user approval.
-- R9 CI result on `dev` not seen.
 - REFERENCE.md "Conflicts" other than 6 and 7: proposals await the user's OK.
 
 ## VISUAL CHECK
-- U1.1: `dotnet run --project src/Synex.Server` - darker page with two soft red
-  lights; cards and header readable; primary button still clear; admin login
-  unchanged in layout.
+- U1.1/U1.2: `dotnet run --project src/Synex.Server` - two soft red lights;
+  translucent sticky header while scrolling; mobile menu opens; home cards and
+  buttons unchanged in layout; admin login readable.
 
 ## Files touched
 - U0.1: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md, docs/UI_INVENTORY.md.
 - U0.2: docs/REFERENCE.md, docs/reference/ui-reference.png, docs/REDESIGN_PROGRESS.md.
 - U0.3: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md.
 - U1.1: wwwroot/css/{tokens,site}.css, Pages/Shared/_{Site,Admin}Layout.cshtml, docs/DESIGN.md, REDESIGN_PLAN.md.
+- U1.2: wwwroot/css/{components,site}.css, Pages/Shared/{_Icons,_SiteLayout}.cshtml, docs/DESIGN.md; removed synex-U0.1.patch.
