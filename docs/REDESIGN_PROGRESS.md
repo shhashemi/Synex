@@ -6,7 +6,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - Phases 0, 1 and 2: done (U0.1-U2.10).
 - U3.1: done.
 - U3.2: done.
-- Next: U3.3.
+- U3.3: done.
+- Next: U3.4.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -31,6 +32,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
   only the hero is wider than the text column.
 
 ## VERIFY
+- U3.3: wording of the new cards (accounts, detection, second computer).
 - U3.2: Razor not built; banners were previewed in a static render.
 - U3.1: `dotnet build/test` not run; preview was a static render of the layout.
 - U2.3a: linked banner resources load at run time (CI only builds).
@@ -50,9 +52,11 @@ Branch `ui-v3`, from `dev` @ 194b347.
   columns; nav links from Download/Privacy pages reach the home sections.
 - U3.2: hero in two columns on desktop, stacked on mobile; banner crops;
   down arrow goes to features.
+- U3.3: features bento at desktop, tablet and mobile widths.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
+- U3.3: Index.cshtml, landing.css.
 - U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
 - U3.1: _SiteLayout.cshtml, Index.cshtml (section ids), site.css, site.js.
 - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models

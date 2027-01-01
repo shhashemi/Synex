@@ -2,15 +2,18 @@
 
 /* ---------- Hero ---------- */
 
-/* The hero is wider than the text column of the page. */
+/* The hero and wide sections break out of the page's text column. */
+.hero, .section--wide {
+    --wide: min(var(--width-wide), 100vw - 2 * var(--gutter));
+    width: var(--wide);
+    margin-inline: calc((100% - var(--wide)) / 2);
+}
+
 .hero {
-    --hero-width: min(var(--width-wide), 100vw - 2 * var(--gutter));
     position: relative;
     isolation: isolate;
     display: grid;
     gap: var(--space-7);
-    width: var(--hero-width);
-    margin-inline: calc((100% - var(--hero-width)) / 2);
     padding-block: var(--space-6);
     text-align: center;
 }
@@ -216,6 +219,17 @@
 .section__title { margin-block: 0 var(--space-6); text-align: center; }
 .section__lead { max-width: 52ch; margin-inline: auto; color: var(--text-muted); text-align: center; }
 .section h3 { margin-block-end: var(--space-2); }
+
+/* Features bento: spans come from .bento in components.css. */
+.features .icon { width: 24px; height: 24px; }
+
+/* Red ambient light on the two large cards only. */
+.features > .bento__large, .features > .bento__wide {
+    border-color: var(--glass-border-accent);
+    background:
+        radial-gradient(24rem 14rem at 100% 0, rgb(229 29 59 / .18), transparent 70%),
+        var(--glass-sheen), var(--surface-2);
+}
 
 .grid.steps, .grid.games { padding: 0; list-style: none; }
 .steps > li, .games > li { margin: 0; }
