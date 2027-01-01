@@ -21,7 +21,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.6: done.
 - U2.7: done.
 - U2.8: done.
-- Next: U2.9.
+- U2.9: done.
+- Next: U2.10.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -44,18 +45,9 @@ Branch `ui-v3`, from `dev` @ 194b347.
   header, mobile menu, home layout, admin login.
 - U2.2b: `dotnet run --project src/Synex.Client` - click/Enter on an account
   opens game settings; row buttons do not; smallest window has no overflow.
-- U2.4 (same command): profile tiles (glow and check when picked), empty state,
-  apply/rename/delete/share still work; dialog icon, privacy note (hidden on
-  rename), Enter saves, Esc cancels.
-- U2.5 (same command): apply header and back; category bars, chevron points
-  left when closed; tri-state ticks, select all, preview; empty state without an
-  account.
-- U2.6 (same command): preview header, headers over their columns, current and
-  new values, extra accounts, progress, confirm, result box, cloud warning.
-- U2.7 (same command): backup tiles, restore, messages; share code create,
-  copy, revoke, import; profile tiles unchanged after the style move.
-- U2.8 (same command): account card; email, code, Google waiting/cancel, message,
-  signed in, sign out; Enter sends and verifies.
+- U2.4-U2.8 (same command): profiles, apply, preview, backups, share, account.
+- U2.9: app settings: update check/download/restart, light switch, browse/save
+  paths, consent, clear cache, messages.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
@@ -66,3 +58,4 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.4-U2.7: Client Views (library, dialog, apply, tree, diff, backups, share),
   Themes/Controls.xaml (see git log).
 - U2.8: Client Views/AccountView.xaml.
+- U2.9: Client Views/SettingsView.xaml.
