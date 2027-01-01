@@ -11,34 +11,34 @@ push/PR to `dev` and `main`.
 
 ## Website (W)
 Shared
-- [ ] W01 Site layout: header, nav (incl. mobile menu), skip link, footer. `Pages/Shared/_SiteLayout.cshtml`, `wwwroot/js/site.js`
-- [ ] W02 Hero artwork partial. `Pages/Shared/_HeroArt.cshtml`
-- [ ] W03 Tokens, base, components (buttons, cards, forms, focus, empty state). `wwwroot/css/{tokens,site,components}.css`
-- [ ] W04 Motion layer; no-JS and reduced motion. `css/motion.css`, `js/motion.js`
+- [x] W01 Site layout: header, nav (incl. mobile menu), skip link, footer. `Pages/Shared/_SiteLayout.cshtml`, `wwwroot/js/site.js`
+- [x] W02 Hero artwork partial. `Pages/Shared/_HeroArt.cshtml`
+- [x] W03 Tokens, base, components (buttons, cards, forms, focus, empty state). `wwwroot/css/{tokens,site,components}.css`
+- [x] W04 Motion layer; no-JS and reduced motion. `css/motion.css`, `js/motion.js`
 
 Home `/` (`Pages/Index.cshtml`, `css/landing.css`)
-- [ ] W05 Hero and CTAs
-- [ ] W06 Features
-- [ ] W07 How it works
-- [ ] W08 Supported games: CS2, R6, "more soon"; hover and reduced motion
-- [ ] W09 Share by 6-digit code
-- [ ] W10 FAQ (closed/open)
+- [x] W05 Hero and CTAs
+- [x] W06 Features
+- [x] W07 How it works
+- [x] W08 Supported games: CS2, R6, "more soon"; hover and reduced motion
+- [x] W09 Share by 6-digit code
+- [x] W10 FAQ (closed/open)
 
 Other pages (`css/pages.css`)
-- [ ] W11 `/download`: link available / no link yet. `Pages/Download.cshtml`
-- [ ] W12 `/privacy`
-- [ ] W13 `/terms`
-- [ ] W14 `/tutorial`
-- [ ] W15 `/error/{code}`: 404, 429, 5xx, other
-- [ ] W16 Google sign-in browser result page: success, failure. `src/Synex.Core/Online/GoogleSignInFlow.cs`
+- [x] W11 `/download`: link available / no link yet. `Pages/Download.cshtml`
+- [x] W12 `/privacy`
+- [x] W13 `/terms`
+- [x] W14 `/tutorial`
+- [x] W15 `/error/{code}`: 404, 429, 5xx, other
+- [x] W16 Google sign-in browser result page: success, failure. `src/Synex.Core/Online/GoogleSignInFlow.cs`
 
 Admin (`css/admin.css`)
-- [ ] W17 Admin layout: header, nav, logout. `Pages/Shared/_AdminLayout.cshtml`
-- [ ] W18 Login: email step, code step, error. `Pages/Admin/Login.cshtml`
-- [ ] W19 Dashboard. `Pages/Admin/Index.cshtml`
-- [ ] W20 Users: search, empty, table, paging. `Pages/Admin/Users.cshtml`
-- [ ] W21 Ads list: empty, table, toggle. `Pages/Admin/Ads/Index.cshtml`
-- [ ] W22 Ad form: new, edit, delete, validation. `Pages/Admin/Ads/Edit.cshtml`
+- [x] W17 Admin layout: header, nav, logout. `Pages/Shared/_AdminLayout.cshtml`
+- [x] W18 Login: email step, code step, error. `Pages/Admin/Login.cshtml`
+- [x] W19 Dashboard. `Pages/Admin/Index.cshtml`
+- [x] W20 Users: search, empty, table, paging. `Pages/Admin/Users.cshtml`
+- [x] W21 Ads list: empty, table, toggle. `Pages/Admin/Ads/Index.cshtml`
+- [x] W22 Ad form: new, edit, delete, validation. `Pages/Admin/Ads/Edit.cshtml`
 
 Brand assets used as is: `wwwroot/img`, `favicon.ico`, `fonts`.
 

@@ -5,7 +5,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## Status
 - Phases 0-3: done (U0.1-U3.10). PR #5 (not merged yet) also carries phase 4.
 - U4.1-U4.3: done. Phase 4 complete.
-- Next: U5.1.
+- U5.1: done (website audit, W01-W22). Next: U5.2.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -32,7 +32,13 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U4.3: removed the update card's drop shadow (large effect area, blurred
   text); ad rotation pauses while minimized; per-monitor DPI manifest.
 
+- U5.1: delivered as a git patch (ZIP upload). One fix: focus ring on date
+  inputs.
+
 ## VERIFY
+- U5.1: checked on static copies of the pages with sample data in Chromium
+  (360/768/1280, menu, FAQ, no-JS, keyboard focus), not a running server;
+  hover and full motion were not reviewed visually. No dotnet build or CI run.
 - U4.3: CI builds only; idle CPU/GPU, DPI and monitor moves not measured.
 - U4.2: checked on static renders of public pages at 360/768/1280/1920
   (no overflow); no screen reader, real device or live server.
@@ -66,6 +72,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
   setting key sits under its name (right side).
 
 ## Files touched
+- U5.1: components.css, UI_INVENTORY.md.
 - U3.1-U3.7: server Pages, site/landing/pages CSS, site.js,
   GoogleSignInFlow.cs (see git log).
 - U3.9: Admin/Users, Admin/Ads/{Index,Edit}, admin.css.

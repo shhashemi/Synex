@@ -1,0 +1,165 @@
+From 555baee7774341a5f88d37fa5c739a73dd246f62 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 03:16:14 +0000
+Subject: [PATCH] U3.3: redesign features section as a bento grid
+
+---
+ docs/REDESIGN_PROGRESS.md                |  6 +++-
+ src/Synex.Server/Pages/Index.cshtml      | 43 ++++++++++++++++--------
+ src/Synex.Server/wwwroot/css/landing.css | 22 +++++++++---
+ 3 files changed, 52 insertions(+), 19 deletions(-)
+
+diff --git a/docs/REDESIGN_PROGRESS.md b/docs/REDESIGN_PROGRESS.md
+index 81a5e7c..1feb7b9 100644
+--- a/docs/REDESIGN_PROGRESS.md
++++ b/docs/REDESIGN_PROGRESS.md
+@@ -6,7 +6,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ - Phases 0, 1 and 2: done (U0.1-U2.10).
+ - U3.1: done.
+ - U3.2: done.
+-- Next: U3.3.
++- U3.3: done.
++- Next: U3.4.
+ 
+ ## Decisions
+ - GitHub is connected (since 2027-01-01): steps are committed and pushed to
+@@ -31,6 +32,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
+   only the hero is wider than the text column.
+ 
+ ## VERIFY
++- U3.3: wording of the new cards (accounts, detection, second computer).
+ - U3.2: Razor not built; banners were previewed in a static render.
+ - U3.1: `dotnet build/test` not run; preview was a static render of the layout.
+ - U2.3a: linked banner resources load at run time (CI only builds).
+@@ -50,9 +52,11 @@ Branch `ui-v3`, from `dev` @ 194b347.
+   columns; nav links from Download/Privacy pages reach the home sections.
+ - U3.2: hero in two columns on desktop, stacked on mobile; banner crops;
+   down arrow goes to features.
++- U3.3: features bento at desktop, tablet and mobile widths.
+ - Also: sidebar, home cards, game settings header and rows.
+ 
+ ## Files touched
++- U3.3: Index.cshtml, landing.css.
+ - U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
+ - U3.1: _SiteLayout.cshtml, Index.cshtml (section ids), site.css, site.js.
+ - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models
+diff --git a/src/Synex.Server/Pages/Index.cshtml b/src/Synex.Server/Pages/Index.cshtml
+index 6fa994a..8ff1537 100644
+--- a/src/Synex.Server/Pages/Index.cshtml
++++ b/src/Synex.Server/Pages/Index.cshtml
+@@ -58,38 +58,53 @@
+     </a>
+ </section>
+ 
+-<section class="section" id="features" aria-labelledby="features-title">
++<section class="section section--wide" id="features" aria-labelledby="features-title">
+     <h2 class="section__title" id="features-title">هرچی برای تنظیماتت لازم داری</h2>
+-    <div class="grid">
+-        <article class="card feature">
+-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z" /></svg></span>
++    <div class="grid bento features">
++        <article class="card feature bento__large">
++            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-save" /></svg></span>
+             <h3>ببین و ذخیره کن</h3>
+             <p>تنظیماتت رو مرتب و دسته‌بندی‌شده، با توضیح فارسی ببین و با هر اسمی خواستی ذخیره کن.</p>
+         </article>
+         <article class="card feature">
+-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" /></svg></span>
++            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-check" /></svg></span>
+             <h3>فقط همونی که می‌خوای</h3>
+             <p>همه‌چی، فقط یه دسته مثل کلیدها، یا دونه‌دونه؛ خودت انتخاب کن. قبلش هم می‌بینی چی عوض می‌شه.</p>
+         </article>
+         <article class="card feature">
+-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5M12 8v4l3 2" /></svg></span>
++            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-restore" /></svg></span>
+             <h3>خیالت راحت</h3>
+             <p>قبل هر تغییر بک‌آپ گرفته می‌شه. خوشت نیومد؟ برگرد به حالت قبل.</p>
+         </article>
+         <article class="card feature">
+-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z" /></svg></span>
+-            <h3>فقط فایل‌ها</h3>
+-            <p><bdi lang="en">Synex</bdi> فقط فایل‌های تنظیمات رو می‌خونه و می‌نویسه. نه کدی تزریق می‌کنه، نه حافظه می‌خونه، نه چیزی روی بازی نشون می‌ده.</p>
++            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-users" /></svg></span>
++            <h3>چند تا حساب؟ مشکلی نیست</h3>
++            <p>حساب مقصد رو خودت انتخاب می‌کنی و همون پروفایل رو روی هر کدوم اعمال می‌کنی.</p>
+         </article>
+         <article class="card feature">
+-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v11H3zM8 20h8M12 16v4" /></svg></span>
+-            <h3>به درد گیم‌نت می‌خوره</h3>
+-            <p>ذخیره و اعمال تنظیمات بدون اینترنت هم انجام می‌شه.</p>
++            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-detect" /></svg></span>
++            <h3>خودش بازی‌ها رو پیدا می‌کنه</h3>
++            <p>بازی‌های پشتیبانی‌شده‌ی نصب‌شده رو خودکار پیدا می‌کنه. اگه لازم شد، مسیر رو دستی هم می‌تونی بدی.</p>
+         </article>
+         <article class="card feature">
+-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.500 1.500A3.300 3.300 0 0 0 7 18z" /></svg></span>
++            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-sync" /></svg></span>
+             <h3>همه‌جا همراهت</h3>
+-            <p>وارد حسابت شو تا پروفایل‌هات همگام بشن. با کد اشتراک هم می‌تونی بفرستی‌شون.</p>
++            <p>وارد حسابت شو تا پروفایل‌هات همگام بشن.</p>
++        </article>
++        <article class="card feature">
++            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-transfer" /></svg></span>
++            <h3>ببرش روی یه سیستم دیگه</h3>
++            <p>با حسابت یا با کد اشتراک، تنظیماتت رو روی کامپیوتر دیگه هم بگیر.</p>
++        </article>
++        <article class="card feature">
++            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-bolt" /></svg></span>
++            <h3>به درد گیم‌نت می‌خوره</h3>
++            <p>ذخیره و اعمال تنظیمات بدون اینترنت هم انجام می‌شه.</p>
++        </article>
++        <article class="card feature bento__wide">
++            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-shield" /></svg></span>
++            <h3>فقط فایل‌ها</h3>
++            <p><bdi lang="en">Synex</bdi> فقط فایل‌های تنظیمات رو می‌خونه و می‌نویسه. نه کدی تزریق می‌کنه، نه حافظه می‌خونه، نه چیزی روی بازی نشون می‌ده.</p>
+         </article>
+     </div>
+ </section>
+diff --git a/src/Synex.Server/wwwroot/css/landing.css b/src/Synex.Server/wwwroot/css/landing.css
+index 33390d2..eec9e27 100644
+--- a/src/Synex.Server/wwwroot/css/landing.css
++++ b/src/Synex.Server/wwwroot/css/landing.css
+@@ -2,15 +2,18 @@
+ 
+ /* ---------- Hero ---------- */
+ 
+-/* The hero is wider than the text column of the page. */
++/* The hero and wide sections break out of the page's text column. */
++.hero, .section--wide {
++    --wide: min(var(--width-wide), 100vw - 2 * var(--gutter));
++    width: var(--wide);
++    margin-inline: calc((100% - var(--wide)) / 2);
++}
++
+ .hero {
+-    --hero-width: min(var(--width-wide), 100vw - 2 * var(--gutter));
+     position: relative;
+     isolation: isolate;
+     display: grid;
+     gap: var(--space-7);
+-    width: var(--hero-width);
+-    margin-inline: calc((100% - var(--hero-width)) / 2);
+     padding-block: var(--space-6);
+     text-align: center;
+ }
+@@ -217,6 +220,17 @@
+ .section__lead { max-width: 52ch; margin-inline: auto; color: var(--text-muted); text-align: center; }
+ .section h3 { margin-block-end: var(--space-2); }
+ 
++/* Features bento: spans come from .bento in components.css. */
++.features .icon { width: 24px; height: 24px; }
++
++/* Red ambient light on the two large cards only. */
++.features > .bento__large, .features > .bento__wide {
++    border-color: var(--glass-border-accent);
++    background:
++        radial-gradient(24rem 14rem at 100% 0, rgb(229 29 59 / .18), transparent 70%),
++        var(--glass-sheen), var(--surface-2);
++}
++
+ .grid.steps, .grid.games { padding: 0; list-style: none; }
+ .steps > li, .games > li { margin: 0; }
+ 
+-- 
+2.43.0
+

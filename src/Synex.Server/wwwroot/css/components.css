@@ -52,6 +52,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline-offset: 1px;
 }
 
+/* Date segments take focus inside the control, which :focus-visible on the
+   input does not always match. */
+input[type="date"]:focus-within {
+    border-color: var(--red-400);
+    outline: 2px solid var(--red-400);
+    outline-offset: 1px;
+}
+
 input[type="checkbox"], input[type="radio"] {
     width: 1.15rem;
     height: 1.15rem;

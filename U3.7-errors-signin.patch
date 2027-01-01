@@ -1,0 +1,139 @@
+From f67e7844ad9321b40ff3ae98197d61419c936394 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 03:25:35 +0000
+Subject: [PATCH] U3.7: redesign error pages and Google sign-in result page
+
+---
+ docs/REDESIGN_PROGRESS.md                 | 12 ++++-----
+ src/Synex.Core/Online/GoogleSignInFlow.cs | 31 +++++++++++++++++++++--
+ src/Synex.Server/Pages/Error.cshtml       |  4 +--
+ src/Synex.Server/wwwroot/css/pages.css    | 15 +++++++++++
+ 4 files changed, 51 insertions(+), 11 deletions(-)
+
+diff --git a/docs/REDESIGN_PROGRESS.md b/docs/REDESIGN_PROGRESS.md
+index 8cfe150..a5cdb5c 100644
+--- a/docs/REDESIGN_PROGRESS.md
++++ b/docs/REDESIGN_PROGRESS.md
+@@ -10,7 +10,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ - U3.4: done.
+ - U3.5: done.
+ - U3.6: done.
+-- Next: U3.7.
++- U3.7: done.
++- Next: U3.8.
+ 
+ ## Decisions
+ - GitHub is connected (since 2027-01-01): steps are committed and pushed to
+@@ -55,14 +56,11 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ - U3.5: step connectors, FAQ open state, download page with and without
+   `Site:DownloadUrl`.
+ - U3.6: privacy, terms, tutorial headers, icons, step line.
++- U3.7: `/error/404`, and the Google sign-in result page (success, refused).
+ - Also: sidebar, home cards, game settings header and rows.
+ 
+ ## Files touched
+-- U3.6: Privacy, Terms, Tutorial pages (header only), pages.css.
+-- U3.5: Index.cshtml, Download.cshtml, landing.css, pages.css.
+-- U3.4: Index.cshtml, landing.css.
+-- U3.3: Index.cshtml, landing.css.
+-- U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
+-- U3.1: _SiteLayout.cshtml, Index.cshtml (section ids), site.css, site.js.
++- U3.1-U3.7: server Pages, site/landing/pages CSS, site.js,
++  GoogleSignInFlow.cs (see git log).
+ - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models
+   and services (see git log).
+diff --git a/src/Synex.Core/Online/GoogleSignInFlow.cs b/src/Synex.Core/Online/GoogleSignInFlow.cs
+index d0cd110..7bb6479 100644
+--- a/src/Synex.Core/Online/GoogleSignInFlow.cs
++++ b/src/Synex.Core/Online/GoogleSignInFlow.cs
+@@ -190,8 +190,7 @@ public sealed class GoogleSignInFlow(
+         var text = succeeded
+             ? $"ورود انجام شد. به برنامه‌ی {Brand.InText} برگردید."
+             : $"ورود انجام نشد. به برنامه‌ی {Brand.InText} برگردید.";
+-        var body = Encoding.UTF8.GetBytes(
+-            $"<!doctype html><html lang=\"fa\" dir=\"rtl\"><meta charset=\"utf-8\"><p>{text}</p></html>");
++        var body = Encoding.UTF8.GetBytes(ResultPage(text, succeeded));
+         var status = ours ? "200 OK" : "404 Not Found";
+         var head = Encoding.ASCII.GetBytes(
+             $"HTTP/1.1 {status}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {body.Length}\r\nConnection: close\r\n\r\n");
+@@ -200,6 +199,34 @@ public sealed class GoogleSignInFlow(
+         await stream.WriteAsync(body, cancellationToken);
+     }
+ 
++    // Self-contained: the listener serves this one response and no other files.
++    // Colours follow docs/DESIGN.md.
++    private static string ResultPage(string text, bool succeeded)
++    {
++        var mark = succeeded ? "&#10003;" : "!";
++        var color = succeeded ? "#36D69A" : "#FF7A59";
++        return $$"""
++            <!doctype html>
++            <html lang="fa" dir="rtl">
++            <meta charset="utf-8">
++            <meta name="viewport" content="width=device-width, initial-scale=1">
++            <title>{{Brand.InText}}</title>
++            <style>
++            body { margin: 0; min-height: 100vh; display: grid; place-items: center; color: #F5F5F7;
++              background: radial-gradient(40rem 24rem at 80% 0, rgba(229,29,59,.18), transparent 70%) #09090D;
++              font: 1.1rem/1.9 Vazirmatn, Vazir, "Segoe UI", Tahoma, sans-serif; }
++            main { box-sizing: border-box; width: min(26rem, 100% - 2rem); padding: 2.5rem 1.5rem; text-align: center;
++              background: #1B1A22; border: 1px solid rgba(229,29,59,.45); border-radius: 16px;
++              box-shadow: 0 0 40px rgba(229,29,59,.16); }
++            span { display: inline-grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%;
++              border: 2px solid {{color}}; color: {{color}}; font-size: 2rem; font-weight: 700; }
++            p { margin: 1.25rem 0 0; }
++            </style>
++            <main><span aria-hidden="true">{{mark}}</span><p>{{text}}</p></main>
++            </html>
++            """;
++    }
++
+     private async Task<GoogleSignInResult> ExchangeAsync(
+         string code, string redirect, string verifier, CancellationToken cancellationToken)
+     {
+diff --git a/src/Synex.Server/Pages/Error.cshtml b/src/Synex.Server/Pages/Error.cshtml
+index 39d0a90..07519c7 100644
+--- a/src/Synex.Server/Pages/Error.cshtml
++++ b/src/Synex.Server/Pages/Error.cshtml
+@@ -14,10 +14,10 @@
+ 
+ @section Styles {
+     <meta name="robots" content="noindex" />
+-    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
++    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+ }
+ 
+-<div class="empty-state">
++<div class="empty-state error-page glass glass--accent">
+     <p class="empty-state__code" dir="ltr">@Model.Code</p>
+     <h1>@title</h1>
+     <p>@text</p>
+diff --git a/src/Synex.Server/wwwroot/css/pages.css b/src/Synex.Server/wwwroot/css/pages.css
+index b7604f2..ac4af41 100644
+--- a/src/Synex.Server/wwwroot/css/pages.css
++++ b/src/Synex.Server/wwwroot/css/pages.css
+@@ -75,6 +75,21 @@
+ 
+ .page-head__icon .icon { width: 28px; height: 28px; }
+ 
++/* Error pages: one glass card with the status code lit red. */
++.empty-state.error-page {
++    max-width: 34rem;
++    margin: var(--space-7) auto;
++    border-radius: var(--radius-xl);
++}
++
++.empty-state.error-page .empty-state__code {
++    color: var(--red-400);
++    font-size: clamp(4rem, 3rem + 6vw, 7rem);
++    font-weight: 700;
++    line-height: 1.1;
++    text-shadow: 0 0 32px rgb(229 29 59 / .45);
++}
++
+ .panel {
+     margin-block-end: var(--space-4);
+     padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-6));
+-- 
+2.43.0
+
