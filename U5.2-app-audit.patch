@@ -1,0 +1,160 @@
+diff --git a/docs/REDESIGN_PROGRESS.md b/docs/REDESIGN_PROGRESS.md
+index 4bd136b..c0fadc0 100644
+--- a/docs/REDESIGN_PROGRESS.md
++++ b/docs/REDESIGN_PROGRESS.md
+@@ -5,7 +5,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ ## Status
+ - Phases 0-3: done (U0.1-U3.10). PR #5 (not merged yet) also carries phase 4.
+ - U4.1-U4.3: done. Phase 4 complete.
+-- U5.1: done (website audit, W01-W22). Next: U5.2.
++- U5.1: done (website audit, W01-W22).
++- U5.2: done (static app audit, A01-A30, marked `[~]`). Next: U5.3.
+ 
+ ## Decisions
+ - GitHub is connected (since 2027-01-01): steps are committed and pushed to
+@@ -35,7 +36,13 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ - U5.1: delivered as a git patch (ZIP upload). One fix: focus ring on date
+   inputs.
+ 
++- U5.2: delivered as a git patch (ZIP upload). One fix: the sidebar indicator
++  fade now uses `MotionBehaviors.Appear`, so Light appearance and reduced
++  motion turn it off.
++
+ ## VERIFY
++- U5.2: static checks only (XML, resource and text keys, view-model members,
++  button names). Not built or run; mark A items `[x]` after the visual check.
+ - U5.1: checked on static copies of the pages with sample data in Chromium
+   (360/768/1280, menu, FAQ, no-JS, keyboard focus), not a running server;
+   hover and full motion were not reviewed visually. No dotnet build or CI run.
+@@ -72,6 +79,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
+   setting key sits under its name (right side).
+ 
+ ## Files touched
++- U5.2: MainWindow.xaml, UI_INVENTORY.md.
+ - U5.1: components.css, UI_INVENTORY.md.
+ - U3.1-U3.7: server Pages, site/landing/pages CSS, site.js,
+   GoogleSignInFlow.cs (see git log).
+diff --git a/docs/UI_INVENTORY.md b/docs/UI_INVENTORY.md
+index a944e17..1e496b6 100644
+--- a/docs/UI_INVENTORY.md
++++ b/docs/UI_INVENTORY.md
+@@ -1,6 +1,7 @@
+ # UI inventory
+ 
+ Mark `[x]` only after the item is redesigned and checked on its own.
++`[~]`: redesigned and checked statically, visual check on Windows pending.
+ Paths: W = `src/Synex.Server`, A = `src/Synex.Client`.
+ 
+ ## Stack
+@@ -44,39 +45,39 @@ Brand assets used as is: `wwwroot/img`, `favicon.ico`, `fonts`.
+ 
+ ## Desktop app (A)
+ Shell (`MainWindow.xaml`)
+-- [ ] A01 Window, native caption buttons (right), LTR chrome / RTL content
+-- [ ] A02 Sidebar: brand, 6 nav items, active indicator
+-- [ ] A03 Sidebar status: version, update dot and tooltip
+-- [ ] A04 Ad slot: hidden / shown
+-- [ ] A05 Page header (title, date), update banner, page transition. `Views/PageTemplates.xaml`
++- [~] A01 Window, native caption buttons (right), LTR chrome / RTL content
++- [~] A02 Sidebar: brand, 6 nav items, active indicator
++- [~] A03 Sidebar status: version, update dot and tooltip
++- [~] A04 Ad slot: hidden / shown
++- [~] A05 Page header (title, date), update banner, page transition. `Views/PageTemplates.xaml`
+ 
+ Screens (`Views/`)
+-- [ ] A06 Home: games list, installed status, accounts list, refresh, status line, empty. `GamePickerView`
+-- [ ] A07 Home: first-run welcome card
+-- [ ] A08 Home: account row name/ID, status, "has settings" mark, name lookup, nickname editing
+-- [ ] A09 Game settings: header, refresh, save profile, search, category pills. `CurrentSettingsView`
+-- [ ] A10 Game settings: rows, notes; no account, empty, status, warning, message
+-- [ ] A11 Profile library: list, apply, rename, delete, empty, message. `ProfileLibraryView`
+-- [ ] A12 Share by code: create, copy, revoke, import, code list, no selection, message. `ShareView`
+-- [ ] A13 Apply: target account, preview, back, message. `ApplyView`
+-- [ ] A14 Selection tree: tri-state checks, expand, counts, notes, select all. `SelectionTreeView`
+-- [ ] A15 Diff preview: summary, current/new values, warnings, empty. `DiffView`
+-- [ ] A16 Apply run: extra accounts, progress, cloud warning, results
+-- [ ] A17 Backups: list, restore, empty, message. `BackupsView`
+-- [ ] A18 Account: signed out, Google, waiting/cancel, message. `AccountView`
+-- [ ] A19 Account: email step, code step, resend, signed in
+-- [ ] A20 Settings: updates (check, download, restart, message). `SettingsView`
+-- [ ] A21 Settings: appearance (Light), language
+-- [ ] A22 Settings: game paths (browse, save), privacy (lookup consent, clear cache)
++- [~] A06 Home: games list, installed status, accounts list, refresh, status line, empty. `GamePickerView`
++- [~] A07 Home: first-run welcome card
++- [~] A08 Home: account row name/ID, status, "has settings" mark, name lookup, nickname editing
++- [~] A09 Game settings: header, refresh, save profile, search, category pills. `CurrentSettingsView`
++- [~] A10 Game settings: rows, notes; no account, empty, status, warning, message
++- [~] A11 Profile library: list, apply, rename, delete, empty, message. `ProfileLibraryView`
++- [~] A12 Share by code: create, copy, revoke, import, code list, no selection, message. `ShareView`
++- [~] A13 Apply: target account, preview, back, message. `ApplyView`
++- [~] A14 Selection tree: tri-state checks, expand, counts, notes, select all. `SelectionTreeView`
++- [~] A15 Diff preview: summary, current/new values, warnings, empty. `DiffView`
++- [~] A16 Apply run: extra accounts, progress, cloud warning, results
++- [~] A17 Backups: list, restore, empty, message. `BackupsView`
++- [~] A18 Account: signed out, Google, waiting/cancel, message. `AccountView`
++- [~] A19 Account: email step, code step, resend, signed in
++- [~] A20 Settings: updates (check, download, restart, message). `SettingsView`
++- [~] A21 Settings: appearance (Light), language
++- [~] A22 Settings: game paths (browse, save), privacy (lookup consent, clear cache)
+ 
+ Dialogs
+-- [ ] A23 Save/rename profile dialog. `Views/SaveProfileDialog.xaml`
+-- [ ] A24 Confirm dialog (themed): apply, restore, delete, revoke, lookup consent. `Services/IConfirmDialog.cs`, `Views/ConfirmDialog.xaml(.cs)`, `ViewModels/ConfirmViewModel.cs`
+-- [ ] A25 Crash message (native MessageBox). `Services/CrashReporter.cs`
+-- [ ] A26 Folder picker (native Windows, not restylable)
++- [~] A23 Save/rename profile dialog. `Views/SaveProfileDialog.xaml`
++- [~] A24 Confirm dialog (themed): apply, restore, delete, revoke, lookup consent. `Services/IConfirmDialog.cs`, `Views/ConfirmDialog.xaml(.cs)`, `ViewModels/ConfirmViewModel.cs`
++- [~] A25 Crash message (native MessageBox). `Services/CrashReporter.cs`
++- [~] A26 Folder picker (native Windows, not restylable)
+ 
+ Shared (`Themes/`)
+-- [ ] A27 Colors, typography, layout, surfaces. `Colors|Typography|Layout|Surfaces|Theme.xaml`
+-- [ ] A28 Controls: buttons, inputs, checkboxes, lists, scrollbars, tooltips, progress. `Controls.xaml`
+-- [ ] A29 Icons and game icons. `Icons.xaml`, `GameIcon.cs`, `IconKeyConverter.cs`
+-- [ ] A30 Motion and smooth scrolling; Light appearance. `Motion.xaml`, `Motion/`
++- [~] A27 Colors, typography, layout, surfaces. `Colors|Typography|Layout|Surfaces|Theme.xaml`
++- [~] A28 Controls: buttons, inputs, checkboxes, lists, scrollbars, tooltips, progress. `Controls.xaml`
++- [~] A29 Icons and game icons. `Icons.xaml`, `GameIcon.cs`, `IconKeyConverter.cs`
++- [~] A30 Motion and smooth scrolling; Light appearance. `Motion.xaml`, `Motion/`
+diff --git a/src/Synex.Client/MainWindow.xaml b/src/Synex.Client/MainWindow.xaml
+index 21ab290..08c7612 100644
+--- a/src/Synex.Client/MainWindow.xaml
++++ b/src/Synex.Client/MainWindow.xaml
+@@ -67,7 +67,8 @@
+                                     Margin="0,3"
+                                     CornerRadius="{StaticResource Radius.Pill}"
+                                     Background="{StaticResource Brush.Primary}"
+-                                    Opacity="0" />
++                                    motion:MotionBehaviors.Appear="True"
++                                    Visibility="Hidden" />
+ 
+                             <Border x:Name="Root"
+                                     Grid.Column="2"
+@@ -104,26 +105,7 @@
+                                 <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
+                                 <Setter TargetName="Halo" Property="Visibility" Value="Visible" />
+                                 <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+-                                <Trigger.EnterActions>
+-                                    <BeginStoryboard>
+-                                        <Storyboard>
+-                                            <DoubleAnimation Storyboard.TargetName="Indicator"
+-                                                             Storyboard.TargetProperty="Opacity"
+-                                                             To="1"
+-                                                             Duration="{StaticResource Motion.Duration.Instant}" />
+-                                        </Storyboard>
+-                                    </BeginStoryboard>
+-                                </Trigger.EnterActions>
+-                                <Trigger.ExitActions>
+-                                    <BeginStoryboard>
+-                                        <Storyboard>
+-                                            <DoubleAnimation Storyboard.TargetName="Indicator"
+-                                                             Storyboard.TargetProperty="Opacity"
+-                                                             To="0"
+-                                                             Duration="{StaticResource Motion.Duration.Instant}" />
+-                                        </Storyboard>
+-                                    </BeginStoryboard>
+-                                </Trigger.ExitActions>
++                                <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
+                             </Trigger>
+                             <Trigger Property="IsKeyboardFocused" Value="True">
+                                 <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
