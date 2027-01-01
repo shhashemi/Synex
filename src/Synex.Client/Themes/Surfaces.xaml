@@ -14,7 +14,7 @@
     -->
 
     <!-- Dialog / modal: the panel and, for in-window modals, the dimmer. -->
-    <SolidColorBrush x:Key="Brush.Scrim" Color="#B30B0B0E" />
+    <SolidColorBrush x:Key="Brush.Scrim" Color="#B309090D" />
 
     <Style x:Key="Style.Dialog" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{StaticResource Brush.Surface}" />

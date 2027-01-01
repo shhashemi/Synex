@@ -1,8 +1,7 @@
 # Synex — Design system
 
 Scope: visual and motion only. Website (Razor) and Windows app (WPF) share
-these values. Visual language: [REFERENCE.md](REFERENCE.md). The website has
-the redesign palette; the app gets it in U1.3.
+these values. Visual language: [REFERENCE.md](REFERENCE.md).
 
 ## Where it lives
 
@@ -96,8 +95,9 @@ Brand glow (black core to red edge, matching the icon):
 - Web: `.glass`, plus `.glass--accent` for key interactive elements. Opaque
   without `backdrop-filter` and with reduced transparency. Do not nest glass or
   put it on long lists.
-- App: no live blur. Layered translucent gradients and edges; flat opaque
-  surfaces in Light appearance and reduced motion.
+- App: no live blur. `Themes/Glass.xaml` (`Brush.Glass.*`, `Brush.Glow.Accent`,
+  `Brush.Ambient`), referenced with DynamicResource; `Glass.Flat.xaml` replaces
+  them in Light appearance and reduced motion.
 
 ## Typography
 

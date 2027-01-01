@@ -8,7 +8,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U0.3: done and approved.
 - U1.1: done.
 - U1.2: done.
-- Next: U1.3.
+- U1.3: done.
+- Next: U1.4.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -27,8 +28,9 @@ Branch `ui-v3`, from `dev` @ 194b347.
 
 ## VISUAL CHECK
 - U1.1/U1.2: `dotnet run --project src/Synex.Server` - two soft red lights;
-  translucent sticky header while scrolling; mobile menu opens; home cards and
-  buttons unchanged in layout; admin login readable.
+  translucent sticky header; mobile menu; home page layout; admin login.
+- U1.3 (Windows): `dotnet run --project src/Synex.Client` - app starts; new
+  dark palette; toggling Light appearance does not crash.
 
 ## Files touched
 - U0.1: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md, docs/UI_INVENTORY.md.
@@ -36,3 +38,4 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U0.3: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md.
 - U1.1: wwwroot/css/{tokens,site}.css, Pages/Shared/_{Site,Admin}Layout.cshtml, docs/DESIGN.md, REDESIGN_PLAN.md.
 - U1.2: wwwroot/css/{components,site}.css, Pages/Shared/{_Icons,_SiteLayout}.cshtml, docs/DESIGN.md; removed synex-U0.1.patch.
+- U1.3: Client Themes/{Colors,Layout,Theme,Surfaces,Icons,Glass,Glass.Flat}.xaml, Themes/AppearanceResources.cs, App.xaml.cs, docs/DESIGN.md.

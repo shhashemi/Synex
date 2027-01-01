@@ -77,6 +77,7 @@ public partial class App : Application
         // soon as the settings file exists.
         var motion = _services.GetRequiredService<IMotionService>();
         Task.Run(() => motion.InitializeAsync()).GetAwaiter().GetResult();
+        AppearanceResources.Attach(this, motion);
 
         var store = _services.GetRequiredService<IUserSettingsStore>();
         var settings = Task.Run(() => store.LoadAsync()).GetAwaiter().GetResult();

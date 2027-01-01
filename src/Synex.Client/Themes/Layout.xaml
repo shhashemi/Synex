@@ -23,9 +23,9 @@
     <Thickness x:Key="Inset.6">32</Thickness>
 
     <CornerRadius x:Key="Radius.Small">6</CornerRadius>
-    <CornerRadius x:Key="Radius.Medium">10</CornerRadius>
-    <CornerRadius x:Key="Radius.Large">14</CornerRadius>
-    <CornerRadius x:Key="Radius.XLarge">20</CornerRadius>
+    <CornerRadius x:Key="Radius.Medium">8</CornerRadius>
+    <CornerRadius x:Key="Radius.Large">12</CornerRadius>
+    <CornerRadius x:Key="Radius.XLarge">16</CornerRadius>
     <CornerRadius x:Key="Radius.Pill">999</CornerRadius>
 
 </ResourceDictionary>

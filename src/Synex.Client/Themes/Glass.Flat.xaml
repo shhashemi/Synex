@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    mc:Ignorable="po">
+
+    <!-- Flat, opaque variants of every key in Glass.xaml. -->
+    <SolidColorBrush x:Key="Brush.Glass.Fill" Color="#1B1A22" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Glass.Raised" Color="#1B1A22" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Glass.Edge" Color="#2E2B37" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Glass.EdgeAccent" Color="#E51D3B" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Glow.Accent" Color="#00000000" po:Freeze="True" />
+    <SolidColorBrush x:Key="Brush.Ambient" Color="#00000000" po:Freeze="True" />
+
+</ResourceDictionary>
