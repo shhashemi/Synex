@@ -52,3 +52,37 @@ When something fails, send the newest log file and the step that failed.
 - [ ] Create a code, copy it, and check it is listed with its expiry.
 - [ ] Import it from a second account: a new profile appears, without the player name.
 - [ ] Revoke the code: importing it again is refused.
+
+## Targeted tweaks: app (`dotnet run --project src/Synex.Client`)
+
+- [ ] «تنظیمات بازی»: each game shows its name image on the banner, sharp, with
+      no duplicate text, and it shrinks in a narrow window; Light appearance too.
+- [ ] Game names are English everywhere: picker, banner, save dialog, apply
+      target line, profile and backup rows, "close the game" message.
+- [ ] Game icons have rounded corners that match their frames.
+- [ ] Rainbow Six Siege: with each variant running (DirectX, Vulkan, BattlEye),
+      apply is refused and the game is listed once.
+- [ ] «تنظیمات برنامه» shows version, channel, last check and state; «بررسی
+      به‌روزرسانی» asks nothing; there is no download or restart button.
+- [ ] A `dotnet run` build says updates need an installed copy.
+
+## Targeted tweaks: automatic updates (installed build, see `docs/UPDATING.fa.md`)
+
+- [ ] With a newer release on the server, startup downloads it and restarts
+      into it without asking.
+- [ ] A release published while the app runs is installed after closing it.
+- [ ] No restart happens during apply, restore, backup or an open dialog.
+- [ ] A version below `Updates:MinimumVersion` shows the Persian notice and updates
+      as soon as the app is idle.
+- [ ] Offline or with a broken feed, the app starts and works normally.
+- [ ] A release that fails to install does not cause a restart loop.
+
+## Targeted tweaks: website (`dotnet run --project src/Synex.Server`)
+
+- [ ] Home: the new banner is the only hero artwork, shown whole; headline and
+      buttons are visible; no layout jump; Light and reduced motion are fine.
+- [ ] Game cards: both CS2 characters are centred with no blank strip, on mobile,
+      tablet and desktop, and hover does not move the crop.
+- [ ] Game name images sit in the blurred bottom band, legible, without covering
+      the characters; RTL is fine.
+- [ ] Home step 3, FAQ, download and tutorial pages ask to close only the game.

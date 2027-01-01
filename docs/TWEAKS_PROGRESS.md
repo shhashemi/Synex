@@ -72,4 +72,7 @@ VERIFY: not built.
 VISUAL CHECK: sidebar shows only the version; during a download or a required version the
 top card shows text only, no button; RTL.
 
-Next: **T4.1**.
+## T4.1: final QA
+Added checklist items for T-A..T-H to `docs/TEST-CHECKLIST.md`, fixed "game or launcher"
+comments, opened the PR tweaks-games-ui -> dev. README needed no change.
+Note: `synex-hero-images.zip` is in the branch diff; remove before merging if unwanted.

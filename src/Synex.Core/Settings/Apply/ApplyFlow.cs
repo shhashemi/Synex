@@ -17,7 +17,7 @@ public enum ApplyStage
 
 public enum ApplyOutcomeKind
 {
-    /// <summary>A game or launcher is running; nothing was touched.</summary>
+    /// <summary>The game is running; nothing was touched.</summary>
     Blocked,
 
     /// <summary>The files already match; nothing was touched.</summary>
