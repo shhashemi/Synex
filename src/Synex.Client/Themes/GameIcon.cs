@@ -19,6 +19,16 @@ public sealed class GameIcon : Decorator
         typeof(GameIcon),
         new PropertyMetadata(null, (element, _) => ((GameIcon)element).Update()));
 
+    /// <summary>
+    /// Concentric with the frame around the icon: the frame's radius minus its border and the
+    /// gap to the icon. The default suits the 40 and 52 unit frames used by the lists.
+    /// </summary>
+    public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.Register(
+        nameof(CornerRadius),
+        typeof(double),
+        typeof(GameIcon),
+        new PropertyMetadata(6.0, (element, _) => ((GameIcon)element).UpdateClip()));
+
     public GameIcon()
     {
         Width = 32;
@@ -31,6 +41,22 @@ public sealed class GameIcon : Decorator
         get => (string?)GetValue(GameIdProperty);
         set => SetValue(GameIdProperty, value);
     }
+
+    public double CornerRadius
+    {
+        get => (double)GetValue(CornerRadiusProperty);
+        set => SetValue(CornerRadiusProperty, value);
+    }
+
+    protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
+    {
+        base.OnRenderSizeChanged(sizeInfo);
+        UpdateClip();
+    }
+
+    // A geometry clip is cheap, unlike an opacity mask with a visual brush.
+    private void UpdateClip() =>
+        Clip = new RectangleGeometry(new Rect(RenderSize), CornerRadius, CornerRadius);
 
     private void Update() => Child = LoadImage(GameId) ?? Fallback();
 

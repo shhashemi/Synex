@@ -31,4 +31,12 @@ VERIFY: build and tests not run (no .NET here).
 VISUAL CHECK (`dotnet run --project src/Synex.Client`): picker, banner title, save
 dialog default name, apply target line, profile and backup rows, "close the game" message.
 
-Next: **T2.2** (app: name image on banner T-A, rounded game icons T-H).
+## T2.2 done: name image (T-A), rounded icons (T-H)
+Files: new `Themes/GameWordmark.cs`, `GameIcon.cs` (`CornerRadius` clip), `CurrentSettingsView.xaml`,
+`Synex.Client.csproj` (links `*-name@2x.png`), `GameIconTests.cs`.
+VERIFY: not built. Icons are 64px at most, may be soft on high DPI. R6 icon is a shield on
+transparency, so rounding does not show on it.
+VISUAL CHECK: both wordmarks on the banner, sharp, right-aligned, shrink in a narrow window;
+no text duplicate; CS2 icon corners match frames; Light appearance same.
+
+Next: **T3.1** (app: only the game must be closed).

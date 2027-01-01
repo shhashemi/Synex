@@ -27,6 +27,9 @@
     <!-- Header art: the website's banners, linked rather than copied. -->
     <Resource Include="..\Synex.Server\wwwroot\img\games\cs2-banner-960.jpg" Link="Assets\Banners\cs2.jpg" />
     <Resource Include="..\Synex.Server\wwwroot\img\games\r6-banner-960.jpg" Link="Assets\Banners\r6.jpg" />
+    <!-- Game name wordmarks (Themes.GameWordmark), also the website's files. -->
+    <Resource Include="..\Synex.Server\wwwroot\img\games\cs2-name@2x.png" Link="Assets\Names\cs2.png" />
+    <Resource Include="..\Synex.Server\wwwroot\img\games\r6-name@2x.png" Link="Assets\Names\r6.png" />
   </ItemGroup>
 
   <!-- Set by scripts/build-release.ps1; read by Services/BuildSettings.cs. -->
