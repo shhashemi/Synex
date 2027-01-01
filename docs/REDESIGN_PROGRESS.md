@@ -5,7 +5,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## Status
 - U0.1: done (docs only).
 - U0.2: done (docs/REFERENCE.md and reference image).
-- Next: U0.3.
+- U0.3: done; phase 2 and 3 steps await the user's OK.
+- Next: U1.1 (after OK).
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -31,3 +32,4 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## Files touched
 - U0.1: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md, docs/UI_INVENTORY.md.
 - U0.2: docs/REFERENCE.md, docs/reference/ui-reference.png, docs/REDESIGN_PROGRESS.md.
+- U0.3: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md.

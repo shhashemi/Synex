@@ -58,24 +58,39 @@ U0.1 | Create branch ui-v3 from dev; commit docs/REDESIGN_PLAN.md and docs/REDES
 U0.2 | Reference analysis: write docs/REFERENCE.md (detailed textual description of the reference image), map reference screens to inventory items, flag conflicts between the reference and existing features; remind me to add the image at docs/reference/ui-reference.png
 U0.3 | Expand phases 2 and 3 below into concrete steps from the inventory (each at most ~3 screens or ~8 files), write them into docs/REDESIGN_PLAN.md, show me a summary, and WAIT for my OK
 Phase 1 - Design system
-U1.1 | Website tokens: CSS variables (exact palette, glass, borders, shadows, radius, spacing, typography, motion), base styles, glass utilities with fallbacks; create or update docs/DESIGN.md
-U1.2 | Website components: buttons, glass/bento cards, inputs, chips/filters, tabs, modals, toasts, nav; custom inline-SVG icon set
-U1.3 | App tokens: WPF resource dictionaries (colors, brushes, efficient glass layers, typography, radii, spacing, motion), vector icon geometries, flat Light-appearance variants
-U1.4 | App control templates 1: buttons, inputs, toggles, checkboxes (tri-state), combo boxes, scrollbars, tooltips
-U1.5 | App control templates 2: cards, list rows, chips/filters, dialogs, toasts, progress, skeleton/empty/error states; motion behaviors gated by Light appearance and reduced motion (keep the smooth-scroll behavior)
-Phase 2 - Desktop app screens (batches defined in U0.3; must include at least:)
-U2.1 | App shell: RTL sidebar with logo, nav, active red-glow indicator, title area, window chrome (caption buttons stay on the right)
-U2.2 | Home dashboard (accounts, games, statuses, bento layout, search/refresh, account switching; clicking an account still opens game settings)
-U2.3 | Game settings screen (header with artwork, save/refresh, search, category filters, rows for all categories; split into a/b/c)
-U2.4+ | Every remaining app screen in batches per inventory: profile library and save dialog, apply tree and diff preview, apply flow and results, backups, account and authentication, share-by-code, application settings (updates, appearance, game directories), first run, dialogs, notifications, loading/empty/error states, ad slot
-Phase 3 - Website pages (batches defined in U0.3; must include at least:)
-U3.1 | Layout: navigation, footer, responsive grid
-U3.2 | Hero
-U3.3 | Features bento grid
-U3.4 | Supported games cards
-U3.5 | How it works, download section, FAQ
-U3.6+ | Every remaining page and state per inventory: download, privacy, terms, tutorial, error pages, admin panel
-U3.x | Website motion layer: scroll animations, page transitions, reduced-motion fallbacks
+U1.1 | (W03) Website tokens: CSS variables (exact palette, glass, borders, shadows, radius, spacing, typography, motion), base styles, glass utilities with fallbacks; create or update docs/DESIGN.md
+U1.2 | (W03) Website components: buttons, glass/bento cards, inputs, chips/filters, tabs, modals, toasts, nav; custom inline-SVG icon set
+U1.3 | (A27, A29) App tokens: WPF resource dictionaries (colors, brushes, efficient glass layers, typography, radii, spacing, motion), vector icon geometries, flat Light-appearance variants
+U1.4 | (A28) App control templates 1: buttons, inputs, toggles, checkboxes (tri-state), combo boxes, scrollbars, tooltips
+U1.5 | (A28, A30) App control templates 2: cards, list rows, chips/filters, dialogs, toasts, progress, skeleton/empty/error states; motion behaviors gated by Light appearance and reduced motion (keep the smooth-scroll behavior)
+Phase 2 - Desktop app screens (ID | goal | inventory | main files, under src/Synex.Client)
+U2.1 | Shell: RTL sidebar (logo, icons, active glow), version/update dot, ad slot, page header, update banner, caption buttons stay right | A01-A05 | MainWindow.xaml, Views/PageTemplates.xaml, Themes/Icons.xaml
+U2.2a | Home bento: games and accounts cards, installed status, search again, status line, empty states | A06 | Views/GamePickerView.xaml
+U2.2b | Home: account rows (name/ID, status, saved mark, lookup, nickname), first-run card; R10 per user decision | A07, A08 | Views/GamePickerView.xaml, ViewModels if needed
+U2.3a | Game settings: header with artwork, save/refresh, search, category pills | A09 | Views/CurrentSettingsView.xaml
+U2.3b | Game settings: rows, notes, no-account/empty/status/warning/message states | A10 | Views/CurrentSettingsView.xaml
+U2.4 | Profile library and save/rename dialog | A11, A23 | Views/ProfileLibraryView.xaml, Views/SaveProfileDialog.xaml
+U2.5 | Apply: target account, preview, back; selection tree | A13, A14 | Views/ApplyView.xaml, Views/SelectionTreeView.xaml
+U2.6 | Diff preview; apply run, progress, cloud warning, results | A15, A16 | Views/DiffView.xaml
+U2.7 | Backups; share by code | A17, A12 | Views/BackupsView.xaml, Views/ShareView.xaml
+U2.8 | Account: signed out, Google, waiting, email and code steps, signed in | A18, A19 | Views/AccountView.xaml
+U2.9 | Application settings: updates, appearance, language, game paths, privacy | A20-A22 | Views/SettingsView.xaml
+U2.10 | Themed confirm dialog replacing MessageBox (same texts, same safe default); crash message and folder picker stay native | A24-A26 | Services/IConfirmDialog.cs, new Views/ConfirmDialog.xaml(.cs)
+Close phase 2 with the ui-v3 -> dev PR.
+
+Phase 3 - Website pages (paths under src/Synex.Server)
+U3.1 | Layout: header and nav (Home, Features, Games, Support, About, Tutorial, Download), mobile menu, footer, grid | W01 | Pages/Shared/_SiteLayout.cshtml, wwwroot/css/site.css, wwwroot/js/site.js
+U3.2 | Hero with existing banners and red light | W02, W05 | Pages/Index.cshtml, Pages/Shared/_HeroArt.cshtml, wwwroot/css/landing.css
+U3.3 | Features bento grid, real capabilities only | W06 | Pages/Index.cshtml, wwwroot/css/landing.css
+U3.4 | Supported games cards; share-code / sync banner | W08, W09 | Pages/Index.cshtml, wwwroot/css/landing.css
+U3.5 | How it works, FAQ, download page | W07, W10, W11 | Pages/Index.cshtml, Pages/Download.cshtml, wwwroot/css/{landing,pages}.css
+U3.6 | Privacy, terms, tutorial (text unchanged) | W12-W14 | Pages/{Privacy,Terms,Tutorial}.cshtml, wwwroot/css/pages.css
+U3.7 | Error pages; Google sign-in result page | W15, W16 | Pages/Error.cshtml, wwwroot/css/pages.css, src/Synex.Core/Online/GoogleSignInFlow.cs
+U3.8 | Admin: layout, login, dashboard | W17-W19 | Pages/Shared/_AdminLayout.cshtml, Pages/Admin/{Login,Index}.cshtml, wwwroot/css/admin.css
+U3.9 | Admin: users, ads list, ad form | W20-W22 | Pages/Admin/Users.cshtml, Pages/Admin/Ads/*.cshtml, wwwroot/css/admin.css
+U3.10 | Motion layer: scroll animations, page transitions, no-JS and reduced motion | W04 | wwwroot/css/motion.css, wwwroot/js/motion.js
+Close phase 3 with the ui-v3 -> dev PR.
+
 Phase 4 - Polish
 U4.1 | App motion polish: sidebar, hover, page and modal transitions, within the performance rules
 U4.2 | Website quality pass: responsive at 360/768/1280/1920, performance, accessibility, contrast, focus states
