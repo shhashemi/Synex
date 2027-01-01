@@ -28,10 +28,12 @@ Run: `dotnet run --project src/Synex.Client -c Release`
 - [ ] «ذخیره‌ی پروفایل» adds it to «پروفایل‌ها»; rename and delete work.
 - [ ] The profile file in `%APPDATA%\Synex\profiles` has no player name or
       audio device names.
-- [ ] Change one setting in the game, close game and launcher, then «اعمال…»:
+- [ ] Change one setting in the game, close the game (leave Steam / Ubisoft Connect open), then «اعمال…»:
       the preview lists that change and applying reports a backup folder.
 - [ ] Start the game again: the old value is back (also with Steam Cloud on).
-- [ ] With the game or launcher running, apply and restore are refused.
+- [ ] With the game running, apply and restore are refused with a "close the game" message.
+- [ ] With only the launcher running (Steam with steamwebhelper, Ubisoft Connect),
+      apply and restore work, and the change survives cloud sync on the next game start.
 - [ ] «پشتیبان‌ها» → «بازیابی» brings back the state before applying.
 
 ## Errors and logs

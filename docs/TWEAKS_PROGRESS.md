@@ -48,4 +48,11 @@ sync on may overwrite applied settings.
 VISUAL CHECK: with Steam/Ubisoft Connect open and the game closed, apply and restore work;
 with the game running they show the "close the game" message, name listed once.
 
-Next: **T3.1b** (docs, comments, website help text).
+## T3.1b done: T-F docs and help text
+Files: `Index.cshtml`, `Download.cshtml`, `Tutorial.cshtml`, ADDING-A-GAME, TEST-CHECKLIST,
+`GameDefinition.cs` comments. README needed no change. Left for T4.1: "game or launcher"
+comments in `Synex.Core`.
+VISUAL CHECK (`dotnet run --project src/Synex.Server`): home step 3 and FAQ, download and
+tutorial pages ask to close only the game.
+
+Next: **T3.2** (app: automatic updates).

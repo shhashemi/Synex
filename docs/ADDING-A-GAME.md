@@ -37,6 +37,10 @@ need the game reinstalled to know what a key is called.
 
 ## 3. Write `data/definitions/<id>.json`
 
+`launchersToClose` lists only the game's own executables (every variant, e.g.
+anti-cheat or graphics API builds). Never list Steam, Ubisoft Connect or another
+launcher: applying and restoring require only the game to be closed.
+
 Shape (see `data/definitions/cs2.json` for a full example):
 
 ```json
