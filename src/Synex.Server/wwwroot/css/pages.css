@@ -75,6 +75,21 @@
 
 .page-head__icon .icon { width: 28px; height: 28px; }
 
+/* Error pages: one glass card with the status code lit red. */
+.empty-state.error-page {
+    max-width: 34rem;
+    margin: var(--space-7) auto;
+    border-radius: var(--radius-xl);
+}
+
+.empty-state.error-page .empty-state__code {
+    color: var(--red-400);
+    font-size: clamp(4rem, 3rem + 6vw, 7rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-shadow: 0 0 32px rgb(229 29 59 / .45);
+}
+
 .panel {
     margin-block-end: var(--space-4);
     padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-6));

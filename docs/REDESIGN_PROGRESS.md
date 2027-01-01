@@ -10,7 +10,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U3.4: done.
 - U3.5: done.
 - U3.6: done.
-- Next: U3.7.
+- U3.7: done.
+- Next: U3.8.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -55,14 +56,11 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U3.5: step connectors, FAQ open state, download page with and without
   `Site:DownloadUrl`.
 - U3.6: privacy, terms, tutorial headers, icons, step line.
+- U3.7: `/error/404`, and the Google sign-in result page (success, refused).
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
-- U3.6: Privacy, Terms, Tutorial pages (header only), pages.css.
-- U3.5: Index.cshtml, Download.cshtml, landing.css, pages.css.
-- U3.4: Index.cshtml, landing.css.
-- U3.3: Index.cshtml, landing.css.
-- U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
-- U3.1: _SiteLayout.cshtml, Index.cshtml (section ids), site.css, site.js.
+- U3.1-U3.7: server Pages, site/landing/pages CSS, site.js,
+  GoogleSignInFlow.cs (see git log).
 - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models
   and services (see git log).
