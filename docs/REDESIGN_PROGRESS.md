@@ -16,7 +16,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.2b: done.
 - U2.3a: done.
 - U2.3b: done.
-- Next: U2.4.
+- U2.4: done.
+- Next: U2.5.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -47,17 +48,17 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U2.3b (same command): row dividers and value chips, long values end in an
   ellipsis with tooltip, green/amber boxes, centred empty state (no account, no
   match), progress bar on read again.
+- U2.4 (same command): profile tiles (glow and check when picked), empty state,
+  apply/rename/delete/share still work; dialog icon, privacy note (hidden on
+  rename), Enter saves, Esc cancels.
 - App (same command): sidebar glow, dark title bar, home bento cards.
 
 ## Files touched
-- U0.1: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md, docs/UI_INVENTORY.md.
-- U0.2: docs/REFERENCE.md, docs/reference/ui-reference.png, docs/REDESIGN_PROGRESS.md.
-- U0.3: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md.
+- Phase 0: docs only.
 - Phase 1: wwwroot/css, Client Themes, Motion, docs/DESIGN.md (see git log).
-- U2.1: Client MainWindow.xaml(.cs), ViewModels/ShellViewModel.cs, Synex.Client.csproj, Assets/synex-logo.png.
-- U2.2a: Client Views/GamePickerView.xaml.
-- U2.2b: Client Views/GamePickerView.xaml(.cs), ViewModels/HomePageViewModel.cs,
-  Localization/PersianLocalizationService.cs.
+- U2.1-U2.2b: Client shell, home view and view model (see git log).
 - U2.3a: Client Views/CurrentSettingsView.xaml, Themes/GameBanner.cs,
   Synex.Client.csproj, ViewModels/CurrentSettingsPageViewModel.cs, GameIconTests.
 - U2.3b: Client Views/CurrentSettingsView.xaml.
+- U2.4: Client Views/{ProfileLibraryView,SaveProfileDialog}.xaml,
+  ViewModels/SaveProfileViewModel.cs.

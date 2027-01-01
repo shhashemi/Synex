@@ -20,6 +20,9 @@ public sealed class SaveProfileViewModel : ObservableObject
         _name = suggestedName;
     }
 
+    /// <summary>Naming an account rather than a profile.</summary>
+    public bool IsNickname => _isNickname;
+
     public string Title => _localization.GetString(
         _isNickname ? "Picker.Nickname" : _isRename ? "Library.Rename" : "Save.Title");
 

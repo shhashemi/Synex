@@ -9,9 +9,31 @@
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
     <StackPanel Margin="24" FlowDirection="RightToLeft">
-        <TextBlock Margin="0,0,0,16"
-                   Style="{StaticResource Text.Heading2}"
-                   Text="{Binding Title}" />
+        <DockPanel Margin="0,0,0,20">
+            <Border Width="44"
+                    Height="44"
+                    Margin="0,0,12,0"
+                    Background="{StaticResource Brush.AccentGradient}"
+                    CornerRadius="12">
+                <Path HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Path.Style>
+                        <Style TargetType="{x:Type Path}" BasedOn="{StaticResource Style.Icon}">
+                            <Setter Property="Data" Value="{StaticResource Icon.Profiles}" />
+                            <Setter Property="TextElement.Foreground" Value="{StaticResource Brush.OnPrimary}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsNickname}" Value="True">
+                                    <Setter Property="Data" Value="{StaticResource Icon.Account}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Path.Style>
+                </Path>
+            </Border>
+            <TextBlock VerticalAlignment="Center"
+                       Style="{StaticResource Text.Heading2}"
+                       TextWrapping="Wrap"
+                       Text="{Binding Title}" />
+        </DockPanel>
         <TextBlock Margin="0,0,0,8" Text="{Binding NameLabel}" />
         <TextBox x:Name="NameBox"
                  MinHeight="40"
@@ -19,23 +41,25 @@
                  Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
                  AutomationProperties.Name="{Binding NameLabel}" />
         <!-- Hidden when there is no note (renaming). -->
-        <DockPanel Margin="0,12,0,0">
-            <DockPanel.Style>
-                <Style TargetType="{x:Type DockPanel}">
+        <Border Margin="0,12,0,0">
+            <Border.Style>
+                <Style TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Alert}">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding PrivacyNote}" Value="">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </DockPanel.Style>
-            <Path Style="{StaticResource Style.Icon}"
-                  Margin="0,0,8,0"
-                  VerticalAlignment="Top"
-                  Data="{StaticResource Icon.Lock}"
-                  TextElement.Foreground="{StaticResource Brush.TextSecondary}" />
-            <TextBlock Style="{StaticResource Text.Caption}" Text="{Binding PrivacyNote}" />
-        </DockPanel>
+            </Border.Style>
+            <DockPanel>
+                <Path Style="{StaticResource Style.Icon}"
+                      Margin="0,0,8,0"
+                      VerticalAlignment="Top"
+                      Data="{StaticResource Icon.Lock}"
+                      TextElement.Foreground="{StaticResource Brush.TextSecondary}" />
+                <TextBlock Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Text="{Binding PrivacyNote}" />
+            </DockPanel>
+        </Border>
         <StackPanel Margin="0,24,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
             <Button IsDefault="True"
                     MinWidth="96"
