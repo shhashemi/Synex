@@ -7,7 +7,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U3.1: done.
 - U3.2: done.
 - U3.3: done.
-- Next: U3.4.
+- U3.4: done.
+- Next: U3.5.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -41,21 +42,18 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## VISUAL CHECK
 - Web: `dotnet run --project src/Synex.Server` - soft red lights, sticky
   header, mobile menu, home layout, admin login.
-- U2.2b: `dotnet run --project src/Synex.Client` - click/Enter on an account
-  opens game settings; row buttons do not; smallest window has no overflow.
-- U2.4-U2.8 (same command): profiles, apply, preview, backups, share, account.
-- U2.9: app settings: update check/download/restart, light switch, browse/save
-  paths, consent, clear cache, messages.
-- U2.10: trigger a confirm (e.g. delete a profile, revoke a share code) -
-  glass dialog with warning icon, RTL layout, Enter/Escape both cancel.
+- App (`dotnet run --project src/Synex.Client`): U2.2b-U2.10 screens,
+  account click, smallest window, confirm dialog (Enter/Escape cancel).
 - U3.1: nav underline follows scroll; menu closes after a link; footer
   columns; nav links from Download/Privacy pages reach the home sections.
 - U3.2: hero in two columns on desktop, stacked on mobile; banner crops;
   down arrow goes to features.
 - U3.3: features bento at desktop, tablet and mobile widths.
+- U3.4: game cards (crop, hover tilt), share banner, digit roll.
 - Also: sidebar, home cards, game settings header and rows.
 
 ## Files touched
+- U3.4: Index.cshtml, landing.css.
 - U3.3: Index.cshtml, landing.css.
 - U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
 - U3.1: _SiteLayout.cshtml, Index.cshtml (section ids), site.css, site.js.

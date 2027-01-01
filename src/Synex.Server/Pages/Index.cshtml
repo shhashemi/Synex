@@ -130,8 +130,8 @@
     </ol>
 </section>
 
-<section class="section" id="games" aria-labelledby="games-title">
-    <h2 class="section__title" id="games-title">بازی‌های پشتیبانی‌شده</h2>
+<section class="section section--wide" id="games" aria-labelledby="games-title">
+    <h2 class="section__title section__title--mark" id="games-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg> بازی‌های پشتیبانی‌شده</h2>
     <p class="section__lead">فعلاً این دو تا بازی رو پشتیبانی می‌کنیم و بازی‌های بیشتری هم تو راهه.</p>
     <ul class="grid games">
         @foreach (var game in games)
@@ -145,9 +145,9 @@
                     @if (HasArt(banner + "960.jpg"))
                     {
                         <picture>
-                            <source type="image/webp" sizes="(min-width: 48rem) 24rem, 100vw"
+                            <source type="image/webp" sizes="(min-width: 48rem) 60rem, 250vw"
                                     srcset="@Art(banner + "480.webp") 480w, @Art(banner + "960.webp") 960w, @Art(banner + large + ".webp") @(large)w" />
-                            <img class="game__banner" src="@Art(banner + "960.jpg")" sizes="(min-width: 48rem) 24rem, 100vw"
+                            <img class="game__banner" src="@Art(banner + "960.jpg")" sizes="(min-width: 48rem) 60rem, 250vw"
                                  srcset="@Art(banner + "480.jpg") 480w, @Art(banner + "960.jpg") 960w, @Art(banner + large + ".jpg") @(large)w"
                                  width="960" height="@game.Height" loading="lazy" decoding="async"
                                  alt="تصویر بازی @game.Name" />
@@ -190,11 +190,26 @@
     </ul>
 </section>
 
-<section class="section share" aria-labelledby="share-title">
-    <h2 class="section__title" id="share-title">با یه کد ۶ رقمی بفرستش</h2>
-    <p class="section__lead">برای پروفایلت کد بساز و بده به رفیقت. کد رو که بزنه، همون تنظیمات رو می‌گیره.</p>
-    <p class="share__code ltr"><span class="visually-hidden">نمونه‌ی کد: 482915</span><span class="share__digits" aria-hidden="true"><span style="--i:0">4</span><span style="--i:1">8</span><span style="--i:2">2</span><span style="--i:3">9</span><span style="--i:4">1</span><span style="--i:5">5</span></span></p>
-    <p class="caption muted">این کد نمونه‌ست. شناسه‌های شخصی قبل از آپلود پاک می‌شن، کد تاریخ انقضا داره و هر وقت خواستی می‌تونی باطلش کنی.</p>
+<section class="section section--wide share" aria-labelledby="share-title">
+    <div class="share__text">
+        <h2 class="section__title" id="share-title">با یه کد ۶ رقمی بفرستش</h2>
+        <p class="section__lead">برای پروفایلت کد بساز و بده به رفیقت. کد رو که بزنه، همون تنظیمات رو می‌گیره.</p>
+        <a class="button button--lg" asp-page="/Download">
+            شروع کن
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow" /></svg>
+        </a>
+        <p class="share__note caption muted">این کد نمونه‌ست. شناسه‌های شخصی قبل از آپلود پاک می‌شن، کد تاریخ انقضا داره و هر وقت خواستی می‌تونی باطلش کنی.</p>
+    </div>
+    <div class="share__visual">
+        <svg class="share__art" viewBox="0 0 320 170" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path class="share__wire" d="M122 62H64v46M198 62h58v52" />
+            <path class="share__cloud" d="M130 90h62a24 24 0 0 0 3-48 36 36 0 0 0-69 9 20 20 0 0 0 4 39z" />
+            <image href="@Url.Content("~/img/synex-192.png")" x="145" y="45" width="32" height="32" />
+            <path d="M34 108h60v40H34zM52 160h24M64 148v12" />
+            <path d="M228 114h56v34h-56zM218 158h76" />
+        </svg>
+        <p class="share__code ltr"><span class="visually-hidden">نمونه‌ی کد: 482915</span><span class="share__digits" aria-hidden="true"><span style="--i:0">4</span><span style="--i:1">8</span><span style="--i:2">2</span><span style="--i:3">9</span><span style="--i:4">1</span><span style="--i:5">5</span></span></p>
+    </div>
 </section>
 
 <section class="section faq" id="faq" aria-labelledby="faq-title">
