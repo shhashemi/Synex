@@ -33,3 +33,31 @@ process list (`RainbowSix_BE.exe`, `RainbowSix_Vulkan.exe`) against game defs be
 **Process detection** — `Synex.Core/Detection/{DetectionRules,GameScanner,SteamLibraries}.cs`.
 
 Next: **T1.1** (website cards: T-B + T-C).
+
+## T1.1 — done
+Files: `Pages/Index.cshtml`, `wwwroot/css/landing.css`.
+Added `.game__frame` wrapper (position:relative) around each card's art; name
+(image or text fallback) moved into `.game__nameband`, an absolute bottom
+band with dark gradient + `backdrop-filter: blur`, `@supports` solid
+fallback, and a `prefers-reduced-transparency` override. Applied to CS2, R6
+and the "soon" card. "Via" caption stays below, in normal flow.
+CS2 framing (T-B): `.game__banner` now uses `--focus-x/--focus-y/--focus-zoom`
+(object-position + transform/transform-origin); `.game--cs2` sets
+`--focus-x: 88%` (90% tablet, 86% desktop) to pan toward the characters on
+the right, with a ~1.1-1.15x zoom so no blank edge appears. Hover zoom
+(`scale(calc(var(--focus-zoom,1) * 1.05))`) shares the same origin, so it no
+longer re-centers the crop.
+
+VERIFY: `--focus-x/--focus-y/--focus-zoom` values for `.game--cs2` (3
+breakpoints, landing.css ~L286/293/363) are best-guess and must be checked
+against the real rendered banner; nudge if the two characters are still
+off-centre or clipped.
+VISUAL CHECK (`dotnet run --project src/Synex.Server`, open `/`, scroll to
+"بازی‌های پشتیبانی‌شده"): 1) CS2 card shows both characters roughly centred,
+no blank strip on either side. 2) All three cards show their name
+(image/text) in a dark blurred band at the card's bottom, legible over the
+art. 3) Hovering a card still tilts/zooms smoothly, CS2's crop doesn't jump.
+4) Resize to mobile/tablet/desktop widths — band and framing hold up. 5) RTL
+layout unaffected elsewhere on the page.
+
+Next: **T1.2** (website hero: T-G — need the banner image).
