@@ -5,12 +5,15 @@
     ViewData["Title"] = "تبلیغات";
 }
 
-<h1>تبلیغات</h1>
-<p><a class="button" asp-page="Edit">افزودن تبلیغ</a></p>
+<div class="admin-page-head">
+    <h1><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt" /></svg> تبلیغات</h1>
+    <a class="button" asp-page="Edit">افزودن تبلیغ</a>
+</div>
 
 @if (Model.Rows.Count == 0)
 {
     <div class="empty-state admin-card">
+        <svg class="icon empty-state__icon" aria-hidden="true" focusable="false"><use href="#i-bolt" /></svg>
         <p>هنوز تبلیغی ساخته نشده است.</p>
     </div>
 }
@@ -23,12 +26,19 @@ else
         <tbody>
             @foreach (var row in Model.Rows)
             {
+                var tone = row.Status switch
+                {
+                    "در حال نمایش" => "badge--live",
+                    "زمان‌بندی‌شده" => "badge--scheduled",
+                    "تمام‌شده" => "badge--ended",
+                    _ => "badge--off",
+                };
                 <tr>
                     <td data-label="عنوان"><a asp-page="Edit" asp-route-id="@row.Id">@row.Title</a></td>
-                    <td data-label="وضعیت"><span class="badge">@row.Status</span></td>
+                    <td data-label="وضعیت"><span class="badge @tone">@row.Status</span></td>
                     <td data-label="بازه">@row.Period</td>
-                    <td data-label="نمایش">@row.Impressions</td>
-                    <td data-label="کلیک">@row.Clicks</td>
+                    <td data-label="نمایش" class="num">@row.Impressions</td>
+                    <td data-label="کلیک" class="num">@row.Clicks</td>
                     <td>
                         <form method="post" asp-page-handler="Toggle">
                             <input type="hidden" name="id" value="@row.Id" />
