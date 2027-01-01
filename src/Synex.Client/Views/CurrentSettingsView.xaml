@@ -242,7 +242,7 @@
                                     <TextBlock FontWeight="Medium" TextWrapping="Wrap" Text="{Binding Name}" />
                                     <!-- Keys and values are Latin text; keep their order inside the RTL layout. -->
                                     <TextBlock FlowDirection="LeftToRight"
-                                               HorizontalAlignment="Right"
+                                               HorizontalAlignment="Left"
                                                Style="{DynamicResource Text.Caption}"
                                                Text="{Binding Key, Mode=OneWay}" />
                                     <DockPanel HorizontalAlignment="Left">

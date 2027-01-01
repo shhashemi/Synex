@@ -65,6 +65,12 @@ public sealed class AdSlotViewModel : ObservableObject
 
     private void Tick()
     {
+        // Nothing to show while minimized: no rotation, decoding or refresh.
+        if (Application.Current.MainWindow is { WindowState: WindowState.Minimized })
+        {
+            return;
+        }
+
         if (++_ticks >= RotationsPerRefresh)
         {
             _ = RefreshAsync();
