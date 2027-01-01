@@ -144,7 +144,7 @@ public sealed class BackupsPageViewModel : PageViewModel
             {
                 Message = string.Format(
                     _localization.GetString("Run.Blocked"),
-                    string.Join("، ", report.Running.Select(p => GameName.InText(p.DisplayName ?? p.ProcessName)).Distinct())));
+                    string.Join("، ", report.Running.Select(p => GameName.InText(p.DisplayName ?? p.ProcessName)).Distinct()));
                 return;
             }
 
