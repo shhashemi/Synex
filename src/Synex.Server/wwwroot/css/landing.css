@@ -273,17 +273,6 @@ body { overflow-x: clip; }
         justify-self: center;
         width: calc(50% - var(--space-4) / 2);
     }
-
-    /* VERIFY: tablet focal point for the CS2 card; tweak alongside the
-       default above once the real art is in. */
-    .game--cs2 { --focus-x: 90%; --focus-y: 46%; --focus-zoom: 1.1; }
-}
-
-/* Desktop: narrower per-card columns, so the same relative crop can want a
-   touch more zoom to keep both characters comfortably inside the frame.
-   VERIFY against the real banner. */
-@media (min-width: 60rem) {
-    .game--cs2 { --focus-x: 86%; --focus-y: 46%; --focus-zoom: 1.15; }
 }
 
 /* A line joins the steps once they sit in one row. */
@@ -322,10 +311,8 @@ body { overflow-x: clip; }
     box-shadow: 0 0 32px rgb(var(--game-accent) / .3);
 }
 
-/* The frame keeps one shape and clips both the hover zoom and the name band.
-   --focus-x/--focus-y/--focus-zoom are the per-game, per-breakpoint focal
-   point: they pan (and, if needed, zoom) the art so its subject stays
-   centred in the 4:3 box instead of being cropped by object-fit: cover. */
+/* The frame keeps one shape and clips the hover zoom. --focus-x pans the art
+   inside it; --zoom-x/--zoom-y is the point the hover zoom grows from. */
 .game__frame {
     position: relative;
     display: block;
@@ -341,57 +328,33 @@ body { overflow-x: clip; }
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: var(--focus-x, 50%) var(--focus-y, 50%);
-    transform: scale(var(--focus-zoom, 1));
-    transform-origin: var(--focus-x, 50%) var(--focus-y, 50%);
+    object-position: var(--focus-x, 50%) 50%;
+    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
 }
 
-/* CS2's two operators sit toward the right of the source photo, so the
-   default centred crop cuts them off. Pan the focal point right and zoom in
-   just enough that no blank edge ever shows.
-   VERIFY: these are best-guess values against the real banner; nudge
-   --focus-x (horizontal, higher = further right), --focus-y (vertical) or
-   --focus-zoom per breakpoint below if the two characters still look
-   off-centre or clipped once you can see the rendered cards. */
-.game--cs2 { --focus-x: 88%; --focus-y: 46%; --focus-zoom: 1.12; }
+/* The two CS2 operators are centred 75.5% across and 59% down the source art.
+   In a 4:3 frame, 95% puts them in the middle at every card width, and the
+   zoom grows from that same spot. */
+.game--cs2 { --focus-x: 95%; --zoom-y: 59%; }
 
 .game__art {
     color: var(--red-500);
     background: radial-gradient(closest-side, rgb(229 29 59 / .22), transparent);
 }
 
-/* Name band: a dark, blurred strip pinned to the bottom of the frame so the
-   typography image reads clearly without covering the art above it. */
+/* Name band: a dark shade rising from the bottom of the frame, under the
+   game name and its launcher. No blur, so the art stays sharp. */
 .game__nameband {
     position: absolute;
     inset-inline: 0;
     inset-block-end: 0;
     display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
     align-items: center;
-    justify-content: center;
-    padding: var(--space-4) var(--space-4) var(--space-3);
-    background: linear-gradient(to top, rgb(8 8 10 / .88), rgb(8 8 10 / .5) 65%, transparent);
+    padding: var(--space-8) var(--space-4) var(--space-4);
+    background: linear-gradient(to top, rgb(8 8 11 / .94), rgb(8 8 11 / .72) 45%, rgb(8 8 11 / .3) 75%, transparent);
 }
-
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .game__nameband {
-        backdrop-filter: blur(8px) saturate(1.1);
-        -webkit-backdrop-filter: blur(8px) saturate(1.1);
-        background: linear-gradient(to top, rgb(8 8 10 / .74), rgb(8 8 10 / .3) 70%, transparent);
-    }
-}
-
-/* No blur available, or the user asked for less transparency: fall back to
-   a solid-enough gradient that still keeps the name legible. */
-@media (prefers-reduced-transparency: reduce) {
-    .game__nameband {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: linear-gradient(to top, rgb(6 6 8 / .96), rgb(6 6 8 / .9) 65%, transparent);
-    }
-}
-
-.game__caption { margin-block-start: auto; padding: var(--space-3) var(--space-4) 0; }
 
 .game h3 {
     margin: 0;
@@ -401,7 +364,7 @@ body { overflow-x: clip; }
     text-shadow: 0 1px 3px rgb(0 0 0 / .65);
 }
 .game__name { display: block; width: min(100%, 14rem); height: 3rem; margin-inline: auto; object-fit: contain; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .65)); }
-.game p { margin: 0; color: var(--text); font-size: var(--text-caption); }
+.game p { margin: 0; color: var(--text); font-size: var(--text-caption); text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
 
 /* Share-code banner. */
 .section.share {
@@ -506,9 +469,7 @@ body { overflow-x: clip; }
     .game__card:hover { transform: translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
 
     .game__banner { transition: transform var(--duration-slow) var(--ease-standard); }
-    /* Same transform-origin as the base rule, so the hover zoom stays on
-       the focal point instead of re-shifting the framing. */
-    .game__card:hover .game__banner { transform: scale(calc(var(--focus-zoom, 1) * 1.05)); }
+    .game__card:hover .game__banner { transform: scale(1.08); }
 
     .faq__item[open] p { animation: hero-rise var(--duration-base) var(--ease-decelerate); }
 }
