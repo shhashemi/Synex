@@ -12,7 +12,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U1.4: done.
 - U1.5: done (phase 1 complete).
 - U2.1: done.
-- Next: U2.2a.
+- U2.2a: done.
+- Next: U2.2b.
 
 ## Decisions
 - GitHub is connected (since 2027-01-01): steps are committed and pushed to
@@ -32,10 +33,10 @@ Branch `ui-v3`, from `dev` @ 194b347.
 ## VISUAL CHECK
 - Web: `dotnet run --project src/Synex.Server` - soft red lights, sticky
   header, mobile menu, home layout, admin login.
-- App: `dotnet run --project src/Synex.Client` - sidebar on the right with
-  logo, red glow on the active item (not clipped); dark title bar, buttons on
-  the right; at minimum window size with an ad the nav scrolls; date, update
-  banner; Light appearance removes glows.
+- App: `dotnet run --project src/Synex.Client` - sidebar glow, dark title bar;
+  home: games card on the right, selected tile glows (not clipped), search
+  again at the bottom left of the accounts card, progress while scanning,
+  faded icon only when there are no accounts.
 
 ## Files touched
 - U0.1: docs/REDESIGN_PLAN.md, docs/REDESIGN_PROGRESS.md, docs/UI_INVENTORY.md.
@@ -47,3 +48,4 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - U1.4: Client Themes/{Controls,Glass,Glass.Flat}.xaml.
 - U1.5: Client Themes/{Controls,Surfaces}.xaml, Motion/MotionBehaviors.cs, docs/DESIGN.md.
 - U2.1: Client MainWindow.xaml(.cs), ViewModels/ShellViewModel.cs, Synex.Client.csproj, Assets/synex-logo.png.
+- U2.2a: Client Views/GamePickerView.xaml.
