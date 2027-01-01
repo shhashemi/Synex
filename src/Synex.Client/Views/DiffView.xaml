@@ -52,6 +52,37 @@
                         </Style>
                     </ProgressBar.Style>
                 </ProgressBar>
+                <StackPanel Margin="0,0,0,12">
+                    <StackPanel.Style>
+                        <Style TargetType="{x:Type StackPanel}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ShowOthers}" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <TextBlock Margin="0,0,0,4" Text="{Binding OthersHeader}" />
+                    <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Others}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Margin="0,2"
+                                              IsChecked="{Binding IsChosen}"
+                                              AutomationProperties.Name="{Binding Title, Mode=OneWay}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title, Mode=OneWay}" />
+                                            <TextBlock Style="{StaticResource Text.Caption}" Text="{Binding Subtitle, Mode=OneWay}" />
+                                        </StackPanel>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
                 <DockPanel>
                     <Button DockPanel.Dock="Right"
                             Margin="12,0,0,0"
@@ -84,7 +115,9 @@
                                   VerticalAlignment="Center"
                                   Data="{StaticResource Icon.Info}"
                                   TextElement.Foreground="{StaticResource Brush.Info}" />
-                            <TextBlock VerticalAlignment="Center" Text="{Binding Status}" />
+                            <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto">
+                                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+                            </ScrollViewer>
                         </DockPanel>
                         <DockPanel VerticalAlignment="Center">
                             <DockPanel.Style>

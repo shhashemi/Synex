@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using Synex.Client.Localization;
 using Synex.Client.Navigation;
 using Synex.Client.Services;
+using Synex.Core.Accounts;
 using Synex.Core.Profiles;
 
 namespace Synex.Client.ViewModels;
@@ -18,6 +19,10 @@ public sealed class ApplyPageViewModel : PageViewModel
     private string _heading = string.Empty;
     private string _target = string.Empty;
     private string _message = string.Empty;
+    private string? _gameId;
+    private string? _targetId;
+    private readonly SteamAccountNames _steamNames;
+    private readonly AccountNicknames _nicknames;
 
     public ApplyPageViewModel(
         ILocalizationService localization,
@@ -25,13 +30,17 @@ public sealed class ApplyPageViewModel : PageViewModel
         SelectionContext selection,
         BuiltInDefinitions definitions,
         INavigationService navigation,
-        ILogger<ApplyPageViewModel> logger)
+        ILogger<ApplyPageViewModel> logger,
+        SteamAccountNames steamNames,
+        AccountNicknames nicknames)
     {
         _localization = localization;
         _session = session;
         _selection = selection;
         _definitions = definitions;
         _logger = logger;
+        _steamNames = steamNames;
+        _nicknames = nicknames;
         Tree = new SelectionTreeViewModel(localization);
         Tree.SelectionChanged += (_, _) => OnSelectionChanged();
         BackCommand = new RelayCommand(navigation.NavigateTo<ProfileLibraryPageViewModel>);
@@ -65,6 +74,20 @@ public sealed class ApplyPageViewModel : PageViewModel
         private set => SetProperty(ref _target, value);
     }
 
+    /// <summary>Id of the target account if <see cref="Target"/> shows its name, else null.</summary>
+    public string? TargetId
+    {
+        get => _targetId;
+        private set => SetProperty(ref _targetId, value);
+    }
+
+    /// <summary>Game of the target account, for its icon.</summary>
+    public string? GameId
+    {
+        get => _gameId;
+        private set => SetProperty(ref _gameId, value);
+    }
+
     public string Message
     {
         get => _message;
@@ -76,6 +99,7 @@ public sealed class ApplyPageViewModel : PageViewModel
         var profile = _session.Profile;
         Heading = profile?.Name ?? string.Empty;
         Target = string.Empty;
+        TargetId = null;
 
         try
         {
@@ -93,11 +117,17 @@ public sealed class ApplyPageViewModel : PageViewModel
                 return;
             }
 
+            GameId = definition.GameId;
+
+            var account = _nicknames.Identify(
+                current.Account.Kind, current.Account.AccountId, _steamNames.Read());
+            TargetId = account.Subtitle;
+
             // U+200E keeps the Latin account id in order inside the RTL text.
             Target = string.Format(
                 _localization.GetString("Apply.Target"),
                 definition.DisplayName,
-                "\u200E" + current.Account.AccountId);
+                "\u200E" + account.Title);
 
             // Coming back from the preview keeps the ticks; a new session has no entries yet.
             var keepTicks = _session.Entries.Count > 0;

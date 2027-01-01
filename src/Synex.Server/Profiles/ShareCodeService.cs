@@ -19,14 +19,14 @@ public enum ShareCodeResult
     /// <summary>Redeem only: the code does not exist, is revoked, or has expired.</summary>
     CodeNotFound,
 
-    /// <summary>Redeem only: the redeemer's plan already has as many profiles as it allows.</summary>
+    /// <summary>Redeem only: the redeemer already has as many profiles as an account may keep.</summary>
     LimitReached,
 }
 
 /// <summary>
 /// Generates, redeems and revokes the 6-digit codes that let one user hand a
 /// saved profile to another (F5). Redeeming imports a copy through
-/// <see cref="ProfilesService"/>, so F4's size/validation/plan-limit rules
+/// <see cref="ProfilesService"/>, so F4's size/validation/account-limit rules
 /// apply the same way they do to a direct upload — the shared content was
 /// already checked (and sanitized) when its owner first saved it.
 /// </summary>

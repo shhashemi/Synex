@@ -3,7 +3,6 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Synex.Core.Profiles;
 using Synex.Server.Data;
-using Synex.Server.Plans;
 using Synex.Shared.Profiles;
 
 namespace Synex.Server.Profiles;
@@ -25,7 +24,7 @@ public enum ProfileWriteResult
 {
     Ok,
 
-    /// <summary>Create only: the owner's plan already has as many profiles as it allows.</summary>
+    /// <summary>Create only: the owner already has as many profiles as an account may keep.</summary>
     LimitReached,
 
     /// <summary>Update/delete only: no such profile, or it belongs to someone else.</summary>
@@ -34,7 +33,7 @@ public enum ProfileWriteResult
 
 /// <summary>
 /// CRUD for a signed-in user's saved profiles (F4). Field checks and the
-/// per-plan count limit live here, independent of HTTP, so they can be
+/// per-account count limit live here, independent of HTTP, so they can be
 /// unit-tested directly; <see cref="ProfilesApi"/> only translates this to
 /// routes and status codes, the same split <see cref="Auth.OtpService"/>
 /// and <see cref="Auth.EmailAuth"/> use.
@@ -46,6 +45,9 @@ public sealed class ProfilesService(SynexDbContext db, TimeProvider time)
     /// can't eat the body budget meant for everyone else's requests.
     /// </summary>
     public const int MaxContentBytes = 256 * 1024;
+
+    /// <summary>A generous anti-abuse cap on saved profiles per account; not tied to any plan.</summary>
+    public const int MaxProfilesPerAccount = 100;
 
     /// <summary>
     /// Field checks, a size cap, that it parses as a profile file (B9's
@@ -108,7 +110,7 @@ public sealed class ProfilesService(SynexDbContext db, TimeProvider time)
             : new ProfileDetail(profile.Id, profile.GameId, profile.Name, profile.Content, profile.CreatedAtUtc, profile.UpdatedAtUtc);
     }
 
-    /// <summary>Caller must have run <see cref="Validate"/> first; this only enforces the per-plan count limit.</summary>
+    /// <summary>Caller must have run <see cref="Validate"/> first; this only enforces the per-account count limit.</summary>
     public async Task<(ProfileWriteResult Result, ProfileSummary? Profile)> CreateAsync(
         Guid userId, string gameId, string name, string content, CancellationToken cancellationToken = default)
     {
@@ -116,13 +118,11 @@ public sealed class ProfilesService(SynexDbContext db, TimeProvider time)
         // uploads of one user cannot all pass the count check.
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         await db.Users.Where(u => u.Id == userId)
-            .ExecuteUpdateAsync(s => s.SetProperty(u => u.PlanId, u => u.PlanId), cancellationToken);
+            .ExecuteUpdateAsync(s => s.SetProperty(u => u.Email, u => u.Email), cancellationToken);
 
-        var plan = await db.GetEffectivePlanAsync(userId, time.GetUtcNow(), cancellationToken);
-        var limit = plan?.Plan.MaxProfiles ?? 0;
         var count = await db.Profiles.CountAsync(p => p.OwnerId == userId, cancellationToken);
 
-        if (count >= limit)
+        if (count >= MaxProfilesPerAccount)
         {
             return (ProfileWriteResult.LimitReached, null);
         }

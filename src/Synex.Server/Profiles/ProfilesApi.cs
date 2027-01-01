@@ -39,7 +39,7 @@ public static class ProfilesApi
             return result == ProfileWriteResult.LimitReached
                 ? Results.Problem(
                     title: "Profile limit reached",
-                    detail: "This plan allows no more saved profiles.",
+                    detail: $"An account can keep at most {ProfilesService.MaxProfilesPerAccount} saved profiles.",
                     statusCode: StatusCodes.Status403Forbidden)
                 : Results.Created($"/api/profiles/{summary!.Id}", summary);
         });

@@ -83,47 +83,6 @@
                         <TextBlock VerticalAlignment="Center" Text="{Binding SignedInText}" />
                     </StackPanel>
 
-                    <!-- Plan name, usage and limits. -->
-                    <Border Margin="0,0,0,12"
-                            Padding="16,12"
-                            Background="{StaticResource Brush.SurfaceAlt}"
-                            CornerRadius="10">
-                        <Border.Style>
-                            <Style TargetType="{x:Type Border}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding PlanText}" Value="">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Border.Style>
-                        <TextBlock TextWrapping="Wrap" Text="{Binding PlanText}" />
-                    </Border>
-
-                    <!-- Upgrade prompt, free plan only. -->
-                    <Border Margin="0,0,0,12"
-                            Padding="16"
-                            Background="{StaticResource Brush.PrimarySubtle}"
-                            BorderBrush="{StaticResource Brush.Primary}"
-                            BorderThickness="1"
-                            CornerRadius="10"
-                            Visibility="{Binding ShowUpgrade, Converter={StaticResource Visible}}">
-                        <StackPanel>
-                            <Path Style="{StaticResource Style.Icon}"
-                                  Margin="0,0,0,8"
-                                  HorizontalAlignment="Center"
-                                  Data="{StaticResource Icon.Shield}"
-                                  TextElement.Foreground="{StaticResource Brush.PrimaryLight}" />
-                            <TextBlock Margin="0,0,0,12"
-                                       TextAlignment="Center"
-                                       TextWrapping="Wrap"
-                                       Text="{Binding UpgradeHint}" />
-                            <Button HorizontalAlignment="Center"
-                                    MinWidth="160"
-                                    Command="{Binding UpgradeCommand}"
-                                    Content="{Binding UpgradeText}" />
-                        </StackPanel>
-                    </Border>
                     <Button HorizontalAlignment="Center"
                             Style="{DynamicResource Style.SecondaryButton}"
                             Command="{Binding SignOutCommand}"

@@ -1,11 +1,15 @@
 @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
     var currentPage = ViewContext.RouteData.Values["page"] as string;
-    var pageTitle = $"{ViewData["Title"]} — سینکس";
+    var pageTitle = $"{ViewData["Title"]} — Synex";
     var pageDescription = ViewData["Description"] as string
-        ?? "سینکس: ذخیره و اعمال تنظیمات Counter-Strike 2 و Rainbow Six Siege روی ویندوز.";
+        ?? "Synex: برنامه‌ی ویندوز برای ذخیره و اعمال تنظیمات بازی‌ها.";
     var canonicalUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}";
-    var ogImageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/img/synex-512.png";
+    // R1: dedicated 1200x630 OG/Twitter card (icon + "Synex" wordmark on a
+    // dark background). Ships as a binary asset outside the GitHub tools'
+    // text-only commits (see docs/ASSETS.md); until it lands, this 404s
+    // gracefully rather than breaking the page.
+    var ogImageUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/img/og-image.png";
 }
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -21,7 +25,7 @@
     <meta name="theme-color" content="#121217" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
-    <meta property="og:site_name" content="سینکس" />
+    <meta property="og:site_name" content="Synex" />
     <meta property="og:title" content="@pageTitle" />
     <meta property="og:description" content="@pageDescription" />
     <meta property="og:url" content="@canonicalUrl" />
@@ -43,7 +47,7 @@
     <a class="skip-link" href="#content">رفتن به محتوای اصلی</a>
     <header class="site-header">
         <div class="container site-header__inner">
-            <a class="brand" asp-page="/Index"><img class="logo" src="~/img/synex-32.png" alt="" width="32" height="32" /> سینکس</a>
+            <a class="brand" asp-page="/Index"><img class="logo" src="~/img/synex-32.png" alt="" width="32" height="32" /> <bdi lang="en">Synex</bdi></a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
                     <path class="nav-toggle__open" d="M4 7h16M4 12h16M4 17h16" />
@@ -63,8 +67,8 @@
     <footer class="site-footer">
         <div class="container site-footer__inner">
             <div class="stack">
-                <a class="brand" asp-page="/Index"><img class="logo" src="~/img/synex-32.png" alt="" width="32" height="32" loading="lazy" /> سینکس</a>
-                <p class="prose">سینکس وابسته به Valve یا Ubisoft نیست. نام بازی‌ها نشان تجاری صاحبان آن‌هاست.</p>
+                <a class="brand" asp-page="/Index"><img class="logo" src="~/img/synex-32.png" alt="" width="32" height="32" loading="lazy" /> <bdi lang="en">Synex</bdi></a>
+                <p class="prose"><bdi lang="en">Synex</bdi> وابسته به Valve یا Ubisoft نیست. نام بازی‌ها نشان تجاری صاحبان آن‌هاست.</p>
             </div>
             <nav class="site-footer__links" aria-label="پیوندهای پایین صفحه">
                 <a asp-page="/Download">دانلود</a>

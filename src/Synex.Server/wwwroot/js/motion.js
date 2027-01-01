@@ -55,6 +55,24 @@
         }
     });
 
+    // Game cards lean toward the mouse.
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        var MAX_TILT = 5;
+        document.querySelectorAll(".game__card").forEach(function (card) {
+            card.addEventListener("pointermove", function (event) {
+                var box = card.getBoundingClientRect();
+                var x = (event.clientX - box.left) / box.width - .5;
+                var y = (event.clientY - box.top) / box.height - .5;
+                card.style.setProperty("--tilt-x", (-y * MAX_TILT).toFixed(2) + "deg");
+                card.style.setProperty("--tilt-y", (x * MAX_TILT).toFixed(2) + "deg");
+            });
+            card.addEventListener("pointerleave", function () {
+                card.style.removeProperty("--tilt-x");
+                card.style.removeProperty("--tilt-y");
+            });
+        });
+    }
+
     // Digits count up to the sample code, one after another.
     function roll(digit, delay) {
         var target = Number(digit.textContent);

@@ -5,6 +5,7 @@
         xmlns:themes="clr-namespace:Synex.Client.Themes"
         Style="{DynamicResource {x:Type Window}}"
         Title="{Binding AppTitle}"
+        Icon="pack://application:,,,/Assets/synex.ico"
         Width="1120"
         Height="680"
         MinWidth="860"
@@ -121,7 +122,8 @@
         </Style>
     </Window.Resources>
 
-    <Grid>
+    <!-- RTL starts here, not on the Window: the title bar stays LTR. -->
+    <Grid FlowDirection="RightToLeft">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="248" />
             <ColumnDefinition Width="*" />

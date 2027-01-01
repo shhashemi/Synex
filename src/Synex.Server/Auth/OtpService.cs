@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Synex.Server.Data;
 using Synex.Server.Email;
+using Synex.Shared;
 
 namespace Synex.Server.Auth;
 
@@ -78,8 +79,8 @@ public sealed class OtpService(
         {
             await sender.SendAsync(
                 address,
-                "کد ورود سینکس",
-                $"کد ورود شما به سینکس: {code}\nاین کد تا ۱۰ دقیقه معتبر است. اگر شما درخواست نداده‌اید، این پیام را نادیده بگیرید.",
+                $"کد ورود {Brand.InText}",
+                $"کد ورود شما به {Brand.InText}: {code}\nاین کد تا ۱۰ دقیقه معتبر است. اگر شما درخواست نداده‌اید، این پیام را نادیده بگیرید.",
                 cancellationToken);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)

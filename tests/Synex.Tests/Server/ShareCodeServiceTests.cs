@@ -136,12 +136,11 @@ public sealed class ShareCodeServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task RedeemAsync_StopsAtTheRedeemersPlanLimit()
+    public async Task RedeemAsync_StopsAtTheRedeemersAccountCap()
     {
         var (_, share) = await _service.GenerateAsync(_owner.Id, _profileId, null);
-        var limit = await _context.Plans.Where(p => p.Id == Plan.FreeId).Select(p => p.MaxProfiles).SingleAsync();
 
-        for (var i = 0; i < limit; i++)
+        for (var i = 0; i < ProfilesService.MaxProfilesPerAccount; i++)
         {
             Assert.Equal(ProfileWriteResult.Ok, (await _profiles.CreateAsync(_redeemer.Id, "cs2", $"p{i}", ValidContent())).Result);
         }

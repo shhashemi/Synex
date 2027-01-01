@@ -29,11 +29,15 @@ public sealed class InMemoryFileSystem : IFileSystem
     /// </summary>
     public Func<string, string, string>? TamperAfterMove { get; set; }
 
+    /// <summary>Reading this path throws, to simulate a locked or unreadable file.</summary>
+    public string? FailReadOf { get; set; }
+
     public void Seed(string path, string content) => _files[path] = content;
 
     public bool FileExists(string path) => _files.ContainsKey(path);
 
     public string ReadAllText(string path) =>
+        path == FailReadOf ? throw new IOException("Simulated read failure.") :
         _files.TryGetValue(path, out var content) ? content : throw new FileNotFoundException($"No such file: '{path}'.", path);
 
     public void WriteAllText(string path, string content) => _files[path] = content;

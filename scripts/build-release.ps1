@@ -91,7 +91,7 @@ $pack = @(
     '--packVersion', $Version,
     '--packDir', $publishDir,
     '--mainExe', 'Synex.exe',
-    '--packTitle', 'سینکس',
+    '--packTitle', 'Synex',
     '--packAuthors', 'Synex',
     '--runtime', 'win-x64',
     '--channel', $Channel,

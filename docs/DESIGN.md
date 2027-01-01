@@ -61,7 +61,8 @@ Contrast rules:
 
 Effects: accent gradient 135deg red-500 → red-700 (decorative; no small text
 on red-500). Glow `0 0 32px rgba(238,43,70,.35)`. Ambient: faint red radial
-gradient on bg.
+gradient on bg. Brand glow (black core to red edge, matching the icon):
+`--gradient-brand-glow` on the web, `Brush.BrandGlow` in the app.
 
 ## Typography
 

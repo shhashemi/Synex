@@ -4,13 +4,14 @@ Synex is a public Windows desktop app plus a backend that lets gamers save, view
 
 - Users: gamers with multiple game accounts, and gamers in gaming cafes (gamenet) who must restore their settings quickly on different PCs.
 - First games: Counter-Strike 2 and Rainbow Six Siege. Adding a game later (Dota 2, Rust, maybe Valorant) means adding a "game definition", not rewriting code.
-- Branding: name Synex, red theme (icon: red rounded square, white S, cloud, sync arrows). Persian UI, right-to-left, bundled open-license Persian font. Dates in the Jalali calendar by default.
+- Branding: name Synex, vivid red on near-black (icon: the supplied Synex mark, see ASSETS.md). Persian UI, right-to-left, bundled open-license Persian font. Dates in the Jalali calendar by default.
 - Appearance: polished modern red UI with tasteful animations, plus a "Light appearance" (ظاهر سبک) setting that disables blur, shadows, and animations for weak PCs. Respect the Windows reduced-motion setting.
-- Revenue: in-app ads served from my backend, plus Free/Pro plans (Pro = no ads, more profiles/accounts). Per-seat/per-cafe license is a future extension point (design for it, do not build it).
+- Revenue: in-app ads served from my backend, shown to all accounts. There are no Free/Pro plans. Per-seat/per-cafe license is a future extension point (design for it, do not build it).
 
 ## Core features
 
-1. Detect game install and settings locations; several accounts per game (Steam userdata folders for CS2; Documents\My Games\Rainbow Six - Siege\<ubisoft-user-id> for R6). User picks the source account to read and the target account to apply to.
+1. Detect game install and settings locations; several accounts per game (Steam userdata folders for CS2; Documents\My Games\Rainbow Six - Siege\<ubisoft-user-id> for R6). User picks the source account to read and the target account to apply to, optionally several targets at once: names and IDs are confirmed, each account gets its own backup and result, private settings never move, and missing files are not created.
+1a. Account names: shown over a dimmer ID. A local nickname wins, then local Steam files, then (only with consent) the public Steam profile. Rainbow Six names are not fetched; a button opens the tracker.network profile. Lookups are cached and can be cleared.
 2. Current settings view: parse game files into key/value settings grouped into categories (key bindings, video/graphics, audio, mouse, crosshair/gameplay, other). Known settings have a Persian label, description, category, and a "machine-specific" flag (resolution, refresh rate, monitor index, adapter). Unknown keys go to "Other/Advanced". Keep the raw original file contents in the profile so nothing is lost.
 3. Save current settings under a user-chosen name.
 4. Selective apply: everything with one toggle; whole categories (e.g. only key bindings and graphics); or individual settings inside a category (e.g. only resolution and FPS limit). Tri-state checkbox tree. Preview/diff (current -> new) before applying.
@@ -19,7 +20,7 @@ Synex is a public Windows desktop app plus a backend that lets gamers save, view
 7. Cloud sync of profiles per account.
 8. Sharing via a 6-digit numeric code; another user enters it to import. Rate limiting and lockout against brute force, collision-free generation, optional expiry, owner revocation, stripping of personal identifiers (Steam ID, Ubisoft ID, paths, account names) before upload.
 9. Auto-update with delta packages (never re-download the whole app), via Velopack unless you justify better; channels stable/beta; minimum-supported-version check from the server.
-10. Ads: a slot inside Synex's own window only (NEVER overlay or inject into games), served by my backend, with impression/click tracking, caching, graceful offline behavior, hidden for Pro users. Simple admin panel manages ads and plans.
+10. Ads: a slot inside Synex's own window only (NEVER overlay or inject into games), served by my backend, with impression/click tracking, caching, graceful offline behavior, shown to every user. Profiles per account have a fixed anti-abuse cap (100). Simple admin panel manages ads.
 11. Public Persian website: landing, download, privacy policy, terms, short tutorial.
 12. Anti-cheat safety: file operations only. No injection, no memory reading, no hooks, no in-game overlay.
 

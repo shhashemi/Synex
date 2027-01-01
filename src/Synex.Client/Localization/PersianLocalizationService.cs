@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Windows;
+using Synex.Shared;
 
 namespace Synex.Client.Localization;
 
@@ -14,7 +15,7 @@ public sealed class PersianLocalizationService : ILocalizationService
 
     private static readonly Dictionary<string, string> Strings = new(StringComparer.Ordinal)
     {
-        ["AppTitle"] = "سینکس",
+        ["AppTitle"] = Brand.Name,
         ["Update.Header"] = "به‌روزرسانی",
         ["Update.Version"] = "نسخه‌ی فعلی: {0}",
         ["Update.Check"] = "بررسی به‌روزرسانی",
@@ -27,21 +28,14 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Update.Ready"] = "دانلود شد. برای نصب، برنامه دوباره راه‌اندازی می‌شود.",
         ["Update.NotInstalled"] = "به‌روزرسانی خودکار فقط در نسخه‌ی نصب‌شده کار می‌کند.",
         ["Update.Failed"] = "به‌روزرسانی انجام نشد. اتصال اینترنت را بررسی کنید.",
-        ["Update.Banner"] = "نسخه‌ی تازه‌ی سینکس منتشر شده است.",
+        ["Update.Banner"] = $"نسخه‌ی تازه‌ی {Brand.InText} منتشر شده است.",
         ["Update.Required"] = "این نسخه قدیمی است. برای استفاده از امکانات آنلاین، برنامه را به‌روز کنید.",
         ["Update.Open"] = "مشاهده",
-        ["Picker.AccountLimit"] = "طرح شما برای هر بازی تا {0} حساب دارد. حسابی که ۳۰ روز استفاده نشود جایش آزاد می‌شود. برای ظرفیت بیشتر صفحه‌ی «حساب» را ببینید.",
-        ["Plan.Summary"] = "طرح: {0}\nپروفایل‌های ابری: {1} از {2}\nحساب بازی برای هر بازی: {3}",
-        ["Plan.Expires"] = "اعتبار طرح تا {0}",
-        ["Plan.Unavailable"] = "اطلاعات طرح دریافت نشد.",
-        ["Plan.UpgradeHint"] = "طرح Pro تبلیغ ندارد و پروفایل و حساب بیشتری می‌دهد. برای ارتقا از طریق وب‌سایت با پشتیبانی تماس بگیرید.",
-        ["Plan.Upgrade"] = "ارتقا به Pro",
-        ["Plan.OpenFailed"] = "وب‌سایت باز نشد.",
         ["Ad.Label"] = "تبلیغ",
         ["Loading"] = "در حال بارگذاری...",
-        ["Error.Title"] = "خطای سینکس",
+        ["Error.Title"] = $"خطای {Brand.InText}",
         ["Error.Message"] = "خطای پیش‌بینی‌نشده‌ای رخ داد. جزئیات در این فایل ثبت شد:",
-        ["Welcome.Title"] = "به سینکس خوش آمدید",
+        ["Welcome.Title"] = $"به {Brand.InText} خوش آمدید",
         ["Welcome.Steps"] = "۱. بازی و حساب را انتخاب کنید.\n"
             + "۲. در «تنظیمات بازی» تنظیمات فعلی را ببینید و به‌صورت پروفایل ذخیره کنید.\n"
             + "۳. در «پروفایل‌ها» یک پروفایل را روی حساب انتخاب‌شده اعمال کنید. پیش از آن بازی و لانچر را ببندید.\n"
@@ -118,12 +112,15 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Diff.Failed"] = "پیش‌نمایش ساخته نشد.",
         ["Run.Apply"] = "اعمال تنظیمات",
         ["Run.CloudWarning"] = "همگام‌سازی ابری استیم یا یوبی‌سافت ممکن است تغییرات را بازنویسی کند.",
-        ["Run.Confirm"] = "{0} تنظیم تغییر می‌کند. پیش از تغییر پشتیبان گرفته می‌شود. ادامه می‌دهید؟",
+        ["Run.Confirm"] = "تنظیمات روی این حساب‌ها اعمال می‌شود:\n{0}\nبرای هر حساب جداگانه پشتیبان گرفته می‌شود. ادامه می‌دهید؟",
+        ["Run.Others"] = "روی این حساب‌ها هم اعمال شود:",
+        ["Run.SomeMissing"] = "بعضی از فایل‌های تنظیمات در این حساب وجود ندارند و ساخته نشدند.",
         ["Run.Stage.CheckingProcesses"] = "بررسی برنامه‌های باز...",
         ["Run.Stage.ReadingFiles"] = "خواندن فایل‌ها...",
         ["Run.Stage.Writing"] = "پشتیبان‌گیری و نوشتن...",
         ["Run.Blocked"] = "ابتدا این برنامه‌ها را ببندید و دوباره تلاش کنید: {0}",
         ["Run.NoChanges"] = "تغییری لازم نبود.",
+        ["Run.TargetNotReady"] = "این حساب هنوز فایل تنظیمات ندارد. یک بار با آن وارد بازی شوید و دوباره تلاش کنید.",
         ["Run.Done"] = "تنظیمات اعمال شد. پشتیبان: {0}",
         ["Run.Partial"] = "بعضی از فایل‌ها نوشته نشدند. پشتیبان: {0}",
         ["Run.Error"] = "اعمال انجام نشد. ممکن است فایلی خوانده یا نوشته نشده باشد.",
@@ -141,6 +138,13 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Category.Mouse"] = "ماوس",
         ["Category.CrosshairGameplay"] = "نشانه و بازی",
         ["Category.Other"] = "سایر / پیشرفته",
+        ["Picker.Nickname"] = "نام دلخواه",
+        ["Picker.NicknameLabel"] = "نام این حساب (خالی بذاری، پاک می‌شه)",
+        ["Picker.NicknameFailed"] = "ذخیره‌ی نام انجام نشد.",
+        ["Picker.LookUp"] = "دیدن نام",
+        ["Picker.LookUpConsent"] = "برای دیدن نام، صفحه‌ی این حساب توی سایت r6.tracker.network باز می‌شه و شناسه‌ی یوبی‌سافتت برای اون سایت فرستاده می‌شه. با موافقت، شناسه‌ی حساب‌های استیمی که نامشون روی این کامپیوتر پیدا نشه هم خودکار برای steamcommunity.com فرستاده می‌شه. موافقی؟",
+        ["Picker.LookUpOpened"] = "صفحه توی مرورگر باز شد. نام رو ببین و با «نام دلخواه» ذخیره‌اش کن.",
+        ["Picker.LookUpFailed"] = "باز کردن صفحه انجام نشد.",
         ["Picker.Failed"] = "جستجوی بازی‌ها انجام نشد.",
         ["Nav.Account"] = "حساب کاربری",
         ["Account.Intro"] = "ورود فقط برای امکانات آنلاین لازم است؛ بقیه‌ی برنامه بدون حساب کار می‌کند.",
@@ -176,6 +180,11 @@ public sealed class PersianLocalizationService : ILocalizationService
         ["Settings.SaveFailed"] = "تنظیمات ذخیره نشد.",
         ["Settings.Language"] = "زبان",
         ["Settings.LanguageNote"] = "فارسی (زبان‌های دیگر بعداً اضافه می‌شوند)",
+        ["Settings.Privacy"] = "حریم خصوصی",
+        ["Settings.AccountLookup"] = "دیدن نام حساب‌ها از سایت‌های دیگر",
+        ["Settings.AccountLookupNote"] = "روشن یعنی دکمه‌ی «دیدن نام» شناسه‌ی یوبی‌سافت را برای r6.tracker.network می‌فرستد، و شناسه‌ی حساب‌های استیمی که نامشان روی این کامپیوتر پیدا نشود خودکار برای steamcommunity.com فرستاده می‌شود. هر وقت بخواهید می‌توانید خاموشش کنید.",
+        ["Settings.ClearCache"] = "پاک کردن نام‌های ذخیره‌شده",
+        ["Settings.CacheCleared"] = "نام‌های ذخیره‌شده پاک شدند؛ دفعه‌ی بعد دوباره جست‌وجو می‌شوند.",
     };
 
     public CultureInfo CurrentCulture => Culture;

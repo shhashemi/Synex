@@ -1,5 +1,3 @@
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 using System.Threading.RateLimiting;
 using Synex.Server.Data;
 
@@ -30,11 +28,9 @@ public static class AdsApi
     {
         var group = app.MapGroup("/api/ads");
 
-        // A valid token is optional here; it only hides ads from paying users.
-        group.MapGet("/", async (AdsService ads, ClaimsPrincipal user, CancellationToken cancellationToken) =>
-            Results.Ok(await ads.ListAsync(
-                Guid.TryParse(user.FindFirstValue(JwtRegisteredClaimNames.Sub), out var id) ? id : null,
-                cancellationToken)));
+        // Ads are shown for all accounts; a token is neither needed nor read here.
+        group.MapGet("/", async (AdsService ads, CancellationToken cancellationToken) =>
+            Results.Ok(await ads.ListAsync(cancellationToken)));
 
         group.MapPost("/{id:guid}/impression", async (Guid id, AdsService ads, CancellationToken cancellationToken) =>
             await ads.TrackAsync(id, AdEventType.Impression, cancellationToken) ? Results.NoContent() : Results.NotFound())

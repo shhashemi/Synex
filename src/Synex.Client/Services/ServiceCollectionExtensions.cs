@@ -7,6 +7,7 @@ using Synex.Client.Localization;
 using Synex.Client.Motion;
 using Synex.Client.Navigation;
 using Synex.Client.ViewModels;
+using Synex.Core.Accounts;
 using Synex.Core.Detection;
 using Synex.Core.Formatting;
 using Synex.Core.GameDefinitions;
@@ -40,6 +41,21 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IAccountDiscovery, AccountDiscovery>();
         services.AddSingleton<IGameInstallLocator, GameInstallLocator>();
         services.AddSingleton<GameScanner>();
+        services.AddSingleton<SteamAccountNames>();
+        services.AddSingleton(new AccountNicknames(Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "accounts")));
+        services.AddSingleton(new AccountNameCache(
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "accounts"),
+            TimeProvider.System));
+        services.AddSingleton(provider => new SteamProfileNames(
+            new HttpClient(),
+            provider.GetRequiredService<AccountNameCache>(),
+            // A blocking read of a small local file, always off the UI thread (see
+            // HomePageViewModel.FillOnlineNamesAsync): cheap enough not to cache separately,
+            // and it must see a consent withdrawn mid-session, not one read at startup.
+            () => provider.GetRequiredService<IUserSettingsStore>()
+                .LoadAsync().GetAwaiter().GetResult().AccountLookupAllowed,
+            TimeProvider.System));
         services.AddSingleton(provider => new DefinitionUpdater(
             Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "definitions"),
@@ -98,12 +114,6 @@ public static class ServiceCollectionExtensions
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "ads"),
             TimeProvider.System));
         services.AddSingleton<AdSlotViewModel>();
-        services.AddSingleton(provider => new PlanService(
-            provider.GetRequiredService<SynexApiClient>(), TimeProvider.System));
-        services.AddSingleton(_ => new AccountSlots(
-            Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Synex", "account-slots.json"),
-            TimeProvider.System));
 
         services.AddSingleton(_ => new GoogleSignInFlow(
             new HttpClient { Timeout = TimeSpan.FromSeconds(30) },

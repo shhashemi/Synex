@@ -41,6 +41,10 @@
     --gradient-accent: linear-gradient(135deg, var(--red-500), var(--red-700));
     --gradient-ambient: radial-gradient(60rem 32rem at 50% -8rem, rgb(224 32 58 / .16), transparent 70%);
     --glow: 0 0 32px rgb(238 43 70 / .35);
+    /* R1: the logo's own motif (near-black core, vivid red edge glow).
+       For brand-mark contexts (hero/game-card accents in R4/R5), not a
+       replacement for --gradient-accent's flatter button fill. */
+    --gradient-brand-glow: radial-gradient(circle at 50% 50%, var(--bg) 0%, var(--red-600) 100%);
 
     /* Typography: fluid from 360px to 1920px */
     --font: "Vazirmatn", "Vazir", "Segoe UI", Tahoma, sans-serif;
