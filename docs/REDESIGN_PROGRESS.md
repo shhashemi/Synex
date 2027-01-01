@@ -4,17 +4,19 @@ Branch `ui-v3`, from `dev` @ 194b347.
 
 ## Status
 - U0.1: done (docs only).
-- Next: U0.2.
+- Next: U0.2 (blocked: reference image not received).
 
 ## Decisions
-- No GitHub connection: each step is delivered as a patch the user applies and
-  pushes. This replaces direct commits and tool-opened PRs in the plan; the
-  user opens the `ui-v3` -> `dev` PR at the end of each phase.
+- GitHub is connected (since 2027-01-01): steps are committed and pushed to
+  `ui-v3` directly. One `ui-v3` -> `dev` PR at the end of each phase.
 - R9 (smooth scrolling) was ported to `dev` before this branch.
 - `main` has only merge commits that `dev` lacks; no content difference.
 - The site has no Support or About page; map them to in-page sections or ask.
 
 ## VERIFY
+- CI runs only for `dev` and `main`, so pushes to `ui-v3` are checked only
+  once a PR to `dev` is open.
+- `synex-U0.1.patch` (repo root) is a leftover; delete after user approval.
 - R10 (clicking an account opens game settings) was not found on `dev`. The
   plan assumes it exists (U2.2). Needs the user's decision.
 - R9 CI result on `dev` not seen.
