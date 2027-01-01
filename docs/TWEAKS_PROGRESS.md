@@ -55,4 +55,9 @@ comments in `Synex.Core`.
 VISUAL CHECK (`dotnet run --project src/Synex.Server`): home step 3 and FAQ, download and
 tutorial pages ask to close only the game.
 
-Next: **T3.2** (app: automatic updates).
+## T3.2a done: update logic (T-E)
+Files: `Core/Updates/{IUpdateClient,ActivityTracker,AutoUpdater}.cs`, `tests/Updates/AutoUpdaterTests.cs`.
+Not wired yet: app behaviour unchanged. Apply-on-exit is invoked while exiting.
+VERIFY: not built; Velopack 1.2.161 API signatures to confirm in T3.2b.
+
+Next: **T3.2b** (client wiring).
