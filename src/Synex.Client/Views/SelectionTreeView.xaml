@@ -5,73 +5,99 @@
     <!-- DataContext: SelectionTreeViewModel. -->
     <UserControl.Resources>
         <DataTemplate DataType="{x:Type vm:CategoryNodeViewModel}">
-            <StackPanel Orientation="Horizontal">
-                <Button Width="28"
-                        Height="28"
-                        MinHeight="28"
-                        Padding="0"
-                        Margin="0,0,8,0"
-                        BorderBrush="Transparent"
-                        Style="{DynamicResource Style.SecondaryButton}"
-                        Command="{Binding ToggleCommand}"
-                        Content="{Binding ExpandGlyph}"
-                        AutomationProperties.Name="{Binding ExpandName, Mode=OneWay}" />
-                <CheckBox VerticalAlignment="Center"
-                          IsChecked="{Binding IsChecked}"
-                          AutomationProperties.Name="{Binding Name}">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Name}" />
-                        <Border Margin="8,0,0,0"
-                                Padding="8,0"
-                                VerticalAlignment="Center"
-                                Background="{StaticResource Brush.SurfaceAlt}"
-                                CornerRadius="999">
-                            <TextBlock Style="{DynamicResource Text.Caption}"
-                                       FlowDirection="LeftToRight"
-                                       Text="{Binding CountText, Mode=OneWay}" />
-                        </Border>
-                    </StackPanel>
-                </CheckBox>
-            </StackPanel>
-        </DataTemplate>
-
-        <DataTemplate DataType="{x:Type vm:SettingLeafViewModel}">
-            <Grid Margin="36,0,0,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="3*" />
-                    <ColumnDefinition Width="12" />
-                    <ColumnDefinition Width="2*" />
-                </Grid.ColumnDefinitions>
-                <CheckBox VerticalAlignment="Center"
-                          IsChecked="{Binding IsChecked}"
-                          AutomationProperties.Name="{Binding Name}">
-                    <StackPanel>
-                        <TextBlock Text="{Binding Name, Mode=OneWay}" />
-                        <TextBlock Text="{Binding Note}">
-                            <TextBlock.Style>
-                                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Caption}">
-                                    <Setter Property="Foreground" Value="{StaticResource Brush.Info}" />
+            <Border Padding="4"
+                    Background="{StaticResource Brush.SurfaceAlt}"
+                    CornerRadius="8">
+                <StackPanel Orientation="Horizontal">
+                    <Button Width="28"
+                            Height="28"
+                            MinHeight="28"
+                            Padding="0"
+                            Margin="0,0,8,0"
+                            BorderBrush="Transparent"
+                            Style="{DynamicResource Style.SecondaryButton}"
+                            Command="{Binding ToggleCommand}"
+                            AutomationProperties.Name="{Binding ExpandName, Mode=OneWay}">
+                        <Path Width="24" TextElement.Foreground="{StaticResource Brush.TextPrimary}">
+                            <Path.Style>
+                                <!-- Forward mirrors in RTL, so a closed row points left. -->
+                                <Style TargetType="{x:Type Path}" BasedOn="{StaticResource Style.DirectionalIcon}">
+                                    <Setter Property="Data" Value="{StaticResource Icon.ChevronForward}" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Note}" Value="">
-                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        <DataTrigger Binding="{Binding IsExpanded, Mode=OneWay}" Value="True">
+                                            <Setter Property="Data" Value="{StaticResource Icon.ChevronDown}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                    </StackPanel>
-                </CheckBox>
-                <Border Grid.Column="2"
-                        Padding="10,2"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Center"
-                        Background="{StaticResource Brush.SurfaceAlt}"
-                        CornerRadius="6">
-                    <TextBlock FlowDirection="LeftToRight"
-                               FontFamily="Consolas, Segoe UI"
-                               Text="{Binding Value, Mode=OneWay}" />
-                </Border>
-            </Grid>
+                            </Path.Style>
+                        </Path>
+                    </Button>
+                    <CheckBox VerticalAlignment="Center"
+                              IsChecked="{Binding IsChecked}"
+                              AutomationProperties.Name="{Binding Name}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Name}" />
+                            <Border Margin="8,0,0,0"
+                                    Padding="8,0"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource Brush.Background}"
+                                    CornerRadius="999">
+                                <TextBlock Style="{DynamicResource Text.Caption}"
+                                           FlowDirection="LeftToRight"
+                                           Text="{Binding CountText, Mode=OneWay}" />
+                            </Border>
+                        </StackPanel>
+                    </CheckBox>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:SettingLeafViewModel}">
+            <Border Margin="36,0,0,0"
+                    Padding="0,0,0,6"
+                    BorderBrush="{StaticResource Brush.Border}"
+                    BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox VerticalAlignment="Center"
+                              IsChecked="{Binding IsChecked}"
+                              AutomationProperties.Name="{Binding Name}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name, Mode=OneWay}" />
+                            <TextBlock Text="{Binding Note}">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Caption}">
+                                        <Setter Property="Foreground" Value="{StaticResource Brush.Info}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Note}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </CheckBox>
+                    <Border Grid.Column="2"
+                            Padding="10,2"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Background="{StaticResource Brush.Background}"
+                            BorderBrush="{StaticResource Brush.Border}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <TextBlock FlowDirection="LeftToRight"
+                                   FontFamily="Consolas, Segoe UI"
+                                   TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding Value, Mode=OneWay}"
+                                   Text="{Binding Value, Mode=OneWay}" />
+                    </Border>
+                </Grid>
+            </Border>
         </DataTemplate>
     </UserControl.Resources>
 
@@ -88,6 +114,8 @@
             </CheckBox>
         </Border>
         <ListBox AutomationProperties.Name="{Binding AllText}"
-                 ItemsSource="{Binding Rows}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                 ItemsSource="{Binding Rows}"
+                 HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
     </DockPanel>
 </UserControl>
