@@ -105,10 +105,9 @@ Proposed resolution in brackets; none is implemented yet.
    Tutorial and Download links. [Home `/`, Features and Games as anchors on the
    landing page, Support to FAQ, About to the footer; keep Tutorial.]
 5. **Notification bell:** the app has no notifications. [Omit.]
-6. **Copy icon** per setting row: the app has no copy action. [Needs a
-   decision: add copy-value, or omit.]
-7. **Sidebar switch** with a sun: there is no light theme. [Bind it to the
-   existing "light appearance" setting, keeping it in Settings too; or omit.]
+6. **Copy icon** per setting row: the app has no copy action. [Decided: omit.]
+7. **Sidebar switch** with a sun: there is no light theme. [Decided: omit;
+   light appearance stays in Settings only.]
 8. Settings screen shows a game field where the app has text search.
    [Keep search; put the game name and icon in the header.]
 9. Filters merge "Mouse and game". The app has Mouse and "Crosshair and

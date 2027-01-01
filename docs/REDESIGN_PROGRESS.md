@@ -14,6 +14,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - `main` has only merge commits that `dev` lacks; no content difference.
 - The site has no Support or About page; map them to in-page sections or ask.
 
+- No copy button on setting rows and no sidebar light switch (user decision).
+
 ## VERIFY
 - CI runs only for `dev` and `main`, so pushes to `ui-v3` are checked only
   once a PR to `dev` is open.
@@ -21,8 +23,7 @@ Branch `ui-v3`, from `dev` @ 194b347.
 - R10 (clicking an account opens game settings) was not found on `dev`. The
   plan assumes it exists (U2.2). Needs the user's decision.
 - R9 CI result on `dev` not seen.
-- REFERENCE.md "Conflicts": proposed resolutions await the user's OK,
-  especially 6 (copy icon) and 7 (sidebar light switch).
+- REFERENCE.md "Conflicts" other than 6 and 7: proposals await the user's OK.
 
 ## VISUAL CHECK
 - None (no UI change yet).
