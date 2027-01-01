@@ -1,0 +1,226 @@
+From 3862c772333f9d63d679006c79cb30c8812e48fd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 03:18:56 +0000
+Subject: [PATCH] U3.4: redesign supported games cards and share-code banner
+
+---
+ docs/REDESIGN_PROGRESS.md                | 14 +++--
+ src/Synex.Server/Pages/Index.cshtml      | 33 ++++++++----
+ src/Synex.Server/wwwroot/css/landing.css | 68 ++++++++++++++++--------
+ 3 files changed, 77 insertions(+), 38 deletions(-)
+
+diff --git a/docs/REDESIGN_PROGRESS.md b/docs/REDESIGN_PROGRESS.md
+index 1feb7b9..09185a9 100644
+--- a/docs/REDESIGN_PROGRESS.md
++++ b/docs/REDESIGN_PROGRESS.md
+@@ -7,7 +7,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ - U3.1: done.
+ - U3.2: done.
+ - U3.3: done.
+-- Next: U3.4.
++- U3.4: done.
++- Next: U3.5.
+ 
+ ## Decisions
+ - GitHub is connected (since 2027-01-01): steps are committed and pushed to
+@@ -41,21 +42,18 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ ## VISUAL CHECK
+ - Web: `dotnet run --project src/Synex.Server` - soft red lights, sticky
+   header, mobile menu, home layout, admin login.
+-- U2.2b: `dotnet run --project src/Synex.Client` - click/Enter on an account
+-  opens game settings; row buttons do not; smallest window has no overflow.
+-- U2.4-U2.8 (same command): profiles, apply, preview, backups, share, account.
+-- U2.9: app settings: update check/download/restart, light switch, browse/save
+-  paths, consent, clear cache, messages.
+-- U2.10: trigger a confirm (e.g. delete a profile, revoke a share code) -
+-  glass dialog with warning icon, RTL layout, Enter/Escape both cancel.
++- App (`dotnet run --project src/Synex.Client`): U2.2b-U2.10 screens,
++  account click, smallest window, confirm dialog (Enter/Escape cancel).
+ - U3.1: nav underline follows scroll; menu closes after a link; footer
+   columns; nav links from Download/Privacy pages reach the home sections.
+ - U3.2: hero in two columns on desktop, stacked on mobile; banner crops;
+   down arrow goes to features.
+ - U3.3: features bento at desktop, tablet and mobile widths.
++- U3.4: game cards (crop, hover tilt), share banner, digit roll.
+ - Also: sidebar, home cards, game settings header and rows.
+ 
+ ## Files touched
++- U3.4: Index.cshtml, landing.css.
+ - U3.3: Index.cshtml, landing.css.
+ - U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
+ - U3.1: _SiteLayout.cshtml, Index.cshtml (section ids), site.css, site.js.
+diff --git a/src/Synex.Server/Pages/Index.cshtml b/src/Synex.Server/Pages/Index.cshtml
+index 8ff1537..bb7a303 100644
+--- a/src/Synex.Server/Pages/Index.cshtml
++++ b/src/Synex.Server/Pages/Index.cshtml
+@@ -130,8 +130,8 @@
+     </ol>
+ </section>
+ 
+-<section class="section" id="games" aria-labelledby="games-title">
+-    <h2 class="section__title" id="games-title">بازی‌های پشتیبانی‌شده</h2>
++<section class="section section--wide" id="games" aria-labelledby="games-title">
++    <h2 class="section__title section__title--mark" id="games-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg> بازی‌های پشتیبانی‌شده</h2>
+     <p class="section__lead">فعلاً این دو تا بازی رو پشتیبانی می‌کنیم و بازی‌های بیشتری هم تو راهه.</p>
+     <ul class="grid games">
+         @foreach (var game in games)
+@@ -145,9 +145,9 @@
+                     @if (HasArt(banner + "960.jpg"))
+                     {
+                         <picture>
+-                            <source type="image/webp" sizes="(min-width: 48rem) 24rem, 100vw"
++                            <source type="image/webp" sizes="(min-width: 48rem) 60rem, 250vw"
+                                     srcset="@Art(banner + "480.webp") 480w, @Art(banner + "960.webp") 960w, @Art(banner + large + ".webp") @(large)w" />
+-                            <img class="game__banner" src="@Art(banner + "960.jpg")" sizes="(min-width: 48rem) 24rem, 100vw"
++                            <img class="game__banner" src="@Art(banner + "960.jpg")" sizes="(min-width: 48rem) 60rem, 250vw"
+                                  srcset="@Art(banner + "480.jpg") 480w, @Art(banner + "960.jpg") 960w, @Art(banner + large + ".jpg") @(large)w"
+                                  width="960" height="@game.Height" loading="lazy" decoding="async"
+                                  alt="تصویر بازی @game.Name" />
+@@ -190,11 +190,26 @@
+     </ul>
+ </section>
+ 
+-<section class="section share" aria-labelledby="share-title">
+-    <h2 class="section__title" id="share-title">با یه کد ۶ رقمی بفرستش</h2>
+-    <p class="section__lead">برای پروفایلت کد بساز و بده به رفیقت. کد رو که بزنه، همون تنظیمات رو می‌گیره.</p>
+-    <p class="share__code ltr"><span class="visually-hidden">نمونه‌ی کد: 482915</span><span class="share__digits" aria-hidden="true"><span style="--i:0">4</span><span style="--i:1">8</span><span style="--i:2">2</span><span style="--i:3">9</span><span style="--i:4">1</span><span style="--i:5">5</span></span></p>
+-    <p class="caption muted">این کد نمونه‌ست. شناسه‌های شخصی قبل از آپلود پاک می‌شن، کد تاریخ انقضا داره و هر وقت خواستی می‌تونی باطلش کنی.</p>
++<section class="section section--wide share" aria-labelledby="share-title">
++    <div class="share__text">
++        <h2 class="section__title" id="share-title">با یه کد ۶ رقمی بفرستش</h2>
++        <p class="section__lead">برای پروفایلت کد بساز و بده به رفیقت. کد رو که بزنه، همون تنظیمات رو می‌گیره.</p>
++        <a class="button button--lg" asp-page="/Download">
++            شروع کن
++            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow" /></svg>
++        </a>
++        <p class="share__note caption muted">این کد نمونه‌ست. شناسه‌های شخصی قبل از آپلود پاک می‌شن، کد تاریخ انقضا داره و هر وقت خواستی می‌تونی باطلش کنی.</p>
++    </div>
++    <div class="share__visual">
++        <svg class="share__art" viewBox="0 0 320 170" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
++            <path class="share__wire" d="M122 62H64v46M198 62h58v52" />
++            <path class="share__cloud" d="M130 90h62a24 24 0 0 0 3-48 36 36 0 0 0-69 9 20 20 0 0 0 4 39z" />
++            <image href="@Url.Content("~/img/synex-192.png")" x="145" y="45" width="32" height="32" />
++            <path d="M34 108h60v40H34zM52 160h24M64 148v12" />
++            <path d="M228 114h56v34h-56zM218 158h76" />
++        </svg>
++        <p class="share__code ltr"><span class="visually-hidden">نمونه‌ی کد: 482915</span><span class="share__digits" aria-hidden="true"><span style="--i:0">4</span><span style="--i:1">8</span><span style="--i:2">2</span><span style="--i:3">9</span><span style="--i:4">1</span><span style="--i:5">5</span></span></p>
++    </div>
+ </section>
+ 
+ <section class="section faq" id="faq" aria-labelledby="faq-title">
+diff --git a/src/Synex.Server/wwwroot/css/landing.css b/src/Synex.Server/wwwroot/css/landing.css
+index eec9e27..1c3cb5e 100644
+--- a/src/Synex.Server/wwwroot/css/landing.css
++++ b/src/Synex.Server/wwwroot/css/landing.css
+@@ -231,6 +231,13 @@
+         var(--glass-sheen), var(--surface-2);
+ }
+ 
++.section__title--mark .icon {
++    width: 1em;
++    height: 1em;
++    vertical-align: -.1em;
++    color: var(--red-500);
++}
++
+ .grid.steps, .grid.games { padding: 0; list-style: none; }
+ .steps > li, .games > li { margin: 0; }
+ 
+@@ -264,17 +271,13 @@
+ .game--r6 { --game-accent: 120 170 220; }
+ 
+ .game__card {
+-    position: relative;
+-    isolation: isolate;
+     display: flex;
+     flex: 1;
+     flex-direction: column;
+-    justify-content: flex-end;
+-    min-height: 15rem;
+     overflow: hidden;
+     border: 1px solid var(--border);
+     border-radius: var(--radius-xl);
+-    background: radial-gradient(120% 100% at 50% 0, rgb(var(--game-accent) / .22), transparent 70%), var(--surface-2);
++    background: var(--surface-2);
+     text-align: center;
+ }
+ 
+@@ -283,36 +286,59 @@
+     box-shadow: 0 0 32px rgb(var(--game-accent) / .3);
+ }
+ 
+-.game__banner, .game__art {
+-    position: absolute;
+-    inset: 0;
+-    z-index: -1;
++/* The art keeps one shape; its box clips the hover zoom. */
++.game__card picture, .game__art {
++    display: block;
+     width: 100%;
+-    height: 100%;
++    aspect-ratio: 4 / 3;
++    overflow: hidden;
+ }
+ 
+-.game__banner { object-fit: cover; }
+-.game__art { color: var(--red-500); }
++.game__banner { display: block; width: 100%; height: 100%; object-fit: cover; }
++.game--cs2 .game__banner { object-position: 75% 50%; }
+ 
+-/* Dark scrim keeps the name readable on any banner. */
+-.game__caption {
+-    padding: var(--space-7) var(--space-4) var(--space-4);
+-    background: linear-gradient(transparent, rgb(8 8 10 / .82) 35%, rgb(8 8 10 / .94));
++.game__art {
++    color: var(--red-500);
++    background: radial-gradient(closest-side, rgb(229 29 59 / .22), transparent);
+ }
+ 
++.game__caption { margin-block-start: auto; padding: var(--space-4); }
++
+ .game h3 { font-size: var(--text-h2); margin: 0 0 var(--space-1); }
+ .game__name { display: block; width: min(100%, 16rem); height: 3.5rem; margin-inline: auto; object-fit: contain; }
+ .game p { margin: 0; color: var(--text); font-size: var(--text-caption); }
+ 
+-.share {
+-    padding-inline: var(--space-4);
+-    border: 1px solid var(--border);
++/* Share-code banner. */
++.section.share {
++    display: grid;
++    gap: var(--space-6);
++    align-items: center;
++    margin-block: var(--space-6);
++    padding: var(--space-6) var(--space-4);
++    border: 1px solid var(--glass-border-accent);
+     border-radius: var(--radius-xl);
+-    background: var(--gradient-ambient), var(--surface-1);
++    background: var(--gradient-ambient), var(--glass-sheen), var(--surface-1);
++    box-shadow: var(--glow-soft);
+     text-align: center;
+ }
+ 
+-.share__code { margin-block: var(--space-6) var(--space-5); }
++.share .section__title { text-align: inherit; margin-block-end: var(--space-3); }
++.share .section__lead { text-align: inherit; }
++.share__note { max-width: 52ch; margin: var(--space-4) auto 0; }
++.share__art { display: block; width: min(100%, 20rem); margin-inline: auto; color: var(--text-muted); }
++.share__cloud { stroke: var(--red-500); filter: drop-shadow(0 0 8px rgb(255 41 73 / .7)); }
++.share__wire { stroke: var(--red-700); }
++.share__code { margin: var(--space-4) 0 0; }
++
++@media (min-width: 60rem) {
++    .section.share {
++        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++        padding: var(--space-7);
++        text-align: start;
++    }
++
++    .share .section__lead, .share__note { margin-inline: 0; }
++}
+ 
+ .share__digits {
+     display: flex;
+-- 
+2.43.0
+

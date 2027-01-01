@@ -4,14 +4,47 @@
              xmlns:themes="clr-namespace:Synex.Client.Themes"
              xmlns:views="clr-namespace:Synex.Client.Views">
     <DockPanel>
-        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-            <Button DockPanel.Dock="Right"
-                    VerticalAlignment="Top"
-                    Style="{DynamicResource Style.SecondaryButton}"
-                    Command="{Binding BackCommand}"
-                    Content="{Binding BackText}" />
-            <StackPanel>
-                <TextBlock Style="{DynamicResource Text.Heading2}" Text="{Binding Heading}" />
+        <!-- Header: the game, the profile and the account that receives it. -->
+        <Border DockPanel.Dock="Top" Margin="0,0,0,12" Style="{DynamicResource Style.Card}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right"
+                        VerticalAlignment="Center"
+                        Style="{DynamicResource Style.SecondaryButton}"
+                        Command="{Binding BackCommand}"
+                        AutomationProperties.Name="{Binding BackText}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Style.DirectionalIcon}"
+                              Data="{StaticResource Icon.ArrowBack}"
+                              TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <Border Width="8" />
+                        <TextBlock VerticalAlignment="Center"
+                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                   Text="{Binding BackText}" />
+                    </StackPanel>
+                </Button>
+                <Border Width="52"
+                        Height="52"
+                        Margin="0,0,14,0"
+                        VerticalAlignment="Center"
+                        Background="{StaticResource Brush.SurfaceAlt}"
+                        BorderBrush="{StaticResource Brush.Border}"
+                        BorderThickness="1"
+                        CornerRadius="12">
+                    <Border.Style>
+                        <Style TargetType="{x:Type Border}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Target}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <themes:GameIcon Width="40" Height="40" GameId="{Binding GameId}" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{DynamicResource Text.Heading2}"
+                               TextTrimming="CharacterEllipsis"
+                               Text="{Binding Heading}" />
                 <!-- Which account receives the settings. -->
                 <DockPanel VerticalAlignment="Center">
                     <DockPanel.Style>
@@ -23,16 +56,10 @@
                             </Style.Triggers>
                         </Style>
                     </DockPanel.Style>
-                    <themes:GameIcon Width="24"
-                                     Height="24"
-                                     Margin="0,0,8,0"
-                                     VerticalAlignment="Center"
-                                     GameId="{Binding GameId}" />
                     <TextBlock VerticalAlignment="Center" Style="{DynamicResource Text.Caption}" Text="{Binding Target}" />
                 </DockPanel>
                 <!-- The account id, shown only under a known account name. -->
-                <TextBlock Margin="32,0,0,0"
-                           FlowDirection="LeftToRight"
+                <TextBlock FlowDirection="LeftToRight"
                            HorizontalAlignment="Left"
                            Text="{Binding TargetId, Mode=OneWay}">
                     <TextBlock.Style>
@@ -45,8 +72,9 @@
                         </Style>
                     </TextBlock.Style>
                 </TextBlock>
-            </StackPanel>
-        </DockPanel>
+                </StackPanel>
+            </DockPanel>
+        </Border>
 
         <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <Button DockPanel.Dock="Right"
@@ -66,6 +94,9 @@
                 <DockPanel.Style>
                     <Style TargetType="{x:Type DockPanel}">
                         <Style.Triggers>
+                            <DataTrigger Binding="{Binding Tree.Rows.Count}" Value="0">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
                             <DataTrigger Binding="{Binding Message}" Value="">
                                 <Setter Property="Visibility" Value="Collapsed" />
                             </DataTrigger>
@@ -77,12 +108,42 @@
                       VerticalAlignment="Center"
                       Data="{StaticResource Icon.Info}"
                       TextElement.Foreground="{StaticResource Brush.Info}" />
-                <TextBlock VerticalAlignment="Center" Text="{Binding Message}" />
+                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Message}" />
             </DockPanel>
         </DockPanel>
 
         <Border Style="{DynamicResource Style.Card}" Padding="8">
-            <views:SelectionTreeView DataContext="{Binding Tree}" />
+            <Grid>
+                <!-- No account, or the profile could not be read. -->
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="{x:Type StackPanel}" BasedOn="{StaticResource Style.EmptyState}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Tree.Rows.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Path Style="{StaticResource Style.EmptyState.Icon}" Data="{StaticResource Icon.Apply}" />
+                    <TextBlock Style="{DynamicResource Text.Caption}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Text="{Binding Message}" />
+                </StackPanel>
+                <views:SelectionTreeView DataContext="{Binding Tree}">
+                    <views:SelectionTreeView.Style>
+                        <Style TargetType="{x:Type views:SelectionTreeView}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Rows.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </views:SelectionTreeView.Style>
+                </views:SelectionTreeView>
+            </Grid>
         </Border>
     </DockPanel>
 </UserControl>

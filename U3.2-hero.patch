@@ -1,0 +1,470 @@
+From 08ce9efac6b57122c934a65f1ffe61954c630c80 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 03:13:40 +0000
+Subject: [PATCH] U3.2: redesign landing hero with banner art
+
+---
+ docs/REDESIGN_PROGRESS.md                     |  10 +-
+ src/Synex.Server/Pages/Index.cshtml           |  48 +++---
+ src/Synex.Server/Pages/Shared/_HeroArt.cshtml | 103 +++---------
+ src/Synex.Server/wwwroot/css/landing.css      | 154 ++++++++++--------
+ 4 files changed, 147 insertions(+), 168 deletions(-)
+
+diff --git a/docs/REDESIGN_PROGRESS.md b/docs/REDESIGN_PROGRESS.md
+index 3c3e854..81a5e7c 100644
+--- a/docs/REDESIGN_PROGRESS.md
++++ b/docs/REDESIGN_PROGRESS.md
+@@ -5,7 +5,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ ## Status
+ - Phases 0, 1 and 2: done (U0.1-U2.10).
+ - U3.1: done.
+-- Next: U3.2.
++- U3.2: done.
++- Next: U3.3.
+ 
+ ## Decisions
+ - GitHub is connected (since 2027-01-01): steps are committed and pushed to
+@@ -26,7 +27,11 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ - U3.1: delivered as a git patch. Nav collapses below 56rem; Support = #faq,
+   About = footer. Wider landing content moves to U3.2.
+ 
++- U3.2: the app illustration in the hero is replaced by the CS2/R6 banners;
++  only the hero is wider than the text column.
++
+ ## VERIFY
++- U3.2: Razor not built; banners were previewed in a static render.
+ - U3.1: `dotnet build/test` not run; preview was a static render of the layout.
+ - U2.3a: linked banner resources load at run time (CI only builds).
+ - REFERENCE.md "Conflicts" other than 6 and 7: proposals await the user's OK.
+@@ -43,9 +48,12 @@ Branch `ui-v3`, from `dev` @ 194b347.
+   glass dialog with warning icon, RTL layout, Enter/Escape both cancel.
+ - U3.1: nav underline follows scroll; menu closes after a link; footer
+   columns; nav links from Download/Privacy pages reach the home sections.
++- U3.2: hero in two columns on desktop, stacked on mobile; banner crops;
++  down arrow goes to features.
+ - Also: sidebar, home cards, game settings header and rows.
+ 
+ ## Files touched
++- U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
+ - U3.1: _SiteLayout.cshtml, Index.cshtml (section ids), site.css, site.js.
+ - Phases 0-2: docs, wwwroot/css, Client Themes, Motion, views, view models
+   and services (see git log).
+diff --git a/src/Synex.Server/Pages/Index.cshtml b/src/Synex.Server/Pages/Index.cshtml
+index d2c7d12..6fa994a 100644
+--- a/src/Synex.Server/Pages/Index.cshtml
++++ b/src/Synex.Server/Pages/Index.cshtml
+@@ -26,32 +26,36 @@
+         <span class="hero__orb hero__orb--b"></span>
+     </div>
+ 
+-    <p class="hero__eyebrow">مدیر تنظیمات بازی برای ویندوز</p>
+-    <h1 id="hero-title">تنظیمات بازی رو <span class="hero__accent">یه بار</span> بچین</h1>
+-    <p class="hero__lead"><bdi lang="en">Synex</bdi> تنظیمات بازی‌هات رو نگه می‌داره. حساب عوض کردی؟ با چند تا کلیک برشون گردون.</p>
++    <div class="hero__text">
++        <p class="hero__eyebrow">مدیر تنظیمات بازی برای ویندوز</p>
++        <h1 id="hero-title">تنظیمات بازی رو <span class="hero__accent">یه بار</span> بچین</h1>
++        <p class="hero__lead"><bdi lang="en">Synex</bdi> تنظیمات بازی‌هات رو نگه می‌داره. حساب عوض کردی؟ با چند تا کلیک برشون گردون.</p>
+ 
+-    <div class="hero__actions">
+-        <a class="button button--lg button--shine" asp-page="/Download">
+-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+-                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+-            </svg>
+-            دانلود برای ویندوز
+-        </a>
+-        <a class="button button--lg button--ghost" asp-page="/Tutorial">
+-            ببین چطور کار می‌کنه
+-            <svg class="button__arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+-                <path d="M19 12H5M11 6l-6 6 6 6" />
+-            </svg>
+-        </a>
+-    </div>
++        <div class="hero__actions">
++            <a class="button button--lg button--shine" asp-page="/Download">
++                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-windows" /></svg>
++                دانلود برای ویندوز
++            </a>
++            <a class="button button--lg button--ghost" asp-page="/Tutorial">
++                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play" /></svg>
++                ببین چطور کار می‌کنه
++            </a>
++        </div>
+ 
+-    <ul class="hero__points">
+-        <li>فقط با فایل‌های تنظیمات کار داره</li>
+-        <li>قبل هر تغییر بک‌آپ می‌گیره</li>
+-        <li>بدون اینترنت هم کار می‌کنه</li>
+-    </ul>
++        <ul class="hero__points">
++            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield" /></svg><span>فقط با فایل‌های تنظیمات کار داره</span></li>
++            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restore" /></svg><span>قبل هر تغییر بک‌آپ می‌گیره</span></li>
++            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt" /></svg><span>بدون اینترنت هم کار می‌کنه</span></li>
++            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-transfer" /></svg><span>با کد اشتراک بفرستش</span></li>
++        </ul>
++    </div>
+ 
+     <partial name="_HeroArt" />
++
++    <a class="hero__more" href="#features">
++        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg>
++        <span class="visually-hidden">امکانات</span>
++    </a>
+ </section>
+ 
+ <section class="section" id="features" aria-labelledby="features-title">
+diff --git a/src/Synex.Server/Pages/Shared/_HeroArt.cshtml b/src/Synex.Server/Pages/Shared/_HeroArt.cshtml
+index cc44a8c..a0dcbe9 100644
+--- a/src/Synex.Server/Pages/Shared/_HeroArt.cshtml
++++ b/src/Synex.Server/Pages/Shared/_HeroArt.cshtml
+@@ -1,77 +1,26 @@
+-<figure class="art" aria-hidden="true">
+-    <svg class="art__svg" viewBox="0 0 640 420" focusable="false">
+-        <!-- Window -->
+-        <rect x="8" y="8" width="624" height="360" rx="18" fill="#121217" stroke="#2c2c37" />
+-        <path d="M8 52h624" stroke="#2c2c37" />
+-        <circle cx="34" cy="30" r="5" fill="#3a3a46" />
+-        <circle cx="52" cy="30" r="5" fill="#3a3a46" />
+-        <circle cx="70" cy="30" r="5" fill="#e0203a" />
+-        <rect x="548" y="26" width="60" height="8" rx="4" fill="#f4f4f6" />
+-
+-        <!-- Sidebar (right, as in the RTL app) -->
+-        <path d="M468 52v316" stroke="#2c2c37" />
+-        <rect x="484" y="82" width="124" height="30" rx="8" fill="#e0203a" opacity=".18" />
+-        <rect x="605" y="89" width="3" height="16" rx="1.5" fill="#ee2b46" />
+-        <circle cx="592" cy="97" r="5" fill="#ff8a98" />
+-        <rect x="506" y="94" width="72" height="6" rx="3" fill="#f4f4f6" />
+-        <circle cx="592" cy="137" r="5" fill="#6e6e7a" />
+-        <rect x="520" y="134" width="58" height="6" rx="3" fill="#6e6e7a" />
+-        <circle cx="592" cy="177" r="5" fill="#6e6e7a" />
+-        <rect x="512" y="174" width="66" height="6" rx="3" fill="#6e6e7a" />
+-        <circle cx="592" cy="217" r="5" fill="#6e6e7a" />
+-        <rect x="528" y="214" width="50" height="6" rx="3" fill="#6e6e7a" />
+-
+-        <!-- Page title -->
+-        <rect x="340" y="76" width="112" height="10" rx="5" fill="#f4f4f6" />
+-
+-        <!-- Setting rows -->
+-        <g class="art__row" style="--i:0">
+-            <rect x="32" y="108" width="420" height="42" rx="10" fill="#202029" />
+-            <rect x="316" y="120" width="120" height="7" rx="3.5" fill="#f4f4f6" opacity=".85" />
+-            <rect x="364" y="134" width="72" height="5" rx="2.5" fill="#6e6e7a" />
+-            <rect x="48" y="119" width="40" height="20" rx="10" fill="#e0203a" />
+-            <circle cx="78" cy="129" r="7" fill="#fff" />
+-        </g>
+-        <g class="art__row" style="--i:1">
+-            <rect x="32" y="160" width="420" height="42" rx="10" fill="#202029" />
+-            <rect x="344" y="172" width="92" height="7" rx="3.5" fill="#f4f4f6" opacity=".85" />
+-            <rect x="381" y="186" width="55" height="5" rx="2.5" fill="#6e6e7a" />
+-            <rect x="48" y="171" width="40" height="20" rx="10" fill="#e0203a" />
+-            <circle cx="78" cy="181" r="7" fill="#fff" />
+-        </g>
+-        <g class="art__row" style="--i:2">
+-            <rect x="32" y="212" width="420" height="42" rx="10" fill="#202029" />
+-            <rect x="298" y="224" width="138" height="7" rx="3.5" fill="#f4f4f6" opacity=".85" />
+-            <rect x="354" y="238" width="82" height="5" rx="2.5" fill="#6e6e7a" />
+-            <rect x="48" y="223" width="40" height="20" rx="10" fill="#3a3a46" />
+-            <circle cx="58" cy="233" r="7" fill="#fff" />
+-        </g>
+-        <g class="art__row" style="--i:3">
+-            <rect x="32" y="264" width="420" height="42" rx="10" fill="#202029" />
+-            <rect x="332" y="276" width="104" height="7" rx="3.5" fill="#f4f4f6" opacity=".85" />
+-            <rect x="374" y="290" width="62" height="5" rx="2.5" fill="#6e6e7a" />
+-            <rect x="48" y="275" width="40" height="20" rx="10" fill="#e0203a" />
+-            <circle cx="78" cy="285" r="7" fill="#fff" />
+-        </g>
+-
+-        <!-- Floating share-code card -->
+-        <g class="art__float">
+-            <rect x="200" y="322" width="240" height="84" rx="16" fill="#202029" stroke="#e0203a" stroke-opacity=".55" />
+-            <rect x="336" y="340" width="84" height="6" rx="3" fill="#a2a2ae" />
+-            <g fill="#ff8a98">
+-                <rect class="art__digit" style="--i:0" x="220" y="362" width="22" height="28" rx="6" />
+-                <rect class="art__digit" style="--i:1" x="248" y="362" width="22" height="28" rx="6" />
+-                <rect class="art__digit" style="--i:2" x="276" y="362" width="22" height="28" rx="6" />
+-                <rect class="art__digit" style="--i:3" x="312" y="362" width="22" height="28" rx="6" />
+-                <rect class="art__digit" style="--i:4" x="340" y="362" width="22" height="28" rx="6" />
+-                <rect class="art__digit" style="--i:5" x="368" y="362" width="22" height="28" rx="6" />
+-            </g>
+-        </g>
+-
+-        <!-- Saved badge -->
+-        <g class="art__badge">
+-            <circle cx="40" cy="330" r="30" fill="#18181f" stroke="#3ddc84" stroke-width="1.5" />
+-            <path class="art__check" d="M28 330l8 8 16-17" fill="none" stroke="#3ddc84" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+-        </g>
+-    </svg>
+-</figure>
++@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
++@{
++    // Decorative. The game files are the official art, cropped and scrimmed by CSS only.
++    var panels = new[] { (Key: "cs2", Large: "1600"), (Key: "r6", Large: "1248") };
++    bool HasArt(string file) => Env.WebRootFileProvider.GetFileInfo("img/games/" + file).Exists;
++    string Art(string file) => Url.Content("~/img/games/" + file);
++}
++<div class="art" aria-hidden="true">
++    @foreach (var panel in panels)
++    {
++        var banner = panel.Key + "-banner-";
++        <div class="art__panel art__panel--@panel.Key">
++            @if (HasArt(banner + "960.jpg"))
++            {
++                var large = HasArt(banner + panel.Large + ".jpg") ? panel.Large : "960";
++                <picture>
++                    <source type="image/webp" sizes="(min-width: 60rem) 36rem, 100vw"
++                            srcset="@Art(banner + "480.webp") 480w, @Art(banner + "960.webp") 960w, @Art(banner + large + ".webp") @(large)w" />
++                    <img src="@Art(banner + "960.jpg")" sizes="(min-width: 60rem) 36rem, 100vw"
++                         srcset="@Art(banner + "480.jpg") 480w, @Art(banner + "960.jpg") 960w, @Art(banner + large + ".jpg") @(large)w"
++                         alt="" decoding="async" />
++                </picture>
++            }
++        </div>
++    }
++</div>
+diff --git a/src/Synex.Server/wwwroot/css/landing.css b/src/Synex.Server/wwwroot/css/landing.css
+index 1b1ca64..33390d2 100644
+--- a/src/Synex.Server/wwwroot/css/landing.css
++++ b/src/Synex.Server/wwwroot/css/landing.css
+@@ -2,11 +2,17 @@
+ 
+ /* ---------- Hero ---------- */
+ 
++/* The hero is wider than the text column of the page. */
+ .hero {
++    --hero-width: min(var(--width-wide), 100vw - 2 * var(--gutter));
+     position: relative;
+     isolation: isolate;
++    display: grid;
++    gap: var(--space-7);
++    width: var(--hero-width);
++    margin-inline: calc((100% - var(--hero-width)) / 2);
++    padding-block: var(--space-6);
+     text-align: center;
+-    padding-block: var(--space-7) var(--space-7);
+ }
+ 
+ .hero__bg {
+@@ -58,25 +64,25 @@
+     font-size: var(--text-caption);
+ }
+ 
+-.hero h1 { max-width: 16ch; margin-inline: auto; }
++.hero h1 { max-width: 14ch; margin-inline: auto; }
+ 
+ .hero__accent { color: var(--red-400); }
+ 
+-.hero .hero__lead { max-width: 52ch; margin-inline: auto; }
++.hero .hero__lead { max-width: 44ch; margin-inline: auto; }
+ 
+ .hero__actions {
+     display: flex;
+     flex-wrap: wrap;
+     gap: var(--space-3);
+     justify-content: center;
+-    margin-block: var(--space-6) var(--space-5);
++    margin-block: var(--space-6);
+ }
+ 
+ .hero__points {
+-    display: flex;
+-    flex-wrap: wrap;
+-    gap: var(--space-2) var(--space-5);
+-    justify-content: center;
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    gap: var(--space-4) var(--space-3);
++    margin: 0;
+     padding: 0;
+     list-style: none;
+     color: var(--text-muted);
+@@ -85,17 +91,39 @@
+ 
+ .hero__points li {
+     display: flex;
++    flex-direction: column;
+     gap: var(--space-2);
+     align-items: center;
+     margin: 0;
+ }
+ 
+-.hero__points li::before {
+-    content: "";
+-    width: 6px;
+-    height: 6px;
+-    border-radius: 50%;
+-    background: var(--red-500);
++.hero__points .icon { width: 28px; height: 28px; color: var(--red-500); }
++
++.hero__more .icon { width: 24px; height: 24px; transform: rotate(-90deg); }
++
++.hero__more {
++    display: none;
++    justify-self: center;
++    grid-column: 1 / -1;
++    padding: var(--space-2);
++    color: var(--text-muted);
++}
++
++@media (min-width: 36rem) {
++    .hero__points { grid-template-columns: repeat(4, minmax(0, 1fr)); }
++}
++
++/* Two columns: text at the start (right), art at the end (left). */
++@media (min-width: 60rem) {
++    .hero {
++        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++        align-items: center;
++        text-align: start;
++    }
++
++    .hero h1, .hero .hero__lead { margin-inline: 0; }
++    .hero__actions { justify-content: flex-start; }
++    .hero__more { display: block; }
+ }
+ 
+ /* ---------- CTA buttons ---------- */
+@@ -109,6 +137,8 @@
+     margin: 0;
+ }
+ 
++.button--lg .icon { margin: 0; }
++
+ .button--ghost {
+     background: var(--surface-2);
+     box-shadow: inset 0 0 0 1px var(--border-strong);
+@@ -122,8 +152,6 @@
+ }
+ 
+ .button--ghost:active { background: var(--surface-3); }
+-.button__arrow { transition: transform var(--duration-base) var(--ease-overshoot); }
+-.button--ghost:hover .button__arrow { transform: translateX(-4px); }
+ 
+ .button--shine { position: relative; overflow: hidden; }
+ 
+@@ -141,10 +169,46 @@
+     transition: transform var(--duration-slower) var(--ease-standard);
+ }
+ 
+-/* ---------- Product illustration ---------- */
++/* ---------- Hero art ---------- */
++
++.art {
++    position: relative;
++    display: grid;
++    width: 100%;
++    max-width: 36rem;
++    margin-inline: auto;
++}
++
++/* Red light behind the panels. */
++.art::before {
++    content: "";
++    position: absolute;
++    inset: -12% 0;
++    z-index: -1;
++    background: radial-gradient(closest-side, rgb(255 41 73 / .34), transparent);
++}
++
++.art__panel {
++    position: relative;
++    aspect-ratio: 2 / 1;
++    overflow: hidden;
++    background: var(--gradient-brand-glow);
++    clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
++}
++
++.art__panel--r6 { margin-block-start: var(--space-3); }
++.art__panel picture, .art__panel img { display: block; width: 100%; height: 100%; }
++.art__panel img { object-fit: cover; }
+ 
+-.art { max-width: 46rem; margin: var(--space-7) auto 0; }
+-.art__svg { display: block; width: 100%; height: auto; overflow: visible; }
++/* Dark scrim with a red edge of light. */
++.art__panel::after {
++    content: "";
++    position: absolute;
++    inset: 0;
++    background:
++        linear-gradient(to top, rgb(9 9 13 / .75), transparent 55%),
++        linear-gradient(100deg, rgb(229 29 59 / .35), transparent 35%);
++}
+ 
+ /* ---------- Sections ---------- */
+ 
+@@ -296,24 +360,12 @@
+ /* ---------- Motion (only when the user allows it) ---------- */
+ 
+ @media (prefers-reduced-motion: no-preference) {
+-    .hero__eyebrow, .hero h1, .hero__lead, .hero__actions, .hero__points, .art {
++    .hero__text, .art__panel {
+         animation: hero-rise var(--duration-slower) var(--ease-decelerate) both;
+     }
+ 
+-    .hero h1 { animation-delay: var(--stagger); }
+-    .hero__lead { animation-delay: calc(var(--stagger) * 2); }
+-    .hero__actions { animation-delay: calc(var(--stagger) * 3); }
+-    .hero__points { animation-delay: calc(var(--stagger) * 4); }
+-    .art { animation-delay: calc(var(--stagger) * 5); }
+-
+-    .hero__orb--a { animation: hero-drift 14s ease-in-out infinite alternate; }
+-    .hero__orb--b { animation: hero-drift 18s ease-in-out infinite alternate-reverse; }
+-
+-    /* RTL: rows arrive from the right, the reading start. */
+-    .art__row {
+-        animation: art-row var(--duration-slow) var(--ease-decelerate) both;
+-        animation-delay: calc(400ms + var(--i) * 90ms);
+-    }
++    .art__panel--cs2 { animation-delay: calc(var(--stagger) * 2); }
++    .art__panel--r6 { animation-delay: calc(var(--stagger) * 4); }
+ 
+     .feature:hover, .step:hover { transform: translateY(-4px); }
+ 
+@@ -324,46 +376,12 @@
+     .game__card:hover .game__banner { transform: scale(1.05); }
+ 
+     .faq__item[open] p { animation: hero-rise var(--duration-base) var(--ease-decelerate); }
+-
+-    .art__float { animation: art-float 6s ease-in-out infinite alternate; }
+-
+-    .art__digit {
+-        animation: art-digit var(--duration-slow) var(--ease-overshoot) both;
+-        animation-delay: calc(900ms + var(--i) * 80ms);
+-        transform-box: fill-box;
+-        transform-origin: center;
+-    }
+-
+-    .art__badge {
+-        animation: art-digit var(--duration-slow) var(--ease-overshoot) 1.5s both;
+-        transform-box: fill-box;
+-        transform-origin: center;
+-    }
+ }
+ 
+ @keyframes hero-rise {
+     from { opacity: 0; transform: translateY(var(--travel-lg)); }
+ }
+ 
+-@keyframes hero-drift {
+-    from { transform: translate3d(0, 0, 0) scale(1); }
+-    to { transform: translate3d(3rem, 1.5rem, 0) scale(1.12); }
+-}
+-
+-@keyframes art-row {
+-    from { opacity: 0; transform: translateX(32px); }
+-}
+-
+-@keyframes art-float {
+-    from { transform: translateY(-6px); }
+-    to { transform: translateY(6px); }
+-}
+-
+-@keyframes art-digit {
+-    from { opacity: 0; transform: scale(.4); }
+-}
+-
+ @media (prefers-reduced-motion: reduce) {
+-    .button__arrow, .button--shine::after { transition: none; transform: none; }
+     .button--shine::after { display: none; }
+ }
+-- 
+2.43.0
+

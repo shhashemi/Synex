@@ -1,4 +1,6 @@
+using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Interop;
 using Microsoft.Extensions.Logging;
 using Synex.Client.Motion;
 using Synex.Client.ViewModels;
@@ -15,6 +17,8 @@ public partial class MainWindow : Window
 
         DataContext = shell;
 
+        SourceInitialized += (_, _) => UseDarkTitleBar();
+
         // The window lives as long as the app.
         Activated += (_, _) => shell.RefreshToday();
 
@@ -24,7 +28,6 @@ public partial class MainWindow : Window
                 "Main window loaded at {Left},{Top}, size {Width}x{Height}.", Left, Top, ActualWidth, ActualHeight);
             this.EnsureOpaqueAfter(TimeSpan.FromSeconds(1));
             shell.Ad.Start();
-            UpdateCard.ApplyCardShadow(motion);
         };
         ContentRendered += (_, _) => logger.LogInformation("Main window content rendered.");
         IsVisibleChanged += (_, e) => logger.LogInformation("Main window visible: {Visible}.", e.NewValue);
@@ -33,4 +36,17 @@ public partial class MainWindow : Window
 
         logger.LogInformation("Main window created.");
     }
+
+    // Native title bar in dark colours; the caption buttons stay where Windows puts
+    // them. Older builds of Windows 10 return an error, which is safe to ignore.
+    private void UseDarkTitleBar()
+    {
+        const int DwmwaUseImmersiveDarkMode = 20;
+        var enabled = 1;
+        _ = DwmSetWindowAttribute(
+            new WindowInteropHelper(this).Handle, DwmwaUseImmersiveDarkMode, ref enabled, sizeof(int));
+    }
+
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
 }

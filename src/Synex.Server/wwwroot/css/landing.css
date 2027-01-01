@@ -2,11 +2,20 @@
 
 /* ---------- Hero ---------- */
 
+/* The hero and wide sections break out of the page's text column. */
+.hero, .section--wide {
+    --wide: min(var(--width-wide), 100vw - 2 * var(--gutter));
+    width: var(--wide);
+    margin-inline: calc((100% - var(--wide)) / 2);
+}
+
 .hero {
     position: relative;
     isolation: isolate;
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-6);
     text-align: center;
-    padding-block: var(--space-7) var(--space-7);
 }
 
 .hero__bg {
@@ -58,25 +67,25 @@
     font-size: var(--text-caption);
 }
 
-.hero h1 { max-width: 16ch; margin-inline: auto; }
+.hero h1 { max-width: 14ch; margin-inline: auto; }
 
 .hero__accent { color: var(--red-400); }
 
-.hero .hero__lead { max-width: 52ch; margin-inline: auto; }
+.hero .hero__lead { max-width: 44ch; margin-inline: auto; }
 
 .hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
     justify-content: center;
-    margin-block: var(--space-6) var(--space-5);
+    margin-block: var(--space-6);
 }
 
 .hero__points {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+    margin: 0;
     padding: 0;
     list-style: none;
     color: var(--text-muted);
@@ -85,17 +94,39 @@
 
 .hero__points li {
     display: flex;
+    flex-direction: column;
     gap: var(--space-2);
     align-items: center;
     margin: 0;
 }
 
-.hero__points li::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--red-500);
+.hero__points .icon { width: 28px; height: 28px; color: var(--red-500); }
+
+.hero__more .icon { width: 24px; height: 24px; transform: rotate(-90deg); }
+
+.hero__more {
+    display: none;
+    justify-self: center;
+    grid-column: 1 / -1;
+    padding: var(--space-2);
+    color: var(--text-muted);
+}
+
+@media (min-width: 36rem) {
+    .hero__points { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Two columns: text at the start (right), art at the end (left). */
+@media (min-width: 60rem) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        text-align: start;
+    }
+
+    .hero h1, .hero .hero__lead { margin-inline: 0; }
+    .hero__actions { justify-content: flex-start; }
+    .hero__more { display: block; }
 }
 
 /* ---------- CTA buttons ---------- */
@@ -108,6 +139,8 @@
     min-height: 52px;
     margin: 0;
 }
+
+.button--lg .icon { margin: 0; }
 
 .button--ghost {
     background: var(--surface-2);
@@ -122,8 +155,6 @@
 }
 
 .button--ghost:active { background: var(--surface-3); }
-.button__arrow { transition: transform var(--duration-base) var(--ease-overshoot); }
-.button--ghost:hover .button__arrow { transform: translateX(-4px); }
 
 .button--shine { position: relative; overflow: hidden; }
 
@@ -141,10 +172,46 @@
     transition: transform var(--duration-slower) var(--ease-standard);
 }
 
-/* ---------- Product illustration ---------- */
+/* ---------- Hero art ---------- */
 
-.art { max-width: 46rem; margin: var(--space-7) auto 0; }
-.art__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.art {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+}
+
+/* Red light behind the panels. */
+.art::before {
+    content: "";
+    position: absolute;
+    inset: -12% 0;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(255 41 73 / .34), transparent);
+}
+
+.art__panel {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    background: var(--gradient-brand-glow);
+    clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
+}
+
+.art__panel--r6 { margin-block-start: var(--space-3); }
+.art__panel picture, .art__panel img { display: block; width: 100%; height: 100%; }
+.art__panel img { object-fit: cover; }
+
+/* Dark scrim with a red edge of light. */
+.art__panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, rgb(9 9 13 / .75), transparent 55%),
+        linear-gradient(100deg, rgb(229 29 59 / .35), transparent 35%);
+}
 
 /* ---------- Sections ---------- */
 
@@ -152,6 +219,24 @@
 .section__title { margin-block: 0 var(--space-6); text-align: center; }
 .section__lead { max-width: 52ch; margin-inline: auto; color: var(--text-muted); text-align: center; }
 .section h3 { margin-block-end: var(--space-2); }
+
+/* Features bento: spans come from .bento in components.css. */
+.features .icon { width: 24px; height: 24px; }
+
+/* Red ambient light on the two large cards only. */
+.features > .bento__large, .features > .bento__wide {
+    border-color: var(--glass-border-accent);
+    background:
+        radial-gradient(24rem 14rem at 100% 0, rgb(229 29 59 / .18), transparent 70%),
+        var(--glass-sheen), var(--surface-2);
+}
+
+.section__title--mark .icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -.1em;
+    color: var(--red-500);
+}
 
 .grid.steps, .grid.games { padding: 0; list-style: none; }
 .steps > li, .games > li { margin: 0; }
@@ -176,7 +261,39 @@
     color: var(--red-300);
 }
 
-.step__number { border-radius: 50%; font-weight: 700; }
+.step__number {
+    border: 1px solid var(--glass-border-accent);
+    border-radius: 50%;
+    box-shadow: var(--glow-soft);
+    font-weight: 700;
+}
+
+.steps > .step { position: relative; }
+
+/* Tablet: two columns, so the third step or game is not left beside a hole. */
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+    .grid.steps, .grid.games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    .games > li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - var(--space-4) / 2);
+    }
+}
+
+/* A line joins the steps once they sit in one row. */
+@media (min-width: 60rem) {
+    .steps > .step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        inset-block-start: calc(var(--space-5) + 22px);
+        inset-inline-start: 100%;
+        width: var(--space-4);
+        height: 2px;
+        background: var(--red-700);
+    }
+}
 
 /* Game cards. The li is left to the scroll reveal; the inner card tilts.
    VERIFY: accent colors against the real banners once they are committed. */
@@ -186,17 +303,13 @@
 .game--r6 { --game-accent: 120 170 220; }
 
 .game__card {
-    position: relative;
-    isolation: isolate;
     display: flex;
     flex: 1;
     flex-direction: column;
-    justify-content: flex-end;
-    min-height: 15rem;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
-    background: radial-gradient(120% 100% at 50% 0, rgb(var(--game-accent) / .22), transparent 70%), var(--surface-2);
+    background: var(--surface-2);
     text-align: center;
 }
 
@@ -205,36 +318,59 @@
     box-shadow: 0 0 32px rgb(var(--game-accent) / .3);
 }
 
-.game__banner, .game__art {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+/* The art keeps one shape; its box clips the hover zoom. */
+.game__card picture, .game__art {
+    display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
 }
 
-.game__banner { object-fit: cover; }
-.game__art { color: var(--red-500); }
+.game__banner { display: block; width: 100%; height: 100%; object-fit: cover; }
+.game--cs2 .game__banner { object-position: 75% 50%; }
 
-/* Dark scrim keeps the name readable on any banner. */
-.game__caption {
-    padding: var(--space-7) var(--space-4) var(--space-4);
-    background: linear-gradient(transparent, rgb(8 8 10 / .82) 35%, rgb(8 8 10 / .94));
+.game__art {
+    color: var(--red-500);
+    background: radial-gradient(closest-side, rgb(229 29 59 / .22), transparent);
 }
+
+.game__caption { margin-block-start: auto; padding: var(--space-4); }
 
 .game h3 { font-size: var(--text-h2); margin: 0 0 var(--space-1); }
 .game__name { display: block; width: min(100%, 16rem); height: 3.5rem; margin-inline: auto; object-fit: contain; }
 .game p { margin: 0; color: var(--text); font-size: var(--text-caption); }
 
-.share {
-    padding-inline: var(--space-4);
-    border: 1px solid var(--border);
+/* Share-code banner. */
+.section.share {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+    margin-block: var(--space-6);
+    padding: var(--space-6) var(--space-4);
+    border: 1px solid var(--glass-border-accent);
     border-radius: var(--radius-xl);
-    background: var(--gradient-ambient), var(--surface-1);
+    background: var(--gradient-ambient), var(--glass-sheen), var(--surface-1);
+    box-shadow: var(--glow-soft);
     text-align: center;
 }
 
-.share__code { margin-block: var(--space-6) var(--space-5); }
+.share .section__title { text-align: inherit; margin-block-end: var(--space-3); }
+.share .section__lead { text-align: inherit; }
+.share__note { max-width: 52ch; margin: var(--space-4) auto 0; }
+.share__art { display: block; width: min(100%, 20rem); margin-inline: auto; color: var(--text-muted); }
+.share__cloud { stroke: var(--red-500); filter: drop-shadow(0 0 8px rgb(255 41 73 / .7)); }
+.share__wire { stroke: var(--red-700); }
+.share__code { margin: var(--space-4) 0 0; }
+
+@media (min-width: 60rem) {
+    .section.share {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        padding: var(--space-7);
+        text-align: start;
+    }
+
+    .share .section__lead, .share__note { margin-inline: 0; }
+}
 
 .share__digits {
     display: flex;
@@ -260,9 +396,10 @@
 .faq__item {
     max-width: 46rem;
     margin: 0 auto var(--space-3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--surface-2);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    background: var(--glass-sheen), var(--surface-2);
+    box-shadow: var(--glass-highlight), var(--shadow-1);
 }
 
 .faq__item summary {
@@ -289,31 +426,19 @@
     transition: transform var(--duration-base) var(--ease-standard);
 }
 
-.faq__item[open] { border-color: var(--red-800); }
+.faq__item[open] { border-color: var(--glass-border-accent); box-shadow: var(--glass-highlight), var(--glow-soft); }
 .faq__item[open] summary::after { transform: rotate(225deg); }
 .faq__item p { margin: 0; padding: 0 var(--space-5) var(--space-4); color: var(--text-muted); }
 
 /* ---------- Motion (only when the user allows it) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-    .hero__eyebrow, .hero h1, .hero__lead, .hero__actions, .hero__points, .art {
+    .hero__text, .art__panel {
         animation: hero-rise var(--duration-slower) var(--ease-decelerate) both;
     }
 
-    .hero h1 { animation-delay: var(--stagger); }
-    .hero__lead { animation-delay: calc(var(--stagger) * 2); }
-    .hero__actions { animation-delay: calc(var(--stagger) * 3); }
-    .hero__points { animation-delay: calc(var(--stagger) * 4); }
-    .art { animation-delay: calc(var(--stagger) * 5); }
-
-    .hero__orb--a { animation: hero-drift 14s ease-in-out infinite alternate; }
-    .hero__orb--b { animation: hero-drift 18s ease-in-out infinite alternate-reverse; }
-
-    /* RTL: rows arrive from the right, the reading start. */
-    .art__row {
-        animation: art-row var(--duration-slow) var(--ease-decelerate) both;
-        animation-delay: calc(400ms + var(--i) * 90ms);
-    }
+    .art__panel--cs2 { animation-delay: calc(var(--stagger) * 2); }
+    .art__panel--r6 { animation-delay: calc(var(--stagger) * 4); }
 
     .feature:hover, .step:hover { transform: translateY(-4px); }
 
@@ -324,46 +449,12 @@
     .game__card:hover .game__banner { transform: scale(1.05); }
 
     .faq__item[open] p { animation: hero-rise var(--duration-base) var(--ease-decelerate); }
-
-    .art__float { animation: art-float 6s ease-in-out infinite alternate; }
-
-    .art__digit {
-        animation: art-digit var(--duration-slow) var(--ease-overshoot) both;
-        animation-delay: calc(900ms + var(--i) * 80ms);
-        transform-box: fill-box;
-        transform-origin: center;
-    }
-
-    .art__badge {
-        animation: art-digit var(--duration-slow) var(--ease-overshoot) 1.5s both;
-        transform-box: fill-box;
-        transform-origin: center;
-    }
 }
 
 @keyframes hero-rise {
     from { opacity: 0; transform: translateY(var(--travel-lg)); }
 }
 
-@keyframes hero-drift {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(3rem, 1.5rem, 0) scale(1.12); }
-}
-
-@keyframes art-row {
-    from { opacity: 0; transform: translateX(32px); }
-}
-
-@keyframes art-float {
-    from { transform: translateY(-6px); }
-    to { transform: translateY(6px); }
-}
-
-@keyframes art-digit {
-    from { opacity: 0; transform: scale(.4); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .button__arrow, .button--shine::after { transition: none; transform: none; }
     .button--shine::after { display: none; }
 }

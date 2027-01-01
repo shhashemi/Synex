@@ -10,6 +10,8 @@
     <Version>0.2.0</Version>
     <StartupObject>Synex.Client.Program</StartupObject>
     <ApplicationIcon>Assets\synex.ico</ApplicationIcon>
+    <!-- Per-monitor DPI awareness. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,8 +20,13 @@
          the same file built as a WPF Resource to show it in the window
          title bar and taskbar too. -->
     <Resource Include="Assets\synex.ico" />
+    <!-- Sidebar logo; the .ico would decode at its smallest frame. -->
+    <Resource Include="Assets\synex-logo.png" />
     <!-- Loaded by Themes.GameIcon; a game without one shows a vector glyph. -->
     <Resource Include="Assets\Games\*.png" />
+    <!-- Header art: the website's banners, linked rather than copied. -->
+    <Resource Include="..\Synex.Server\wwwroot\img\games\cs2-banner-960.jpg" Link="Assets\Banners\cs2.jpg" />
+    <Resource Include="..\Synex.Server\wwwroot\img\games\r6-banner-960.jpg" Link="Assets\Banners\r6.jpg" />
   </ItemGroup>
 
   <!-- Set by scripts/build-release.ps1; read by Services/BuildSettings.cs. -->

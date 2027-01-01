@@ -1,0 +1,183 @@
+From b7c459c79908c6818577cc977e63ce38d0c9fff7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 03:22:06 +0000
+Subject: [PATCH] U3.5: redesign how-it-works, FAQ and download page
+
+---
+ docs/REDESIGN_PROGRESS.md                |  6 ++++-
+ src/Synex.Server/Pages/Download.cshtml   |  9 +++----
+ src/Synex.Server/Pages/Index.cshtml      |  8 +++---
+ src/Synex.Server/wwwroot/css/landing.css | 31 ++++++++++++++++++++----
+ src/Synex.Server/wwwroot/css/pages.css   | 19 +++++++++++++++
+ 5 files changed, 58 insertions(+), 15 deletions(-)
+
+diff --git a/docs/REDESIGN_PROGRESS.md b/docs/REDESIGN_PROGRESS.md
+index 09185a9..bdb1eb7 100644
+--- a/docs/REDESIGN_PROGRESS.md
++++ b/docs/REDESIGN_PROGRESS.md
+@@ -8,7 +8,8 @@ Branch `ui-v3`, from `dev` @ 194b347.
+ - U3.2: done.
+ - U3.3: done.
+ - U3.4: done.
+-- Next: U3.5.
++- U3.5: done.
++- Next: U3.6.
+ 
+ ## Decisions
+ - GitHub is connected (since 2027-01-01): steps are committed and pushed to
+@@ -50,9 +51,12 @@ Branch `ui-v3`, from `dev` @ 194b347.
+   down arrow goes to features.
+ - U3.3: features bento at desktop, tablet and mobile widths.
+ - U3.4: game cards (crop, hover tilt), share banner, digit roll.
++- U3.5: step connectors, FAQ open state, download page with and without
++  `Site:DownloadUrl`.
+ - Also: sidebar, home cards, game settings header and rows.
+ 
+ ## Files touched
++- U3.5: Index.cshtml, Download.cshtml, landing.css, pages.css.
+ - U3.4: Index.cshtml, landing.css.
+ - U3.3: Index.cshtml, landing.css.
+ - U3.2: Index.cshtml, _HeroArt.cshtml, landing.css.
+diff --git a/src/Synex.Server/Pages/Download.cshtml b/src/Synex.Server/Pages/Download.cshtml
+index 04c62d9..3e3b992 100644
+--- a/src/Synex.Server/Pages/Download.cshtml
++++ b/src/Synex.Server/Pages/Download.cshtml
+@@ -10,7 +10,8 @@
+ }
+ 
+ <div class="doc">
+-<header class="page-head page-head--center">
++<header class="page-head page-head--center download-head glass glass--accent">
++    <img class="download-head__logo" src="~/img/synex-192.png" alt="" width="96" height="96" />
+     <h1>دانلود <bdi lang="en">Synex</bdi></h1>
+ 
+     @if (Model.DownloadUrl is null)
+@@ -20,10 +21,8 @@
+     else
+     {
+         <p>
+-            <a class="button" href="@Model.DownloadUrl">
+-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+-                    <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+-                </svg>
++            <a class="button download-head__button" href="@Model.DownloadUrl">
++                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-windows" /></svg>
+                 دانلود نصب‌کننده
+             </a>
+         </p>
+diff --git a/src/Synex.Server/Pages/Index.cshtml b/src/Synex.Server/Pages/Index.cshtml
+index bb7a303..91383af 100644
+--- a/src/Synex.Server/Pages/Index.cshtml
++++ b/src/Synex.Server/Pages/Index.cshtml
+@@ -109,8 +109,8 @@
+     </div>
+ </section>
+ 
+-<section class="section" aria-labelledby="steps-title">
+-    <h2 class="section__title" id="steps-title">چطوری کار می‌کنه؟</h2>
++<section class="section section--wide" aria-labelledby="steps-title">
++    <h2 class="section__title section__title--mark" id="steps-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg> چطوری کار می‌کنه؟</h2>
+     <ol class="grid steps">
+         <li class="card step">
+             <span class="step__number" aria-hidden="true">۱</span>
+@@ -213,9 +213,9 @@
+ </section>
+ 
+ <section class="section faq" id="faq" aria-labelledby="faq-title">
+-    <h2 class="section__title" id="faq-title">سؤال‌های پرتکرار</h2>
++    <h2 class="section__title section__title--mark" id="faq-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg> سؤال‌های پرتکرار</h2>
+         <details class="faq__item">
+-            <summary><bdi lang="en">Synex</bdi> با بازی چی‌کار می‌کنه؟</summary>
++            <summary><span><bdi lang="en">Synex</bdi> با بازی چی‌کار می‌کنه؟</span></summary>
+             <p>فقط فایل‌های تنظیمات رو می‌خونه و می‌نویسه. کدی به بازی تزریق نمی‌کنه، حافظه‌ش رو نمی‌خونه و چیزی هم روش نشون نمی‌ده.</p>
+         </details>
+         <details class="faq__item">
+diff --git a/src/Synex.Server/wwwroot/css/landing.css b/src/Synex.Server/wwwroot/css/landing.css
+index 1c3cb5e..f2b0b87 100644
+--- a/src/Synex.Server/wwwroot/css/landing.css
++++ b/src/Synex.Server/wwwroot/css/landing.css
+@@ -261,7 +261,27 @@
+     color: var(--red-300);
+ }
+ 
+-.step__number { border-radius: 50%; font-weight: 700; }
++.step__number {
++    border: 1px solid var(--glass-border-accent);
++    border-radius: 50%;
++    box-shadow: var(--glow-soft);
++    font-weight: 700;
++}
++
++.steps > .step { position: relative; }
++
++/* A line joins the steps once they sit in one row. */
++@media (min-width: 60rem) {
++    .steps > .step:not(:last-child)::after {
++        content: "";
++        position: absolute;
++        inset-block-start: calc(var(--space-5) + 22px);
++        inset-inline-start: 100%;
++        width: var(--space-4);
++        height: 2px;
++        background: var(--red-700);
++    }
++}
+ 
+ /* Game cards. The li is left to the scroll reveal; the inner card tilts.
+    VERIFY: accent colors against the real banners once they are committed. */
+@@ -364,9 +384,10 @@
+ .faq__item {
+     max-width: 46rem;
+     margin: 0 auto var(--space-3);
+-    border: 1px solid var(--border);
+-    border-radius: var(--radius-md);
+-    background: var(--surface-2);
++    border: 1px solid var(--glass-border);
++    border-radius: var(--radius-lg);
++    background: var(--glass-sheen), var(--surface-2);
++    box-shadow: var(--glass-highlight), var(--shadow-1);
+ }
+ 
+ .faq__item summary {
+@@ -393,7 +414,7 @@
+     transition: transform var(--duration-base) var(--ease-standard);
+ }
+ 
+-.faq__item[open] { border-color: var(--red-800); }
++.faq__item[open] { border-color: var(--glass-border-accent); box-shadow: var(--glass-highlight), var(--glow-soft); }
+ .faq__item[open] summary::after { transform: rotate(225deg); }
+ .faq__item p { margin: 0; padding: 0 var(--space-5) var(--space-4); color: var(--text-muted); }
+ 
+diff --git a/src/Synex.Server/wwwroot/css/pages.css b/src/Synex.Server/wwwroot/css/pages.css
+index b05f299..a7008f3 100644
+--- a/src/Synex.Server/wwwroot/css/pages.css
++++ b/src/Synex.Server/wwwroot/css/pages.css
+@@ -33,6 +33,25 @@
+     color: var(--text);
+ }
+ 
++/* Download page header. */
++.download-head {
++    margin-block-end: var(--space-5);
++    padding-inline: var(--space-4);
++    border-radius: var(--radius-xl);
++}
++
++.download-head__logo {
++    display: block;
++    width: 96px;
++    height: 96px;
++    margin: 0 auto var(--space-4);
++    border-radius: var(--radius-xl);
++    box-shadow: var(--glow);
++}
++
++.page-head .download-head__button { min-height: 52px; justify-content: center; }
++.page-head .download-head__button .icon { width: 20px; height: 20px; margin: 0; }
++
+ .panel {
+     margin-block-end: var(--space-4);
+     padding: var(--space-5) clamp(var(--space-4), 4vw, var(--space-6));
+-- 
+2.43.0
+

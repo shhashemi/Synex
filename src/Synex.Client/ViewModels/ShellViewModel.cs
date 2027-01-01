@@ -39,7 +39,7 @@ public sealed class ShellViewModel : ObservableObject
         AppTitle = localization.GetString("AppTitle");
         Items = new[]
         {
-            new NavigationItem(localization.GetString("Nav.Home"), typeof(HomePageViewModel), "Icon.Games"),
+            new NavigationItem(localization.GetString("Nav.Home"), typeof(HomePageViewModel), "Icon.Home"),
             new NavigationItem(localization.GetString("Nav.Current"), typeof(CurrentSettingsPageViewModel), "Icon.CurrentSettings"),
             new NavigationItem(localization.GetString("Nav.Profiles"), typeof(ProfileLibraryPageViewModel), "Icon.Profiles"),
             new NavigationItem(localization.GetString("Nav.Backups"), typeof(BackupsPageViewModel), "Icon.Backups"),

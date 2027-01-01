@@ -22,7 +22,7 @@
     <link rel="icon" href="~/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="~/img/synex-32.png" />
     <link rel="apple-touch-icon" href="~/img/synex-apple-touch.png" />
-    <meta name="theme-color" content="#121217" />
+    <meta name="theme-color" content="#111116" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:site_name" content="Synex" />
@@ -37,6 +37,7 @@
     <link rel="preload" href="/fonts/Vazir-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
     <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
     <script>document.documentElement.classList.add("js");</script>
@@ -44,6 +45,7 @@
     <script src="~/js/motion.js" asp-append-version="true" defer></script>
 </head>
 <body>
+    <partial name="_Icons" />
     <a class="skip-link" href="#content">رفتن به محتوای اصلی</a>
     <header class="site-header">
         <div class="container site-header__inner">
@@ -56,6 +58,11 @@
                 <span class="visually-hidden">فهرست</span>
             </button>
             <nav class="site-nav" id="site-nav" aria-label="منوی اصلی">
+                <a asp-page="/Index" data-home aria-current="@(currentPage == "/Index" ? "page" : null)">خانه</a>
+                <a asp-page="/Index" asp-fragment="features" data-section="features">امکانات</a>
+                <a asp-page="/Index" asp-fragment="games" data-section="games">بازی‌ها</a>
+                <a asp-page="/Index" asp-fragment="faq" data-section="faq">پشتیبانی</a>
+                <a href="#about" data-section="about">درباره</a>
                 <a asp-page="/Tutorial" aria-current="@(currentPage == "/Tutorial" ? "page" : null)">آموزش</a>
                 <a class="site-nav__cta" asp-page="/Download" aria-current="@(currentPage == "/Download" ? "page" : null)">دانلود</a>
             </nav>
@@ -64,15 +71,23 @@
     <main class="container container--content" id="content" tabindex="-1">
         @RenderBody()
     </main>
-    <footer class="site-footer">
+    <footer class="site-footer" id="about">
         <div class="container site-footer__inner">
-            <div class="stack">
+            <div class="site-footer__about">
                 <a class="brand" asp-page="/Index"><img class="logo" src="~/img/synex-32.png" alt="" width="32" height="32" loading="lazy" /> <bdi lang="en">Synex</bdi></a>
+                <p class="prose">برنامه‌ی ویندوز برای ذخیره و اعمال تنظیمات بازی‌ها.</p>
                 <p class="prose"><bdi lang="en">Synex</bdi> وابسته به Valve یا Ubisoft نیست. نام بازی‌ها نشان تجاری صاحبان آن‌هاست.</p>
             </div>
-            <nav class="site-footer__links" aria-label="پیوندهای پایین صفحه">
+            <nav class="site-footer__links" aria-labelledby="footer-product">
+                <h2 class="site-footer__title" id="footer-product">محصول</h2>
+                <a asp-page="/Index" asp-fragment="features">امکانات</a>
+                <a asp-page="/Index" asp-fragment="games">بازی‌ها</a>
                 <a asp-page="/Download">دانلود</a>
+            </nav>
+            <nav class="site-footer__links" aria-labelledby="footer-help">
+                <h2 class="site-footer__title" id="footer-help">پشتیبانی</h2>
                 <a asp-page="/Tutorial">آموزش</a>
+                <a asp-page="/Index" asp-fragment="faq">سؤال‌های پرتکرار</a>
                 <a asp-page="/Privacy">حریم خصوصی</a>
                 <a asp-page="/Terms">شرایط استفاده</a>
             </nav>

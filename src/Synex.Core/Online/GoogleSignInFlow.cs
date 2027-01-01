@@ -190,14 +190,41 @@ public sealed class GoogleSignInFlow(
         var text = succeeded
             ? $"ورود انجام شد. به برنامه‌ی {Brand.InText} برگردید."
             : $"ورود انجام نشد. به برنامه‌ی {Brand.InText} برگردید.";
-        var body = Encoding.UTF8.GetBytes(
-            $"<!doctype html><html lang=\"fa\" dir=\"rtl\"><meta charset=\"utf-8\"><p>{text}</p></html>");
+        var body = Encoding.UTF8.GetBytes(ResultPage(text, succeeded));
         var status = ours ? "200 OK" : "404 Not Found";
         var head = Encoding.ASCII.GetBytes(
             $"HTTP/1.1 {status}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {body.Length}\r\nConnection: close\r\n\r\n");
 
         await stream.WriteAsync(head, cancellationToken);
         await stream.WriteAsync(body, cancellationToken);
+    }
+
+    // Self-contained: the listener serves this one response and no other files.
+    // Colours follow docs/DESIGN.md.
+    private static string ResultPage(string text, bool succeeded)
+    {
+        var mark = succeeded ? "&#10003;" : "!";
+        var color = succeeded ? "#36D69A" : "#FF7A59";
+        return $$"""
+            <!doctype html>
+            <html lang="fa" dir="rtl">
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>{{Brand.InText}}</title>
+            <style>
+            body { margin: 0; min-height: 100vh; display: grid; place-items: center; color: #F5F5F7;
+              background: radial-gradient(40rem 24rem at 80% 0, rgba(229,29,59,.18), transparent 70%) #09090D;
+              font: 1.1rem/1.9 Vazirmatn, Vazir, "Segoe UI", Tahoma, sans-serif; }
+            main { box-sizing: border-box; width: min(26rem, 100% - 2rem); padding: 2.5rem 1.5rem; text-align: center;
+              background: #1B1A22; border: 1px solid rgba(229,29,59,.45); border-radius: 16px;
+              box-shadow: 0 0 40px rgba(229,29,59,.16); }
+            span { display: inline-grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%;
+              border: 2px solid {{color}}; color: {{color}}; font-size: 2rem; font-weight: 700; }
+            p { margin: 1.25rem 0 0; }
+            </style>
+            <main><span aria-hidden="true">{{mark}}</span><p>{{text}}</p></main>
+            </html>
+            """;
     }
 
     private async Task<GoogleSignInResult> ExchangeAsync(

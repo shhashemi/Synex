@@ -5,8 +5,11 @@
              xmlns:themes="clr-namespace:Synex.Client.Themes">
     <DockPanel IsEnabled="{Binding Share.IsIdle}">
         <!-- Actions on the selected profile; delete sits apart at the end. -->
-        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0" LastChildFill="False">
-            <Button DockPanel.Dock="Left" Command="{Binding ApplyCommand}" Content="{Binding ApplyText}" />
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Left"
+                    MinWidth="120"
+                    Command="{Binding ApplyCommand}"
+                    Content="{Binding ApplyText}" />
             <Button DockPanel.Dock="Left"
                     Margin="8,0,0,0"
                     Style="{DynamicResource Style.SecondaryButton}"
@@ -30,45 +33,56 @@
 
         <views:ShareView DockPanel.Dock="Bottom" Margin="0,12,0,0" DataContext="{Binding Share}" />
 
-        <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" Text="{Binding Message}">
-            <TextBlock.Style>
-                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Caption}">
+        <!-- A failed rename or delete; with no rows the card shows the message. -->
+        <Border DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Border.Style>
+                <Style TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Alert.Warning}">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding Message}" Value="">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
+                        <DataTrigger Binding="{Binding Rows.Count}" Value="0">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </TextBlock.Style>
-        </TextBlock>
+            </Border.Style>
+            <DockPanel>
+                <Path Style="{StaticResource Style.Icon}"
+                      Margin="0,0,10,0"
+                      VerticalAlignment="Center"
+                      Data="{StaticResource Icon.Warning}"
+                      TextElement.Foreground="{StaticResource Brush.Warning}" />
+                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Message}" />
+            </DockPanel>
+        </Border>
 
         <Border Style="{DynamicResource Style.Card}" Padding="4">
             <Grid>
-                <!-- Empty placeholder; the line above explains why. -->
-                <Path Style="{StaticResource Style.Icon}"
-                      HorizontalAlignment="Center"
-                      VerticalAlignment="Center"
-                      Data="{StaticResource Icon.Profiles}"
-                      TextElement.Foreground="{StaticResource Brush.TextDisabled}">
-                    <Path.LayoutTransform>
-                        <ScaleTransform ScaleX="2" ScaleY="2" />
-                    </Path.LayoutTransform>
-                </Path>
+                <!-- Empty or unreadable library. -->
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="{x:Type StackPanel}" BasedOn="{StaticResource Style.EmptyState}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Rows.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Path Style="{StaticResource Style.EmptyState.Icon}" Data="{StaticResource Icon.Profiles}" />
+                    <TextBlock Style="{DynamicResource Text.Caption}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Text="{Binding Message}" />
+                </StackPanel>
                 <ListBox AutomationProperties.Name="{Binding Title}"
                          ItemsSource="{Binding Rows}"
                          SelectedItem="{Binding Selected}"
+                         ItemContainerStyle="{StaticResource Style.SelectTile}"
                          HorizontalContentAlignment="Stretch"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                    <ListBox.Style>
-                        <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource {x:Type ListBox}}">
-                            <Style.Triggers>
-                                <!-- Opaque so it covers the placeholder. -->
-                                <Trigger Property="HasItems" Value="True">
-                                    <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ListBox.Style>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Grid>
@@ -87,7 +101,7 @@
                                     <themes:GameIcon GameId="{Binding Profile.GameId, Mode=OneWay}" />
                                 </Border>
                                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                                    <TextBlock FontWeight="Medium" Text="{Binding Name}" />
+                                    <TextBlock FontWeight="Medium" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
                                     <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Details}" />
                                 </StackPanel>
                             </Grid>

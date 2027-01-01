@@ -1,7 +1,5 @@
 using System.Windows;
-using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Effects;
 using System.Windows.Threading;
 
 namespace Synex.Client.Motion;
@@ -85,37 +83,4 @@ public static class AnimationHelper
 
         element.BeginAnimation(UIElement.OpacityProperty, animation);
     }
-
-    /// <summary>
-    /// Applies (or removes) the drop shadow for Themes/Controls.xaml's
-    /// Style.Card per <see cref="IMotionService.EffectsEnabled"/>, and
-    /// keeps it in sync for as long as <paramref name="card"/> is alive.
-    /// VERIFY: this subscribes to the (app-lifetime singleton)
-    /// IMotionService.PropertyChanged and never unsubscribes, so it should
-    /// only be called on cards that live as long as their window/view —
-    /// revisit with a weak-event pattern if Phase E needs it on
-    /// short-lived list items.
-    /// </summary>
-    public static void ApplyCardShadow(this UIElement card, IMotionService motion)
-    {
-        Apply(card, motion);
-        motion.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(IMotionService.EffectsEnabled))
-            {
-                Apply(card, motion);
-            }
-        };
-    }
-
-    private static void Apply(UIElement card, IMotionService motion) =>
-        card.Effect = motion.EffectsEnabled ? CreateCardShadow() : null;
-
-    private static DropShadowEffect CreateCardShadow() => new()
-    {
-        Color = Colors.Black,
-        Opacity = 0.35,
-        BlurRadius = 16,
-        ShadowDepth = 2,
-    };
 }

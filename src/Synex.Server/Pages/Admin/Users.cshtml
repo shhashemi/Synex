@@ -5,16 +5,19 @@
     ViewData["Title"] = "کاربران";
 }
 
-<h1>کاربران</h1>
+<div class="admin-page-head">
+    <h1><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users" /></svg> کاربران</h1>
+</div>
 
-<form class="toolbar" method="get" role="search">
+<form class="toolbar admin-card admin-card--toolbar" method="get" role="search">
     <input type="text" name="q" aria-label="بخشی از ایمیل" value="@Model.Search" placeholder="بخشی از ایمیل" dir="ltr" />
-    <button type="submit">جستجو</button>
+    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-detect" /></svg> جستجو</button>
 </form>
 
 @if (Model.Rows.Count == 0)
 {
     <div class="empty-state admin-card">
+        <svg class="icon empty-state__icon" aria-hidden="true" focusable="false"><use href="#i-users" /></svg>
         <p>کاربری پیدا نشد.</p>
     </div>
 }
@@ -30,7 +33,7 @@ else
             <tr>
                 <td data-label="ایمیل"><span class="ltr">@row.Email</span></td>
                 <td data-label="عضویت">@UsersModel.Dates.FormatShortDate(row.CreatedAtUtc)</td>
-                <td data-label="پروفایل">@row.Profiles</td>
+                <td data-label="پروفایل" class="num">@row.Profiles</td>
             </tr>
         }
     </tbody>

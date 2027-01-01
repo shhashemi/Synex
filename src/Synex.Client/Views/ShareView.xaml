@@ -33,13 +33,18 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock VerticalAlignment="Center"
-                                           FlowDirection="LeftToRight"
-                                           FontFamily="Consolas, Segoe UI"
-                                           FontSize="18"
-                                           FontWeight="Bold"
-                                           Foreground="{StaticResource Brush.PrimaryLight}"
-                                           Text="{Binding Code}" />
+                                <Border Padding="10,2"
+                                        Background="{StaticResource Brush.Background}"
+                                        BorderBrush="{StaticResource Brush.Border}"
+                                        BorderThickness="1"
+                                        CornerRadius="8">
+                                    <TextBlock FlowDirection="LeftToRight"
+                                               FontFamily="Consolas, Segoe UI"
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource Brush.PrimaryLight}"
+                                               Text="{Binding Code}" />
+                                </Border>
                                 <TextBlock Margin="12,0,0,0"
                                            VerticalAlignment="Center"
                                            Style="{DynamicResource Text.Caption}"
@@ -49,14 +54,42 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
                 <WrapPanel Margin="0,8,0,12">
-                    <Button Margin="0,0,8,0" Command="{Binding CreateCommand}" Content="{Binding CreateText}" />
-                    <Button Margin="0,0,8,0"
-                            Style="{DynamicResource Style.SecondaryButton}"
-                            Command="{Binding CopyCommand}"
-                            Content="{Binding CopyText}" />
-                    <Button Style="{DynamicResource Style.SecondaryButton}"
-                            Command="{Binding RevokeCommand}"
-                            Content="{Binding RevokeText}" />
+                    <Button Margin="0,0,8,0" Command="{Binding CreateCommand}"
+                            AutomationProperties.Name="{Binding CreateText}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  Data="{StaticResource Icon.Plus}"
+                                  TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <Border Width="8" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                       Text="{Binding CreateText}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,8,0" Style="{DynamicResource Style.SecondaryButton}" Command="{Binding CopyCommand}"
+                            AutomationProperties.Name="{Binding CopyText}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  Data="{StaticResource Icon.Copy}"
+                                  TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <Border Width="8" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                       Text="{Binding CopyText}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{DynamicResource Style.SecondaryButton}" Command="{Binding RevokeCommand}"
+                            AutomationProperties.Name="{Binding RevokeText}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  Data="{StaticResource Icon.Trash}"
+                                  TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <Border Width="8" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                       Text="{Binding RevokeText}" />
+                        </StackPanel>
+                    </Button>
                 </WrapPanel>
             </StackPanel>
 
@@ -70,28 +103,39 @@
                          FlowDirection="LeftToRight"
                          Text="{Binding ImportCode, UpdateSourceTrigger=PropertyChanged}"
                          AutomationProperties.Name="{Binding ImportLabel}" />
-                <Button Style="{DynamicResource Style.SecondaryButton}"
-                        Command="{Binding ImportCommand}"
-                        Content="{Binding ImportText}" />
+                <Button Style="{DynamicResource Style.SecondaryButton}" Command="{Binding ImportCommand}"
+                        AutomationProperties.Name="{Binding ImportText}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Style.Icon}"
+                              Data="{StaticResource Icon.Download}"
+                              TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <Border Width="8" />
+                        <TextBlock VerticalAlignment="Center"
+                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                   Text="{Binding ImportText}" />
+                    </StackPanel>
+                </Button>
             </WrapPanel>
 
-            <DockPanel Margin="0,8,0,0">
-                <DockPanel.Style>
-                    <Style TargetType="{x:Type DockPanel}">
+            <Border Margin="0,10,0,0">
+                <Border.Style>
+                    <Style TargetType="{x:Type Border}" BasedOn="{StaticResource Style.Alert}">
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding Message}" Value="">
                                 <Setter Property="Visibility" Value="Collapsed" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
-                </DockPanel.Style>
-                <Path Style="{StaticResource Style.Icon}"
-                      Margin="0,0,8,0"
-                      VerticalAlignment="Top"
-                      Data="{StaticResource Icon.Info}"
-                      TextElement.Foreground="{StaticResource Brush.Info}" />
-                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Message}" />
-            </DockPanel>
+                </Border.Style>
+                <DockPanel>
+                    <Path Style="{StaticResource Style.Icon}"
+                          Margin="0,0,10,0"
+                          VerticalAlignment="Top"
+                          Data="{StaticResource Icon.Info}"
+                          TextElement.Foreground="{StaticResource Brush.Info}" />
+                    <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Message}" />
+                </DockPanel>
+            </Border>
         </StackPanel>
     </Border>
 </UserControl>

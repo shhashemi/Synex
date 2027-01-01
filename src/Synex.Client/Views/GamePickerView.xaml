@@ -16,6 +16,52 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
+
+        <!-- Game tile: its own glass surface; red edge and light when picked. -->
+        <Style x:Key="Picker.GameTile" TargetType="{x:Type ListBoxItem}">
+            <Setter Property="Foreground" Value="{StaticResource Brush.TextPrimary}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                        <Grid Margin="6,4">
+                            <Border x:Name="Halo"
+                                    Margin="-8"
+                                    Background="{DynamicResource Brush.Glow.Accent}"
+                                    IsHitTestVisible="False"
+                                    Visibility="Hidden" />
+                            <Border x:Name="Root"
+                                    Padding="10"
+                                    Background="{StaticResource Brush.Surface}"
+                                    BorderBrush="{DynamicResource Brush.Glass.Edge}"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+                                <ContentPresenter />
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{StaticResource Brush.SurfaceAlt}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Glass.EdgeAccent}" />
+                                <Setter TargetName="Halo" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Brush.PrimaryLight}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Account row: the same glass tile; a click opens its game settings. -->
+        <Style x:Key="Picker.AccountTile" TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource Picker.GameTile}">
+            <EventSetter Event="MouseLeftButtonUp" Handler="OnAccountClick" />
+            <EventSetter Event="KeyDown" Handler="OnAccountKeyDown" />
+        </Style>
     </UserControl.Resources>
     <DockPanel>
         <!-- First-run guide, until the user closes it. -->
@@ -23,7 +69,7 @@
                 Margin="0,0,0,16"
                 Padding="20"
                 Style="{DynamicResource Style.Card}"
-                BorderBrush="{StaticResource Brush.Primary}"
+                BorderBrush="{DynamicResource Brush.Glass.EdgeAccent}"
                 Visibility="{Binding ShowWelcome, Converter={StaticResource BoolToVisibility}}">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -31,17 +77,21 @@
                     <ColumnDefinition Width="16" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Width="48"
-                        Height="48"
-                        VerticalAlignment="Top"
-                        Background="{StaticResource Brush.AccentGradient}"
-                        CornerRadius="14">
-                    <Path Style="{StaticResource Style.Icon}"
-                          HorizontalAlignment="Center"
-                          VerticalAlignment="Center"
-                          Data="{StaticResource Icon.Games}"
-                          TextElement.Foreground="{StaticResource Brush.OnPrimary}" />
-                </Border>
+                <Grid VerticalAlignment="Top">
+                    <Border Margin="-12"
+                            Background="{DynamicResource Brush.Glow.Accent}"
+                            IsHitTestVisible="False" />
+                    <Border Width="48"
+                            Height="48"
+                            Background="{StaticResource Brush.AccentGradient}"
+                            CornerRadius="14">
+                        <Path Style="{StaticResource Style.Icon}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Data="{StaticResource Icon.Games}"
+                              TextElement.Foreground="{StaticResource Brush.OnPrimary}" />
+                    </Border>
+                </Grid>
                 <StackPanel Grid.Column="2">
                     <TextBlock Margin="0,0,0,8"
                                Style="{DynamicResource Text.Heading2}"
@@ -57,23 +107,14 @@
             </Grid>
         </Border>
 
-        <!-- Status line and refresh action. -->
-        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
-            <Button DockPanel.Dock="Right"
-                    VerticalAlignment="Center"
-                    Command="{Binding RefreshCommand}"
-                    AutomationProperties.Name="{Binding RefreshText}">
-                <StackPanel Orientation="Horizontal">
-                    <Path Style="{StaticResource Style.Icon}"
-                          Data="{StaticResource Icon.Refresh}"
-                          TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                    <Border Width="8" />
-                    <TextBlock VerticalAlignment="Center"
-                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                               Text="{Binding RefreshText}" />
-                </StackPanel>
-            </Button>
-            <Grid Margin="0,0,16,0" VerticalAlignment="Center">
+        <!-- Status line, with the scan progress. -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0" MinHeight="24">
+            <ProgressBar DockPanel.Dock="Right"
+                         Width="120"
+                         VerticalAlignment="Center"
+                         IsIndeterminate="True"
+                         Visibility="{Binding RefreshCommand.IsRunning, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+            <Grid VerticalAlignment="Center">
                 <Grid.Style>
                     <Style TargetType="{x:Type Grid}">
                         <Style.Triggers>
@@ -107,13 +148,28 @@
 
             <Border Style="{DynamicResource Style.Card}" Padding="12">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top"
-                               Margin="4,0,4,12"
-                               Style="{DynamicResource Text.Heading3}"
-                               Text="{Binding GamesHeader}" />
+                    <StackPanel DockPanel.Dock="Top" Margin="6,0,6,10">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  VerticalAlignment="Center"
+                                  Data="{StaticResource Icon.Games}"
+                                  TextElement.Foreground="{StaticResource Brush.TextSecondary}" />
+                            <Border Width="8" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Style="{DynamicResource Text.Heading2}"
+                                       Text="{Binding GamesHeader}" />
+                        </StackPanel>
+                        <Border Width="32"
+                                Height="2"
+                                Margin="0,6,0,0"
+                                HorizontalAlignment="Left"
+                                Background="{StaticResource Brush.Primary}"
+                                CornerRadius="1" />
+                    </StackPanel>
                     <ListBox AutomationProperties.Name="{Binding GamesHeader}"
                              ItemsSource="{Binding Games}"
                              SelectedItem="{Binding SelectedGame}"
+                             ItemContainerStyle="{StaticResource Picker.GameTile}"
                              HorizontalContentAlignment="Stretch"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.ItemTemplate>
@@ -124,8 +180,8 @@
                                         <ColumnDefinition Width="12" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <Border Style="{StaticResource Picker.Badge}">
-                                        <themes:GameIcon GameId="{Binding Scan.Definition.GameId, Mode=OneWay}" />
+                                    <Border Style="{StaticResource Picker.Badge}" Width="52" Height="52">
+                                        <themes:GameIcon Width="44" Height="44" GameId="{Binding Scan.Definition.GameId, Mode=OneWay}" />
                                     </Border>
                                     <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                         <TextBlock FontWeight="Medium" Text="{Binding Name}" />
@@ -143,7 +199,17 @@
                                                 </Ellipse.Style>
                                             </Ellipse>
                                             <Border Width="6" />
-                                            <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
+                                            <TextBlock Text="{Binding Status}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Caption}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Scan.IsInstalled, Mode=OneWay}" Value="True">
+                                                                <Setter Property="Foreground" Value="{StaticResource Brush.Success}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
                                         </StackPanel>
                                     </StackPanel>
                                 </Grid>
@@ -155,24 +221,64 @@
 
             <Border Grid.Column="2" Style="{DynamicResource Style.Card}" Padding="12">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top"
-                               Margin="4,0,4,12"
-                               Style="{DynamicResource Text.Heading3}"
-                               Text="{Binding AccountsHeader}" />
+                    <StackPanel DockPanel.Dock="Top" Margin="6,0,6,10">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  VerticalAlignment="Center"
+                                  Data="{StaticResource Icon.Account}"
+                                  TextElement.Foreground="{StaticResource Brush.TextSecondary}" />
+                            <Border Width="8" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Style="{DynamicResource Text.Heading2}"
+                                       Text="{Binding AccountsHeader}" />
+                        </StackPanel>
+                        <Border Width="32"
+                                Height="2"
+                                Margin="0,6,0,0"
+                                HorizontalAlignment="Left"
+                                Background="{StaticResource Brush.Primary}"
+                                CornerRadius="1" />
+                    </StackPanel>
+
+                    <!-- Scan again: outlined in red, at the foot of the card. -->
+                    <Button DockPanel.Dock="Bottom"
+                            Margin="6,10,6,0"
+                            HorizontalAlignment="Right"
+                            Style="{DynamicResource Style.SecondaryButton}"
+                            BorderBrush="{StaticResource Brush.Primary}"
+                            Command="{Binding RefreshCommand}"
+                            AutomationProperties.Name="{Binding RefreshText}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Style.Icon}"
+                                  Data="{StaticResource Icon.Refresh}"
+                                  TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <Border Width="8" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                       Text="{Binding RefreshText}" />
+                        </StackPanel>
+                    </Button>
                     <Grid>
                         <!-- Empty placeholder; the status line explains why. -->
-                        <Path Style="{StaticResource Style.Icon}"
-                              HorizontalAlignment="Center"
-                              VerticalAlignment="Center"
-                              Data="{StaticResource Icon.Account}"
-                              TextElement.Foreground="{StaticResource Brush.TextDisabled}">
-                            <Path.LayoutTransform>
-                                <ScaleTransform ScaleX="2" ScaleY="2" />
-                            </Path.LayoutTransform>
-                        </Path>
+                        <Border>
+                            <Border.Style>
+                                <Style TargetType="{x:Type Border}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Accounts.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <StackPanel Style="{DynamicResource Style.EmptyState}">
+                                <Path Style="{DynamicResource Style.EmptyState.Icon}" Data="{StaticResource Icon.Account}" />
+                            </StackPanel>
+                        </Border>
                         <ListBox AutomationProperties.Name="{Binding AccountsHeader}"
                                  ItemsSource="{Binding Accounts}"
                                  SelectedItem="{Binding SelectedAccount}"
+                                 ItemContainerStyle="{StaticResource Picker.AccountTile}"
                                  HorizontalContentAlignment="Stretch"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                             <ListBox.Style>
@@ -194,6 +300,7 @@
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="26" />
                                         </Grid.ColumnDefinitions>
                                         <Border Style="{StaticResource Picker.Badge}" CornerRadius="999">
                                             <Path Style="{StaticResource Style.Icon}"
@@ -207,6 +314,7 @@
                                             <TextBlock FlowDirection="LeftToRight"
                                                        HorizontalAlignment="Left"
                                                        FontWeight="Medium"
+                                                       TextTrimming="CharacterEllipsis"
                                                        Text="{Binding Identity.Title, Mode=OneWay}" />
                                             <TextBlock FlowDirection="LeftToRight"
                                                        HorizontalAlignment="Left"
@@ -221,7 +329,18 @@
                                                     </Style>
                                                 </TextBlock.Style>
                                             </TextBlock>
-                                            <TextBlock Style="{DynamicResource Text.Caption}" Text="{Binding Status}" />
+                                            <TextBlock TextTrimming="CharacterEllipsis" Text="{Binding Status}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Caption}">
+                                                        <Setter Property="Foreground" Value="{StaticResource Brush.Warning}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasSettings, Mode=OneWay}" Value="True">
+                                                                <Setter Property="Foreground" Value="{StaticResource Brush.Success}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
                                         </StackPanel>
                                         <Button Grid.Column="3"
                                                 Margin="8,0,0,0"
@@ -239,20 +358,43 @@
                                                 CommandParameter="{Binding}"
                                                 Content="{Binding DataContext.NicknameText, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                                         <!-- Shape differs too, so the state is not colour only. -->
-                                        <Path Grid.Column="5" VerticalAlignment="Center">
-                                            <Path.Style>
-                                                <Style TargetType="{x:Type Path}" BasedOn="{StaticResource Style.Icon}">
-                                                    <Setter Property="Data" Value="{StaticResource Icon.Warning}" />
-                                                    <Setter Property="TextElement.Foreground" Value="{StaticResource Brush.Warning}" />
+                                        <Border Grid.Column="5" Width="34" Height="34" VerticalAlignment="Center"
+                                                BorderThickness="2"
+                                                CornerRadius="17">
+                                            <Border.Style>
+                                                <Style TargetType="{x:Type Border}">
+                                                    <Setter Property="BorderBrush" Value="{StaticResource Brush.Warning}" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding HasSettings, Mode=OneWay}" Value="True">
-                                                            <Setter Property="Data" Value="{StaticResource Icon.Check}" />
-                                                            <Setter Property="TextElement.Foreground" Value="{StaticResource Brush.Success}" />
+                                                            <Setter Property="BorderBrush" Value="{StaticResource Brush.Success}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
-                                            </Path.Style>
-                                        </Path>
+                                            </Border.Style>
+                                            <Path HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <Path.Style>
+                                                    <Style TargetType="{x:Type Path}" BasedOn="{StaticResource Style.Icon}">
+                                                        <Setter Property="Data" Value="{StaticResource Icon.Warning}" />
+                                                        <Setter Property="TextElement.Foreground" Value="{StaticResource Brush.Warning}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasSettings, Mode=OneWay}" Value="True">
+                                                                <Setter Property="Data" Value="{StaticResource Icon.Check}" />
+                                                                <Setter Property="TextElement.Foreground" Value="{StaticResource Brush.Success}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Path.Style>
+                                            </Path>
+                                        </Border>
+                                        <!-- Points onward: only rows that open game settings. -->
+                                        <Path Grid.Column="6"
+                                              Width="18"
+                                              Margin="8,0,0,0"
+                                              VerticalAlignment="Center"
+                                              Style="{StaticResource Style.DirectionalIcon}"
+                                              Data="{StaticResource Icon.ChevronForward}"
+                                              TextElement.Foreground="{StaticResource Brush.TextSecondary}"
+                                              Visibility="{Binding HasSettings, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
                                     </Grid>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>

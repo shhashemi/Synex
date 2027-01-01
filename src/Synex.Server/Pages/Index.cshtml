@@ -26,72 +26,91 @@
         <span class="hero__orb hero__orb--b"></span>
     </div>
 
-    <p class="hero__eyebrow">مدیر تنظیمات بازی برای ویندوز</p>
-    <h1 id="hero-title">تنظیمات بازی رو <span class="hero__accent">یه بار</span> بچین</h1>
-    <p class="hero__lead"><bdi lang="en">Synex</bdi> تنظیمات بازی‌هات رو نگه می‌داره. حساب عوض کردی؟ با چند تا کلیک برشون گردون.</p>
+    <div class="hero__text">
+        <p class="hero__eyebrow">مدیر تنظیمات بازی برای ویندوز</p>
+        <h1 id="hero-title">تنظیمات بازی رو <span class="hero__accent">یه بار</span> بچین</h1>
+        <p class="hero__lead"><bdi lang="en">Synex</bdi> تنظیمات بازی‌هات رو نگه می‌داره. حساب عوض کردی؟ با چند تا کلیک برشون گردون.</p>
 
-    <div class="hero__actions">
-        <a class="button button--lg button--shine" asp-page="/Download">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-            </svg>
-            دانلود برای ویندوز
-        </a>
-        <a class="button button--lg button--ghost" asp-page="/Tutorial">
-            ببین چطور کار می‌کنه
-            <svg class="button__arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 12H5M11 6l-6 6 6 6" />
-            </svg>
-        </a>
+        <div class="hero__actions">
+            <a class="button button--lg button--shine" asp-page="/Download">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-windows" /></svg>
+                دانلود برای ویندوز
+            </a>
+            <a class="button button--lg button--ghost" asp-page="/Tutorial">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play" /></svg>
+                ببین چطور کار می‌کنه
+            </a>
+        </div>
+
+        <ul class="hero__points">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield" /></svg><span>فقط با فایل‌های تنظیمات کار داره</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-restore" /></svg><span>قبل هر تغییر بک‌آپ می‌گیره</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt" /></svg><span>بدون اینترنت هم کار می‌کنه</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-transfer" /></svg><span>با کد اشتراک بفرستش</span></li>
+        </ul>
     </div>
 
-    <ul class="hero__points">
-        <li>فقط با فایل‌های تنظیمات کار داره</li>
-        <li>قبل هر تغییر بک‌آپ می‌گیره</li>
-        <li>بدون اینترنت هم کار می‌کنه</li>
-    </ul>
-
     <partial name="_HeroArt" />
+
+    <a class="hero__more" href="#features">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg>
+        <span class="visually-hidden">امکانات</span>
+    </a>
 </section>
 
-<section class="section" aria-labelledby="features-title">
+<section class="section section--wide" id="features" aria-labelledby="features-title">
     <h2 class="section__title" id="features-title">هرچی برای تنظیماتت لازم داری</h2>
-    <div class="grid">
-        <article class="card feature">
-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z" /></svg></span>
+    <div class="grid bento features">
+        <article class="card feature bento__large">
+            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-save" /></svg></span>
             <h3>ببین و ذخیره کن</h3>
             <p>تنظیماتت رو مرتب و دسته‌بندی‌شده، با توضیح فارسی ببین و با هر اسمی خواستی ذخیره کن.</p>
         </article>
         <article class="card feature">
-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" /></svg></span>
+            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-check" /></svg></span>
             <h3>فقط همونی که می‌خوای</h3>
             <p>همه‌چی، فقط یه دسته مثل کلیدها، یا دونه‌دونه؛ خودت انتخاب کن. قبلش هم می‌بینی چی عوض می‌شه.</p>
         </article>
         <article class="card feature">
-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5M12 8v4l3 2" /></svg></span>
+            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-restore" /></svg></span>
             <h3>خیالت راحت</h3>
             <p>قبل هر تغییر بک‌آپ گرفته می‌شه. خوشت نیومد؟ برگرد به حالت قبل.</p>
         </article>
         <article class="card feature">
-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z" /></svg></span>
-            <h3>فقط فایل‌ها</h3>
-            <p><bdi lang="en">Synex</bdi> فقط فایل‌های تنظیمات رو می‌خونه و می‌نویسه. نه کدی تزریق می‌کنه، نه حافظه می‌خونه، نه چیزی روی بازی نشون می‌ده.</p>
+            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-users" /></svg></span>
+            <h3>چند تا حساب؟ مشکلی نیست</h3>
+            <p>حساب مقصد رو خودت انتخاب می‌کنی و همون پروفایل رو روی هر کدوم اعمال می‌کنی.</p>
         </article>
         <article class="card feature">
-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v11H3zM8 20h8M12 16v4" /></svg></span>
+            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-detect" /></svg></span>
+            <h3>خودش بازی‌ها رو پیدا می‌کنه</h3>
+            <p>بازی‌های پشتیبانی‌شده‌ی نصب‌شده رو خودکار پیدا می‌کنه. اگه لازم شد، مسیر رو دستی هم می‌تونی بدی.</p>
+        </article>
+        <article class="card feature">
+            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-sync" /></svg></span>
+            <h3>همه‌جا همراهت</h3>
+            <p>وارد حسابت شو تا پروفایل‌هات همگام بشن.</p>
+        </article>
+        <article class="card feature">
+            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-transfer" /></svg></span>
+            <h3>ببرش روی یه سیستم دیگه</h3>
+            <p>با حسابت یا با کد اشتراک، تنظیماتت رو روی کامپیوتر دیگه هم بگیر.</p>
+        </article>
+        <article class="card feature">
+            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-bolt" /></svg></span>
             <h3>به درد گیم‌نت می‌خوره</h3>
             <p>ذخیره و اعمال تنظیمات بدون اینترنت هم انجام می‌شه.</p>
         </article>
-        <article class="card feature">
-            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.500 1.500A3.300 3.300 0 0 0 7 18z" /></svg></span>
-            <h3>همه‌جا همراهت</h3>
-            <p>وارد حسابت شو تا پروفایل‌هات همگام بشن. با کد اشتراک هم می‌تونی بفرستی‌شون.</p>
+        <article class="card feature bento__wide">
+            <span class="feature__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-shield" /></svg></span>
+            <h3>فقط فایل‌ها</h3>
+            <p><bdi lang="en">Synex</bdi> فقط فایل‌های تنظیمات رو می‌خونه و می‌نویسه. نه کدی تزریق می‌کنه، نه حافظه می‌خونه، نه چیزی روی بازی نشون می‌ده.</p>
         </article>
     </div>
 </section>
 
-<section class="section" aria-labelledby="steps-title">
-    <h2 class="section__title" id="steps-title">چطوری کار می‌کنه؟</h2>
+<section class="section section--wide" aria-labelledby="steps-title">
+    <h2 class="section__title section__title--mark" id="steps-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg> چطوری کار می‌کنه؟</h2>
     <ol class="grid steps">
         <li class="card step">
             <span class="step__number" aria-hidden="true">۱</span>
@@ -111,8 +130,8 @@
     </ol>
 </section>
 
-<section class="section" aria-labelledby="games-title">
-    <h2 class="section__title" id="games-title">بازی‌های پشتیبانی‌شده</h2>
+<section class="section section--wide" id="games" aria-labelledby="games-title">
+    <h2 class="section__title section__title--mark" id="games-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg> بازی‌های پشتیبانی‌شده</h2>
     <p class="section__lead">فعلاً این دو تا بازی رو پشتیبانی می‌کنیم و بازی‌های بیشتری هم تو راهه.</p>
     <ul class="grid games">
         @foreach (var game in games)
@@ -126,9 +145,9 @@
                     @if (HasArt(banner + "960.jpg"))
                     {
                         <picture>
-                            <source type="image/webp" sizes="(min-width: 48rem) 24rem, 100vw"
+                            <source type="image/webp" sizes="(min-width: 48rem) 60rem, 250vw"
                                     srcset="@Art(banner + "480.webp") 480w, @Art(banner + "960.webp") 960w, @Art(banner + large + ".webp") @(large)w" />
-                            <img class="game__banner" src="@Art(banner + "960.jpg")" sizes="(min-width: 48rem) 24rem, 100vw"
+                            <img class="game__banner" src="@Art(banner + "960.jpg")" sizes="(min-width: 48rem) 60rem, 250vw"
                                  srcset="@Art(banner + "480.jpg") 480w, @Art(banner + "960.jpg") 960w, @Art(banner + large + ".jpg") @(large)w"
                                  width="960" height="@game.Height" loading="lazy" decoding="async"
                                  alt="تصویر بازی @game.Name" />
@@ -171,17 +190,32 @@
     </ul>
 </section>
 
-<section class="section share" aria-labelledby="share-title">
-    <h2 class="section__title" id="share-title">با یه کد ۶ رقمی بفرستش</h2>
-    <p class="section__lead">برای پروفایلت کد بساز و بده به رفیقت. کد رو که بزنه، همون تنظیمات رو می‌گیره.</p>
-    <p class="share__code ltr"><span class="visually-hidden">نمونه‌ی کد: 482915</span><span class="share__digits" aria-hidden="true"><span style="--i:0">4</span><span style="--i:1">8</span><span style="--i:2">2</span><span style="--i:3">9</span><span style="--i:4">1</span><span style="--i:5">5</span></span></p>
-    <p class="caption muted">این کد نمونه‌ست. شناسه‌های شخصی قبل از آپلود پاک می‌شن، کد تاریخ انقضا داره و هر وقت خواستی می‌تونی باطلش کنی.</p>
+<section class="section section--wide share" aria-labelledby="share-title">
+    <div class="share__text">
+        <h2 class="section__title" id="share-title">با یه کد ۶ رقمی بفرستش</h2>
+        <p class="section__lead">برای پروفایلت کد بساز و بده به رفیقت. کد رو که بزنه، همون تنظیمات رو می‌گیره.</p>
+        <a class="button button--lg" asp-page="/Download">
+            شروع کن
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow" /></svg>
+        </a>
+        <p class="share__note caption muted">این کد نمونه‌ست. شناسه‌های شخصی قبل از آپلود پاک می‌شن، کد تاریخ انقضا داره و هر وقت خواستی می‌تونی باطلش کنی.</p>
+    </div>
+    <div class="share__visual">
+        <svg class="share__art" viewBox="0 0 320 170" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path class="share__wire" d="M122 62H64v46M198 62h58v52" />
+            <path class="share__cloud" d="M130 90h62a24 24 0 0 0 3-48 36 36 0 0 0-69 9 20 20 0 0 0 4 39z" />
+            <image href="@Url.Content("~/img/synex-192.png")" x="145" y="45" width="32" height="32" />
+            <path d="M34 108h60v40H34zM52 160h24M64 148v12" />
+            <path d="M228 114h56v34h-56zM218 158h76" />
+        </svg>
+        <p class="share__code ltr"><span class="visually-hidden">نمونه‌ی کد: 482915</span><span class="share__digits" aria-hidden="true"><span style="--i:0">4</span><span style="--i:1">8</span><span style="--i:2">2</span><span style="--i:3">9</span><span style="--i:4">1</span><span style="--i:5">5</span></span></p>
+    </div>
 </section>
 
-<section class="section faq" aria-labelledby="faq-title">
-    <h2 class="section__title" id="faq-title">سؤال‌های پرتکرار</h2>
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+    <h2 class="section__title section__title--mark" id="faq-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg> سؤال‌های پرتکرار</h2>
         <details class="faq__item">
-            <summary><bdi lang="en">Synex</bdi> با بازی چی‌کار می‌کنه؟</summary>
+            <summary><span><bdi lang="en">Synex</bdi> با بازی چی‌کار می‌کنه؟</span></summary>
             <p>فقط فایل‌های تنظیمات رو می‌خونه و می‌نویسه. کدی به بازی تزریق نمی‌کنه، حافظه‌ش رو نمی‌خونه و چیزی هم روش نشون نمی‌ده.</p>
         </details>
         <details class="faq__item">

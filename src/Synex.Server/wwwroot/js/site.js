@@ -1,4 +1,5 @@
-// Mobile menu. Without this script the links stay visible in the header.
+// Mobile menu and current-section mark. Without this script the links stay
+// visible in the header.
 (function () {
     "use strict";
 
@@ -44,7 +45,57 @@
         }
     });
 
-    window.matchMedia("(min-width: 40rem)").addEventListener("change", function () {
+    window.matchMedia("(min-width: 56rem)").addEventListener("change", function () {
         setOpen(false);
     });
+
+    // In-page links do not load a new page, so close the menu by hand.
+    nav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) {
+            setOpen(false);
+        }
+    });
+
+    // Underline the link of the section being read.
+    var home = nav.querySelector('a[data-home][aria-current="page"]');
+    var links = [];
+    nav.querySelectorAll("a[data-section]").forEach(function (link) {
+        var section = document.getElementById(link.getAttribute("data-section"));
+        if (section) {
+            links.push({ link: link, section: section });
+        }
+    });
+
+    function markSection() {
+        // A section is current once its top passes the upper third.
+        var line = window.innerHeight / 3;
+        var atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        var current = null;
+        links.forEach(function (item) {
+            var top = item.section.getBoundingClientRect().top;
+            if (top <= line || (atEnd && top < window.innerHeight)) {
+                current = item;
+            }
+        });
+
+        links.forEach(function (item) {
+            if (item === current) {
+                item.link.setAttribute("aria-current", "true");
+            } else {
+                item.link.removeAttribute("aria-current");
+            }
+        });
+
+        if (home) {
+            if (current) {
+                home.removeAttribute("aria-current");
+            } else {
+                home.setAttribute("aria-current", "page");
+            }
+        }
+    }
+
+    window.addEventListener("scroll", markSection, { passive: true });
+    window.addEventListener("resize", markSection);
+    markSection();
 })();

@@ -1,7 +1,7 @@
 # Synex — Design system
 
 Scope: visual and motion only. Website (Razor) and Windows app (WPF) share
-these values.
+these values. Visual language: [REFERENCE.md](REFERENCE.md).
 
 ## Where it lives
 
@@ -13,10 +13,30 @@ these values.
   combo box, scrollbar, tooltip, lists, cards); `Themes/Surfaces.xaml`
   (dialog, toast, progress, skeleton).
 - App motion: `Motion/MotionBehaviors.cs` (page transition, list stagger,
-  press feedback, busy pulse), gated by `IMotionService` and window state.
+  press feedback, hover lift,
+  panel entrance, busy pulse), gated by `IMotionService` and window state.
   New animations go through it.
 - Font: the repo ships **Vazir**; "Vazirmatn" is first in the web stack if
   added later.
+
+## Web components
+
+In `components.css` unless noted; used by later page steps.
+
+- Buttons: `.button` (site.css), `--secondary`, `--sm`, disabled state.
+- Cards: `.card` (site.css), `.glass`, `.bento` with `__wide/__half/__large`.
+- Inputs, `.field`, alerts, empty state.
+- `.chip` (`aria-pressed` / `aria-current`), `.tabs` + `.tab` (`aria-selected`).
+- `<dialog class="modal">`, `.toast-region` + `.toast` (`--success`, `--error`).
+- Icons: `.icon` with the sprite `Pages/Shared/_Icons.cshtml`.
+- Nav: glass sticky header with a glowing active underline (site.css).
+
+Tabs, modals and toasts are styles only; add behaviour with the first page
+that needs it.
+
+App style keys: `Style.Card`, `Style.CardInteractive`, `Style.ChipList`,
+`Style.Dialog`, `Style.Toast*`, `Style.Skeleton`, `Style.EmptyState(.Icon)`,
+`Style.Alert*`.
 
 ## Principles
 
@@ -34,35 +54,55 @@ Red (brand is 600):
 
 | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| #FFF0F2 | #FFDCE0 | #FFB8C0 | #FF8A98 | #F8586D | #EE2B46 | #E0203A | #C4162F | #9F1128 | #6B1222 | #3D0610 |
+| #FFF0F2 | #FFDCE0 | #FFB8C0 | #FF8A98 | #F8586D | #FF2949 | #E51D3B | #C4162F | #9F1128 | #6B1222 | #3D0610 |
 
 Neutrals:
 
 | Token | Hex | Use |
 |---|---|---|
-| bg | #0B0B0E | page / window |
-| surface-1 | #121217 | sidebar, header |
-| surface-2 | #18181F | cards, inputs |
-| surface-3 | #202029 | hover, popups |
-| border | #2C2C37 | dividers, card edges (decorative) |
+| bg | #09090D | page / window |
+| surface-1 | #111116 | secondary background: sidebar, header |
+| surface-2 | #1B1A22 | elevated: cards, inputs |
+| surface-3 | #24222D | hover, popups |
+| border | #2E2B37 | dividers, card edges (decorative) |
 | border-strong | #6E6E7A | input and control edges |
 | text-disabled | #6E6E7A | disabled only |
-| text-muted | #A2A2AE | secondary text |
-| text | #F4F4F6 | primary text |
+| text-muted | #9997A3 | secondary text |
+| text | #F5F5F7 | primary text |
 
-Semantic: success #3DDC84, warning #F2B33D, danger #FF7A59, info #5AB4FF.
+Semantic: success #36D69A, warning #F2B33D, danger #FF7A59, info #5AB4FF.
 Danger is orange-red to differ from brand red; always add an icon or text.
 
 Contrast rules:
-- White on red-600 is 4.7:1: primary buttons. Hover is red-700 (6.0:1) plus
+- White on red-600 is 4.6:1: primary buttons. Hover is red-700 (6.0:1) plus
   glow, pressed is red-800.
-- red-600 as text on bg is only 4.15:1. Links and red text use red-300.
-- border-strong is at least 3:1 on every surface.
+- White on red-500 is 3.7:1: no text on the bright red.
+- red-600 as text is only 4.3:1 on bg and less on cards. Links and red text
+  use red-300.
+- text-muted is at least 5.4:1 and border-strong at least 3:1 on every surface.
 
-Effects: accent gradient 135deg red-500 → red-700 (decorative; no small text
-on red-500). Glow `0 0 32px rgba(238,43,70,.35)`. Ambient: faint red radial
-gradient on bg. Brand glow (black core to red edge, matching the icon):
+Effects: accent gradient 135deg red-500 → red-700 (decorative). Glow
+`0 0 24px rgba(229,29,59,.38)`. Ambient: two faint red radial gradients on bg.
+Brand glow (black core to red edge, matching the icon):
 `--gradient-brand-glow` on the web, `Brush.BrandGlow` in the app.
+
+## Liquid glass
+
+| Part | Value |
+|---|---|
+| fill | rgba(30,25,34,.75); opaque fallback #1B1A22 |
+| edge | 1px white 9%; accent edge red 45% |
+| highlight | 1px inner top line, white 8% |
+| sheen | white 6% fading out by 40%, from the top |
+| shadow | `0 12px 32px rgba(0,0,0,.38)` |
+| blur | 16px, web only |
+
+- Web: `.glass`, plus `.glass--accent` for key interactive elements. Opaque
+  without `backdrop-filter` and with reduced transparency. Do not nest glass or
+  put it on long lists.
+- App: no live blur. `Themes/Glass.xaml` (`Brush.Glass.*`, `Brush.Glow.Accent`,
+  `Brush.Ambient`), referenced with DynamicResource; `Glass.Flat.xaml` replaces
+  them in Light appearance and reduced motion.
 
 ## Typography
 
@@ -83,7 +123,8 @@ uses Persian numerals; data values are shown as they arrive.
 ## Spacing, radius, elevation
 
 - Spacing (px/DIP): 4, 8, 12, 16, 24, 32, 48, 64, 96.
-- Radius: sm 6, md 10, lg 14, xl 20, pill 999.
+- Radius: sm 6, md 8 (buttons, inputs, rows), lg 12 (cards), xl 16 (frames),
+  pill 999.
 - Elevation: 0 flat; 1 `0 1px 2px rgba(0,0,0,.4)`; 2 `0 8px 24px
   rgba(0,0,0,.45)`; 3 `0 24px 64px rgba(0,0,0,.55)`.
   App: prefer layered borders; DropShadowEffect only on small popups/dialogs.

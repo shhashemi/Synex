@@ -7,11 +7,13 @@
     static string? Day(DateOnly? value) => value?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="admin-page-head">
+    <h1><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt" /></svg> @ViewData["Title"]</h1>
+</div>
 
 @foreach (var error in Model.Errors)
 {
-    <p class="error" role="alert">@error</p>
+    <p class="error admin-error" role="alert">@error</p>
 }
 
 <form class="admin-card admin-card--form" method="post" asp-page-handler="Save" asp-route-id="@Model.Id">
@@ -24,15 +26,21 @@
     <label for="target">نشانی مقصد (https)</label>
     <input type="url" id="target" name="Form.TargetUrl" value="@Model.Form.TargetUrl" maxlength="2048" required size="60" />
 
+    <div class="form-grid">
+    <div>
     <label for="start">از روز (میلادی، UTC؛ خالی یعنی بدون محدودیت)</label>
     <input type="date" id="start" name="Form.StartDate" value="@Day(Model.Form.StartDate)" />
 
+    </div>
+    <div>
     <label for="end">تا پایان روز (میلادی، UTC)</label>
     <input type="date" id="end" name="Form.EndDate" value="@Day(Model.Form.EndDate)" />
+    </div>
+    </div>
 
-    <label><input type="checkbox" name="Form.IsActive" value="true" checked="@Model.Form.IsActive" /> روشن</label>
+    <label class="switch"><input type="checkbox" name="Form.IsActive" value="true" checked="@Model.Form.IsActive" /> روشن</label>
 
-    <p class="pager"><button type="submit">ذخیره</button> <a asp-page="Index">بازگشت</a></p>
+    <p class="form-actions"><button type="submit">ذخیره</button> <a asp-page="Index">بازگشت</a></p>
 </form>
 
 @if (Model.Id is not null)
@@ -41,7 +49,7 @@
     <h2>حذف</h2>
     <p>آمار نمایش و کلیک این تبلیغ هم پاک می‌شود. برای نگه‌داشتن آمار، تبلیغ را خاموش کنید.</p>
     <form method="post" asp-page-handler="Delete" asp-route-id="@Model.Id">
-        <label><input type="checkbox" name="confirm" value="true" required /> مطمئنم</label>
+        <label class="confirm"><input type="checkbox" name="confirm" value="true" required /> مطمئنم</label>
         <button class="btn-danger" type="submit">حذف تبلیغ</button>
     </form>
     </section>

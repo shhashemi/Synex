@@ -1,4 +1,6 @@
 using System.Windows;
+using Synex.Client.Localization;
+using Synex.Client.ViewModels;
 
 namespace Synex.Client.Services;
 
@@ -8,15 +10,17 @@ public interface IConfirmDialog
     bool Confirm(string title, string message);
 }
 
-/// <summary>A right-to-left Windows message box whose default answer is "no".</summary>
-public sealed class ConfirmDialog : IConfirmDialog
+/// <summary>Shows the themed <see cref="Synex.Client.Views.ConfirmDialog"/> modally, default answer "no".</summary>
+public sealed class ConfirmDialog(ILocalizationService localization) : IConfirmDialog
 {
-    public bool Confirm(string title, string message) => MessageBox.Show(
-        Application.Current.MainWindow,
-        message,
-        title,
-        MessageBoxButton.YesNo,
-        MessageBoxImage.Warning,
-        MessageBoxResult.No,
-        MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign) == MessageBoxResult.Yes;
+    public bool Confirm(string title, string message)
+    {
+        var dialog = new Synex.Client.Views.ConfirmDialog
+        {
+            DataContext = new ConfirmViewModel(localization, title, message),
+            Owner = Application.Current.MainWindow,
+        };
+
+        return dialog.ShowDialog() == true;
+    }
 }

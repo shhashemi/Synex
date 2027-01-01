@@ -31,6 +31,16 @@
 
     .feature:hover .feature__icon, .step:hover .step__number { transform: scale(1.1); }
 
+    /* Subpage headers (tutorial, legal, download): the mark settles in. */
+    .page-head__icon, .download-head__logo {
+        animation: mark-in var(--duration-slower) var(--ease-overshoot) both;
+    }
+
+    /* The share wires draw once as the art appears. */
+    .share__visual.is-visible .share__art path {
+        animation: wire-in var(--duration-slower) var(--ease-decelerate) both;
+    }
+
     /* Reading progress under the header, where scroll timelines exist.
        RTL: it grows from the right. */
     @supports (animation-timeline: scroll()) {
@@ -46,6 +56,14 @@
             animation-timeline: scroll(root);
         }
     }
+}
+
+@keyframes mark-in {
+    from { opacity: 0; transform: scale(.8); }
+}
+
+@keyframes wire-in {
+    from { opacity: 0; }
 }
 
 @keyframes read-progress {
